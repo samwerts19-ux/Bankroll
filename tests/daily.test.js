@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dateKey, puzzleNumber, pickPromptIds, mulberry32, loadDailyPuzzle, repeatWindow } from '../src/core/daily.js';
+import { dateKey, puzzleNumber, pickPromptIds, mulberry32, loadDailyPuzzle, loadRandomPuzzle, repeatWindow } from '../src/core/daily.js';
 
 const ids = Array.from({ length: 200 }, (_, i) => `p${i}`);
 function addDays(key, n) {
@@ -65,4 +65,15 @@ test('only requests override files listed in days/index.json', async () => {
   assert.equal((await loadDailyPuzzle('2026-12-01', fetchJson)).prompts[0].text, 'custom');
   assert.equal((await loadDailyPuzzle('2026-12-02', fetchJson)).prompts.length, 30);
   assert.ok(!requested.includes('content/days/2026-12-02.json'));
+});
+
+test('loadRandomPuzzle draws 30 distinct library prompts and changes between draws', async () => {
+  const lib = { prompts: ids.map((id) => ({ id, text: id, answers: [] })) };
+  const fetchJson = async (p) => (p === 'content/prompts.json' ? lib : null);
+  const a = await loadRandomPuzzle('2026-12-01', fetchJson, mulberry32(1));
+  const b = await loadRandomPuzzle('2026-12-01', fetchJson, mulberry32(2));
+  assert.equal(a.prompts.length, 30);
+  assert.equal(new Set(a.prompts.map((p) => p.id)).size, 30);
+  assert.equal(a.dev, true);
+  assert.notDeepEqual(a.prompts.map((p) => p.id), b.prompts.map((p) => p.id));
 });

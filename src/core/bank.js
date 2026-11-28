@@ -44,7 +44,7 @@ export function submit(s, input, nowMs) {
   s.banked.push({ prompt: prompt.text, answer: hit.answer, letter: hit.letter });
   s.index += 1;
   isOver(s, nowMs);
-  return { ok: true, letter: hit.letter, answer: hit.answer };
+  return { ok: true, ...hit };
 }
 
 export function nextSkipCost(s) {

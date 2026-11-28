@@ -31,9 +31,17 @@ test('matches leading the, accents and aliases', () => {
 
 test('typo tolerance by length', () => {
   assert.equal(matchAnswer('Pheonix', states)?.answer, 'Phoenix');
-  assert.equal(matchAnswer('Ohoi', states), null);
+  assert.equal(matchAnswer('Ohoi', states)?.answer, 'Ohio', '4-letter names allow one typo');
+  assert.equal(matchAnswer('Oxoo', states), null);
+  assert.equal(matchAnswer('Phenix', states)?.answer, 'Phoenix');
   assert.equal(matchAnswer('Ahoenix', states), null);
   assert.equal(matchAnswer('', states), null);
+});
+
+test('a typo match reports the corrected spelling', () => {
+  assert.deepEqual(matchAnswer('Pheonix', states), { answer: 'Phoenix', letter: 'P', corrected: true, spelled: 'Phoenix' });
+  assert.deepEqual(matchAnswer('Amercia', countries), { answer: 'United States', letter: 'A', corrected: true, spelled: 'America' });
+  assert.equal(matchAnswer('Phoenix', states).corrected, undefined);
 });
 
 test('exactBeatsFuzzy', () => {
