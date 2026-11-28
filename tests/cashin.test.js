@@ -18,7 +18,7 @@ test('needs a tile for every repeated letter', () => {
   const tiles = available(s);
   assert.equal(tryCash(s, [tiles[0].id, tiles[1].id, tiles[1].id]).reason, 'tiles');
   const s2 = createCashIn(['T', 'E', 'E'], isWord, 0);
-  assert.deepEqual(tryCash(s2, ids(s2, 'tee')), { ok: true, word: 'tee', value: 100 });
+  assert.deepEqual(tryCash(s2, ids(s2, 'tee')), { ok: true, word: 'tee', value: 150 });
   assert.equal(available(s2).length, 0);
 });
 

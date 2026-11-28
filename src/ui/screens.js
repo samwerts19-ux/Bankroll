@@ -52,7 +52,7 @@ export function homeScreen({ data, number, todayKey, played, stats, onPlay, onRe
 }
 
 export function howToScreen({ onBack, onPlay }) {
-  const rows = [3, 4, 5, 6, 7, 8].map((n) => [h('span', n === 8 ? '8+ letters' : `${n} letters`), h('span.money', n === 8 ? '$1,700 and up' : money(wordValue(n)))]);
+  const rows = [3, 4, 5, 6, 7, 8].map((n) => [h('span', n === 8 ? '8+ letters' : `${n} letters`), h('span.money', n === 8 ? '$950 and up' : money(wordValue(n)))]);
   return h('main.screen.howto',
     h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span')),
     h('h2', 'How to play'),
