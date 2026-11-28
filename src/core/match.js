@@ -38,8 +38,8 @@ export function editDistance(a, b) {
 }
 
 function tolerance(len) {
-  if (len >= 9) return 2;
-  if (len >= 5) return 1;
+  if (len >= 8) return 2;
+  if (len >= 4) return 1;
   return 0;
 }
 
@@ -55,10 +55,13 @@ export function matchAnswer(input, prompt) {
   // The banked letter comes from the name the player used (alias or canonical).
   // A name that starts with a digit ("49ers") borrows the first name that starts with a letter.
   const startsWithLetter = (raw) => /^[a-z]/i.test(String(raw).normalize('NFD').trim().replace(/^the\s+/i, ''));
-  const hit = (entry, form) => {
+  const hit = (entry, form, corrected = false) => {
     const all = [entry.a, ...(entry.alt ?? [])];
     const raw = startsWithLetter(form.raw) ? form.raw : all.find(startsWithLetter) ?? form.raw;
-    return { answer: entry.a, letter: bankLetter(raw) };
+    const out = { answer: entry.a, letter: bankLetter(raw) };
+    // A typo match also reports the spelling it was corrected to, for the hint.
+    if (corrected) Object.assign(out, { corrected: true, spelled: form.raw });
+    return out;
   };
   for (const entry of prompt.answers) {
     const f = forms(entry).find((x) => x.n === q);
@@ -74,5 +77,5 @@ export function matchAnswer(input, prompt) {
       if (dist <= tol && dist < bestD) { best = { entry, f }; bestD = dist; }
     }
   }
-  return best ? hit(best.entry, best.f) : null;
+  return best ? hit(best.entry, best.f, true) : null;
 }

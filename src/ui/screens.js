@@ -12,7 +12,7 @@ export function logo() {
   return h('h1.logo', { 'aria-label': 'Bankroll' }, [...'BANKROLL'].map((c) => tile(c, { label: '' })));
 }
 
-export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, countdown }) {
+export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, onDev, countdown }) {
   const badge = data.equipped.badge ? itemById(data.equipped.badge)?.name : null;
   return h('main.screen.home',
     h('div.topbar',
@@ -40,6 +40,8 @@ export function homeScreen({ data, number, todayKey, played, stats, onPlay, onRe
           h('p.muted.small', { style: 'text-align:center' }, 'Next game in ', countdown),
         ]
         : h('button.btn.big', { onclick: onPlay }, "Play today's game"),
+      onDev && h('button.btn.ghost', { onclick: onDev }, 'Dev: play random prompts'),
+      onDev && h('p.muted.small', { style: 'text-align:center' }, 'Dev rounds are not saved and never change your bankroll or stats.'),
       h('div.home-links',
         h('button.link', { onclick: onHowTo }, 'How to play'),
         h('button.link', { onclick: onShop }, 'Shop'),
@@ -50,17 +52,17 @@ export function homeScreen({ data, number, todayKey, played, stats, onPlay, onRe
 }
 
 export function howToScreen({ onBack, onPlay }) {
-  const rows = [3, 4, 5, 6, 7, 8].map((n) => [h('span', n === 8 ? '8+ letters' : `${n} letters`), h('span.money', n === 8 ? '$1,600 and up' : money(wordValue(n)))]);
+  const rows = [3, 4, 5, 6, 7, 8].map((n) => [h('span', n === 8 ? '8+ letters' : `${n} letters`), h('span.money', n === 8 ? '$1,700 and up' : money(wordValue(n)))]);
   return h('main.screen.howto',
     h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span')),
     h('h2', 'How to play'),
     h('ol',
-      h('li', h('strong', 'Bank letters. '), 'You get 2 minutes of trivia. Every correct answer banks its first letter as a tile, so choose answers that give you letters you want. Skipping costs 2 seconds, then 4, 8 and so on.'),
-      h('li', h('strong', 'Cash in. '), 'You then have 1 minute to spell words with your tiles. Each tile can be used once, so to use two E’s you need to have banked two E’s.'),
-      h('li', h('strong', 'Get paid. '), 'Longer words pay much more. You also earn $25 interest for every tile you bank. Your cash adds up day after day, and you can spend it in the shop.'),
+      h('li', h('strong', 'Bank letters (2 min). '), 'Answer trivia. Each answer banks its first letter as a tile, so pick answers for the letters you want. Skipping (or Tab) costs 2s, then 4s, 8s…'),
+      h('li', h('strong', 'Cash in (1 min). '), 'Spell words of 3+ letters. Each tile works once.'),
+      h('li', h('strong', 'Get paid. '), 'Longer words pay more, plus $25 per tile banked.'),
     ),
     h('div.pay-table', rows),
-    h('p.muted', 'Everyone gets the same game each day, and you get one play. A new game starts at midnight.'),
+    h('p.muted', 'One game a day, the same for everyone.'),
     onPlay && h('button.btn.big', { onclick: onPlay, style: 'margin-top:auto' }, 'Start the game'),
   );
 }
@@ -95,7 +97,7 @@ export function bankScreen({ number, timer, prompt, tiles, skipLabel, onSubmit, 
     onsubmit: (e) => { e.preventDefault(); onSubmit(input.value); },
   }, input, h('button.btn', { type: 'submit' }, 'Bank'));
   const root = h('main.screen.bank',
-    h('div.topbar', h('span.phase-name', `Bank #${number}`), skipBtn),
+    h('div.topbar', h('span.phase-name', number ? `Bank #${number}` : 'Dev round'), skipBtn),
     timer.root,
     h('section.prompt-card', promptText, form, hint),
     h('section.tray-wrap', h('div.tray-head', h('span', 'Your bank'), h('span', count, ' tiles')), tray),
@@ -132,11 +134,11 @@ export function ledgerRow({ word, value }, onRefund) {
   );
 }
 
-export function receiptScreen({ number, dateKey, detail, total, balance, onShare, onHome }) {
+export function receiptScreen({ number, dev = false, dateKey, detail, total, balance, onShare, onPlayAgain, onHome }) {
   const words = detail?.wordValues ?? [];
   const totalEl = h('span.money', { 'data-value': 0 }, money(0));
   const receipt = h('section.receipt', { 'aria-label': 'Receipt', 'data-tiles': 'ivory' },
-    h('h2', `Bankroll #${number}`),
+    h('h2', dev ? 'Dev round' : `Bankroll #${number}`),
     h('p.sub', longDate(dateKey)),
     h('hr'),
     words.length
@@ -145,7 +147,7 @@ export function receiptScreen({ number, dateKey, detail, total, balance, onShare
     h('div.r-row', h('span', `Interest, ${detail?.tilesBanked ?? 0} tiles × $25`), h('span', money(detail?.interest ?? 0))),
     h('hr'),
     h('div.r-row.r-total', h('strong', 'Total'), totalEl),
-    h('div.r-row', h('span', 'New bankroll'), h('span', money(balance))),
+    dev ? h('div.r-row', h('span', 'Not saved'), h('span', '—')) : h('div.r-row', h('span', 'New bankroll'), h('span', money(balance))),
     detail?.banked?.length ? [
       h('hr'),
       h('p.r-head', 'Your answers'),
@@ -157,7 +159,7 @@ export function receiptScreen({ number, dateKey, detail, total, balance, onShare
   );
   const root = h('main.screen.receipt-screen',
     receipt,
-    h('button.btn.big', { onclick: onShare }, 'Share result'),
+    onPlayAgain ? h('button.btn.big', { onclick: onPlayAgain }, 'New random round') : h('button.btn.big', { onclick: onShare }, 'Share result'),
     h('button.link', { onclick: onHome, style: 'align-self:center' }, 'Back to home'),
   );
   return { root, receipt, totalEl, total };

@@ -1,5 +1,5 @@
 import { BANK_SECONDS, CASH_SECONDS } from './core/config.js';
-import { dateKey, loadDailyPuzzle, puzzleNumber } from './core/daily.js';
+import { dateKey, loadDailyPuzzle, loadRandomPuzzle, puzzleNumber } from './core/daily.js';
 import { createBank, submit, skip, timeLeftMs, isOver, currentPrompt, nextSkipCost } from './core/bank.js';
 import { createCashIn, attachDictionary, tryCash, refund, available, cashTimeLeftMs } from './core/cashin.js';
 import { wordValue, dayTotal } from './core/score.js';
@@ -17,6 +17,11 @@ const store = createStore();
 let data = store.load();
 let loop = null;
 let keyHandler = null;
+
+// Dev mode (?dev=1): replayable rounds with random library prompts. A dev round is
+// never saved, so it can't touch the bankroll, streak, stats or today's real game.
+const DEV_MODE = new URLSearchParams(location.search).get('dev') === '1';
+let devRound = false;
 
 const fetchJson = async (path) => {
   try {
@@ -93,6 +98,7 @@ function home() {
     stats: stats(data, key),
     countdown,
     onPlay: () => (Object.keys(data.days).length ? startGame() : howTo(true)),
+    onDev: DEV_MODE ? startDevGame : null,
     onReceipt: () => receipt(key),
     onShop: shop,
     onStats: statement,
@@ -111,12 +117,20 @@ function howTo(thenPlay) {
 async function startGame() {
   const key = today();
   if (data.days[key]) return home();
+  devRound = false;
   getDict();
   const puzzle = await loadDailyPuzzle(key, fetchJson);
   const bank = createBank(puzzle, Date.now());
   data.inProgress = { dateKey: key, phase: 'bank', bank, cash: null };
   save();
   bankPhase(bank);
+}
+
+async function startDevGame() {
+  devRound = true;
+  getDict();
+  const puzzle = await loadRandomPuzzle(today(), fetchJson);
+  bankPhase(createBank(puzzle, Date.now()));
 }
 
 function bankPhase(bank) {
@@ -138,7 +152,9 @@ function bankPhase(bank) {
         sfx.bank(bank.tiles.length);
         ui.count.textContent = bank.tiles.length;
         ui.hint.className = 'hint good';
-        ui.hint.textContent = `Banked ${res.letter} for ${res.answer}`;
+        ui.hint.textContent = res.corrected
+          ? `Did you mean ${res.spelled}? Banked ${res.letter}`
+          : `Banked ${res.letter} for ${res.answer}`;
         ui.input.value = '';
         nextPrompt();
       } else if (res.reason !== 'over') {
@@ -169,6 +185,13 @@ function bankPhase(bank) {
     ui.input.focus();
   }
   show(ui.root);
+  // Tab skips on keyboards (set after show(), which clears the previous screen's handler).
+  keyHandler = (e) => {
+    if (e.key !== 'Tab' || e.shiftKey || e.metaKey || e.ctrlKey || e.altKey) return;
+    e.preventDefault();
+    ui.skipBtn.click();
+  };
+  document.addEventListener('keydown', keyHandler);
   ui.input.focus();
   runTimer(timer, BANK_SECONDS * 1000, () => timeLeftMs(bank, Date.now()), () => endBank(bank));
 }
@@ -186,8 +209,10 @@ async function endBank(bank) {
   const reveal = await phaseCard('Market open', `${bank.tiles.length} tiles banked. You have 60 seconds to spell words.`);
   const isWord = await getDict();
   const cash = createCashIn(bank.tiles, isWord, Date.now());
-  data.inProgress = { ...data.inProgress, phase: 'cash', bank, cash };
-  save();
+  if (!devRound) {
+    data.inProgress = { ...data.inProgress, phase: 'cash', bank, cash };
+    save();
+  }
   cashPhase(bank, cash, true);
   await reveal();
   ending = false;
@@ -310,22 +335,28 @@ function finish(bank, cash) {
     wordValues: cash ? cash.words.map(({ word, value }) => ({ word, value })) : [],
     banked: bank.banked,
   };
+  if (devRound) {
+    devRound = false;
+    return receipt(bank.dateKey, true, { total, words, tilesBanked: bank.tiles.length, longest, detail });
+  }
   data = recordDay(data, bank.dateKey, { total, words, tilesBanked: bank.tiles.length, longest, detail });
   save();
   receipt(bank.dateKey, true);
 }
 
-function receipt(key, fresh = false) {
-  const day = data.days[key];
+function receipt(key, fresh = false, devDay = null) {
+  const day = devDay ?? data.days[key];
   if (!day) return home();
   const number = day.detail?.number ?? puzzleNumber(key);
   const ui = S.receiptScreen({
     number,
+    dev: !!devDay,
     dateKey: key,
     detail: { ...day.detail, tilesBanked: day.tilesBanked },
     total: day.total,
     balance: data.balance,
-    onShare: () => share(number, day),
+    onShare: devDay ? () => toast('Sharing is off for dev rounds') : () => share(number, day),
+    onPlayAgain: devDay ? startDevGame : null,
     onHome: home,
   });
   show(ui.root);

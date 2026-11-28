@@ -3,7 +3,7 @@
 A free daily trivia and word game with a finance theme.
 
 1. **Bank (2 minutes):** answer trivia prompts that have many right answers. Each correct answer banks its first letter as a tile, so pick answers that give you letters you want. Skips cost 2 seconds, then 4, 8, 16 and so on.
-2. **Cash in (1 minute):** spell words with your tiles. Each tile can be used once. Longer words pay more: 3 letters $100, 4 $200, 5 $400, 6 $700, 7 $1,100, and +$500 for every letter after that. Every banked tile also earns $25 interest.
+2. **Cash in (1 minute):** spell words with your tiles. Each tile can be used once. Longer words pay more: 3 letters $100, 4 $200, 5 $400, 6 $700, 7 $1,200, and +$500 for every letter after that. Every banked tile also earns $25 interest.
 3. **Get paid:** your cash builds up day after day in your bankroll. Spend it on cosmetic tile skins, colors, sounds and badges.
 
 Everyone gets the same game each day, and each player gets one scored play.
@@ -16,6 +16,10 @@ There's no build step and there are no dependencies. Any static file server work
 python3 -m http.server 8080
 # open http://localhost:8080
 ```
+
+## Dev mode
+
+Open the game with `?dev=1` (for example `localhost:8080/?dev=1`). The home screen gets a **Dev: play random prompts** button that plays a round of 30 random library prompts. Dev rounds can be replayed any time and are never saved, so they don't touch the bankroll, streak, stats or today's real game.
 
 ## Tests
 

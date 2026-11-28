@@ -96,3 +96,14 @@ export async function loadDailyPuzzle(key, fetchJson) {
   const prompts = pickPromptIds(key, [...byId.keys()]).map((id) => byId.get(id));
   return { key, number, prompts };
 }
+
+/** Dev mode: a random draw from the whole library, ignoring the daily schedule. */
+export async function loadRandomPuzzle(key, fetchJson, rand = Math.random) {
+  const lib = await fetchJson('content/prompts.json');
+  const out = [...lib.prompts];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return { key, number: 0, dev: true, prompts: out.slice(0, PROMPTS_PER_DAY) };
+}

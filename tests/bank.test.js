@@ -68,3 +68,8 @@ test('state is JSON-serializable', () => {
   const back = JSON.parse(JSON.stringify(s));
   assert.equal(submit(back, 'peru', T0).letter, 'P');
 });
+
+test('submit passes along a spelling correction', () => {
+  const s = createBank({ key: 'k', number: 1, prompts: [{ id: 'p', text: 'State', answers: [{ a: 'Illinois' }] }] }, 0);
+  assert.deepEqual(submit(s, 'Ililnois', 1000), { ok: true, answer: 'Illinois', letter: 'I', corrected: true, spelled: 'Illinois' });
+});
