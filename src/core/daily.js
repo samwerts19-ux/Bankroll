@@ -1,0 +1,96 @@
+import { LAUNCH_DATE, PROMPTS_PER_DAY, NO_REPEAT_DAYS } from './config.js';
+
+export function dateKey(date) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
+}
+
+function keyToDayIndex(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return Math.round(Date.UTC(y, m - 1, d) / 86400000);
+}
+
+export function puzzleNumber(key) {
+  return keyToDayIndex(key) - keyToDayIndex(LAUNCH_DATE) + 1;
+}
+
+export function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function hashString(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+function shuffled(ids, seed) {
+  const rand = mulberry32(seed);
+  const out = [...ids];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/** Days a prompt must rest before reuse; shrinks for small libraries. */
+export function repeatWindow(libSize) {
+  return Math.max(1, Math.min(NO_REPEAT_DAYS, Math.floor(libSize / PROMPTS_PER_DAY) - 1));
+}
+
+const cache = new Map();
+
+export function pickPromptIds(key, allIds) {
+  const ids = [...allIds].sort();
+  const cacheKey = ids.join('|');
+  let entry = cache.get(cacheKey);
+  if (!entry) {
+    entry = { day: keyToDayIndex(LAUNCH_DATE) - 1, lastUsed: new Map(), picks: new Map() };
+    cache.set(cacheKey, entry);
+  }
+  const target = keyToDayIndex(key);
+  if (target < keyToDayIndex(LAUNCH_DATE)) {
+    return shuffled(ids, hashString(key)).slice(0, PROMPTS_PER_DAY);
+  }
+  const window = repeatWindow(ids.length);
+  while (entry.day < target) {
+    entry.day += 1;
+    const order = shuffled(ids, hashString(`bankroll:${entry.day}`));
+    const fresh = order.filter((id) => {
+      const last = entry.lastUsed.get(id);
+      return last === undefined || entry.day - last > window;
+    });
+    let pick = fresh.slice(0, PROMPTS_PER_DAY);
+    if (pick.length < PROMPTS_PER_DAY) {
+      const chosen = new Set(pick);
+      const lru = order
+        .filter((id) => !chosen.has(id))
+        .sort((a, b) => (entry.lastUsed.get(a) ?? -1e9) - (entry.lastUsed.get(b) ?? -1e9));
+      pick = pick.concat(lru.slice(0, PROMPTS_PER_DAY - pick.length));
+    }
+    for (const id of pick) entry.lastUsed.set(id, entry.day);
+    entry.picks.set(entry.day, pick);
+  }
+  return entry.picks.get(target);
+}
+
+/** fetchJson(path) resolves to parsed JSON, or null when the file is missing. */
+export async function loadDailyPuzzle(key, fetchJson) {
+  const number = puzzleNumber(key);
+  const override = await fetchJson(`content/days/${key}.json`);
+  if (override && Array.isArray(override.prompts) && override.prompts.length) {
+    return { key, number, prompts: override.prompts };
+  }
+  const lib = await fetchJson('content/prompts.json');
+  const byId = new Map(lib.prompts.map((p) => [p.id, p]));
+  const prompts = pickPromptIds(key, [...byId.keys()]).map((id) => byId.get(id));
+  return { key, number, prompts };
+}
