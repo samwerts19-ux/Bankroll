@@ -51,3 +51,11 @@ test('banked letter follows the name the player used', () => {
   assert.deepEqual(matchAnswer('ivory coast', countries), { answer: "Côte d'Ivoire", letter: 'I' });
   assert.deepEqual(matchAnswer('bahamas', countries), { answer: 'The Bahamas', letter: 'B' });
 });
+
+test('a typed name starting with a digit banks the first lettered name', () => {
+  const nfl = { id: 'n', text: 'NFL', answers: [{ a: 'San Francisco 49ers', alt: ['49ers', 'Niners'] }] };
+  assert.deepEqual(matchAnswer('49ers', nfl), { answer: 'San Francisco 49ers', letter: 'S' });
+  assert.deepEqual(matchAnswer('niners', nfl), { answer: 'San Francisco 49ers', letter: 'N' });
+  const tay = { id: 't', text: 'TS', answers: [{ a: '1989', alt: ['Nineteen Eighty-Nine'] }] };
+  assert.deepEqual(matchAnswer('1989', tay), { answer: '1989', letter: 'N' });
+});

@@ -53,7 +53,13 @@ export function matchAnswer(input, prompt) {
   const q = normalize(input);
   if (!q) return null;
   // The banked letter comes from the name the player used (alias or canonical).
-  const hit = (entry, form) => ({ answer: entry.a, letter: bankLetter(form.raw) });
+  // A name that starts with a digit ("49ers") borrows the first name that starts with a letter.
+  const startsWithLetter = (raw) => /^[a-z]/i.test(String(raw).normalize('NFD').trim().replace(/^the\s+/i, ''));
+  const hit = (entry, form) => {
+    const all = [entry.a, ...(entry.alt ?? [])];
+    const raw = startsWithLetter(form.raw) ? form.raw : all.find(startsWithLetter) ?? form.raw;
+    return { answer: entry.a, letter: bankLetter(raw) };
+  };
   for (const entry of prompt.answers) {
     const f = forms(entry).find((x) => x.n === q);
     if (f) return hit(entry, f);

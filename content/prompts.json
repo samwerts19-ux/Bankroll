@@ -1,0 +1,12276 @@
+{
+ "prompts": [
+  {
+   "id": "landlocked",
+   "text": "A landlocked country",
+   "answers": [
+    {
+     "a": "Afghanistan"
+    },
+    {
+     "a": "Andorra"
+    },
+    {
+     "a": "Armenia"
+    },
+    {
+     "a": "Austria"
+    },
+    {
+     "a": "Azerbaijan"
+    },
+    {
+     "a": "Belarus"
+    },
+    {
+     "a": "Bhutan"
+    },
+    {
+     "a": "Bolivia"
+    },
+    {
+     "a": "Botswana"
+    },
+    {
+     "a": "Burkina Faso"
+    },
+    {
+     "a": "Burundi"
+    },
+    {
+     "a": "Central African Republic",
+     "alt": [
+      "CAR"
+     ]
+    },
+    {
+     "a": "Chad"
+    },
+    {
+     "a": "Czechia",
+     "alt": [
+      "Czech Republic"
+     ]
+    },
+    {
+     "a": "Eswatini",
+     "alt": [
+      "Swaziland"
+     ]
+    },
+    {
+     "a": "Ethiopia"
+    },
+    {
+     "a": "Hungary"
+    },
+    {
+     "a": "Kazakhstan"
+    },
+    {
+     "a": "Kosovo"
+    },
+    {
+     "a": "Kyrgyzstan"
+    },
+    {
+     "a": "Laos"
+    },
+    {
+     "a": "Lesotho"
+    },
+    {
+     "a": "Liechtenstein"
+    },
+    {
+     "a": "Luxembourg"
+    },
+    {
+     "a": "Malawi"
+    },
+    {
+     "a": "Mali"
+    },
+    {
+     "a": "Moldova"
+    },
+    {
+     "a": "Mongolia"
+    },
+    {
+     "a": "Nepal"
+    },
+    {
+     "a": "Niger"
+    },
+    {
+     "a": "North Macedonia",
+     "alt": [
+      "Macedonia"
+     ]
+    },
+    {
+     "a": "Paraguay"
+    },
+    {
+     "a": "Rwanda"
+    },
+    {
+     "a": "San Marino"
+    },
+    {
+     "a": "Serbia"
+    },
+    {
+     "a": "Slovakia"
+    },
+    {
+     "a": "South Sudan"
+    },
+    {
+     "a": "Switzerland"
+    },
+    {
+     "a": "Tajikistan"
+    },
+    {
+     "a": "Turkmenistan"
+    },
+    {
+     "a": "Uganda"
+    },
+    {
+     "a": "Uzbekistan"
+    },
+    {
+     "a": "Vatican City",
+     "alt": [
+      "Vatican"
+     ]
+    },
+    {
+     "a": "Zambia"
+    },
+    {
+     "a": "Zimbabwe"
+    }
+   ]
+  },
+  {
+   "id": "africa",
+   "text": "A country in Africa",
+   "answers": [
+    {
+     "a": "Algeria"
+    },
+    {
+     "a": "Angola"
+    },
+    {
+     "a": "Benin"
+    },
+    {
+     "a": "Botswana"
+    },
+    {
+     "a": "Burkina Faso"
+    },
+    {
+     "a": "Burundi"
+    },
+    {
+     "a": "Cabo Verde",
+     "alt": [
+      "Cape Verde"
+     ]
+    },
+    {
+     "a": "Cameroon"
+    },
+    {
+     "a": "Central African Republic",
+     "alt": [
+      "CAR"
+     ]
+    },
+    {
+     "a": "Chad"
+    },
+    {
+     "a": "Comoros"
+    },
+    {
+     "a": "Republic of the Congo",
+     "alt": [
+      "Congo",
+      "Congo-Brazzaville"
+     ]
+    },
+    {
+     "a": "Democratic Republic of the Congo",
+     "alt": [
+      "DR Congo",
+      "DRC",
+      "Congo-Kinshasa",
+      "Zaire"
+     ]
+    },
+    {
+     "a": "Djibouti"
+    },
+    {
+     "a": "Egypt"
+    },
+    {
+     "a": "Equatorial Guinea"
+    },
+    {
+     "a": "Eritrea"
+    },
+    {
+     "a": "Eswatini",
+     "alt": [
+      "Swaziland"
+     ]
+    },
+    {
+     "a": "Ethiopia"
+    },
+    {
+     "a": "Gabon"
+    },
+    {
+     "a": "The Gambia",
+     "alt": [
+      "Gambia"
+     ]
+    },
+    {
+     "a": "Ghana"
+    },
+    {
+     "a": "Guinea"
+    },
+    {
+     "a": "Guinea-Bissau"
+    },
+    {
+     "a": "Côte d'Ivoire",
+     "alt": [
+      "Ivory Coast"
+     ]
+    },
+    {
+     "a": "Kenya"
+    },
+    {
+     "a": "Lesotho"
+    },
+    {
+     "a": "Liberia"
+    },
+    {
+     "a": "Libya"
+    },
+    {
+     "a": "Madagascar"
+    },
+    {
+     "a": "Malawi"
+    },
+    {
+     "a": "Mali"
+    },
+    {
+     "a": "Mauritania"
+    },
+    {
+     "a": "Mauritius"
+    },
+    {
+     "a": "Morocco"
+    },
+    {
+     "a": "Mozambique"
+    },
+    {
+     "a": "Namibia"
+    },
+    {
+     "a": "Niger"
+    },
+    {
+     "a": "Nigeria"
+    },
+    {
+     "a": "Rwanda"
+    },
+    {
+     "a": "São Tomé and Príncipe",
+     "alt": [
+      "Sao Tome"
+     ]
+    },
+    {
+     "a": "Senegal"
+    },
+    {
+     "a": "Seychelles"
+    },
+    {
+     "a": "Sierra Leone"
+    },
+    {
+     "a": "Somalia"
+    },
+    {
+     "a": "South Africa"
+    },
+    {
+     "a": "South Sudan"
+    },
+    {
+     "a": "Sudan"
+    },
+    {
+     "a": "Tanzania"
+    },
+    {
+     "a": "Togo"
+    },
+    {
+     "a": "Tunisia"
+    },
+    {
+     "a": "Uganda"
+    },
+    {
+     "a": "Zambia"
+    },
+    {
+     "a": "Zimbabwe"
+    }
+   ]
+  },
+  {
+   "id": "europe",
+   "text": "A country in Europe",
+   "answers": [
+    {
+     "a": "Albania"
+    },
+    {
+     "a": "Andorra"
+    },
+    {
+     "a": "Austria"
+    },
+    {
+     "a": "Belarus"
+    },
+    {
+     "a": "Belgium"
+    },
+    {
+     "a": "Bosnia and Herzegovina",
+     "alt": [
+      "Bosnia"
+     ]
+    },
+    {
+     "a": "Bulgaria"
+    },
+    {
+     "a": "Croatia"
+    },
+    {
+     "a": "Cyprus"
+    },
+    {
+     "a": "Czechia",
+     "alt": [
+      "Czech Republic"
+     ]
+    },
+    {
+     "a": "Denmark"
+    },
+    {
+     "a": "Estonia"
+    },
+    {
+     "a": "Finland"
+    },
+    {
+     "a": "France"
+    },
+    {
+     "a": "Germany"
+    },
+    {
+     "a": "Greece"
+    },
+    {
+     "a": "Hungary"
+    },
+    {
+     "a": "Iceland"
+    },
+    {
+     "a": "Ireland"
+    },
+    {
+     "a": "Italy"
+    },
+    {
+     "a": "Kosovo"
+    },
+    {
+     "a": "Latvia"
+    },
+    {
+     "a": "Liechtenstein"
+    },
+    {
+     "a": "Lithuania"
+    },
+    {
+     "a": "Luxembourg"
+    },
+    {
+     "a": "Malta"
+    },
+    {
+     "a": "Moldova"
+    },
+    {
+     "a": "Monaco"
+    },
+    {
+     "a": "Montenegro"
+    },
+    {
+     "a": "Netherlands",
+     "alt": [
+      "Holland"
+     ]
+    },
+    {
+     "a": "North Macedonia",
+     "alt": [
+      "Macedonia"
+     ]
+    },
+    {
+     "a": "Norway"
+    },
+    {
+     "a": "Poland"
+    },
+    {
+     "a": "Portugal"
+    },
+    {
+     "a": "Romania"
+    },
+    {
+     "a": "Russia"
+    },
+    {
+     "a": "San Marino"
+    },
+    {
+     "a": "Serbia"
+    },
+    {
+     "a": "Slovakia"
+    },
+    {
+     "a": "Slovenia"
+    },
+    {
+     "a": "Spain"
+    },
+    {
+     "a": "Sweden"
+    },
+    {
+     "a": "Switzerland"
+    },
+    {
+     "a": "Ukraine"
+    },
+    {
+     "a": "United Kingdom",
+     "alt": [
+      "UK",
+      "Britain",
+      "Great Britain",
+      "England",
+      "Scotland",
+      "Wales"
+     ]
+    },
+    {
+     "a": "Vatican City",
+     "alt": [
+      "Vatican",
+      "Holy See"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "asia",
+   "text": "A country in Asia",
+   "answers": [
+    {
+     "a": "Afghanistan"
+    },
+    {
+     "a": "Armenia"
+    },
+    {
+     "a": "Azerbaijan"
+    },
+    {
+     "a": "Bahrain"
+    },
+    {
+     "a": "Bangladesh"
+    },
+    {
+     "a": "Bhutan"
+    },
+    {
+     "a": "Brunei"
+    },
+    {
+     "a": "Cambodia"
+    },
+    {
+     "a": "China"
+    },
+    {
+     "a": "Georgia"
+    },
+    {
+     "a": "India"
+    },
+    {
+     "a": "Indonesia"
+    },
+    {
+     "a": "Iran"
+    },
+    {
+     "a": "Iraq"
+    },
+    {
+     "a": "Israel"
+    },
+    {
+     "a": "Japan"
+    },
+    {
+     "a": "Jordan"
+    },
+    {
+     "a": "Kazakhstan"
+    },
+    {
+     "a": "Kuwait"
+    },
+    {
+     "a": "Kyrgyzstan"
+    },
+    {
+     "a": "Laos"
+    },
+    {
+     "a": "Lebanon"
+    },
+    {
+     "a": "Malaysia"
+    },
+    {
+     "a": "Maldives"
+    },
+    {
+     "a": "Mongolia"
+    },
+    {
+     "a": "Myanmar",
+     "alt": [
+      "Burma"
+     ]
+    },
+    {
+     "a": "Nepal"
+    },
+    {
+     "a": "North Korea"
+    },
+    {
+     "a": "Oman"
+    },
+    {
+     "a": "Pakistan"
+    },
+    {
+     "a": "Palestine"
+    },
+    {
+     "a": "Philippines"
+    },
+    {
+     "a": "Qatar"
+    },
+    {
+     "a": "Saudi Arabia"
+    },
+    {
+     "a": "Singapore"
+    },
+    {
+     "a": "South Korea",
+     "alt": [
+      "Korea"
+     ]
+    },
+    {
+     "a": "Sri Lanka"
+    },
+    {
+     "a": "Syria"
+    },
+    {
+     "a": "Taiwan"
+    },
+    {
+     "a": "Tajikistan"
+    },
+    {
+     "a": "Thailand"
+    },
+    {
+     "a": "Timor-Leste",
+     "alt": [
+      "East Timor"
+     ]
+    },
+    {
+     "a": "Turkey",
+     "alt": [
+      "Türkiye"
+     ]
+    },
+    {
+     "a": "Turkmenistan"
+    },
+    {
+     "a": "United Arab Emirates",
+     "alt": [
+      "UAE"
+     ]
+    },
+    {
+     "a": "Uzbekistan"
+    },
+    {
+     "a": "Vietnam"
+    },
+    {
+     "a": "Yemen"
+    }
+   ]
+  },
+  {
+   "id": "samerica",
+   "text": "A country in South America",
+   "answers": [
+    {
+     "a": "Argentina"
+    },
+    {
+     "a": "Bolivia"
+    },
+    {
+     "a": "Brazil"
+    },
+    {
+     "a": "Chile"
+    },
+    {
+     "a": "Colombia"
+    },
+    {
+     "a": "Ecuador"
+    },
+    {
+     "a": "Guyana"
+    },
+    {
+     "a": "Paraguay"
+    },
+    {
+     "a": "Peru"
+    },
+    {
+     "a": "Suriname"
+    },
+    {
+     "a": "Uruguay"
+    },
+    {
+     "a": "Venezuela"
+    }
+   ]
+  },
+  {
+   "id": "oceania",
+   "text": "A country in Oceania",
+   "answers": [
+    {
+     "a": "Australia"
+    },
+    {
+     "a": "Fiji"
+    },
+    {
+     "a": "Kiribati"
+    },
+    {
+     "a": "Marshall Islands"
+    },
+    {
+     "a": "Micronesia"
+    },
+    {
+     "a": "Nauru"
+    },
+    {
+     "a": "New Zealand"
+    },
+    {
+     "a": "Palau"
+    },
+    {
+     "a": "Papua New Guinea",
+     "alt": [
+      "PNG"
+     ]
+    },
+    {
+     "a": "Samoa"
+    },
+    {
+     "a": "Solomon Islands"
+    },
+    {
+     "a": "Tonga"
+    },
+    {
+     "a": "Tuvalu"
+    },
+    {
+     "a": "Vanuatu"
+    }
+   ]
+  },
+  {
+   "id": "caribbean",
+   "text": "An island country in the Caribbean",
+   "answers": [
+    {
+     "a": "Antigua and Barbuda",
+     "alt": [
+      "Antigua"
+     ]
+    },
+    {
+     "a": "The Bahamas",
+     "alt": [
+      "Bahamas"
+     ]
+    },
+    {
+     "a": "Barbados"
+    },
+    {
+     "a": "Cuba"
+    },
+    {
+     "a": "Dominica"
+    },
+    {
+     "a": "Dominican Republic"
+    },
+    {
+     "a": "Grenada"
+    },
+    {
+     "a": "Haiti"
+    },
+    {
+     "a": "Jamaica"
+    },
+    {
+     "a": "Saint Kitts and Nevis",
+     "alt": [
+      "St Kitts and Nevis",
+      "St Kitts"
+     ]
+    },
+    {
+     "a": "Saint Lucia",
+     "alt": [
+      "St Lucia"
+     ]
+    },
+    {
+     "a": "Saint Vincent and the Grenadines",
+     "alt": [
+      "St Vincent"
+     ]
+    },
+    {
+     "a": "Trinidad and Tobago",
+     "alt": [
+      "Trinidad"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stan",
+   "text": "A country ending in \"-stan\"",
+   "answers": [
+    {
+     "a": "Afghanistan"
+    },
+    {
+     "a": "Kazakhstan"
+    },
+    {
+     "a": "Kyrgyzstan"
+    },
+    {
+     "a": "Pakistan"
+    },
+    {
+     "a": "Tajikistan"
+    },
+    {
+     "a": "Turkmenistan"
+    },
+    {
+     "a": "Uzbekistan"
+    }
+   ]
+  },
+  {
+   "id": "borders-china",
+   "text": "A country that borders China",
+   "answers": [
+    {
+     "a": "Afghanistan"
+    },
+    {
+     "a": "Bhutan"
+    },
+    {
+     "a": "India"
+    },
+    {
+     "a": "Kazakhstan"
+    },
+    {
+     "a": "Kyrgyzstan"
+    },
+    {
+     "a": "Laos"
+    },
+    {
+     "a": "Mongolia"
+    },
+    {
+     "a": "Myanmar",
+     "alt": [
+      "Burma"
+     ]
+    },
+    {
+     "a": "Nepal"
+    },
+    {
+     "a": "North Korea"
+    },
+    {
+     "a": "Pakistan"
+    },
+    {
+     "a": "Russia"
+    },
+    {
+     "a": "Tajikistan"
+    },
+    {
+     "a": "Vietnam"
+    }
+   ]
+  },
+  {
+   "id": "borders-russia",
+   "text": "A country that borders Russia",
+   "answers": [
+    {
+     "a": "Azerbaijan"
+    },
+    {
+     "a": "Belarus"
+    },
+    {
+     "a": "China"
+    },
+    {
+     "a": "Estonia"
+    },
+    {
+     "a": "Finland"
+    },
+    {
+     "a": "Georgia"
+    },
+    {
+     "a": "Kazakhstan"
+    },
+    {
+     "a": "Latvia"
+    },
+    {
+     "a": "Lithuania"
+    },
+    {
+     "a": "Mongolia"
+    },
+    {
+     "a": "North Korea"
+    },
+    {
+     "a": "Norway"
+    },
+    {
+     "a": "Poland"
+    },
+    {
+     "a": "Ukraine"
+    }
+   ]
+  },
+  {
+   "id": "borders-germany",
+   "text": "A country that borders Germany",
+   "answers": [
+    {
+     "a": "Austria"
+    },
+    {
+     "a": "Belgium"
+    },
+    {
+     "a": "Czechia",
+     "alt": [
+      "Czech Republic"
+     ]
+    },
+    {
+     "a": "Denmark"
+    },
+    {
+     "a": "France"
+    },
+    {
+     "a": "Luxembourg"
+    },
+    {
+     "a": "Netherlands",
+     "alt": [
+      "Holland"
+     ]
+    },
+    {
+     "a": "Poland"
+    },
+    {
+     "a": "Switzerland"
+    }
+   ]
+  },
+  {
+   "id": "borders-brazil",
+   "text": "A country that borders Brazil",
+   "answers": [
+    {
+     "a": "Argentina"
+    },
+    {
+     "a": "Bolivia"
+    },
+    {
+     "a": "Colombia"
+    },
+    {
+     "a": "France",
+     "alt": [
+      "French Guiana"
+     ]
+    },
+    {
+     "a": "Guyana"
+    },
+    {
+     "a": "Paraguay"
+    },
+    {
+     "a": "Peru"
+    },
+    {
+     "a": "Suriname"
+    },
+    {
+     "a": "Uruguay"
+    },
+    {
+     "a": "Venezuela"
+    }
+   ]
+  },
+  {
+   "id": "equator",
+   "text": "A country the equator passes through",
+   "answers": [
+    {
+     "a": "Brazil"
+    },
+    {
+     "a": "Colombia"
+    },
+    {
+     "a": "Republic of the Congo",
+     "alt": [
+      "Congo"
+     ]
+    },
+    {
+     "a": "Democratic Republic of the Congo",
+     "alt": [
+      "DR Congo",
+      "DRC"
+     ]
+    },
+    {
+     "a": "Ecuador"
+    },
+    {
+     "a": "Gabon"
+    },
+    {
+     "a": "Indonesia"
+    },
+    {
+     "a": "Kenya"
+    },
+    {
+     "a": "Kiribati"
+    },
+    {
+     "a": "Maldives"
+    },
+    {
+     "a": "São Tomé and Príncipe",
+     "alt": [
+      "Sao Tome"
+     ]
+    },
+    {
+     "a": "Somalia"
+    },
+    {
+     "a": "Uganda"
+    }
+   ]
+  },
+  {
+   "id": "danube",
+   "text": "A country the Danube flows through",
+   "answers": [
+    {
+     "a": "Austria"
+    },
+    {
+     "a": "Bulgaria"
+    },
+    {
+     "a": "Croatia"
+    },
+    {
+     "a": "Germany"
+    },
+    {
+     "a": "Hungary"
+    },
+    {
+     "a": "Moldova"
+    },
+    {
+     "a": "Romania"
+    },
+    {
+     "a": "Serbia"
+    },
+    {
+     "a": "Slovakia"
+    },
+    {
+     "a": "Ukraine"
+    }
+   ]
+  },
+  {
+   "id": "four-letter",
+   "text": "A country with a four-letter name",
+   "answers": [
+    {
+     "a": "Chad"
+    },
+    {
+     "a": "Cuba"
+    },
+    {
+     "a": "Fiji"
+    },
+    {
+     "a": "Iran"
+    },
+    {
+     "a": "Iraq"
+    },
+    {
+     "a": "Laos"
+    },
+    {
+     "a": "Mali"
+    },
+    {
+     "a": "Oman"
+    },
+    {
+     "a": "Peru"
+    },
+    {
+     "a": "Togo"
+    }
+   ]
+  },
+  {
+   "id": "soviet",
+   "text": "A former Soviet republic",
+   "answers": [
+    {
+     "a": "Armenia"
+    },
+    {
+     "a": "Azerbaijan"
+    },
+    {
+     "a": "Belarus"
+    },
+    {
+     "a": "Estonia"
+    },
+    {
+     "a": "Georgia"
+    },
+    {
+     "a": "Kazakhstan"
+    },
+    {
+     "a": "Kyrgyzstan"
+    },
+    {
+     "a": "Latvia"
+    },
+    {
+     "a": "Lithuania"
+    },
+    {
+     "a": "Moldova"
+    },
+    {
+     "a": "Russia"
+    },
+    {
+     "a": "Tajikistan"
+    },
+    {
+     "a": "Turkmenistan"
+    },
+    {
+     "a": "Ukraine"
+    },
+    {
+     "a": "Uzbekistan"
+    }
+   ]
+  },
+  {
+   "id": "yugoslavia",
+   "text": "A country that was part of Yugoslavia",
+   "answers": [
+    {
+     "a": "Bosnia and Herzegovina",
+     "alt": [
+      "Bosnia"
+     ]
+    },
+    {
+     "a": "Croatia"
+    },
+    {
+     "a": "Kosovo"
+    },
+    {
+     "a": "Montenegro"
+    },
+    {
+     "a": "North Macedonia",
+     "alt": [
+      "Macedonia"
+     ]
+    },
+    {
+     "a": "Serbia"
+    },
+    {
+     "a": "Slovenia"
+    }
+   ]
+  },
+  {
+   "id": "middle-east",
+   "text": "A country in the Middle East",
+   "answers": [
+    {
+     "a": "Bahrain"
+    },
+    {
+     "a": "Cyprus"
+    },
+    {
+     "a": "Egypt"
+    },
+    {
+     "a": "Iran"
+    },
+    {
+     "a": "Iraq"
+    },
+    {
+     "a": "Israel"
+    },
+    {
+     "a": "Jordan"
+    },
+    {
+     "a": "Kuwait"
+    },
+    {
+     "a": "Lebanon"
+    },
+    {
+     "a": "Oman"
+    },
+    {
+     "a": "Palestine"
+    },
+    {
+     "a": "Qatar"
+    },
+    {
+     "a": "Saudi Arabia"
+    },
+    {
+     "a": "Syria"
+    },
+    {
+     "a": "Turkey",
+     "alt": [
+      "Türkiye"
+     ]
+    },
+    {
+     "a": "United Arab Emirates",
+     "alt": [
+      "UAE"
+     ]
+    },
+    {
+     "a": "Yemen"
+    }
+   ]
+  },
+  {
+   "id": "euro",
+   "text": "A country that uses the euro",
+   "answers": [
+    {
+     "a": "Andorra"
+    },
+    {
+     "a": "Austria"
+    },
+    {
+     "a": "Belgium"
+    },
+    {
+     "a": "Bulgaria"
+    },
+    {
+     "a": "Croatia"
+    },
+    {
+     "a": "Cyprus"
+    },
+    {
+     "a": "Estonia"
+    },
+    {
+     "a": "Finland"
+    },
+    {
+     "a": "France"
+    },
+    {
+     "a": "Germany"
+    },
+    {
+     "a": "Greece"
+    },
+    {
+     "a": "Ireland"
+    },
+    {
+     "a": "Italy"
+    },
+    {
+     "a": "Kosovo"
+    },
+    {
+     "a": "Latvia"
+    },
+    {
+     "a": "Lithuania"
+    },
+    {
+     "a": "Luxembourg"
+    },
+    {
+     "a": "Malta"
+    },
+    {
+     "a": "Monaco"
+    },
+    {
+     "a": "Montenegro"
+    },
+    {
+     "a": "Netherlands",
+     "alt": [
+      "Holland"
+     ]
+    },
+    {
+     "a": "Portugal"
+    },
+    {
+     "a": "San Marino"
+    },
+    {
+     "a": "Slovakia"
+    },
+    {
+     "a": "Slovenia"
+    },
+    {
+     "a": "Spain"
+    },
+    {
+     "a": "Vatican City",
+     "alt": [
+      "Vatican"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eu",
+   "text": "A member of the European Union",
+   "answers": [
+    {
+     "a": "Austria"
+    },
+    {
+     "a": "Belgium"
+    },
+    {
+     "a": "Bulgaria"
+    },
+    {
+     "a": "Croatia"
+    },
+    {
+     "a": "Cyprus"
+    },
+    {
+     "a": "Czechia",
+     "alt": [
+      "Czech Republic"
+     ]
+    },
+    {
+     "a": "Denmark"
+    },
+    {
+     "a": "Estonia"
+    },
+    {
+     "a": "Finland"
+    },
+    {
+     "a": "France"
+    },
+    {
+     "a": "Germany"
+    },
+    {
+     "a": "Greece"
+    },
+    {
+     "a": "Hungary"
+    },
+    {
+     "a": "Ireland"
+    },
+    {
+     "a": "Italy"
+    },
+    {
+     "a": "Latvia"
+    },
+    {
+     "a": "Lithuania"
+    },
+    {
+     "a": "Luxembourg"
+    },
+    {
+     "a": "Malta"
+    },
+    {
+     "a": "Netherlands",
+     "alt": [
+      "Holland"
+     ]
+    },
+    {
+     "a": "Poland"
+    },
+    {
+     "a": "Portugal"
+    },
+    {
+     "a": "Romania"
+    },
+    {
+     "a": "Slovakia"
+    },
+    {
+     "a": "Slovenia"
+    },
+    {
+     "a": "Spain"
+    },
+    {
+     "a": "Sweden"
+    }
+   ]
+  },
+  {
+   "id": "nato",
+   "text": "A NATO member country",
+   "answers": [
+    {
+     "a": "Albania"
+    },
+    {
+     "a": "Belgium"
+    },
+    {
+     "a": "Bulgaria"
+    },
+    {
+     "a": "Canada"
+    },
+    {
+     "a": "Croatia"
+    },
+    {
+     "a": "Czechia",
+     "alt": [
+      "Czech Republic"
+     ]
+    },
+    {
+     "a": "Denmark"
+    },
+    {
+     "a": "Estonia"
+    },
+    {
+     "a": "Finland"
+    },
+    {
+     "a": "France"
+    },
+    {
+     "a": "Germany"
+    },
+    {
+     "a": "Greece"
+    },
+    {
+     "a": "Hungary"
+    },
+    {
+     "a": "Iceland"
+    },
+    {
+     "a": "Italy"
+    },
+    {
+     "a": "Latvia"
+    },
+    {
+     "a": "Lithuania"
+    },
+    {
+     "a": "Luxembourg"
+    },
+    {
+     "a": "Montenegro"
+    },
+    {
+     "a": "Netherlands",
+     "alt": [
+      "Holland"
+     ]
+    },
+    {
+     "a": "North Macedonia",
+     "alt": [
+      "Macedonia"
+     ]
+    },
+    {
+     "a": "Norway"
+    },
+    {
+     "a": "Poland"
+    },
+    {
+     "a": "Portugal"
+    },
+    {
+     "a": "Romania"
+    },
+    {
+     "a": "Slovakia"
+    },
+    {
+     "a": "Slovenia"
+    },
+    {
+     "a": "Spain"
+    },
+    {
+     "a": "Sweden"
+    },
+    {
+     "a": "Turkey",
+     "alt": [
+      "Türkiye"
+     ]
+    },
+    {
+     "a": "United Kingdom",
+     "alt": [
+      "UK",
+      "Britain"
+     ]
+    },
+    {
+     "a": "United States",
+     "alt": [
+      "USA",
+      "US",
+      "America"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g20",
+   "text": "A country in the G20",
+   "answers": [
+    {
+     "a": "Argentina"
+    },
+    {
+     "a": "Australia"
+    },
+    {
+     "a": "Brazil"
+    },
+    {
+     "a": "Canada"
+    },
+    {
+     "a": "China"
+    },
+    {
+     "a": "France"
+    },
+    {
+     "a": "Germany"
+    },
+    {
+     "a": "India"
+    },
+    {
+     "a": "Indonesia"
+    },
+    {
+     "a": "Italy"
+    },
+    {
+     "a": "Japan"
+    },
+    {
+     "a": "Mexico"
+    },
+    {
+     "a": "Russia"
+    },
+    {
+     "a": "Saudi Arabia"
+    },
+    {
+     "a": "South Africa"
+    },
+    {
+     "a": "South Korea",
+     "alt": [
+      "Korea"
+     ]
+    },
+    {
+     "a": "Turkey",
+     "alt": [
+      "Türkiye"
+     ]
+    },
+    {
+     "a": "United Kingdom",
+     "alt": [
+      "UK",
+      "Britain"
+     ]
+    },
+    {
+     "a": "United States",
+     "alt": [
+      "USA",
+      "US",
+      "America"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monarchy",
+   "text": "A country with a reigning monarch",
+   "answers": [
+    {
+     "a": "Andorra"
+    },
+    {
+     "a": "Antigua and Barbuda",
+     "alt": [
+      "Antigua"
+     ]
+    },
+    {
+     "a": "Australia"
+    },
+    {
+     "a": "The Bahamas",
+     "alt": [
+      "Bahamas"
+     ]
+    },
+    {
+     "a": "Bahrain"
+    },
+    {
+     "a": "Belgium"
+    },
+    {
+     "a": "Belize"
+    },
+    {
+     "a": "Bhutan"
+    },
+    {
+     "a": "Brunei"
+    },
+    {
+     "a": "Cambodia"
+    },
+    {
+     "a": "Canada"
+    },
+    {
+     "a": "Denmark"
+    },
+    {
+     "a": "Eswatini",
+     "alt": [
+      "Swaziland"
+     ]
+    },
+    {
+     "a": "Grenada"
+    },
+    {
+     "a": "Jamaica"
+    },
+    {
+     "a": "Japan"
+    },
+    {
+     "a": "Jordan"
+    },
+    {
+     "a": "Kuwait"
+    },
+    {
+     "a": "Lesotho"
+    },
+    {
+     "a": "Liechtenstein"
+    },
+    {
+     "a": "Luxembourg"
+    },
+    {
+     "a": "Malaysia"
+    },
+    {
+     "a": "Monaco"
+    },
+    {
+     "a": "Morocco"
+    },
+    {
+     "a": "Netherlands",
+     "alt": [
+      "Holland"
+     ]
+    },
+    {
+     "a": "New Zealand"
+    },
+    {
+     "a": "Norway"
+    },
+    {
+     "a": "Oman"
+    },
+    {
+     "a": "Papua New Guinea",
+     "alt": [
+      "PNG"
+     ]
+    },
+    {
+     "a": "Qatar"
+    },
+    {
+     "a": "Saint Kitts and Nevis",
+     "alt": [
+      "St Kitts"
+     ]
+    },
+    {
+     "a": "Saint Lucia",
+     "alt": [
+      "St Lucia"
+     ]
+    },
+    {
+     "a": "Saint Vincent and the Grenadines",
+     "alt": [
+      "St Vincent"
+     ]
+    },
+    {
+     "a": "Saudi Arabia"
+    },
+    {
+     "a": "Solomon Islands"
+    },
+    {
+     "a": "Spain"
+    },
+    {
+     "a": "Sweden"
+    },
+    {
+     "a": "Thailand"
+    },
+    {
+     "a": "Tonga"
+    },
+    {
+     "a": "Tuvalu"
+    },
+    {
+     "a": "United Arab Emirates",
+     "alt": [
+      "UAE"
+     ]
+    },
+    {
+     "a": "United Kingdom",
+     "alt": [
+      "UK",
+      "Britain"
+     ]
+    },
+    {
+     "a": "Vatican City",
+     "alt": [
+      "Vatican"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cap-europe",
+   "text": "A capital city in Europe",
+   "answers": [
+    {
+     "a": "Amsterdam"
+    },
+    {
+     "a": "Andorra la Vella"
+    },
+    {
+     "a": "Athens"
+    },
+    {
+     "a": "Belgrade"
+    },
+    {
+     "a": "Berlin"
+    },
+    {
+     "a": "Bern",
+     "alt": [
+      "Berne"
+     ]
+    },
+    {
+     "a": "Bratislava"
+    },
+    {
+     "a": "Brussels"
+    },
+    {
+     "a": "Bucharest"
+    },
+    {
+     "a": "Budapest"
+    },
+    {
+     "a": "Chisinau"
+    },
+    {
+     "a": "Copenhagen"
+    },
+    {
+     "a": "Dublin"
+    },
+    {
+     "a": "Helsinki"
+    },
+    {
+     "a": "Kyiv",
+     "alt": [
+      "Kiev"
+     ]
+    },
+    {
+     "a": "Lisbon"
+    },
+    {
+     "a": "Ljubljana"
+    },
+    {
+     "a": "London"
+    },
+    {
+     "a": "Luxembourg"
+    },
+    {
+     "a": "Madrid"
+    },
+    {
+     "a": "Minsk"
+    },
+    {
+     "a": "Monaco"
+    },
+    {
+     "a": "Moscow"
+    },
+    {
+     "a": "Nicosia"
+    },
+    {
+     "a": "Oslo"
+    },
+    {
+     "a": "Paris"
+    },
+    {
+     "a": "Podgorica"
+    },
+    {
+     "a": "Prague"
+    },
+    {
+     "a": "Pristina"
+    },
+    {
+     "a": "Reykjavik"
+    },
+    {
+     "a": "Riga"
+    },
+    {
+     "a": "Rome"
+    },
+    {
+     "a": "San Marino"
+    },
+    {
+     "a": "Sarajevo"
+    },
+    {
+     "a": "Skopje"
+    },
+    {
+     "a": "Sofia"
+    },
+    {
+     "a": "Stockholm"
+    },
+    {
+     "a": "Tallinn"
+    },
+    {
+     "a": "Tirana"
+    },
+    {
+     "a": "Vaduz"
+    },
+    {
+     "a": "Valletta"
+    },
+    {
+     "a": "Vatican City"
+    },
+    {
+     "a": "Vienna"
+    },
+    {
+     "a": "Vilnius"
+    },
+    {
+     "a": "Warsaw"
+    },
+    {
+     "a": "Zagreb"
+    }
+   ]
+  },
+  {
+   "id": "cap-africa",
+   "text": "A capital city in Africa",
+   "answers": [
+    {
+     "a": "Abuja"
+    },
+    {
+     "a": "Accra"
+    },
+    {
+     "a": "Addis Ababa"
+    },
+    {
+     "a": "Algiers"
+    },
+    {
+     "a": "Antananarivo"
+    },
+    {
+     "a": "Asmara"
+    },
+    {
+     "a": "Bamako"
+    },
+    {
+     "a": "Bangui"
+    },
+    {
+     "a": "Banjul"
+    },
+    {
+     "a": "Bissau"
+    },
+    {
+     "a": "Brazzaville"
+    },
+    {
+     "a": "Bujumbura",
+     "alt": [
+      "Gitega"
+     ]
+    },
+    {
+     "a": "Cairo"
+    },
+    {
+     "a": "Conakry"
+    },
+    {
+     "a": "Dakar"
+    },
+    {
+     "a": "Djibouti"
+    },
+    {
+     "a": "Dodoma"
+    },
+    {
+     "a": "Freetown"
+    },
+    {
+     "a": "Gaborone"
+    },
+    {
+     "a": "Harare"
+    },
+    {
+     "a": "Juba"
+    },
+    {
+     "a": "Kampala"
+    },
+    {
+     "a": "Khartoum"
+    },
+    {
+     "a": "Kigali"
+    },
+    {
+     "a": "Kinshasa"
+    },
+    {
+     "a": "Libreville"
+    },
+    {
+     "a": "Lilongwe"
+    },
+    {
+     "a": "Lomé",
+     "alt": [
+      "Lome"
+     ]
+    },
+    {
+     "a": "Luanda"
+    },
+    {
+     "a": "Lusaka"
+    },
+    {
+     "a": "Malabo"
+    },
+    {
+     "a": "Maputo"
+    },
+    {
+     "a": "Maseru"
+    },
+    {
+     "a": "Mbabane"
+    },
+    {
+     "a": "Mogadishu"
+    },
+    {
+     "a": "Monrovia"
+    },
+    {
+     "a": "Moroni"
+    },
+    {
+     "a": "Nairobi"
+    },
+    {
+     "a": "N'Djamena",
+     "alt": [
+      "Ndjamena"
+     ]
+    },
+    {
+     "a": "Niamey"
+    },
+    {
+     "a": "Nouakchott"
+    },
+    {
+     "a": "Ouagadougou"
+    },
+    {
+     "a": "Port Louis"
+    },
+    {
+     "a": "Porto-Novo"
+    },
+    {
+     "a": "Praia"
+    },
+    {
+     "a": "Pretoria",
+     "alt": [
+      "Cape Town",
+      "Bloemfontein"
+     ]
+    },
+    {
+     "a": "Rabat"
+    },
+    {
+     "a": "São Tomé",
+     "alt": [
+      "Sao Tome"
+     ]
+    },
+    {
+     "a": "Tripoli"
+    },
+    {
+     "a": "Tunis"
+    },
+    {
+     "a": "Victoria"
+    },
+    {
+     "a": "Windhoek"
+    },
+    {
+     "a": "Yamoussoukro",
+     "alt": [
+      "Abidjan"
+     ]
+    },
+    {
+     "a": "Yaoundé",
+     "alt": [
+      "Yaounde"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cap-asia",
+   "text": "A capital city in Asia",
+   "answers": [
+    {
+     "a": "Abu Dhabi"
+    },
+    {
+     "a": "Amman"
+    },
+    {
+     "a": "Ankara"
+    },
+    {
+     "a": "Astana",
+     "alt": [
+      "Nur-Sultan"
+     ]
+    },
+    {
+     "a": "Ashgabat"
+    },
+    {
+     "a": "Baghdad"
+    },
+    {
+     "a": "Baku"
+    },
+    {
+     "a": "Bangkok"
+    },
+    {
+     "a": "Beijing",
+     "alt": [
+      "Peking"
+     ]
+    },
+    {
+     "a": "Beirut"
+    },
+    {
+     "a": "Bishkek"
+    },
+    {
+     "a": "Colombo",
+     "alt": [
+      "Sri Jayawardenepura Kotte"
+     ]
+    },
+    {
+     "a": "Damascus"
+    },
+    {
+     "a": "Dhaka"
+    },
+    {
+     "a": "Dili"
+    },
+    {
+     "a": "Doha"
+    },
+    {
+     "a": "Dushanbe"
+    },
+    {
+     "a": "Hanoi"
+    },
+    {
+     "a": "Islamabad"
+    },
+    {
+     "a": "Jakarta"
+    },
+    {
+     "a": "Jerusalem"
+    },
+    {
+     "a": "Kabul"
+    },
+    {
+     "a": "Kathmandu"
+    },
+    {
+     "a": "Kuala Lumpur"
+    },
+    {
+     "a": "Kuwait City"
+    },
+    {
+     "a": "Malé",
+     "alt": [
+      "Male"
+     ]
+    },
+    {
+     "a": "Manama"
+    },
+    {
+     "a": "Manila"
+    },
+    {
+     "a": "Muscat"
+    },
+    {
+     "a": "Naypyidaw"
+    },
+    {
+     "a": "New Delhi",
+     "alt": [
+      "Delhi"
+     ]
+    },
+    {
+     "a": "Phnom Penh"
+    },
+    {
+     "a": "Pyongyang"
+    },
+    {
+     "a": "Riyadh"
+    },
+    {
+     "a": "Sanaa"
+    },
+    {
+     "a": "Seoul"
+    },
+    {
+     "a": "Singapore"
+    },
+    {
+     "a": "Taipei"
+    },
+    {
+     "a": "Tashkent"
+    },
+    {
+     "a": "Tbilisi"
+    },
+    {
+     "a": "Tehran"
+    },
+    {
+     "a": "Thimphu"
+    },
+    {
+     "a": "Tokyo"
+    },
+    {
+     "a": "Ulaanbaatar",
+     "alt": [
+      "Ulan Bator"
+     ]
+    },
+    {
+     "a": "Vientiane"
+    },
+    {
+     "a": "Yerevan"
+    },
+    {
+     "a": "Bandar Seri Begawan"
+    }
+   ]
+  },
+  {
+   "id": "cap-americas",
+   "text": "A capital city in the Americas",
+   "answers": [
+    {
+     "a": "Asunción",
+     "alt": [
+      "Asuncion"
+     ]
+    },
+    {
+     "a": "Basseterre"
+    },
+    {
+     "a": "Belmopan"
+    },
+    {
+     "a": "Bogotá",
+     "alt": [
+      "Bogota"
+     ]
+    },
+    {
+     "a": "Brasília",
+     "alt": [
+      "Brasilia"
+     ]
+    },
+    {
+     "a": "Bridgetown"
+    },
+    {
+     "a": "Buenos Aires"
+    },
+    {
+     "a": "Caracas"
+    },
+    {
+     "a": "Castries"
+    },
+    {
+     "a": "Georgetown"
+    },
+    {
+     "a": "Guatemala City"
+    },
+    {
+     "a": "Havana"
+    },
+    {
+     "a": "Kingston"
+    },
+    {
+     "a": "Kingstown"
+    },
+    {
+     "a": "La Paz",
+     "alt": [
+      "Sucre"
+     ]
+    },
+    {
+     "a": "Lima"
+    },
+    {
+     "a": "Managua"
+    },
+    {
+     "a": "Mexico City"
+    },
+    {
+     "a": "Montevideo"
+    },
+    {
+     "a": "Nassau"
+    },
+    {
+     "a": "Ottawa"
+    },
+    {
+     "a": "Panama City"
+    },
+    {
+     "a": "Paramaribo"
+    },
+    {
+     "a": "Port-au-Prince"
+    },
+    {
+     "a": "Port of Spain"
+    },
+    {
+     "a": "Quito"
+    },
+    {
+     "a": "Roseau"
+    },
+    {
+     "a": "San José",
+     "alt": [
+      "San Jose"
+     ]
+    },
+    {
+     "a": "San Salvador"
+    },
+    {
+     "a": "Santiago"
+    },
+    {
+     "a": "Santo Domingo"
+    },
+    {
+     "a": "St. George's",
+     "alt": [
+      "Saint George's"
+     ]
+    },
+    {
+     "a": "St. John's",
+     "alt": [
+      "Saint John's"
+     ]
+    },
+    {
+     "a": "Tegucigalpa"
+    },
+    {
+     "a": "Washington, D.C.",
+     "alt": [
+      "Washington DC",
+      "Washington"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "canada",
+   "text": "A Canadian province or territory",
+   "answers": [
+    {
+     "a": "Alberta"
+    },
+    {
+     "a": "British Columbia",
+     "alt": [
+      "BC"
+     ]
+    },
+    {
+     "a": "Manitoba"
+    },
+    {
+     "a": "New Brunswick"
+    },
+    {
+     "a": "Newfoundland and Labrador",
+     "alt": [
+      "Newfoundland",
+      "Labrador"
+     ]
+    },
+    {
+     "a": "Northwest Territories"
+    },
+    {
+     "a": "Nova Scotia"
+    },
+    {
+     "a": "Nunavut"
+    },
+    {
+     "a": "Ontario"
+    },
+    {
+     "a": "Prince Edward Island",
+     "alt": [
+      "PEI"
+     ]
+    },
+    {
+     "a": "Quebec",
+     "alt": [
+      "Québec"
+     ]
+    },
+    {
+     "a": "Saskatchewan"
+    },
+    {
+     "a": "Yukon"
+    }
+   ]
+  },
+  {
+   "id": "australia",
+   "text": "An Australian state or territory",
+   "answers": [
+    {
+     "a": "Australian Capital Territory",
+     "alt": [
+      "ACT"
+     ]
+    },
+    {
+     "a": "New South Wales",
+     "alt": [
+      "NSW"
+     ]
+    },
+    {
+     "a": "Northern Territory"
+    },
+    {
+     "a": "Queensland"
+    },
+    {
+     "a": "South Australia"
+    },
+    {
+     "a": "Tasmania"
+    },
+    {
+     "a": "Victoria"
+    },
+    {
+     "a": "Western Australia"
+    }
+   ]
+  },
+  {
+   "id": "mexico",
+   "text": "A Mexican state",
+   "answers": [
+    {
+     "a": "Aguascalientes"
+    },
+    {
+     "a": "Baja California"
+    },
+    {
+     "a": "Baja California Sur"
+    },
+    {
+     "a": "Campeche"
+    },
+    {
+     "a": "Chiapas"
+    },
+    {
+     "a": "Chihuahua"
+    },
+    {
+     "a": "Coahuila"
+    },
+    {
+     "a": "Colima"
+    },
+    {
+     "a": "Durango"
+    },
+    {
+     "a": "Guanajuato"
+    },
+    {
+     "a": "Guerrero"
+    },
+    {
+     "a": "Hidalgo"
+    },
+    {
+     "a": "Jalisco"
+    },
+    {
+     "a": "State of Mexico",
+     "alt": [
+      "México",
+      "Mexico State",
+      "Edomex"
+     ]
+    },
+    {
+     "a": "Mexico City",
+     "alt": [
+      "CDMX"
+     ]
+    },
+    {
+     "a": "Michoacán",
+     "alt": [
+      "Michoacan"
+     ]
+    },
+    {
+     "a": "Morelos"
+    },
+    {
+     "a": "Nayarit"
+    },
+    {
+     "a": "Nuevo León",
+     "alt": [
+      "Nuevo Leon"
+     ]
+    },
+    {
+     "a": "Oaxaca"
+    },
+    {
+     "a": "Puebla"
+    },
+    {
+     "a": "Querétaro",
+     "alt": [
+      "Queretaro"
+     ]
+    },
+    {
+     "a": "Quintana Roo"
+    },
+    {
+     "a": "San Luis Potosí",
+     "alt": [
+      "San Luis Potosi"
+     ]
+    },
+    {
+     "a": "Sinaloa"
+    },
+    {
+     "a": "Sonora"
+    },
+    {
+     "a": "Tabasco"
+    },
+    {
+     "a": "Tamaulipas"
+    },
+    {
+     "a": "Tlaxcala"
+    },
+    {
+     "a": "Veracruz"
+    },
+    {
+     "a": "Yucatán",
+     "alt": [
+      "Yucatan"
+     ]
+    },
+    {
+     "a": "Zacatecas"
+    }
+   ]
+  },
+  {
+   "id": "great-lakes",
+   "text": "A US state that touches a Great Lake",
+   "answers": [
+    {
+     "a": "Illinois"
+    },
+    {
+     "a": "Indiana"
+    },
+    {
+     "a": "Michigan"
+    },
+    {
+     "a": "Minnesota"
+    },
+    {
+     "a": "New York"
+    },
+    {
+     "a": "Ohio"
+    },
+    {
+     "a": "Pennsylvania"
+    },
+    {
+     "a": "Wisconsin"
+    }
+   ]
+  },
+  {
+   "id": "summer-olympics",
+   "text": "A city that has hosted the Summer Olympics",
+   "answers": [
+    {
+     "a": "Athens"
+    },
+    {
+     "a": "Paris"
+    },
+    {
+     "a": "St. Louis",
+     "alt": [
+      "Saint Louis"
+     ]
+    },
+    {
+     "a": "London"
+    },
+    {
+     "a": "Stockholm"
+    },
+    {
+     "a": "Antwerp"
+    },
+    {
+     "a": "Amsterdam"
+    },
+    {
+     "a": "Los Angeles",
+     "alt": [
+      "LA"
+     ]
+    },
+    {
+     "a": "Berlin"
+    },
+    {
+     "a": "Helsinki"
+    },
+    {
+     "a": "Melbourne"
+    },
+    {
+     "a": "Rome"
+    },
+    {
+     "a": "Tokyo"
+    },
+    {
+     "a": "Mexico City"
+    },
+    {
+     "a": "Munich"
+    },
+    {
+     "a": "Montreal"
+    },
+    {
+     "a": "Moscow"
+    },
+    {
+     "a": "Seoul"
+    },
+    {
+     "a": "Barcelona"
+    },
+    {
+     "a": "Atlanta"
+    },
+    {
+     "a": "Sydney"
+    },
+    {
+     "a": "Beijing"
+    },
+    {
+     "a": "Rio de Janeiro",
+     "alt": [
+      "Rio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "winter-olympics",
+   "text": "A city that has hosted the Winter Olympics",
+   "answers": [
+    {
+     "a": "Chamonix"
+    },
+    {
+     "a": "St. Moritz",
+     "alt": [
+      "Saint Moritz"
+     ]
+    },
+    {
+     "a": "Lake Placid"
+    },
+    {
+     "a": "Garmisch-Partenkirchen",
+     "alt": [
+      "Garmisch"
+     ]
+    },
+    {
+     "a": "Oslo"
+    },
+    {
+     "a": "Cortina d'Ampezzo",
+     "alt": [
+      "Cortina"
+     ]
+    },
+    {
+     "a": "Squaw Valley",
+     "alt": [
+      "Palisades Tahoe"
+     ]
+    },
+    {
+     "a": "Innsbruck"
+    },
+    {
+     "a": "Grenoble"
+    },
+    {
+     "a": "Sapporo"
+    },
+    {
+     "a": "Sarajevo"
+    },
+    {
+     "a": "Calgary"
+    },
+    {
+     "a": "Albertville"
+    },
+    {
+     "a": "Lillehammer"
+    },
+    {
+     "a": "Nagano"
+    },
+    {
+     "a": "Salt Lake City"
+    },
+    {
+     "a": "Turin",
+     "alt": [
+      "Torino"
+     ]
+    },
+    {
+     "a": "Vancouver"
+    },
+    {
+     "a": "Sochi"
+    },
+    {
+     "a": "Pyeongchang"
+    },
+    {
+     "a": "Beijing"
+    },
+    {
+     "a": "Milan",
+     "alt": [
+      "Milano"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wonders",
+   "text": "One of the Seven Wonders of the Ancient World",
+   "answers": [
+    {
+     "a": "Great Pyramid of Giza",
+     "alt": [
+      "Great Pyramid",
+      "Pyramids of Giza",
+      "Pyramids",
+      "Pyramid"
+     ]
+    },
+    {
+     "a": "Hanging Gardens of Babylon",
+     "alt": [
+      "Hanging Gardens"
+     ]
+    },
+    {
+     "a": "Statue of Zeus at Olympia",
+     "alt": [
+      "Statue of Zeus"
+     ]
+    },
+    {
+     "a": "Temple of Artemis",
+     "alt": [
+      "Temple of Artemis at Ephesus"
+     ]
+    },
+    {
+     "a": "Mausoleum at Halicarnassus",
+     "alt": [
+      "Mausoleum"
+     ]
+    },
+    {
+     "a": "Colossus of Rhodes",
+     "alt": [
+      "Colossus"
+     ]
+    },
+    {
+     "a": "Lighthouse of Alexandria",
+     "alt": [
+      "Lighthouse",
+      "Pharos of Alexandria",
+      "Pharos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "st-canada",
+   "text": "A US state that borders Canada",
+   "answers": [
+    {
+     "a": "Alaska"
+    },
+    {
+     "a": "Idaho"
+    },
+    {
+     "a": "Maine"
+    },
+    {
+     "a": "Michigan"
+    },
+    {
+     "a": "Minnesota"
+    },
+    {
+     "a": "Montana"
+    },
+    {
+     "a": "New Hampshire"
+    },
+    {
+     "a": "New York"
+    },
+    {
+     "a": "North Dakota"
+    },
+    {
+     "a": "Ohio"
+    },
+    {
+     "a": "Pennsylvania"
+    },
+    {
+     "a": "Vermont"
+    },
+    {
+     "a": "Washington"
+    }
+   ]
+  },
+  {
+   "id": "st-mississippi",
+   "text": "A US state on the Mississippi River",
+   "answers": [
+    {
+     "a": "Arkansas"
+    },
+    {
+     "a": "Illinois"
+    },
+    {
+     "a": "Iowa"
+    },
+    {
+     "a": "Kentucky"
+    },
+    {
+     "a": "Louisiana"
+    },
+    {
+     "a": "Minnesota"
+    },
+    {
+     "a": "Mississippi"
+    },
+    {
+     "a": "Missouri"
+    },
+    {
+     "a": "Tennessee"
+    },
+    {
+     "a": "Wisconsin"
+    }
+   ]
+  },
+  {
+   "id": "st-colonies",
+   "text": "One of the original 13 colonies",
+   "answers": [
+    {
+     "a": "Connecticut"
+    },
+    {
+     "a": "Delaware"
+    },
+    {
+     "a": "Georgia"
+    },
+    {
+     "a": "Maryland"
+    },
+    {
+     "a": "Massachusetts"
+    },
+    {
+     "a": "New Hampshire"
+    },
+    {
+     "a": "New Jersey"
+    },
+    {
+     "a": "New York"
+    },
+    {
+     "a": "North Carolina"
+    },
+    {
+     "a": "Pennsylvania"
+    },
+    {
+     "a": "Rhode Island"
+    },
+    {
+     "a": "South Carolina"
+    },
+    {
+     "a": "Virginia"
+    }
+   ]
+  },
+  {
+   "id": "st-twoword",
+   "text": "A US state with a two-word name",
+   "answers": [
+    {
+     "a": "New Hampshire"
+    },
+    {
+     "a": "New Jersey"
+    },
+    {
+     "a": "New Mexico"
+    },
+    {
+     "a": "New York"
+    },
+    {
+     "a": "North Carolina"
+    },
+    {
+     "a": "North Dakota"
+    },
+    {
+     "a": "Rhode Island"
+    },
+    {
+     "a": "South Carolina"
+    },
+    {
+     "a": "South Dakota"
+    },
+    {
+     "a": "West Virginia"
+    }
+   ]
+  },
+  {
+   "id": "st-tennessee",
+   "text": "A US state that borders Tennessee",
+   "answers": [
+    {
+     "a": "Alabama"
+    },
+    {
+     "a": "Arkansas"
+    },
+    {
+     "a": "Georgia"
+    },
+    {
+     "a": "Kentucky"
+    },
+    {
+     "a": "Mississippi"
+    },
+    {
+     "a": "Missouri"
+    },
+    {
+     "a": "North Carolina"
+    },
+    {
+     "a": "Virginia"
+    }
+   ]
+  },
+  {
+   "id": "st-missouri",
+   "text": "A US state that borders Missouri",
+   "answers": [
+    {
+     "a": "Arkansas"
+    },
+    {
+     "a": "Illinois"
+    },
+    {
+     "a": "Iowa"
+    },
+    {
+     "a": "Kansas"
+    },
+    {
+     "a": "Kentucky"
+    },
+    {
+     "a": "Nebraska"
+    },
+    {
+     "a": "Oklahoma"
+    },
+    {
+     "a": "Tennessee"
+    }
+   ]
+  },
+  {
+   "id": "st-midwest",
+   "text": "A Midwestern US state",
+   "answers": [
+    {
+     "a": "Illinois"
+    },
+    {
+     "a": "Indiana"
+    },
+    {
+     "a": "Iowa"
+    },
+    {
+     "a": "Kansas"
+    },
+    {
+     "a": "Michigan"
+    },
+    {
+     "a": "Minnesota"
+    },
+    {
+     "a": "Missouri"
+    },
+    {
+     "a": "Nebraska"
+    },
+    {
+     "a": "North Dakota"
+    },
+    {
+     "a": "Ohio"
+    },
+    {
+     "a": "South Dakota"
+    },
+    {
+     "a": "Wisconsin"
+    }
+   ]
+  },
+  {
+   "id": "st-confederate",
+   "text": "A state that joined the Confederacy",
+   "answers": [
+    {
+     "a": "Alabama"
+    },
+    {
+     "a": "Arkansas"
+    },
+    {
+     "a": "Florida"
+    },
+    {
+     "a": "Georgia"
+    },
+    {
+     "a": "Louisiana"
+    },
+    {
+     "a": "Mississippi"
+    },
+    {
+     "a": "North Carolina"
+    },
+    {
+     "a": "South Carolina"
+    },
+    {
+     "a": "Tennessee"
+    },
+    {
+     "a": "Texas"
+    },
+    {
+     "a": "Virginia"
+    }
+   ]
+  },
+  {
+   "id": "st-notax",
+   "text": "A US state with no tax on wages",
+   "answers": [
+    {
+     "a": "Alaska"
+    },
+    {
+     "a": "Florida"
+    },
+    {
+     "a": "Nevada"
+    },
+    {
+     "a": "New Hampshire"
+    },
+    {
+     "a": "South Dakota"
+    },
+    {
+     "a": "Tennessee"
+    },
+    {
+     "a": "Texas"
+    },
+    {
+     "a": "Washington"
+    },
+    {
+     "a": "Wyoming"
+    }
+   ]
+  },
+  {
+   "id": "st-nfl",
+   "text": "A US state that's home to an NFL team",
+   "answers": [
+    {
+     "a": "Arizona"
+    },
+    {
+     "a": "California"
+    },
+    {
+     "a": "Colorado"
+    },
+    {
+     "a": "Florida"
+    },
+    {
+     "a": "Georgia"
+    },
+    {
+     "a": "Illinois"
+    },
+    {
+     "a": "Indiana"
+    },
+    {
+     "a": "Louisiana"
+    },
+    {
+     "a": "Maryland"
+    },
+    {
+     "a": "Massachusetts"
+    },
+    {
+     "a": "Michigan"
+    },
+    {
+     "a": "Minnesota"
+    },
+    {
+     "a": "Missouri"
+    },
+    {
+     "a": "Nevada"
+    },
+    {
+     "a": "New Jersey"
+    },
+    {
+     "a": "New York"
+    },
+    {
+     "a": "North Carolina"
+    },
+    {
+     "a": "Ohio"
+    },
+    {
+     "a": "Pennsylvania"
+    },
+    {
+     "a": "Tennessee"
+    },
+    {
+     "a": "Texas"
+    },
+    {
+     "a": "Washington"
+    },
+    {
+     "a": "Wisconsin"
+    }
+   ]
+  },
+  {
+   "id": "st-capital",
+   "text": "A US state capital",
+   "answers": [
+    {
+     "a": "Montgomery"
+    },
+    {
+     "a": "Juneau"
+    },
+    {
+     "a": "Phoenix"
+    },
+    {
+     "a": "Little Rock"
+    },
+    {
+     "a": "Sacramento"
+    },
+    {
+     "a": "Denver"
+    },
+    {
+     "a": "Hartford"
+    },
+    {
+     "a": "Dover"
+    },
+    {
+     "a": "Tallahassee"
+    },
+    {
+     "a": "Atlanta"
+    },
+    {
+     "a": "Honolulu"
+    },
+    {
+     "a": "Boise"
+    },
+    {
+     "a": "Springfield"
+    },
+    {
+     "a": "Indianapolis"
+    },
+    {
+     "a": "Des Moines"
+    },
+    {
+     "a": "Topeka"
+    },
+    {
+     "a": "Frankfort"
+    },
+    {
+     "a": "Baton Rouge"
+    },
+    {
+     "a": "Augusta"
+    },
+    {
+     "a": "Annapolis"
+    },
+    {
+     "a": "Boston"
+    },
+    {
+     "a": "Lansing"
+    },
+    {
+     "a": "Saint Paul",
+     "alt": [
+      "St. Paul",
+      "St Paul"
+     ]
+    },
+    {
+     "a": "Jackson"
+    },
+    {
+     "a": "Jefferson City"
+    },
+    {
+     "a": "Helena"
+    },
+    {
+     "a": "Lincoln"
+    },
+    {
+     "a": "Carson City"
+    },
+    {
+     "a": "Concord"
+    },
+    {
+     "a": "Trenton"
+    },
+    {
+     "a": "Santa Fe"
+    },
+    {
+     "a": "Albany"
+    },
+    {
+     "a": "Raleigh"
+    },
+    {
+     "a": "Bismarck"
+    },
+    {
+     "a": "Columbus"
+    },
+    {
+     "a": "Oklahoma City"
+    },
+    {
+     "a": "Salem"
+    },
+    {
+     "a": "Harrisburg"
+    },
+    {
+     "a": "Providence"
+    },
+    {
+     "a": "Columbia"
+    },
+    {
+     "a": "Pierre"
+    },
+    {
+     "a": "Nashville"
+    },
+    {
+     "a": "Austin"
+    },
+    {
+     "a": "Salt Lake City"
+    },
+    {
+     "a": "Montpelier"
+    },
+    {
+     "a": "Richmond"
+    },
+    {
+     "a": "Olympia"
+    },
+    {
+     "a": "Charleston"
+    },
+    {
+     "a": "Madison"
+    },
+    {
+     "a": "Cheyenne"
+    }
+   ]
+  },
+  {
+   "id": "st-newengland",
+   "text": "A New England state, or its capital",
+   "answers": [
+    {
+     "a": "Maine"
+    },
+    {
+     "a": "New Hampshire"
+    },
+    {
+     "a": "Vermont"
+    },
+    {
+     "a": "Massachusetts"
+    },
+    {
+     "a": "Rhode Island"
+    },
+    {
+     "a": "Connecticut"
+    },
+    {
+     "a": "Augusta"
+    },
+    {
+     "a": "Concord"
+    },
+    {
+     "a": "Montpelier"
+    },
+    {
+     "a": "Boston"
+    },
+    {
+     "a": "Providence"
+    },
+    {
+     "a": "Hartford"
+    }
+   ]
+  },
+  {
+   "id": "national-parks",
+   "text": "A US national park",
+   "answers": [
+    {
+     "a": "Acadia"
+    },
+    {
+     "a": "American Samoa"
+    },
+    {
+     "a": "Arches"
+    },
+    {
+     "a": "Badlands"
+    },
+    {
+     "a": "Big Bend"
+    },
+    {
+     "a": "Biscayne"
+    },
+    {
+     "a": "Black Canyon of the Gunnison",
+     "alt": [
+      "Black Canyon"
+     ]
+    },
+    {
+     "a": "Bryce Canyon",
+     "alt": [
+      "Bryce"
+     ]
+    },
+    {
+     "a": "Canyonlands"
+    },
+    {
+     "a": "Capitol Reef"
+    },
+    {
+     "a": "Carlsbad Caverns",
+     "alt": [
+      "Carlsbad"
+     ]
+    },
+    {
+     "a": "Channel Islands"
+    },
+    {
+     "a": "Congaree"
+    },
+    {
+     "a": "Crater Lake"
+    },
+    {
+     "a": "Cuyahoga Valley",
+     "alt": [
+      "Cuyahoga"
+     ]
+    },
+    {
+     "a": "Death Valley"
+    },
+    {
+     "a": "Denali"
+    },
+    {
+     "a": "Dry Tortugas"
+    },
+    {
+     "a": "Everglades"
+    },
+    {
+     "a": "Gates of the Arctic"
+    },
+    {
+     "a": "Gateway Arch"
+    },
+    {
+     "a": "Glacier"
+    },
+    {
+     "a": "Glacier Bay"
+    },
+    {
+     "a": "Grand Canyon"
+    },
+    {
+     "a": "Grand Teton",
+     "alt": [
+      "Tetons"
+     ]
+    },
+    {
+     "a": "Great Basin"
+    },
+    {
+     "a": "Great Sand Dunes"
+    },
+    {
+     "a": "Great Smoky Mountains",
+     "alt": [
+      "Smoky Mountains",
+      "Smokies"
+     ]
+    },
+    {
+     "a": "Guadalupe Mountains"
+    },
+    {
+     "a": "Haleakalā",
+     "alt": [
+      "Haleakala"
+     ]
+    },
+    {
+     "a": "Hawaiʻi Volcanoes",
+     "alt": [
+      "Hawaii Volcanoes"
+     ]
+    },
+    {
+     "a": "Hot Springs"
+    },
+    {
+     "a": "Indiana Dunes"
+    },
+    {
+     "a": "Isle Royale"
+    },
+    {
+     "a": "Joshua Tree"
+    },
+    {
+     "a": "Katmai"
+    },
+    {
+     "a": "Kenai Fjords"
+    },
+    {
+     "a": "Kings Canyon"
+    },
+    {
+     "a": "Kobuk Valley"
+    },
+    {
+     "a": "Lake Clark"
+    },
+    {
+     "a": "Lassen Volcanic",
+     "alt": [
+      "Lassen"
+     ]
+    },
+    {
+     "a": "Mammoth Cave"
+    },
+    {
+     "a": "Mesa Verde"
+    },
+    {
+     "a": "Mount Rainier",
+     "alt": [
+      "Rainier"
+     ]
+    },
+    {
+     "a": "New River Gorge"
+    },
+    {
+     "a": "North Cascades"
+    },
+    {
+     "a": "Olympic"
+    },
+    {
+     "a": "Petrified Forest"
+    },
+    {
+     "a": "Pinnacles"
+    },
+    {
+     "a": "Redwood",
+     "alt": [
+      "Redwoods"
+     ]
+    },
+    {
+     "a": "Rocky Mountain",
+     "alt": [
+      "Rocky Mountains"
+     ]
+    },
+    {
+     "a": "Saguaro"
+    },
+    {
+     "a": "Sequoia"
+    },
+    {
+     "a": "Shenandoah"
+    },
+    {
+     "a": "Theodore Roosevelt"
+    },
+    {
+     "a": "Virgin Islands"
+    },
+    {
+     "a": "Voyageurs"
+    },
+    {
+     "a": "White Sands"
+    },
+    {
+     "a": "Wind Cave"
+    },
+    {
+     "a": "Wrangell–St. Elias",
+     "alt": [
+      "Wrangell-St Elias",
+      "Wrangell"
+     ]
+    },
+    {
+     "a": "Yellowstone"
+    },
+    {
+     "a": "Yosemite"
+    },
+    {
+     "a": "Zion"
+    }
+   ]
+  },
+  {
+   "id": "presidents",
+   "text": "A US president (last name is fine)",
+   "answers": [
+    {
+     "a": "George Washington",
+     "alt": [
+      "Washington"
+     ]
+    },
+    {
+     "a": "John Adams",
+     "alt": [
+      "Adams"
+     ]
+    },
+    {
+     "a": "John Quincy Adams",
+     "alt": [
+      "JQA"
+     ]
+    },
+    {
+     "a": "Thomas Jefferson",
+     "alt": [
+      "Jefferson"
+     ]
+    },
+    {
+     "a": "James Madison",
+     "alt": [
+      "Madison"
+     ]
+    },
+    {
+     "a": "James Monroe",
+     "alt": [
+      "Monroe"
+     ]
+    },
+    {
+     "a": "Andrew Jackson",
+     "alt": [
+      "Jackson"
+     ]
+    },
+    {
+     "a": "Martin Van Buren",
+     "alt": [
+      "Van Buren"
+     ]
+    },
+    {
+     "a": "William Henry Harrison",
+     "alt": [
+      "Harrison"
+     ]
+    },
+    {
+     "a": "Benjamin Harrison"
+    },
+    {
+     "a": "John Tyler",
+     "alt": [
+      "Tyler"
+     ]
+    },
+    {
+     "a": "James K. Polk",
+     "alt": [
+      "James Polk",
+      "Polk"
+     ]
+    },
+    {
+     "a": "Zachary Taylor",
+     "alt": [
+      "Taylor"
+     ]
+    },
+    {
+     "a": "Millard Fillmore",
+     "alt": [
+      "Fillmore"
+     ]
+    },
+    {
+     "a": "Franklin Pierce",
+     "alt": [
+      "Pierce"
+     ]
+    },
+    {
+     "a": "James Buchanan",
+     "alt": [
+      "Buchanan"
+     ]
+    },
+    {
+     "a": "Abraham Lincoln",
+     "alt": [
+      "Lincoln",
+      "Abe Lincoln"
+     ]
+    },
+    {
+     "a": "Andrew Johnson",
+     "alt": [
+      "Johnson"
+     ]
+    },
+    {
+     "a": "Lyndon B. Johnson",
+     "alt": [
+      "Lyndon Johnson",
+      "LBJ"
+     ]
+    },
+    {
+     "a": "Ulysses S. Grant",
+     "alt": [
+      "Ulysses Grant",
+      "Grant"
+     ]
+    },
+    {
+     "a": "Rutherford B. Hayes",
+     "alt": [
+      "Rutherford Hayes",
+      "Hayes"
+     ]
+    },
+    {
+     "a": "James Garfield",
+     "alt": [
+      "Garfield"
+     ]
+    },
+    {
+     "a": "Chester Arthur",
+     "alt": [
+      "Chester A. Arthur",
+      "Arthur"
+     ]
+    },
+    {
+     "a": "Grover Cleveland",
+     "alt": [
+      "Cleveland"
+     ]
+    },
+    {
+     "a": "William McKinley",
+     "alt": [
+      "McKinley"
+     ]
+    },
+    {
+     "a": "Theodore Roosevelt",
+     "alt": [
+      "Teddy Roosevelt",
+      "Roosevelt"
+     ]
+    },
+    {
+     "a": "Franklin D. Roosevelt",
+     "alt": [
+      "Franklin Roosevelt",
+      "FDR"
+     ]
+    },
+    {
+     "a": "William Howard Taft",
+     "alt": [
+      "Taft"
+     ]
+    },
+    {
+     "a": "Woodrow Wilson",
+     "alt": [
+      "Wilson"
+     ]
+    },
+    {
+     "a": "Warren Harding",
+     "alt": [
+      "Warren G. Harding",
+      "Harding"
+     ]
+    },
+    {
+     "a": "Calvin Coolidge",
+     "alt": [
+      "Coolidge"
+     ]
+    },
+    {
+     "a": "Herbert Hoover",
+     "alt": [
+      "Hoover"
+     ]
+    },
+    {
+     "a": "Harry Truman",
+     "alt": [
+      "Harry S. Truman",
+      "Truman"
+     ]
+    },
+    {
+     "a": "Dwight Eisenhower",
+     "alt": [
+      "Dwight D. Eisenhower",
+      "Eisenhower",
+      "Ike"
+     ]
+    },
+    {
+     "a": "John F. Kennedy",
+     "alt": [
+      "John Kennedy",
+      "Kennedy",
+      "JFK"
+     ]
+    },
+    {
+     "a": "Richard Nixon",
+     "alt": [
+      "Nixon"
+     ]
+    },
+    {
+     "a": "Gerald Ford",
+     "alt": [
+      "Ford"
+     ]
+    },
+    {
+     "a": "Jimmy Carter",
+     "alt": [
+      "Carter"
+     ]
+    },
+    {
+     "a": "Ronald Reagan",
+     "alt": [
+      "Reagan"
+     ]
+    },
+    {
+     "a": "George H. W. Bush",
+     "alt": [
+      "George HW Bush",
+      "George Bush",
+      "Bush"
+     ]
+    },
+    {
+     "a": "George W. Bush",
+     "alt": [
+      "Dubya"
+     ]
+    },
+    {
+     "a": "Bill Clinton",
+     "alt": [
+      "Clinton"
+     ]
+    },
+    {
+     "a": "Barack Obama",
+     "alt": [
+      "Obama"
+     ]
+    },
+    {
+     "a": "Donald Trump",
+     "alt": [
+      "Trump"
+     ]
+    },
+    {
+     "a": "Joe Biden",
+     "alt": [
+      "Biden"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "money-faces",
+   "text": "A person pictured on US paper money or coins",
+   "answers": [
+    {
+     "a": "George Washington",
+     "alt": [
+      "Washington"
+     ]
+    },
+    {
+     "a": "Thomas Jefferson",
+     "alt": [
+      "Jefferson"
+     ]
+    },
+    {
+     "a": "Abraham Lincoln",
+     "alt": [
+      "Lincoln"
+     ]
+    },
+    {
+     "a": "Alexander Hamilton",
+     "alt": [
+      "Hamilton"
+     ]
+    },
+    {
+     "a": "Andrew Jackson",
+     "alt": [
+      "Jackson"
+     ]
+    },
+    {
+     "a": "Ulysses S. Grant",
+     "alt": [
+      "Ulysses Grant",
+      "Grant"
+     ]
+    },
+    {
+     "a": "Benjamin Franklin",
+     "alt": [
+      "Ben Franklin",
+      "Franklin"
+     ]
+    },
+    {
+     "a": "Franklin D. Roosevelt",
+     "alt": [
+      "Franklin Roosevelt",
+      "Roosevelt",
+      "FDR"
+     ]
+    },
+    {
+     "a": "John F. Kennedy",
+     "alt": [
+      "John Kennedy",
+      "Kennedy",
+      "JFK"
+     ]
+    },
+    {
+     "a": "Dwight D. Eisenhower",
+     "alt": [
+      "Dwight Eisenhower",
+      "Eisenhower"
+     ]
+    },
+    {
+     "a": "Sacagawea"
+    },
+    {
+     "a": "Susan B. Anthony",
+     "alt": [
+      "Susan Anthony",
+      "Anthony"
+     ]
+    },
+    {
+     "a": "William McKinley",
+     "alt": [
+      "McKinley"
+     ]
+    },
+    {
+     "a": "Grover Cleveland",
+     "alt": [
+      "Cleveland"
+     ]
+    },
+    {
+     "a": "James Madison",
+     "alt": [
+      "Madison"
+     ]
+    },
+    {
+     "a": "Salmon P. Chase",
+     "alt": [
+      "Salmon Chase",
+      "Chase"
+     ]
+    },
+    {
+     "a": "Woodrow Wilson",
+     "alt": [
+      "Wilson"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fed-chairs",
+   "text": "A chair of the Federal Reserve",
+   "answers": [
+    {
+     "a": "Charles Hamlin",
+     "alt": [
+      "Hamlin"
+     ]
+    },
+    {
+     "a": "William Harding",
+     "alt": [
+      "Harding"
+     ]
+    },
+    {
+     "a": "Daniel Crissinger",
+     "alt": [
+      "Crissinger"
+     ]
+    },
+    {
+     "a": "Roy Young",
+     "alt": [
+      "Young"
+     ]
+    },
+    {
+     "a": "Eugene Meyer",
+     "alt": [
+      "Meyer"
+     ]
+    },
+    {
+     "a": "Eugene Black",
+     "alt": [
+      "Black"
+     ]
+    },
+    {
+     "a": "Marriner Eccles",
+     "alt": [
+      "Eccles"
+     ]
+    },
+    {
+     "a": "Thomas McCabe",
+     "alt": [
+      "McCabe"
+     ]
+    },
+    {
+     "a": "William McChesney Martin",
+     "alt": [
+      "William Martin",
+      "Martin"
+     ]
+    },
+    {
+     "a": "Arthur Burns",
+     "alt": [
+      "Burns"
+     ]
+    },
+    {
+     "a": "G. William Miller",
+     "alt": [
+      "William Miller",
+      "Miller"
+     ]
+    },
+    {
+     "a": "Paul Volcker",
+     "alt": [
+      "Volcker"
+     ]
+    },
+    {
+     "a": "Alan Greenspan",
+     "alt": [
+      "Greenspan"
+     ]
+    },
+    {
+     "a": "Ben Bernanke",
+     "alt": [
+      "Bernanke"
+     ]
+    },
+    {
+     "a": "Janet Yellen",
+     "alt": [
+      "Yellen"
+     ]
+    },
+    {
+     "a": "Jerome Powell",
+     "alt": [
+      "Jay Powell",
+      "Powell"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moonwalkers",
+   "text": "An astronaut who walked on the Moon",
+   "answers": [
+    {
+     "a": "Neil Armstrong",
+     "alt": [
+      "Armstrong"
+     ]
+    },
+    {
+     "a": "Buzz Aldrin",
+     "alt": [
+      "Edwin Aldrin",
+      "Aldrin"
+     ]
+    },
+    {
+     "a": "Pete Conrad",
+     "alt": [
+      "Charles Conrad",
+      "Conrad"
+     ]
+    },
+    {
+     "a": "Alan Bean",
+     "alt": [
+      "Bean"
+     ]
+    },
+    {
+     "a": "Alan Shepard",
+     "alt": [
+      "Shepard"
+     ]
+    },
+    {
+     "a": "Edgar Mitchell",
+     "alt": [
+      "Mitchell"
+     ]
+    },
+    {
+     "a": "David Scott",
+     "alt": [
+      "Dave Scott",
+      "Scott"
+     ]
+    },
+    {
+     "a": "James Irwin",
+     "alt": [
+      "Jim Irwin",
+      "Irwin"
+     ]
+    },
+    {
+     "a": "John Young",
+     "alt": [
+      "Young"
+     ]
+    },
+    {
+     "a": "Charles Duke",
+     "alt": [
+      "Charlie Duke",
+      "Duke"
+     ]
+    },
+    {
+     "a": "Eugene Cernan",
+     "alt": [
+      "Gene Cernan",
+      "Cernan"
+     ]
+    },
+    {
+     "a": "Harrison Schmitt",
+     "alt": [
+      "Jack Schmitt",
+      "Schmitt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shuttles",
+   "text": "A NASA Space Shuttle orbiter",
+   "answers": [
+    {
+     "a": "Columbia"
+    },
+    {
+     "a": "Challenger"
+    },
+    {
+     "a": "Discovery"
+    },
+    {
+     "a": "Atlantis"
+    },
+    {
+     "a": "Endeavour",
+     "alt": [
+      "Endeavor"
+     ]
+    },
+    {
+     "a": "Enterprise"
+    }
+   ]
+  },
+  {
+   "id": "nfl",
+   "text": "An NFL team nickname",
+   "answers": [
+    {
+     "a": "Cardinals"
+    },
+    {
+     "a": "Falcons"
+    },
+    {
+     "a": "Ravens"
+    },
+    {
+     "a": "Bills"
+    },
+    {
+     "a": "Panthers"
+    },
+    {
+     "a": "Bears"
+    },
+    {
+     "a": "Bengals"
+    },
+    {
+     "a": "Browns"
+    },
+    {
+     "a": "Cowboys"
+    },
+    {
+     "a": "Broncos"
+    },
+    {
+     "a": "Lions"
+    },
+    {
+     "a": "Packers"
+    },
+    {
+     "a": "Texans"
+    },
+    {
+     "a": "Colts"
+    },
+    {
+     "a": "Jaguars",
+     "alt": [
+      "Jags"
+     ]
+    },
+    {
+     "a": "Chiefs"
+    },
+    {
+     "a": "Raiders"
+    },
+    {
+     "a": "Chargers"
+    },
+    {
+     "a": "Rams"
+    },
+    {
+     "a": "Dolphins"
+    },
+    {
+     "a": "Vikings"
+    },
+    {
+     "a": "Patriots",
+     "alt": [
+      "Pats"
+     ]
+    },
+    {
+     "a": "Saints"
+    },
+    {
+     "a": "Giants"
+    },
+    {
+     "a": "Jets"
+    },
+    {
+     "a": "Eagles"
+    },
+    {
+     "a": "Steelers"
+    },
+    {
+     "a": "San Francisco 49ers",
+     "alt": [
+      "49ers",
+      "Niners",
+      "Forty-Niners"
+     ]
+    },
+    {
+     "a": "Seahawks"
+    },
+    {
+     "a": "Buccaneers",
+     "alt": [
+      "Bucs"
+     ]
+    },
+    {
+     "a": "Titans"
+    },
+    {
+     "a": "Commanders"
+    }
+   ]
+  },
+  {
+   "id": "nba",
+   "text": "An NBA team nickname",
+   "answers": [
+    {
+     "a": "Hawks"
+    },
+    {
+     "a": "Celtics"
+    },
+    {
+     "a": "Nets"
+    },
+    {
+     "a": "Hornets"
+    },
+    {
+     "a": "Bulls"
+    },
+    {
+     "a": "Cavaliers",
+     "alt": [
+      "Cavs"
+     ]
+    },
+    {
+     "a": "Mavericks",
+     "alt": [
+      "Mavs"
+     ]
+    },
+    {
+     "a": "Nuggets"
+    },
+    {
+     "a": "Pistons"
+    },
+    {
+     "a": "Warriors"
+    },
+    {
+     "a": "Rockets"
+    },
+    {
+     "a": "Pacers"
+    },
+    {
+     "a": "Clippers"
+    },
+    {
+     "a": "Lakers"
+    },
+    {
+     "a": "Grizzlies"
+    },
+    {
+     "a": "Heat"
+    },
+    {
+     "a": "Bucks"
+    },
+    {
+     "a": "Timberwolves",
+     "alt": [
+      "Wolves"
+     ]
+    },
+    {
+     "a": "Pelicans"
+    },
+    {
+     "a": "Knicks"
+    },
+    {
+     "a": "Thunder"
+    },
+    {
+     "a": "Magic"
+    },
+    {
+     "a": "Philadelphia 76ers",
+     "alt": [
+      "76ers",
+      "Sixers"
+     ]
+    },
+    {
+     "a": "Suns"
+    },
+    {
+     "a": "Trail Blazers",
+     "alt": [
+      "Blazers"
+     ]
+    },
+    {
+     "a": "Kings"
+    },
+    {
+     "a": "Spurs"
+    },
+    {
+     "a": "Raptors"
+    },
+    {
+     "a": "Jazz"
+    },
+    {
+     "a": "Wizards"
+    }
+   ]
+  },
+  {
+   "id": "mlb",
+   "text": "An MLB team nickname",
+   "answers": [
+    {
+     "a": "Diamondbacks",
+     "alt": [
+      "D-backs"
+     ]
+    },
+    {
+     "a": "Braves"
+    },
+    {
+     "a": "Orioles"
+    },
+    {
+     "a": "Red Sox"
+    },
+    {
+     "a": "Cubs"
+    },
+    {
+     "a": "White Sox"
+    },
+    {
+     "a": "Reds"
+    },
+    {
+     "a": "Guardians"
+    },
+    {
+     "a": "Rockies"
+    },
+    {
+     "a": "Tigers"
+    },
+    {
+     "a": "Astros"
+    },
+    {
+     "a": "Royals"
+    },
+    {
+     "a": "Angels"
+    },
+    {
+     "a": "Dodgers"
+    },
+    {
+     "a": "Marlins"
+    },
+    {
+     "a": "Brewers"
+    },
+    {
+     "a": "Twins"
+    },
+    {
+     "a": "Mets"
+    },
+    {
+     "a": "Yankees"
+    },
+    {
+     "a": "Athletics",
+     "alt": [
+      "A's"
+     ]
+    },
+    {
+     "a": "Phillies"
+    },
+    {
+     "a": "Pirates"
+    },
+    {
+     "a": "Padres"
+    },
+    {
+     "a": "Giants"
+    },
+    {
+     "a": "Mariners"
+    },
+    {
+     "a": "Cardinals"
+    },
+    {
+     "a": "Rays"
+    },
+    {
+     "a": "Rangers"
+    },
+    {
+     "a": "Blue Jays",
+     "alt": [
+      "Jays"
+     ]
+    },
+    {
+     "a": "Nationals",
+     "alt": [
+      "Nats"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nhl",
+   "text": "An NHL team nickname",
+   "answers": [
+    {
+     "a": "Ducks"
+    },
+    {
+     "a": "Bruins"
+    },
+    {
+     "a": "Sabres"
+    },
+    {
+     "a": "Flames"
+    },
+    {
+     "a": "Hurricanes",
+     "alt": [
+      "Canes"
+     ]
+    },
+    {
+     "a": "Blackhawks"
+    },
+    {
+     "a": "Avalanche",
+     "alt": [
+      "Avs"
+     ]
+    },
+    {
+     "a": "Blue Jackets"
+    },
+    {
+     "a": "Stars"
+    },
+    {
+     "a": "Red Wings"
+    },
+    {
+     "a": "Oilers"
+    },
+    {
+     "a": "Panthers"
+    },
+    {
+     "a": "Kings"
+    },
+    {
+     "a": "Wild"
+    },
+    {
+     "a": "Canadiens",
+     "alt": [
+      "Habs"
+     ]
+    },
+    {
+     "a": "Predators",
+     "alt": [
+      "Preds"
+     ]
+    },
+    {
+     "a": "Devils"
+    },
+    {
+     "a": "Islanders"
+    },
+    {
+     "a": "Rangers"
+    },
+    {
+     "a": "Senators",
+     "alt": [
+      "Sens"
+     ]
+    },
+    {
+     "a": "Flyers"
+    },
+    {
+     "a": "Penguins",
+     "alt": [
+      "Pens"
+     ]
+    },
+    {
+     "a": "Sharks"
+    },
+    {
+     "a": "Kraken"
+    },
+    {
+     "a": "Blues"
+    },
+    {
+     "a": "Lightning"
+    },
+    {
+     "a": "Maple Leafs",
+     "alt": [
+      "Leafs"
+     ]
+    },
+    {
+     "a": "Canucks"
+    },
+    {
+     "a": "Golden Knights"
+    },
+    {
+     "a": "Capitals",
+     "alt": [
+      "Caps"
+     ]
+    },
+    {
+     "a": "Jets"
+    },
+    {
+     "a": "Mammoth",
+     "alt": [
+      "Utah Hockey Club"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "noble-gas",
+   "text": "A noble gas",
+   "answers": [
+    {
+     "a": "Helium"
+    },
+    {
+     "a": "Neon"
+    },
+    {
+     "a": "Argon"
+    },
+    {
+     "a": "Krypton"
+    },
+    {
+     "a": "Xenon"
+    },
+    {
+     "a": "Radon"
+    },
+    {
+     "a": "Oganesson"
+    }
+   ]
+  },
+  {
+   "id": "odd-symbol",
+   "text": "An element whose symbol doesn't start with its first letter",
+   "answers": [
+    {
+     "a": "Sodium"
+    },
+    {
+     "a": "Potassium"
+    },
+    {
+     "a": "Iron"
+    },
+    {
+     "a": "Silver"
+    },
+    {
+     "a": "Gold"
+    },
+    {
+     "a": "Tin"
+    },
+    {
+     "a": "Lead"
+    },
+    {
+     "a": "Mercury"
+    },
+    {
+     "a": "Antimony"
+    },
+    {
+     "a": "Tungsten"
+    }
+   ]
+  },
+  {
+   "id": "alkali",
+   "text": "An alkali or alkaline earth metal",
+   "answers": [
+    {
+     "a": "Lithium"
+    },
+    {
+     "a": "Sodium"
+    },
+    {
+     "a": "Potassium"
+    },
+    {
+     "a": "Rubidium"
+    },
+    {
+     "a": "Cesium",
+     "alt": [
+      "Caesium"
+     ]
+    },
+    {
+     "a": "Francium"
+    },
+    {
+     "a": "Beryllium"
+    },
+    {
+     "a": "Magnesium"
+    },
+    {
+     "a": "Calcium"
+    },
+    {
+     "a": "Strontium"
+    },
+    {
+     "a": "Barium"
+    },
+    {
+     "a": "Radium"
+    }
+   ]
+  },
+  {
+   "id": "halogen-gas",
+   "text": "An element that's a gas at room temperature",
+   "answers": [
+    {
+     "a": "Hydrogen"
+    },
+    {
+     "a": "Helium"
+    },
+    {
+     "a": "Nitrogen"
+    },
+    {
+     "a": "Oxygen"
+    },
+    {
+     "a": "Fluorine"
+    },
+    {
+     "a": "Neon"
+    },
+    {
+     "a": "Chlorine"
+    },
+    {
+     "a": "Argon"
+    },
+    {
+     "a": "Krypton"
+    },
+    {
+     "a": "Xenon"
+    },
+    {
+     "a": "Radon"
+    }
+   ]
+  },
+  {
+   "id": "precious",
+   "text": "A precious metal",
+   "answers": [
+    {
+     "a": "Gold"
+    },
+    {
+     "a": "Silver"
+    },
+    {
+     "a": "Platinum"
+    },
+    {
+     "a": "Palladium"
+    },
+    {
+     "a": "Rhodium"
+    },
+    {
+     "a": "Iridium"
+    },
+    {
+     "a": "Osmium"
+    },
+    {
+     "a": "Ruthenium"
+    }
+   ]
+  },
+  {
+   "id": "place-element",
+   "text": "An element named after a place",
+   "answers": [
+    {
+     "a": "Americium"
+    },
+    {
+     "a": "Berkelium"
+    },
+    {
+     "a": "Californium"
+    },
+    {
+     "a": "Copper"
+    },
+    {
+     "a": "Darmstadtium"
+    },
+    {
+     "a": "Dubnium"
+    },
+    {
+     "a": "Erbium"
+    },
+    {
+     "a": "Europium"
+    },
+    {
+     "a": "Francium"
+    },
+    {
+     "a": "Gallium"
+    },
+    {
+     "a": "Germanium"
+    },
+    {
+     "a": "Hafnium"
+    },
+    {
+     "a": "Hassium"
+    },
+    {
+     "a": "Holmium"
+    },
+    {
+     "a": "Livermorium"
+    },
+    {
+     "a": "Lutetium"
+    },
+    {
+     "a": "Magnesium"
+    },
+    {
+     "a": "Manganese"
+    },
+    {
+     "a": "Moscovium"
+    },
+    {
+     "a": "Nihonium"
+    },
+    {
+     "a": "Polonium"
+    },
+    {
+     "a": "Rhenium"
+    },
+    {
+     "a": "Ruthenium"
+    },
+    {
+     "a": "Scandium"
+    },
+    {
+     "a": "Strontium"
+    },
+    {
+     "a": "Tennessine"
+    },
+    {
+     "a": "Terbium"
+    },
+    {
+     "a": "Thulium"
+    },
+    {
+     "a": "Ytterbium"
+    },
+    {
+     "a": "Yttrium"
+    }
+   ]
+  },
+  {
+   "id": "person-units",
+   "text": "A unit of measurement named after a person",
+   "answers": [
+    {
+     "a": "Newton"
+    },
+    {
+     "a": "Joule"
+    },
+    {
+     "a": "Watt"
+    },
+    {
+     "a": "Volt"
+    },
+    {
+     "a": "Ampere",
+     "alt": [
+      "Amp"
+     ]
+    },
+    {
+     "a": "Ohm"
+    },
+    {
+     "a": "Kelvin"
+    },
+    {
+     "a": "Pascal"
+    },
+    {
+     "a": "Hertz"
+    },
+    {
+     "a": "Coulomb"
+    },
+    {
+     "a": "Farad"
+    },
+    {
+     "a": "Henry"
+    },
+    {
+     "a": "Tesla"
+    },
+    {
+     "a": "Weber"
+    },
+    {
+     "a": "Siemens"
+    },
+    {
+     "a": "Gray"
+    },
+    {
+     "a": "Sievert"
+    },
+    {
+     "a": "Becquerel"
+    },
+    {
+     "a": "Celsius"
+    },
+    {
+     "a": "Fahrenheit"
+    },
+    {
+     "a": "Curie"
+    },
+    {
+     "a": "Gauss"
+    },
+    {
+     "a": "Roentgen",
+     "alt": [
+      "Röntgen"
+     ]
+    },
+    {
+     "a": "Rankine"
+    },
+    {
+     "a": "Maxwell"
+    },
+    {
+     "a": "Angstrom",
+     "alt": [
+      "Ångström"
+     ]
+    },
+    {
+     "a": "Oersted"
+    },
+    {
+     "a": "Debye"
+    },
+    {
+     "a": "Dalton"
+    },
+    {
+     "a": "Poise"
+    },
+    {
+     "a": "Darcy"
+    },
+    {
+     "a": "Gilbert"
+    }
+   ]
+  },
+  {
+   "id": "si-units",
+   "text": "An SI base or derived unit",
+   "answers": [
+    {
+     "a": "Meter",
+     "alt": [
+      "Metre"
+     ]
+    },
+    {
+     "a": "Kilogram"
+    },
+    {
+     "a": "Second"
+    },
+    {
+     "a": "Ampere",
+     "alt": [
+      "Amp"
+     ]
+    },
+    {
+     "a": "Kelvin"
+    },
+    {
+     "a": "Mole"
+    },
+    {
+     "a": "Candela"
+    },
+    {
+     "a": "Newton"
+    },
+    {
+     "a": "Joule"
+    },
+    {
+     "a": "Watt"
+    },
+    {
+     "a": "Volt"
+    },
+    {
+     "a": "Ohm"
+    },
+    {
+     "a": "Hertz"
+    },
+    {
+     "a": "Pascal"
+    },
+    {
+     "a": "Coulomb"
+    },
+    {
+     "a": "Farad"
+    },
+    {
+     "a": "Tesla"
+    },
+    {
+     "a": "Weber"
+    },
+    {
+     "a": "Henry"
+    },
+    {
+     "a": "Lumen"
+    },
+    {
+     "a": "Lux"
+    },
+    {
+     "a": "Radian"
+    },
+    {
+     "a": "Steradian"
+    },
+    {
+     "a": "Siemens"
+    },
+    {
+     "a": "Becquerel"
+    },
+    {
+     "a": "Gray"
+    },
+    {
+     "a": "Sievert"
+    },
+    {
+     "a": "Katal"
+    }
+   ]
+  },
+  {
+   "id": "moons",
+   "text": "A moon in our solar system (besides ours)",
+   "answers": [
+    {
+     "a": "Io"
+    },
+    {
+     "a": "Europa"
+    },
+    {
+     "a": "Ganymede"
+    },
+    {
+     "a": "Callisto"
+    },
+    {
+     "a": "Amalthea"
+    },
+    {
+     "a": "Himalia"
+    },
+    {
+     "a": "Thebe"
+    },
+    {
+     "a": "Elara"
+    },
+    {
+     "a": "Metis"
+    },
+    {
+     "a": "Adrastea"
+    },
+    {
+     "a": "Titan"
+    },
+    {
+     "a": "Rhea"
+    },
+    {
+     "a": "Iapetus"
+    },
+    {
+     "a": "Dione"
+    },
+    {
+     "a": "Tethys"
+    },
+    {
+     "a": "Enceladus"
+    },
+    {
+     "a": "Mimas"
+    },
+    {
+     "a": "Hyperion"
+    },
+    {
+     "a": "Phoebe"
+    },
+    {
+     "a": "Janus"
+    },
+    {
+     "a": "Epimetheus"
+    },
+    {
+     "a": "Pandora"
+    },
+    {
+     "a": "Prometheus"
+    },
+    {
+     "a": "Atlas"
+    },
+    {
+     "a": "Pan"
+    },
+    {
+     "a": "Helene"
+    },
+    {
+     "a": "Calypso"
+    },
+    {
+     "a": "Telesto"
+    },
+    {
+     "a": "Phobos"
+    },
+    {
+     "a": "Deimos"
+    },
+    {
+     "a": "Triton"
+    },
+    {
+     "a": "Nereid"
+    },
+    {
+     "a": "Proteus"
+    },
+    {
+     "a": "Charon"
+    },
+    {
+     "a": "Nix"
+    },
+    {
+     "a": "Hydra"
+    },
+    {
+     "a": "Miranda"
+    },
+    {
+     "a": "Ariel"
+    },
+    {
+     "a": "Umbriel"
+    },
+    {
+     "a": "Titania"
+    },
+    {
+     "a": "Oberon"
+    },
+    {
+     "a": "Puck"
+    },
+    {
+     "a": "Dysnomia"
+    }
+   ]
+  },
+  {
+   "id": "dwarf",
+   "text": "A dwarf planet or large asteroid",
+   "answers": [
+    {
+     "a": "Pluto"
+    },
+    {
+     "a": "Ceres"
+    },
+    {
+     "a": "Eris"
+    },
+    {
+     "a": "Haumea"
+    },
+    {
+     "a": "Makemake"
+    },
+    {
+     "a": "Gonggong"
+    },
+    {
+     "a": "Quaoar"
+    },
+    {
+     "a": "Sedna"
+    },
+    {
+     "a": "Orcus"
+    },
+    {
+     "a": "Vesta"
+    },
+    {
+     "a": "Pallas"
+    },
+    {
+     "a": "Hygiea"
+    },
+    {
+     "a": "Juno"
+    },
+    {
+     "a": "Psyche"
+    },
+    {
+     "a": "Eros"
+    },
+    {
+     "a": "Ida"
+    },
+    {
+     "a": "Bennu"
+    },
+    {
+     "a": "Apophis"
+    }
+   ]
+  },
+  {
+   "id": "constellations",
+   "text": "A constellation",
+   "answers": [
+    {
+     "a": "Andromeda"
+    },
+    {
+     "a": "Antlia"
+    },
+    {
+     "a": "Apus"
+    },
+    {
+     "a": "Aquarius"
+    },
+    {
+     "a": "Aquila"
+    },
+    {
+     "a": "Ara"
+    },
+    {
+     "a": "Aries"
+    },
+    {
+     "a": "Auriga"
+    },
+    {
+     "a": "Boötes",
+     "alt": [
+      "Bootes"
+     ]
+    },
+    {
+     "a": "Caelum"
+    },
+    {
+     "a": "Camelopardalis"
+    },
+    {
+     "a": "Cancer"
+    },
+    {
+     "a": "Canes Venatici"
+    },
+    {
+     "a": "Canis Major"
+    },
+    {
+     "a": "Canis Minor"
+    },
+    {
+     "a": "Capricornus",
+     "alt": [
+      "Capricorn"
+     ]
+    },
+    {
+     "a": "Carina"
+    },
+    {
+     "a": "Cassiopeia"
+    },
+    {
+     "a": "Centaurus"
+    },
+    {
+     "a": "Cepheus"
+    },
+    {
+     "a": "Cetus"
+    },
+    {
+     "a": "Chamaeleon"
+    },
+    {
+     "a": "Circinus"
+    },
+    {
+     "a": "Columba"
+    },
+    {
+     "a": "Coma Berenices"
+    },
+    {
+     "a": "Corona Australis"
+    },
+    {
+     "a": "Corona Borealis"
+    },
+    {
+     "a": "Corvus"
+    },
+    {
+     "a": "Crater"
+    },
+    {
+     "a": "Crux",
+     "alt": [
+      "Southern Cross"
+     ]
+    },
+    {
+     "a": "Cygnus"
+    },
+    {
+     "a": "Delphinus"
+    },
+    {
+     "a": "Dorado"
+    },
+    {
+     "a": "Draco"
+    },
+    {
+     "a": "Equuleus"
+    },
+    {
+     "a": "Eridanus"
+    },
+    {
+     "a": "Fornax"
+    },
+    {
+     "a": "Gemini"
+    },
+    {
+     "a": "Grus"
+    },
+    {
+     "a": "Hercules"
+    },
+    {
+     "a": "Horologium"
+    },
+    {
+     "a": "Hydra"
+    },
+    {
+     "a": "Hydrus"
+    },
+    {
+     "a": "Indus"
+    },
+    {
+     "a": "Lacerta"
+    },
+    {
+     "a": "Leo"
+    },
+    {
+     "a": "Leo Minor"
+    },
+    {
+     "a": "Lepus"
+    },
+    {
+     "a": "Libra"
+    },
+    {
+     "a": "Lupus"
+    },
+    {
+     "a": "Lynx"
+    },
+    {
+     "a": "Lyra"
+    },
+    {
+     "a": "Mensa"
+    },
+    {
+     "a": "Microscopium"
+    },
+    {
+     "a": "Monoceros"
+    },
+    {
+     "a": "Musca"
+    },
+    {
+     "a": "Norma"
+    },
+    {
+     "a": "Octans"
+    },
+    {
+     "a": "Ophiuchus"
+    },
+    {
+     "a": "Orion"
+    },
+    {
+     "a": "Pavo"
+    },
+    {
+     "a": "Pegasus"
+    },
+    {
+     "a": "Perseus"
+    },
+    {
+     "a": "Phoenix"
+    },
+    {
+     "a": "Pictor"
+    },
+    {
+     "a": "Pisces"
+    },
+    {
+     "a": "Piscis Austrinus"
+    },
+    {
+     "a": "Puppis"
+    },
+    {
+     "a": "Pyxis"
+    },
+    {
+     "a": "Reticulum"
+    },
+    {
+     "a": "Sagitta"
+    },
+    {
+     "a": "Sagittarius"
+    },
+    {
+     "a": "Scorpius",
+     "alt": [
+      "Scorpio"
+     ]
+    },
+    {
+     "a": "Sculptor"
+    },
+    {
+     "a": "Scutum"
+    },
+    {
+     "a": "Serpens"
+    },
+    {
+     "a": "Sextans"
+    },
+    {
+     "a": "Taurus"
+    },
+    {
+     "a": "Telescopium"
+    },
+    {
+     "a": "Triangulum"
+    },
+    {
+     "a": "Triangulum Australe"
+    },
+    {
+     "a": "Tucana"
+    },
+    {
+     "a": "Ursa Major",
+     "alt": [
+      "Great Bear",
+      "Big Dipper"
+     ]
+    },
+    {
+     "a": "Ursa Minor",
+     "alt": [
+      "Little Bear",
+      "Little Dipper"
+     ]
+    },
+    {
+     "a": "Vela"
+    },
+    {
+     "a": "Virgo"
+    },
+    {
+     "a": "Volans"
+    },
+    {
+     "a": "Vulpecula"
+    }
+   ]
+  },
+  {
+   "id": "clouds",
+   "text": "A type of cloud",
+   "answers": [
+    {
+     "a": "Cumulus"
+    },
+    {
+     "a": "Stratus"
+    },
+    {
+     "a": "Cirrus"
+    },
+    {
+     "a": "Nimbus"
+    },
+    {
+     "a": "Cumulonimbus"
+    },
+    {
+     "a": "Nimbostratus"
+    },
+    {
+     "a": "Altostratus"
+    },
+    {
+     "a": "Altocumulus"
+    },
+    {
+     "a": "Cirrostratus"
+    },
+    {
+     "a": "Cirrocumulus"
+    },
+    {
+     "a": "Stratocumulus"
+    },
+    {
+     "a": "Mammatus"
+    },
+    {
+     "a": "Lenticular"
+    },
+    {
+     "a": "Contrail"
+    },
+    {
+     "a": "Noctilucent"
+    },
+    {
+     "a": "Fog"
+    },
+    {
+     "a": "Shelf cloud"
+    },
+    {
+     "a": "Wall cloud"
+    },
+    {
+     "a": "Funnel cloud"
+    },
+    {
+     "a": "Pileus"
+    },
+    {
+     "a": "Arcus"
+    },
+    {
+     "a": "Asperitas"
+    },
+    {
+     "a": "Fractus"
+    }
+   ]
+  },
+  {
+   "id": "bones",
+   "text": "A bone in the human body",
+   "answers": [
+    {
+     "a": "Femur"
+    },
+    {
+     "a": "Tibia"
+    },
+    {
+     "a": "Fibula"
+    },
+    {
+     "a": "Patella",
+     "alt": [
+      "Kneecap"
+     ]
+    },
+    {
+     "a": "Humerus"
+    },
+    {
+     "a": "Radius"
+    },
+    {
+     "a": "Ulna"
+    },
+    {
+     "a": "Scapula",
+     "alt": [
+      "Shoulder blade"
+     ]
+    },
+    {
+     "a": "Clavicle",
+     "alt": [
+      "Collarbone"
+     ]
+    },
+    {
+     "a": "Sternum",
+     "alt": [
+      "Breastbone"
+     ]
+    },
+    {
+     "a": "Rib"
+    },
+    {
+     "a": "Vertebra",
+     "alt": [
+      "Vertebrae"
+     ]
+    },
+    {
+     "a": "Skull",
+     "alt": [
+      "Cranium"
+     ]
+    },
+    {
+     "a": "Mandible",
+     "alt": [
+      "Jawbone",
+      "Jaw"
+     ]
+    },
+    {
+     "a": "Maxilla"
+    },
+    {
+     "a": "Pelvis",
+     "alt": [
+      "Hip bone"
+     ]
+    },
+    {
+     "a": "Sacrum"
+    },
+    {
+     "a": "Coccyx",
+     "alt": [
+      "Tailbone"
+     ]
+    },
+    {
+     "a": "Ilium"
+    },
+    {
+     "a": "Ischium"
+    },
+    {
+     "a": "Pubis"
+    },
+    {
+     "a": "Talus"
+    },
+    {
+     "a": "Calcaneus",
+     "alt": [
+      "Heel bone"
+     ]
+    },
+    {
+     "a": "Carpal",
+     "alt": [
+      "Carpals"
+     ]
+    },
+    {
+     "a": "Metacarpal",
+     "alt": [
+      "Metacarpals"
+     ]
+    },
+    {
+     "a": "Phalanx",
+     "alt": [
+      "Phalanges"
+     ]
+    },
+    {
+     "a": "Tarsal",
+     "alt": [
+      "Tarsals"
+     ]
+    },
+    {
+     "a": "Metatarsal",
+     "alt": [
+      "Metatarsals"
+     ]
+    },
+    {
+     "a": "Hyoid"
+    },
+    {
+     "a": "Stapes",
+     "alt": [
+      "Stirrup"
+     ]
+    },
+    {
+     "a": "Incus",
+     "alt": [
+      "Anvil"
+     ]
+    },
+    {
+     "a": "Malleus",
+     "alt": [
+      "Hammer"
+     ]
+    },
+    {
+     "a": "Frontal"
+    },
+    {
+     "a": "Parietal"
+    },
+    {
+     "a": "Occipital"
+    },
+    {
+     "a": "Temporal"
+    },
+    {
+     "a": "Sphenoid"
+    },
+    {
+     "a": "Ethmoid"
+    },
+    {
+     "a": "Zygomatic",
+     "alt": [
+      "Cheekbone"
+     ]
+    },
+    {
+     "a": "Nasal"
+    },
+    {
+     "a": "Lacrimal"
+    },
+    {
+     "a": "Vomer"
+    },
+    {
+     "a": "Palatine"
+    },
+    {
+     "a": "Atlas"
+    },
+    {
+     "a": "Axis"
+    },
+    {
+     "a": "Scaphoid"
+    },
+    {
+     "a": "Lunate"
+    },
+    {
+     "a": "Triquetrum"
+    },
+    {
+     "a": "Pisiform"
+    },
+    {
+     "a": "Trapezium"
+    },
+    {
+     "a": "Trapezoid"
+    },
+    {
+     "a": "Capitate"
+    },
+    {
+     "a": "Hamate"
+    },
+    {
+     "a": "Cuboid"
+    },
+    {
+     "a": "Navicular"
+    },
+    {
+     "a": "Cuneiform"
+    },
+    {
+     "a": "Sesamoid"
+    }
+   ]
+  },
+  {
+   "id": "organs",
+   "text": "An organ in the human body",
+   "answers": [
+    {
+     "a": "Heart"
+    },
+    {
+     "a": "Lung",
+     "alt": [
+      "Lungs"
+     ]
+    },
+    {
+     "a": "Liver"
+    },
+    {
+     "a": "Kidney",
+     "alt": [
+      "Kidneys"
+     ]
+    },
+    {
+     "a": "Brain"
+    },
+    {
+     "a": "Stomach"
+    },
+    {
+     "a": "Pancreas"
+    },
+    {
+     "a": "Spleen"
+    },
+    {
+     "a": "Gallbladder"
+    },
+    {
+     "a": "Bladder"
+    },
+    {
+     "a": "Small intestine",
+     "alt": [
+      "Intestine",
+      "Intestines"
+     ]
+    },
+    {
+     "a": "Large intestine",
+     "alt": [
+      "Colon"
+     ]
+    },
+    {
+     "a": "Appendix"
+    },
+    {
+     "a": "Skin"
+    },
+    {
+     "a": "Esophagus"
+    },
+    {
+     "a": "Thyroid"
+    },
+    {
+     "a": "Uterus"
+    },
+    {
+     "a": "Ovary",
+     "alt": [
+      "Ovaries"
+     ]
+    },
+    {
+     "a": "Prostate"
+    },
+    {
+     "a": "Tongue"
+    },
+    {
+     "a": "Eye",
+     "alt": [
+      "Eyes"
+     ]
+    },
+    {
+     "a": "Larynx"
+    },
+    {
+     "a": "Pharynx"
+    },
+    {
+     "a": "Trachea"
+    },
+    {
+     "a": "Thymus"
+    },
+    {
+     "a": "Adrenal gland",
+     "alt": [
+      "Adrenals"
+     ]
+    },
+    {
+     "a": "Pituitary gland",
+     "alt": [
+      "Pituitary"
+     ]
+    },
+    {
+     "a": "Rectum"
+    },
+    {
+     "a": "Duodenum"
+    },
+    {
+     "a": "Testes",
+     "alt": [
+      "Testicles"
+     ]
+    },
+    {
+     "a": "Diaphragm"
+    },
+    {
+     "a": "Spinal cord"
+    }
+   ]
+  },
+  {
+   "id": "muscles",
+   "text": "A muscle in the human body",
+   "answers": [
+    {
+     "a": "Biceps"
+    },
+    {
+     "a": "Triceps"
+    },
+    {
+     "a": "Deltoid",
+     "alt": [
+      "Delts"
+     ]
+    },
+    {
+     "a": "Pectorals",
+     "alt": [
+      "Pecs",
+      "Pectoralis"
+     ]
+    },
+    {
+     "a": "Quadriceps",
+     "alt": [
+      "Quads"
+     ]
+    },
+    {
+     "a": "Hamstrings",
+     "alt": [
+      "Hamstring"
+     ]
+    },
+    {
+     "a": "Gluteus maximus",
+     "alt": [
+      "Glutes",
+      "Gluteus"
+     ]
+    },
+    {
+     "a": "Abdominals",
+     "alt": [
+      "Abs",
+      "Rectus abdominis"
+     ]
+    },
+    {
+     "a": "Obliques"
+    },
+    {
+     "a": "Trapezius",
+     "alt": [
+      "Traps"
+     ]
+    },
+    {
+     "a": "Latissimus dorsi",
+     "alt": [
+      "Lats"
+     ]
+    },
+    {
+     "a": "Calf",
+     "alt": [
+      "Calves"
+     ]
+    },
+    {
+     "a": "Gastrocnemius"
+    },
+    {
+     "a": "Soleus"
+    },
+    {
+     "a": "Diaphragm"
+    },
+    {
+     "a": "Heart",
+     "alt": [
+      "Myocardium"
+     ]
+    },
+    {
+     "a": "Masseter"
+    },
+    {
+     "a": "Sartorius"
+    },
+    {
+     "a": "Rhomboids",
+     "alt": [
+      "Rhomboid"
+     ]
+    },
+    {
+     "a": "Rotator cuff"
+    },
+    {
+     "a": "Hip flexors",
+     "alt": [
+      "Iliopsoas",
+      "Psoas"
+     ]
+    },
+    {
+     "a": "Adductors"
+    },
+    {
+     "a": "Abductors"
+    },
+    {
+     "a": "Tibialis anterior"
+    },
+    {
+     "a": "Erector spinae"
+    },
+    {
+     "a": "Serratus anterior",
+     "alt": [
+      "Serratus"
+     ]
+    },
+    {
+     "a": "Infraspinatus"
+    },
+    {
+     "a": "Supraspinatus"
+    },
+    {
+     "a": "Teres major"
+    },
+    {
+     "a": "Piriformis"
+    },
+    {
+     "a": "Tongue"
+    },
+    {
+     "a": "Sternocleidomastoid"
+    },
+    {
+     "a": "Platysma"
+    },
+    {
+     "a": "Buccinator"
+    },
+    {
+     "a": "Temporalis"
+    },
+    {
+     "a": "Brachialis"
+    },
+    {
+     "a": "Brachioradialis"
+    },
+    {
+     "a": "Gracilis"
+    },
+    {
+     "a": "Orbicularis oris"
+    },
+    {
+     "a": "Orbicularis oculi"
+    }
+   ]
+  },
+  {
+   "id": "marsupials",
+   "text": "A marsupial",
+   "answers": [
+    {
+     "a": "Kangaroo"
+    },
+    {
+     "a": "Koala"
+    },
+    {
+     "a": "Wombat"
+    },
+    {
+     "a": "Wallaby"
+    },
+    {
+     "a": "Opossum",
+     "alt": [
+      "Possum"
+     ]
+    },
+    {
+     "a": "Tasmanian devil"
+    },
+    {
+     "a": "Quokka"
+    },
+    {
+     "a": "Sugar glider"
+    },
+    {
+     "a": "Bandicoot"
+    },
+    {
+     "a": "Bilby"
+    },
+    {
+     "a": "Numbat"
+    },
+    {
+     "a": "Quoll"
+    },
+    {
+     "a": "Wallaroo"
+    },
+    {
+     "a": "Cuscus"
+    },
+    {
+     "a": "Dunnart"
+    },
+    {
+     "a": "Pademelon"
+    },
+    {
+     "a": "Potoroo"
+    },
+    {
+     "a": "Bettong"
+    },
+    {
+     "a": "Tree kangaroo"
+    },
+    {
+     "a": "Thylacine",
+     "alt": [
+      "Tasmanian tiger"
+     ]
+    },
+    {
+     "a": "Marsupial mole"
+    },
+    {
+     "a": "Antechinus"
+    },
+    {
+     "a": "Planigale"
+    },
+    {
+     "a": "Mulgara"
+    },
+    {
+     "a": "Kowari"
+    },
+    {
+     "a": "Phascogale"
+    },
+    {
+     "a": "Glider"
+    },
+    {
+     "a": "Kultarr"
+    },
+    {
+     "a": "Ningaui"
+    }
+   ]
+  },
+  {
+   "id": "flightless",
+   "text": "A bird that can't fly",
+   "answers": [
+    {
+     "a": "Penguin"
+    },
+    {
+     "a": "Ostrich"
+    },
+    {
+     "a": "Emu"
+    },
+    {
+     "a": "Kiwi"
+    },
+    {
+     "a": "Cassowary"
+    },
+    {
+     "a": "Rhea"
+    },
+    {
+     "a": "Kakapo"
+    },
+    {
+     "a": "Takahe"
+    },
+    {
+     "a": "Dodo"
+    },
+    {
+     "a": "Moa"
+    },
+    {
+     "a": "Weka"
+    },
+    {
+     "a": "Steamer duck"
+    },
+    {
+     "a": "Great auk"
+    },
+    {
+     "a": "Elephant bird"
+    },
+    {
+     "a": "Flightless cormorant"
+    },
+    {
+     "a": "Inaccessible Island rail",
+     "alt": [
+      "Rail"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sharks",
+   "text": "A type of shark",
+   "answers": [
+    {
+     "a": "Great white"
+    },
+    {
+     "a": "Hammerhead"
+    },
+    {
+     "a": "Tiger shark",
+     "alt": [
+      "Tiger"
+     ]
+    },
+    {
+     "a": "Bull shark",
+     "alt": [
+      "Bull"
+     ]
+    },
+    {
+     "a": "Mako"
+    },
+    {
+     "a": "Whale shark"
+    },
+    {
+     "a": "Basking shark"
+    },
+    {
+     "a": "Nurse shark"
+    },
+    {
+     "a": "Blue shark"
+    },
+    {
+     "a": "Lemon shark"
+    },
+    {
+     "a": "Thresher"
+    },
+    {
+     "a": "Reef shark"
+    },
+    {
+     "a": "Blacktip"
+    },
+    {
+     "a": "Whitetip"
+    },
+    {
+     "a": "Oceanic whitetip"
+    },
+    {
+     "a": "Greenland shark"
+    },
+    {
+     "a": "Goblin shark"
+    },
+    {
+     "a": "Megamouth"
+    },
+    {
+     "a": "Angel shark"
+    },
+    {
+     "a": "Wobbegong"
+    },
+    {
+     "a": "Bamboo shark"
+    },
+    {
+     "a": "Horn shark"
+    },
+    {
+     "a": "Cookiecutter"
+    },
+    {
+     "a": "Frilled shark"
+    },
+    {
+     "a": "Sixgill"
+    },
+    {
+     "a": "Sevengill"
+    },
+    {
+     "a": "Porbeagle"
+    },
+    {
+     "a": "Salmon shark"
+    },
+    {
+     "a": "Sand tiger"
+    },
+    {
+     "a": "Zebra shark"
+    },
+    {
+     "a": "Leopard shark"
+    },
+    {
+     "a": "Dogfish",
+     "alt": [
+      "Spiny dogfish"
+     ]
+    },
+    {
+     "a": "Silky shark"
+    },
+    {
+     "a": "Dusky shark"
+    },
+    {
+     "a": "Sandbar shark"
+    },
+    {
+     "a": "Galapagos shark"
+    },
+    {
+     "a": "Carpet shark"
+    },
+    {
+     "a": "Swell shark"
+    },
+    {
+     "a": "Sawshark"
+    },
+    {
+     "a": "Sleeper shark"
+    },
+    {
+     "a": "Epaulette shark"
+    },
+    {
+     "a": "Bonnethead"
+    },
+    {
+     "a": "Megalodon"
+    }
+   ]
+  },
+  {
+   "id": "citrus",
+   "text": "A citrus fruit",
+   "answers": [
+    {
+     "a": "Orange"
+    },
+    {
+     "a": "Lemon"
+    },
+    {
+     "a": "Lime"
+    },
+    {
+     "a": "Grapefruit"
+    },
+    {
+     "a": "Tangerine"
+    },
+    {
+     "a": "Mandarin"
+    },
+    {
+     "a": "Clementine"
+    },
+    {
+     "a": "Kumquat"
+    },
+    {
+     "a": "Pomelo"
+    },
+    {
+     "a": "Yuzu"
+    },
+    {
+     "a": "Citron"
+    },
+    {
+     "a": "Bergamot"
+    },
+    {
+     "a": "Satsuma"
+    },
+    {
+     "a": "Blood orange"
+    },
+    {
+     "a": "Key lime"
+    },
+    {
+     "a": "Tangelo"
+    },
+    {
+     "a": "Ugli fruit",
+     "alt": [
+      "Ugli"
+     ]
+    },
+    {
+     "a": "Calamansi"
+    },
+    {
+     "a": "Finger lime"
+    },
+    {
+     "a": "Sudachi"
+    },
+    {
+     "a": "Minneola"
+    },
+    {
+     "a": "Sweet lime"
+    }
+   ]
+  },
+  {
+   "id": "pasta",
+   "text": "A pasta shape",
+   "answers": [
+    {
+     "a": "Spaghetti"
+    },
+    {
+     "a": "Penne"
+    },
+    {
+     "a": "Fusilli"
+    },
+    {
+     "a": "Farfalle",
+     "alt": [
+      "Bow tie",
+      "Bowtie"
+     ]
+    },
+    {
+     "a": "Rigatoni"
+    },
+    {
+     "a": "Linguine"
+    },
+    {
+     "a": "Fettuccine"
+    },
+    {
+     "a": "Tagliatelle"
+    },
+    {
+     "a": "Macaroni",
+     "alt": [
+      "Elbow"
+     ]
+    },
+    {
+     "a": "Orzo"
+    },
+    {
+     "a": "Ravioli"
+    },
+    {
+     "a": "Tortellini"
+    },
+    {
+     "a": "Lasagna",
+     "alt": [
+      "Lasagne"
+     ]
+    },
+    {
+     "a": "Gnocchi"
+    },
+    {
+     "a": "Orecchiette"
+    },
+    {
+     "a": "Ziti"
+    },
+    {
+     "a": "Rotini"
+    },
+    {
+     "a": "Conchiglie",
+     "alt": [
+      "Shells"
+     ]
+    },
+    {
+     "a": "Cavatappi"
+    },
+    {
+     "a": "Bucatini"
+    },
+    {
+     "a": "Pappardelle"
+    },
+    {
+     "a": "Capellini",
+     "alt": [
+      "Angel hair"
+     ]
+    },
+    {
+     "a": "Vermicelli"
+    },
+    {
+     "a": "Ditalini"
+    },
+    {
+     "a": "Gemelli"
+    },
+    {
+     "a": "Radiatori"
+    },
+    {
+     "a": "Campanelle"
+    },
+    {
+     "a": "Manicotti"
+    },
+    {
+     "a": "Cannelloni"
+    },
+    {
+     "a": "Rotelle",
+     "alt": [
+      "Wagon wheels"
+     ]
+    },
+    {
+     "a": "Paccheri"
+    },
+    {
+     "a": "Casarecce"
+    },
+    {
+     "a": "Strozzapreti"
+    },
+    {
+     "a": "Trofie"
+    },
+    {
+     "a": "Mafaldine"
+    },
+    {
+     "a": "Stelline"
+    },
+    {
+     "a": "Acini di pepe"
+    },
+    {
+     "a": "Cavatelli"
+    },
+    {
+     "a": "Agnolotti"
+    },
+    {
+     "a": "Tortelloni"
+    },
+    {
+     "a": "Lumache"
+    },
+    {
+     "a": "Anelli"
+    },
+    {
+     "a": "Calamarata"
+    },
+    {
+     "a": "Fregola"
+    },
+    {
+     "a": "Spaghettini"
+    },
+    {
+     "a": "Perciatelli"
+    },
+    {
+     "a": "Mostaccioli"
+    },
+    {
+     "a": "Garganelli"
+    }
+   ]
+  },
+  {
+   "id": "gems",
+   "text": "A gemstone",
+   "answers": [
+    {
+     "a": "Diamond"
+    },
+    {
+     "a": "Ruby"
+    },
+    {
+     "a": "Sapphire"
+    },
+    {
+     "a": "Emerald"
+    },
+    {
+     "a": "Amethyst"
+    },
+    {
+     "a": "Topaz"
+    },
+    {
+     "a": "Opal"
+    },
+    {
+     "a": "Garnet"
+    },
+    {
+     "a": "Pearl"
+    },
+    {
+     "a": "Jade"
+    },
+    {
+     "a": "Turquoise"
+    },
+    {
+     "a": "Aquamarine"
+    },
+    {
+     "a": "Peridot"
+    },
+    {
+     "a": "Tourmaline"
+    },
+    {
+     "a": "Onyx"
+    },
+    {
+     "a": "Citrine"
+    },
+    {
+     "a": "Tanzanite"
+    },
+    {
+     "a": "Alexandrite"
+    },
+    {
+     "a": "Spinel"
+    },
+    {
+     "a": "Zircon"
+    },
+    {
+     "a": "Moonstone"
+    },
+    {
+     "a": "Lapis lazuli",
+     "alt": [
+      "Lapis"
+     ]
+    },
+    {
+     "a": "Agate"
+    },
+    {
+     "a": "Jasper"
+    },
+    {
+     "a": "Beryl"
+    },
+    {
+     "a": "Quartz",
+     "alt": [
+      "Rose quartz"
+     ]
+    },
+    {
+     "a": "Obsidian"
+    },
+    {
+     "a": "Amber"
+    },
+    {
+     "a": "Coral"
+    },
+    {
+     "a": "Carnelian"
+    },
+    {
+     "a": "Malachite"
+    },
+    {
+     "a": "Bloodstone"
+    },
+    {
+     "a": "Morganite"
+    },
+    {
+     "a": "Kunzite"
+    },
+    {
+     "a": "Iolite"
+    },
+    {
+     "a": "Sunstone"
+    },
+    {
+     "a": "Tiger's eye",
+     "alt": [
+      "Tigers eye"
+     ]
+    },
+    {
+     "a": "Chalcedony"
+    },
+    {
+     "a": "Jet"
+    },
+    {
+     "a": "Hematite"
+    },
+    {
+     "a": "Labradorite"
+    }
+   ]
+  },
+  {
+   "id": "olympians",
+   "text": "A Greek god or goddess",
+   "answers": [
+    {
+     "a": "Zeus"
+    },
+    {
+     "a": "Hera"
+    },
+    {
+     "a": "Poseidon"
+    },
+    {
+     "a": "Demeter"
+    },
+    {
+     "a": "Athena"
+    },
+    {
+     "a": "Apollo"
+    },
+    {
+     "a": "Artemis"
+    },
+    {
+     "a": "Ares"
+    },
+    {
+     "a": "Aphrodite"
+    },
+    {
+     "a": "Hephaestus"
+    },
+    {
+     "a": "Hermes"
+    },
+    {
+     "a": "Dionysus"
+    },
+    {
+     "a": "Hestia"
+    },
+    {
+     "a": "Hades"
+    },
+    {
+     "a": "Persephone"
+    },
+    {
+     "a": "Eros"
+    },
+    {
+     "a": "Nike"
+    },
+    {
+     "a": "Hecate"
+    },
+    {
+     "a": "Pan"
+    },
+    {
+     "a": "Helios"
+    },
+    {
+     "a": "Selene"
+    },
+    {
+     "a": "Eos"
+    },
+    {
+     "a": "Gaia"
+    },
+    {
+     "a": "Uranus"
+    },
+    {
+     "a": "Cronus",
+     "alt": [
+      "Kronos"
+     ]
+    },
+    {
+     "a": "Rhea"
+    },
+    {
+     "a": "Nemesis"
+    },
+    {
+     "a": "Hypnos"
+    },
+    {
+     "a": "Thanatos"
+    },
+    {
+     "a": "Iris"
+    },
+    {
+     "a": "Hebe"
+    },
+    {
+     "a": "Tyche"
+    },
+    {
+     "a": "Asclepius"
+    },
+    {
+     "a": "Eris"
+    },
+    {
+     "a": "Morpheus"
+    },
+    {
+     "a": "Nyx"
+    },
+    {
+     "a": "Chaos"
+    },
+    {
+     "a": "Atlas"
+    },
+    {
+     "a": "Prometheus"
+    },
+    {
+     "a": "Hyperion"
+    },
+    {
+     "a": "Oceanus"
+    },
+    {
+     "a": "Tethys"
+    },
+    {
+     "a": "Themis"
+    },
+    {
+     "a": "Mnemosyne"
+    },
+    {
+     "a": "Triton"
+    },
+    {
+     "a": "Amphitrite"
+    }
+   ]
+  },
+  {
+   "id": "roman-gods",
+   "text": "A Roman god or goddess",
+   "answers": [
+    {
+     "a": "Jupiter",
+     "alt": [
+      "Jove"
+     ]
+    },
+    {
+     "a": "Juno"
+    },
+    {
+     "a": "Neptune"
+    },
+    {
+     "a": "Ceres"
+    },
+    {
+     "a": "Minerva"
+    },
+    {
+     "a": "Apollo"
+    },
+    {
+     "a": "Diana"
+    },
+    {
+     "a": "Mars"
+    },
+    {
+     "a": "Venus"
+    },
+    {
+     "a": "Vulcan"
+    },
+    {
+     "a": "Mercury"
+    },
+    {
+     "a": "Bacchus",
+     "alt": [
+      "Liber"
+     ]
+    },
+    {
+     "a": "Vesta"
+    },
+    {
+     "a": "Pluto",
+     "alt": [
+      "Dis"
+     ]
+    },
+    {
+     "a": "Janus"
+    },
+    {
+     "a": "Saturn"
+    },
+    {
+     "a": "Cupid",
+     "alt": [
+      "Amor"
+     ]
+    },
+    {
+     "a": "Faunus"
+    },
+    {
+     "a": "Aurora"
+    },
+    {
+     "a": "Sol"
+    },
+    {
+     "a": "Luna"
+    },
+    {
+     "a": "Fortuna"
+    },
+    {
+     "a": "Proserpina"
+    },
+    {
+     "a": "Bellona"
+    },
+    {
+     "a": "Victoria"
+    },
+    {
+     "a": "Flora"
+    },
+    {
+     "a": "Pomona"
+    },
+    {
+     "a": "Terminus"
+    },
+    {
+     "a": "Quirinus"
+    },
+    {
+     "a": "Somnus"
+    },
+    {
+     "a": "Nox"
+    },
+    {
+     "a": "Terra",
+     "alt": [
+      "Tellus"
+     ]
+    },
+    {
+     "a": "Libitina"
+    },
+    {
+     "a": "Orcus"
+    },
+    {
+     "a": "Concordia"
+    },
+    {
+     "a": "Pax"
+    },
+    {
+     "a": "Spes"
+    },
+    {
+     "a": "Fides"
+    },
+    {
+     "a": "Salus"
+    },
+    {
+     "a": "Lares"
+    },
+    {
+     "a": "Penates"
+    }
+   ]
+  },
+  {
+   "id": "norse",
+   "text": "A Norse god, goddess or giant",
+   "answers": [
+    {
+     "a": "Odin"
+    },
+    {
+     "a": "Thor"
+    },
+    {
+     "a": "Loki"
+    },
+    {
+     "a": "Frigg",
+     "alt": [
+      "Frigga"
+     ]
+    },
+    {
+     "a": "Freya",
+     "alt": [
+      "Freyja"
+     ]
+    },
+    {
+     "a": "Freyr",
+     "alt": [
+      "Frey"
+     ]
+    },
+    {
+     "a": "Baldur",
+     "alt": [
+      "Balder",
+      "Baldr"
+     ]
+    },
+    {
+     "a": "Tyr"
+    },
+    {
+     "a": "Heimdall"
+    },
+    {
+     "a": "Bragi"
+    },
+    {
+     "a": "Idun",
+     "alt": [
+      "Idunn"
+     ]
+    },
+    {
+     "a": "Njord"
+    },
+    {
+     "a": "Hel"
+    },
+    {
+     "a": "Vidar"
+    },
+    {
+     "a": "Vali"
+    },
+    {
+     "a": "Ullr",
+     "alt": [
+      "Ull"
+     ]
+    },
+    {
+     "a": "Sif"
+    },
+    {
+     "a": "Forseti"
+    },
+    {
+     "a": "Hodr",
+     "alt": [
+      "Hod",
+      "Hoder"
+     ]
+    },
+    {
+     "a": "Skadi"
+    },
+    {
+     "a": "Aegir"
+    },
+    {
+     "a": "Ran"
+    },
+    {
+     "a": "Ymir"
+    },
+    {
+     "a": "Surtr",
+     "alt": [
+      "Surt"
+     ]
+    },
+    {
+     "a": "Fenrir"
+    },
+    {
+     "a": "Jormungandr"
+    },
+    {
+     "a": "Mimir"
+    },
+    {
+     "a": "Hermod"
+    },
+    {
+     "a": "Magni"
+    },
+    {
+     "a": "Modi"
+    },
+    {
+     "a": "Gerd"
+    },
+    {
+     "a": "Sigyn"
+    },
+    {
+     "a": "Nanna"
+    },
+    {
+     "a": "Eir"
+    },
+    {
+     "a": "Gefjon"
+    }
+   ]
+  },
+  {
+   "id": "muses",
+   "text": "One of the nine Muses or three Graces",
+   "answers": [
+    {
+     "a": "Calliope"
+    },
+    {
+     "a": "Clio"
+    },
+    {
+     "a": "Erato"
+    },
+    {
+     "a": "Euterpe"
+    },
+    {
+     "a": "Melpomene"
+    },
+    {
+     "a": "Polyhymnia"
+    },
+    {
+     "a": "Terpsichore"
+    },
+    {
+     "a": "Thalia"
+    },
+    {
+     "a": "Urania"
+    },
+    {
+     "a": "Aglaea"
+    },
+    {
+     "a": "Euphrosyne"
+    }
+   ]
+  },
+  {
+   "id": "henry8",
+   "text": "A wife of Henry VIII",
+   "answers": [
+    {
+     "a": "Catherine of Aragon",
+     "alt": [
+      "Aragon"
+     ]
+    },
+    {
+     "a": "Anne Boleyn",
+     "alt": [
+      "Boleyn"
+     ]
+    },
+    {
+     "a": "Jane Seymour",
+     "alt": [
+      "Seymour"
+     ]
+    },
+    {
+     "a": "Anne of Cleves",
+     "alt": [
+      "Cleves"
+     ]
+    },
+    {
+     "a": "Catherine Howard",
+     "alt": [
+      "Howard"
+     ]
+    },
+    {
+     "a": "Catherine Parr",
+     "alt": [
+      "Parr"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emperors",
+   "text": "A Roman emperor",
+   "answers": [
+    {
+     "a": "Augustus",
+     "alt": [
+      "Octavian"
+     ]
+    },
+    {
+     "a": "Tiberius"
+    },
+    {
+     "a": "Caligula"
+    },
+    {
+     "a": "Claudius"
+    },
+    {
+     "a": "Nero"
+    },
+    {
+     "a": "Galba"
+    },
+    {
+     "a": "Otho"
+    },
+    {
+     "a": "Vitellius"
+    },
+    {
+     "a": "Vespasian"
+    },
+    {
+     "a": "Titus"
+    },
+    {
+     "a": "Domitian"
+    },
+    {
+     "a": "Nerva"
+    },
+    {
+     "a": "Trajan"
+    },
+    {
+     "a": "Hadrian"
+    },
+    {
+     "a": "Antoninus Pius",
+     "alt": [
+      "Antoninus"
+     ]
+    },
+    {
+     "a": "Marcus Aurelius"
+    },
+    {
+     "a": "Lucius Verus"
+    },
+    {
+     "a": "Commodus"
+    },
+    {
+     "a": "Pertinax"
+    },
+    {
+     "a": "Septimius Severus",
+     "alt": [
+      "Severus"
+     ]
+    },
+    {
+     "a": "Caracalla"
+    },
+    {
+     "a": "Geta"
+    },
+    {
+     "a": "Macrinus"
+    },
+    {
+     "a": "Elagabalus"
+    },
+    {
+     "a": "Severus Alexander"
+    },
+    {
+     "a": "Maximinus Thrax",
+     "alt": [
+      "Maximinus"
+     ]
+    },
+    {
+     "a": "Gordian"
+    },
+    {
+     "a": "Philip the Arab"
+    },
+    {
+     "a": "Decius"
+    },
+    {
+     "a": "Valerian"
+    },
+    {
+     "a": "Gallienus"
+    },
+    {
+     "a": "Aurelian"
+    },
+    {
+     "a": "Probus"
+    },
+    {
+     "a": "Carus"
+    },
+    {
+     "a": "Diocletian"
+    },
+    {
+     "a": "Maximian"
+    },
+    {
+     "a": "Galerius"
+    },
+    {
+     "a": "Constantine"
+    },
+    {
+     "a": "Constantius"
+    },
+    {
+     "a": "Julian"
+    },
+    {
+     "a": "Jovian"
+    },
+    {
+     "a": "Valentinian"
+    },
+    {
+     "a": "Valens"
+    },
+    {
+     "a": "Gratian"
+    },
+    {
+     "a": "Theodosius"
+    },
+    {
+     "a": "Honorius"
+    },
+    {
+     "a": "Arcadius"
+    },
+    {
+     "a": "Romulus Augustulus",
+     "alt": [
+      "Romulus"
+     ]
+    },
+    {
+     "a": "Justinian"
+    },
+    {
+     "a": "Licinius"
+    },
+    {
+     "a": "Didius Julianus"
+    }
+   ]
+  },
+  {
+   "id": "dwarfs",
+   "text": "One of Snow White's seven dwarfs",
+   "answers": [
+    {
+     "a": "Doc"
+    },
+    {
+     "a": "Grumpy"
+    },
+    {
+     "a": "Happy"
+    },
+    {
+     "a": "Sleepy"
+    },
+    {
+     "a": "Bashful"
+    },
+    {
+     "a": "Sneezy"
+    },
+    {
+     "a": "Dopey"
+    }
+   ]
+  },
+  {
+   "id": "reindeer",
+   "text": "One of Santa's reindeer",
+   "answers": [
+    {
+     "a": "Dasher"
+    },
+    {
+     "a": "Dancer"
+    },
+    {
+     "a": "Prancer"
+    },
+    {
+     "a": "Vixen"
+    },
+    {
+     "a": "Comet"
+    },
+    {
+     "a": "Cupid"
+    },
+    {
+     "a": "Donner",
+     "alt": [
+      "Donder"
+     ]
+    },
+    {
+     "a": "Blitzen"
+    },
+    {
+     "a": "Rudolph"
+    }
+   ]
+  },
+  {
+   "id": "princesses",
+   "text": "A Disney princess",
+   "answers": [
+    {
+     "a": "Snow White"
+    },
+    {
+     "a": "Cinderella"
+    },
+    {
+     "a": "Aurora",
+     "alt": [
+      "Sleeping Beauty"
+     ]
+    },
+    {
+     "a": "Ariel"
+    },
+    {
+     "a": "Belle"
+    },
+    {
+     "a": "Jasmine"
+    },
+    {
+     "a": "Pocahontas"
+    },
+    {
+     "a": "Mulan"
+    },
+    {
+     "a": "Tiana"
+    },
+    {
+     "a": "Rapunzel"
+    },
+    {
+     "a": "Merida"
+    },
+    {
+     "a": "Moana"
+    },
+    {
+     "a": "Raya"
+    },
+    {
+     "a": "Elsa"
+    },
+    {
+     "a": "Anna"
+    }
+   ]
+  },
+  {
+   "id": "shakespeare",
+   "text": "A Shakespeare play",
+   "answers": [
+    {
+     "a": "All's Well That Ends Well"
+    },
+    {
+     "a": "Antony and Cleopatra"
+    },
+    {
+     "a": "As You Like It"
+    },
+    {
+     "a": "The Comedy of Errors",
+     "alt": [
+      "Comedy of Errors"
+     ]
+    },
+    {
+     "a": "Coriolanus"
+    },
+    {
+     "a": "Cymbeline"
+    },
+    {
+     "a": "Hamlet"
+    },
+    {
+     "a": "Henry IV",
+     "alt": [
+      "Henry the Fourth"
+     ]
+    },
+    {
+     "a": "Henry V",
+     "alt": [
+      "Henry the Fifth"
+     ]
+    },
+    {
+     "a": "Henry VI",
+     "alt": [
+      "Henry the Sixth"
+     ]
+    },
+    {
+     "a": "Henry VIII",
+     "alt": [
+      "Henry the Eighth"
+     ]
+    },
+    {
+     "a": "Julius Caesar"
+    },
+    {
+     "a": "King John"
+    },
+    {
+     "a": "King Lear",
+     "alt": [
+      "Lear"
+     ]
+    },
+    {
+     "a": "Love's Labour's Lost",
+     "alt": [
+      "Loves Labors Lost"
+     ]
+    },
+    {
+     "a": "Macbeth",
+     "alt": [
+      "The Scottish Play"
+     ]
+    },
+    {
+     "a": "Measure for Measure"
+    },
+    {
+     "a": "The Merchant of Venice",
+     "alt": [
+      "Merchant of Venice"
+     ]
+    },
+    {
+     "a": "The Merry Wives of Windsor",
+     "alt": [
+      "Merry Wives of Windsor"
+     ]
+    },
+    {
+     "a": "A Midsummer Night's Dream",
+     "alt": [
+      "Midsummer Night's Dream"
+     ]
+    },
+    {
+     "a": "Much Ado About Nothing"
+    },
+    {
+     "a": "Othello"
+    },
+    {
+     "a": "Pericles"
+    },
+    {
+     "a": "Richard II",
+     "alt": [
+      "Richard the Second"
+     ]
+    },
+    {
+     "a": "Richard III",
+     "alt": [
+      "Richard the Third"
+     ]
+    },
+    {
+     "a": "Romeo and Juliet",
+     "alt": [
+      "Romeo & Juliet"
+     ]
+    },
+    {
+     "a": "The Taming of the Shrew",
+     "alt": [
+      "Taming of the Shrew"
+     ]
+    },
+    {
+     "a": "The Tempest",
+     "alt": [
+      "Tempest"
+     ]
+    },
+    {
+     "a": "Timon of Athens"
+    },
+    {
+     "a": "Titus Andronicus"
+    },
+    {
+     "a": "Troilus and Cressida"
+    },
+    {
+     "a": "Twelfth Night"
+    },
+    {
+     "a": "The Two Gentlemen of Verona",
+     "alt": [
+      "Two Gentlemen of Verona"
+     ]
+    },
+    {
+     "a": "The Two Noble Kinsmen",
+     "alt": [
+      "Two Noble Kinsmen"
+     ]
+    },
+    {
+     "a": "The Winter's Tale",
+     "alt": [
+      "Winter's Tale"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "austen-dickens",
+   "text": "A novel by Jane Austen or Charles Dickens",
+   "answers": [
+    {
+     "a": "Sense and Sensibility"
+    },
+    {
+     "a": "Pride and Prejudice"
+    },
+    {
+     "a": "Mansfield Park"
+    },
+    {
+     "a": "Emma"
+    },
+    {
+     "a": "Northanger Abbey"
+    },
+    {
+     "a": "Persuasion"
+    },
+    {
+     "a": "Lady Susan"
+    },
+    {
+     "a": "Sanditon"
+    },
+    {
+     "a": "The Pickwick Papers",
+     "alt": [
+      "Pickwick Papers"
+     ]
+    },
+    {
+     "a": "Oliver Twist"
+    },
+    {
+     "a": "Nicholas Nickleby"
+    },
+    {
+     "a": "The Old Curiosity Shop",
+     "alt": [
+      "Old Curiosity Shop"
+     ]
+    },
+    {
+     "a": "Barnaby Rudge"
+    },
+    {
+     "a": "Martin Chuzzlewit"
+    },
+    {
+     "a": "A Christmas Carol",
+     "alt": [
+      "Christmas Carol"
+     ]
+    },
+    {
+     "a": "Dombey and Son"
+    },
+    {
+     "a": "David Copperfield"
+    },
+    {
+     "a": "Bleak House"
+    },
+    {
+     "a": "Hard Times"
+    },
+    {
+     "a": "Little Dorrit"
+    },
+    {
+     "a": "A Tale of Two Cities",
+     "alt": [
+      "Tale of Two Cities"
+     ]
+    },
+    {
+     "a": "Great Expectations"
+    },
+    {
+     "a": "Our Mutual Friend"
+    },
+    {
+     "a": "The Mystery of Edwin Drood",
+     "alt": [
+      "Edwin Drood"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beatles",
+   "text": "A Beatles studio album",
+   "answers": [
+    {
+     "a": "Please Please Me"
+    },
+    {
+     "a": "With the Beatles"
+    },
+    {
+     "a": "A Hard Day's Night",
+     "alt": [
+      "Hard Day's Night"
+     ]
+    },
+    {
+     "a": "Beatles for Sale"
+    },
+    {
+     "a": "Help!",
+     "alt": [
+      "Help"
+     ]
+    },
+    {
+     "a": "Rubber Soul"
+    },
+    {
+     "a": "Revolver"
+    },
+    {
+     "a": "Sgt. Pepper's Lonely Hearts Club Band",
+     "alt": [
+      "Sgt Pepper",
+      "Sergeant Pepper"
+     ]
+    },
+    {
+     "a": "Magical Mystery Tour"
+    },
+    {
+     "a": "The Beatles",
+     "alt": [
+      "White Album",
+      "The White Album"
+     ]
+    },
+    {
+     "a": "Yellow Submarine"
+    },
+    {
+     "a": "Abbey Road"
+    },
+    {
+     "a": "Let It Be"
+    }
+   ]
+  },
+  {
+   "id": "swift",
+   "text": "A Taylor Swift studio album",
+   "answers": [
+    {
+     "a": "Taylor Swift"
+    },
+    {
+     "a": "Fearless"
+    },
+    {
+     "a": "Speak Now"
+    },
+    {
+     "a": "Red"
+    },
+    {
+     "a": "1989",
+     "alt": [
+      "Nineteen Eighty-Nine"
+     ]
+    },
+    {
+     "a": "Reputation"
+    },
+    {
+     "a": "Lover"
+    },
+    {
+     "a": "Folklore"
+    },
+    {
+     "a": "Evermore"
+    },
+    {
+     "a": "Midnights"
+    },
+    {
+     "a": "The Tortured Poets Department",
+     "alt": [
+      "Tortured Poets Department",
+      "TTPD"
+     ]
+    },
+    {
+     "a": "The Life of a Showgirl",
+     "alt": [
+      "Life of a Showgirl"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oscars-00s",
+   "text": "A Best Picture winner released 2000–2019",
+   "answers": [
+    {
+     "a": "Gladiator"
+    },
+    {
+     "a": "A Beautiful Mind",
+     "alt": [
+      "Beautiful Mind"
+     ]
+    },
+    {
+     "a": "Chicago"
+    },
+    {
+     "a": "The Lord of the Rings: The Return of the King",
+     "alt": [
+      "Return of the King",
+      "Lord of the Rings"
+     ]
+    },
+    {
+     "a": "Million Dollar Baby"
+    },
+    {
+     "a": "Crash"
+    },
+    {
+     "a": "The Departed",
+     "alt": [
+      "Departed"
+     ]
+    },
+    {
+     "a": "No Country for Old Men"
+    },
+    {
+     "a": "Slumdog Millionaire"
+    },
+    {
+     "a": "The Hurt Locker",
+     "alt": [
+      "Hurt Locker"
+     ]
+    },
+    {
+     "a": "The King's Speech",
+     "alt": [
+      "King's Speech"
+     ]
+    },
+    {
+     "a": "The Artist",
+     "alt": [
+      "Artist"
+     ]
+    },
+    {
+     "a": "Argo"
+    },
+    {
+     "a": "12 Years a Slave",
+     "alt": [
+      "Twelve Years a Slave"
+     ]
+    },
+    {
+     "a": "Birdman"
+    },
+    {
+     "a": "Spotlight"
+    },
+    {
+     "a": "Moonlight"
+    },
+    {
+     "a": "The Shape of Water",
+     "alt": [
+      "Shape of Water"
+     ]
+    },
+    {
+     "a": "Green Book"
+    },
+    {
+     "a": "Parasite"
+    }
+   ]
+  },
+  {
+   "id": "pixar",
+   "text": "A Pixar feature film",
+   "answers": [
+    {
+     "a": "Toy Story"
+    },
+    {
+     "a": "A Bug's Life",
+     "alt": [
+      "Bug's Life"
+     ]
+    },
+    {
+     "a": "Toy Story 2"
+    },
+    {
+     "a": "Monsters, Inc.",
+     "alt": [
+      "Monsters Inc"
+     ]
+    },
+    {
+     "a": "Finding Nemo"
+    },
+    {
+     "a": "The Incredibles",
+     "alt": [
+      "Incredibles"
+     ]
+    },
+    {
+     "a": "Cars"
+    },
+    {
+     "a": "Ratatouille"
+    },
+    {
+     "a": "WALL-E",
+     "alt": [
+      "Wall E"
+     ]
+    },
+    {
+     "a": "Up"
+    },
+    {
+     "a": "Toy Story 3"
+    },
+    {
+     "a": "Cars 2"
+    },
+    {
+     "a": "Brave"
+    },
+    {
+     "a": "Monsters University"
+    },
+    {
+     "a": "Inside Out"
+    },
+    {
+     "a": "The Good Dinosaur",
+     "alt": [
+      "Good Dinosaur"
+     ]
+    },
+    {
+     "a": "Finding Dory"
+    },
+    {
+     "a": "Cars 3"
+    },
+    {
+     "a": "Coco"
+    },
+    {
+     "a": "Incredibles 2"
+    },
+    {
+     "a": "Toy Story 4"
+    },
+    {
+     "a": "Onward"
+    },
+    {
+     "a": "Soul"
+    },
+    {
+     "a": "Luca"
+    },
+    {
+     "a": "Turning Red"
+    },
+    {
+     "a": "Lightyear"
+    },
+    {
+     "a": "Elemental"
+    },
+    {
+     "a": "Inside Out 2"
+    },
+    {
+     "a": "Elio"
+    }
+   ]
+  },
+  {
+   "id": "greek-letters",
+   "text": "A Greek letter",
+   "answers": [
+    {
+     "a": "Alpha"
+    },
+    {
+     "a": "Beta"
+    },
+    {
+     "a": "Gamma"
+    },
+    {
+     "a": "Delta"
+    },
+    {
+     "a": "Epsilon"
+    },
+    {
+     "a": "Zeta"
+    },
+    {
+     "a": "Eta"
+    },
+    {
+     "a": "Theta"
+    },
+    {
+     "a": "Iota"
+    },
+    {
+     "a": "Kappa"
+    },
+    {
+     "a": "Lambda"
+    },
+    {
+     "a": "Mu"
+    },
+    {
+     "a": "Nu"
+    },
+    {
+     "a": "Xi"
+    },
+    {
+     "a": "Omicron"
+    },
+    {
+     "a": "Pi"
+    },
+    {
+     "a": "Rho"
+    },
+    {
+     "a": "Sigma"
+    },
+    {
+     "a": "Tau"
+    },
+    {
+     "a": "Upsilon"
+    },
+    {
+     "a": "Phi"
+    },
+    {
+     "a": "Chi"
+    },
+    {
+     "a": "Psi"
+    },
+    {
+     "a": "Omega"
+    }
+   ]
+  },
+  {
+   "id": "nato-alphabet",
+   "text": "A word in the NATO phonetic alphabet",
+   "answers": [
+    {
+     "a": "Alfa",
+     "alt": [
+      "Alpha"
+     ]
+    },
+    {
+     "a": "Bravo"
+    },
+    {
+     "a": "Charlie"
+    },
+    {
+     "a": "Delta"
+    },
+    {
+     "a": "Echo"
+    },
+    {
+     "a": "Foxtrot"
+    },
+    {
+     "a": "Golf"
+    },
+    {
+     "a": "Hotel"
+    },
+    {
+     "a": "India"
+    },
+    {
+     "a": "Juliett",
+     "alt": [
+      "Juliet"
+     ]
+    },
+    {
+     "a": "Kilo"
+    },
+    {
+     "a": "Lima"
+    },
+    {
+     "a": "Mike"
+    },
+    {
+     "a": "November"
+    },
+    {
+     "a": "Oscar"
+    },
+    {
+     "a": "Papa"
+    },
+    {
+     "a": "Quebec"
+    },
+    {
+     "a": "Romeo"
+    },
+    {
+     "a": "Sierra"
+    },
+    {
+     "a": "Tango"
+    },
+    {
+     "a": "Uniform"
+    },
+    {
+     "a": "Victor"
+    },
+    {
+     "a": "Whiskey",
+     "alt": [
+      "Whisky"
+     ]
+    },
+    {
+     "a": "X-ray",
+     "alt": [
+      "Xray"
+     ]
+    },
+    {
+     "a": "Yankee"
+    },
+    {
+     "a": "Zulu"
+    }
+   ]
+  },
+  {
+   "id": "romance",
+   "text": "A Romance language",
+   "answers": [
+    {
+     "a": "Spanish",
+     "alt": [
+      "Castilian"
+     ]
+    },
+    {
+     "a": "Portuguese"
+    },
+    {
+     "a": "French"
+    },
+    {
+     "a": "Italian"
+    },
+    {
+     "a": "Romanian"
+    },
+    {
+     "a": "Catalan"
+    },
+    {
+     "a": "Galician"
+    },
+    {
+     "a": "Occitan",
+     "alt": [
+      "Provençal",
+      "Provencal"
+     ]
+    },
+    {
+     "a": "Sardinian"
+    },
+    {
+     "a": "Romansh"
+    },
+    {
+     "a": "Corsican"
+    },
+    {
+     "a": "Aromanian"
+    },
+    {
+     "a": "Ladino"
+    },
+    {
+     "a": "Friulian"
+    },
+    {
+     "a": "Walloon"
+    },
+    {
+     "a": "Latin"
+    },
+    {
+     "a": "Moldovan"
+    },
+    {
+     "a": "Asturian"
+    },
+    {
+     "a": "Aragonese"
+    },
+    {
+     "a": "Neapolitan"
+    },
+    {
+     "a": "Sicilian"
+    },
+    {
+     "a": "Venetian"
+    },
+    {
+     "a": "Haitian Creole"
+    }
+   ]
+  },
+  {
+   "id": "un-languages",
+   "text": "An official language of the UN or EU",
+   "answers": [
+    {
+     "a": "Arabic"
+    },
+    {
+     "a": "Chinese",
+     "alt": [
+      "Mandarin"
+     ]
+    },
+    {
+     "a": "English"
+    },
+    {
+     "a": "French"
+    },
+    {
+     "a": "Russian"
+    },
+    {
+     "a": "Spanish"
+    },
+    {
+     "a": "Bulgarian"
+    },
+    {
+     "a": "Croatian"
+    },
+    {
+     "a": "Czech"
+    },
+    {
+     "a": "Danish"
+    },
+    {
+     "a": "Dutch"
+    },
+    {
+     "a": "Estonian"
+    },
+    {
+     "a": "Finnish"
+    },
+    {
+     "a": "German"
+    },
+    {
+     "a": "Greek"
+    },
+    {
+     "a": "Hungarian"
+    },
+    {
+     "a": "Irish",
+     "alt": [
+      "Gaelic"
+     ]
+    },
+    {
+     "a": "Italian"
+    },
+    {
+     "a": "Latvian"
+    },
+    {
+     "a": "Lithuanian"
+    },
+    {
+     "a": "Maltese"
+    },
+    {
+     "a": "Polish"
+    },
+    {
+     "a": "Portuguese"
+    },
+    {
+     "a": "Romanian"
+    },
+    {
+     "a": "Slovak"
+    },
+    {
+     "a": "Slovenian",
+     "alt": [
+      "Slovene"
+     ]
+    },
+    {
+     "a": "Swedish"
+    }
+   ]
+  },
+  {
+   "id": "months31",
+   "text": "A month with 31 days, or a day in French",
+   "answers": [
+    {
+     "a": "January"
+    },
+    {
+     "a": "March"
+    },
+    {
+     "a": "May"
+    },
+    {
+     "a": "July"
+    },
+    {
+     "a": "August"
+    },
+    {
+     "a": "October"
+    },
+    {
+     "a": "December"
+    },
+    {
+     "a": "Lundi"
+    },
+    {
+     "a": "Mardi"
+    },
+    {
+     "a": "Mercredi"
+    },
+    {
+     "a": "Jeudi"
+    },
+    {
+     "a": "Vendredi"
+    },
+    {
+     "a": "Samedi"
+    },
+    {
+     "a": "Dimanche"
+    }
+   ]
+  },
+  {
+   "id": "spanish-nums",
+   "text": "A number from 1 to 20 in Spanish",
+   "answers": [
+    {
+     "a": "Uno"
+    },
+    {
+     "a": "Dos"
+    },
+    {
+     "a": "Tres"
+    },
+    {
+     "a": "Cuatro"
+    },
+    {
+     "a": "Cinco"
+    },
+    {
+     "a": "Seis"
+    },
+    {
+     "a": "Siete"
+    },
+    {
+     "a": "Ocho"
+    },
+    {
+     "a": "Nueve"
+    },
+    {
+     "a": "Diez"
+    },
+    {
+     "a": "Once"
+    },
+    {
+     "a": "Doce"
+    },
+    {
+     "a": "Trece"
+    },
+    {
+     "a": "Catorce"
+    },
+    {
+     "a": "Quince"
+    },
+    {
+     "a": "Dieciséis",
+     "alt": [
+      "Dieciseis"
+     ]
+    },
+    {
+     "a": "Diecisiete"
+    },
+    {
+     "a": "Dieciocho"
+    },
+    {
+     "a": "Diecinueve"
+    },
+    {
+     "a": "Veinte"
+    }
+   ]
+  },
+  {
+   "id": "chess-poker",
+   "text": "A chess piece or a poker hand",
+   "answers": [
+    {
+     "a": "King"
+    },
+    {
+     "a": "Queen"
+    },
+    {
+     "a": "Rook",
+     "alt": [
+      "Castle"
+     ]
+    },
+    {
+     "a": "Bishop"
+    },
+    {
+     "a": "Knight"
+    },
+    {
+     "a": "Pawn"
+    },
+    {
+     "a": "Royal flush"
+    },
+    {
+     "a": "Straight flush"
+    },
+    {
+     "a": "Four of a kind",
+     "alt": [
+      "Quads"
+     ]
+    },
+    {
+     "a": "Full house"
+    },
+    {
+     "a": "Flush"
+    },
+    {
+     "a": "Straight"
+    },
+    {
+     "a": "Three of a kind",
+     "alt": [
+      "Trips",
+      "Set"
+     ]
+    },
+    {
+     "a": "Two pair"
+    },
+    {
+     "a": "One pair",
+     "alt": [
+      "Pair"
+     ]
+    },
+    {
+     "a": "High card"
+    }
+   ]
+  },
+  {
+   "id": "casino",
+   "text": "A casino game",
+   "answers": [
+    {
+     "a": "Blackjack",
+     "alt": [
+      "Twenty-One"
+     ]
+    },
+    {
+     "a": "Roulette"
+    },
+    {
+     "a": "Craps"
+    },
+    {
+     "a": "Baccarat"
+    },
+    {
+     "a": "Poker"
+    },
+    {
+     "a": "Slots",
+     "alt": [
+      "Slot machine",
+      "Slot machines"
+     ]
+    },
+    {
+     "a": "Keno"
+    },
+    {
+     "a": "Bingo"
+    },
+    {
+     "a": "Pai gow"
+    },
+    {
+     "a": "Sic bo"
+    },
+    {
+     "a": "Texas hold'em",
+     "alt": [
+      "Hold'em",
+      "Holdem"
+     ]
+    },
+    {
+     "a": "Caribbean stud"
+    },
+    {
+     "a": "Three card poker"
+    },
+    {
+     "a": "Let it ride"
+    },
+    {
+     "a": "Big six wheel",
+     "alt": [
+      "Wheel of Fortune",
+      "Money wheel"
+     ]
+    },
+    {
+     "a": "Video poker"
+    },
+    {
+     "a": "Casino war",
+     "alt": [
+      "War"
+     ]
+    },
+    {
+     "a": "Faro"
+    },
+    {
+     "a": "Omaha"
+    },
+    {
+     "a": "Punto banco"
+    },
+    {
+     "a": "Chuck-a-luck"
+    }
+   ]
+  },
+  {
+   "id": "currencies",
+   "text": "A national currency",
+   "answers": [
+    {
+     "a": "Dollar"
+    },
+    {
+     "a": "Euro"
+    },
+    {
+     "a": "Yen"
+    },
+    {
+     "a": "Pound",
+     "alt": [
+      "Pound sterling",
+      "Sterling"
+     ]
+    },
+    {
+     "a": "Peso"
+    },
+    {
+     "a": "Rupee"
+    },
+    {
+     "a": "Franc"
+    },
+    {
+     "a": "Krona"
+    },
+    {
+     "a": "Krone"
+    },
+    {
+     "a": "Real"
+    },
+    {
+     "a": "Rand"
+    },
+    {
+     "a": "Ruble",
+     "alt": [
+      "Rouble"
+     ]
+    },
+    {
+     "a": "Won"
+    },
+    {
+     "a": "Yuan",
+     "alt": [
+      "Renminbi"
+     ]
+    },
+    {
+     "a": "Lira"
+    },
+    {
+     "a": "Dinar"
+    },
+    {
+     "a": "Dirham"
+    },
+    {
+     "a": "Riyal",
+     "alt": [
+      "Rial"
+     ]
+    },
+    {
+     "a": "Shekel"
+    },
+    {
+     "a": "Baht"
+    },
+    {
+     "a": "Ringgit"
+    },
+    {
+     "a": "Rupiah"
+    },
+    {
+     "a": "Zloty"
+    },
+    {
+     "a": "Forint"
+    },
+    {
+     "a": "Koruna"
+    },
+    {
+     "a": "Lev"
+    },
+    {
+     "a": "Leu"
+    },
+    {
+     "a": "Lek"
+    },
+    {
+     "a": "Dong"
+    },
+    {
+     "a": "Kip"
+    },
+    {
+     "a": "Kyat"
+    },
+    {
+     "a": "Taka"
+    },
+    {
+     "a": "Naira"
+    },
+    {
+     "a": "Cedi"
+    },
+    {
+     "a": "Shilling"
+    },
+    {
+     "a": "Birr"
+    },
+    {
+     "a": "Kwacha"
+    },
+    {
+     "a": "Kwanza"
+    },
+    {
+     "a": "Sol"
+    },
+    {
+     "a": "Boliviano"
+    },
+    {
+     "a": "Guaraní",
+     "alt": [
+      "Guarani"
+     ]
+    },
+    {
+     "a": "Colón",
+     "alt": [
+      "Colon"
+     ]
+    },
+    {
+     "a": "Lempira"
+    },
+    {
+     "a": "Quetzal"
+    },
+    {
+     "a": "Córdoba",
+     "alt": [
+      "Cordoba"
+     ]
+    },
+    {
+     "a": "Balboa"
+    },
+    {
+     "a": "Gourde"
+    },
+    {
+     "a": "Afghani"
+    },
+    {
+     "a": "Manat"
+    },
+    {
+     "a": "Som"
+    },
+    {
+     "a": "Tenge"
+    },
+    {
+     "a": "Lari"
+    },
+    {
+     "a": "Dram"
+    },
+    {
+     "a": "Hryvnia"
+    },
+    {
+     "a": "Denar"
+    },
+    {
+     "a": "Ouguiya"
+    },
+    {
+     "a": "Dalasi"
+    },
+    {
+     "a": "Leone"
+    },
+    {
+     "a": "Loti"
+    },
+    {
+     "a": "Lilangeni"
+    },
+    {
+     "a": "Pula"
+    },
+    {
+     "a": "Ariary"
+    },
+    {
+     "a": "Rufiyaa"
+    },
+    {
+     "a": "Ngultrum"
+    },
+    {
+     "a": "Tugrik"
+    },
+    {
+     "a": "Pataca"
+    },
+    {
+     "a": "Paʻanga",
+     "alt": [
+      "Paanga"
+     ]
+    },
+    {
+     "a": "Tala"
+    },
+    {
+     "a": "Vatu"
+    },
+    {
+     "a": "Kina"
+    },
+    {
+     "a": "Somoni"
+    },
+    {
+     "a": "Nakfa"
+    }
+   ]
+  },
+  {
+   "id": "money-slang",
+   "text": "A slang word for money",
+   "answers": [
+    {
+     "a": "Bucks"
+    },
+    {
+     "a": "Cash"
+    },
+    {
+     "a": "Dough"
+    },
+    {
+     "a": "Bread"
+    },
+    {
+     "a": "Moolah",
+     "alt": [
+      "Moola"
+     ]
+    },
+    {
+     "a": "Loot"
+    },
+    {
+     "a": "Greenbacks",
+     "alt": [
+      "Greenback"
+     ]
+    },
+    {
+     "a": "Bones"
+    },
+    {
+     "a": "Clams"
+    },
+    {
+     "a": "Dinero"
+    },
+    {
+     "a": "Scratch"
+    },
+    {
+     "a": "Smackers"
+    },
+    {
+     "a": "Simoleons"
+    },
+    {
+     "a": "Lettuce"
+    },
+    {
+     "a": "Cabbage"
+    },
+    {
+     "a": "Benjamins"
+    },
+    {
+     "a": "Quid"
+    },
+    {
+     "a": "Dosh"
+    },
+    {
+     "a": "Readies"
+    },
+    {
+     "a": "Wonga"
+    },
+    {
+     "a": "Spondulicks"
+    },
+    {
+     "a": "Coin"
+    },
+    {
+     "a": "Paper"
+    },
+    {
+     "a": "Cheddar"
+    },
+    {
+     "a": "Cheese"
+    },
+    {
+     "a": "Grand"
+    },
+    {
+     "a": "C-note",
+     "alt": [
+      "C-notes"
+     ]
+    },
+    {
+     "a": "Bills"
+    },
+    {
+     "a": "Gelt"
+    },
+    {
+     "a": "Mazuma"
+    },
+    {
+     "a": "Lucre"
+    },
+    {
+     "a": "Stacks"
+    },
+    {
+     "a": "Racks"
+    },
+    {
+     "a": "Guap"
+    },
+    {
+     "a": "Bands"
+    },
+    {
+     "a": "Ducats"
+    },
+    {
+     "a": "Sawbuck"
+    },
+    {
+     "a": "Fin"
+    },
+    {
+     "a": "Lolly"
+    },
+    {
+     "a": "Brass"
+    },
+    {
+     "a": "Wampum"
+    },
+    {
+     "a": "Bank"
+    },
+    {
+     "a": "Funds"
+    },
+    {
+     "a": "Change"
+    }
+   ]
+  },
+  {
+   "id": "indexes",
+   "text": "A stock market index",
+   "answers": [
+    {
+     "a": "Dow Jones",
+     "alt": [
+      "Dow",
+      "DJIA"
+     ]
+    },
+    {
+     "a": "S&P 500",
+     "alt": [
+      "S&P",
+      "SP500",
+      "Standard and Poor's"
+     ]
+    },
+    {
+     "a": "Nasdaq",
+     "alt": [
+      "Nasdaq Composite",
+      "Nasdaq 100"
+     ]
+    },
+    {
+     "a": "Russell 2000",
+     "alt": [
+      "Russell"
+     ]
+    },
+    {
+     "a": "FTSE 100",
+     "alt": [
+      "FTSE",
+      "Footsie"
+     ]
+    },
+    {
+     "a": "Nikkei 225",
+     "alt": [
+      "Nikkei"
+     ]
+    },
+    {
+     "a": "DAX"
+    },
+    {
+     "a": "CAC 40",
+     "alt": [
+      "CAC"
+     ]
+    },
+    {
+     "a": "Hang Seng"
+    },
+    {
+     "a": "Euro Stoxx 50",
+     "alt": [
+      "Stoxx"
+     ]
+    },
+    {
+     "a": "TSX",
+     "alt": [
+      "S&P/TSX"
+     ]
+    },
+    {
+     "a": "ASX 200",
+     "alt": [
+      "ASX"
+     ]
+    },
+    {
+     "a": "Sensex"
+    },
+    {
+     "a": "Nifty 50",
+     "alt": [
+      "Nifty"
+     ]
+    },
+    {
+     "a": "KOSPI"
+    },
+    {
+     "a": "Shanghai Composite",
+     "alt": [
+      "SSE Composite"
+     ]
+    },
+    {
+     "a": "IBEX 35",
+     "alt": [
+      "IBEX"
+     ]
+    },
+    {
+     "a": "Wilshire 5000",
+     "alt": [
+      "Wilshire"
+     ]
+    },
+    {
+     "a": "Bovespa",
+     "alt": [
+      "Ibovespa"
+     ]
+    },
+    {
+     "a": "VIX"
+    },
+    {
+     "a": "MSCI World",
+     "alt": [
+      "MSCI"
+     ]
+    },
+    {
+     "a": "SMI"
+    },
+    {
+     "a": "AEX"
+    }
+   ]
+  },
+  {
+   "id": "bigtech",
+   "text": "A Magnificent Seven or FAANG company",
+   "answers": [
+    {
+     "a": "Apple"
+    },
+    {
+     "a": "Microsoft"
+    },
+    {
+     "a": "Alphabet",
+     "alt": [
+      "Google"
+     ]
+    },
+    {
+     "a": "Amazon"
+    },
+    {
+     "a": "Meta",
+     "alt": [
+      "Facebook"
+     ]
+    },
+    {
+     "a": "Nvidia"
+    },
+    {
+     "a": "Tesla"
+    },
+    {
+     "a": "Netflix"
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "text": "A credit card network or big US bank",
+   "answers": [
+    {
+     "a": "Visa"
+    },
+    {
+     "a": "Mastercard"
+    },
+    {
+     "a": "American Express",
+     "alt": [
+      "Amex"
+     ]
+    },
+    {
+     "a": "Discover"
+    },
+    {
+     "a": "Diners Club"
+    },
+    {
+     "a": "JCB"
+    },
+    {
+     "a": "UnionPay"
+    },
+    {
+     "a": "JPMorgan Chase",
+     "alt": [
+      "Chase",
+      "JPMorgan"
+     ]
+    },
+    {
+     "a": "Bank of America",
+     "alt": [
+      "BofA"
+     ]
+    },
+    {
+     "a": "Wells Fargo"
+    },
+    {
+     "a": "Citibank",
+     "alt": [
+      "Citi",
+      "Citigroup"
+     ]
+    },
+    {
+     "a": "Goldman Sachs",
+     "alt": [
+      "Goldman"
+     ]
+    },
+    {
+     "a": "Morgan Stanley"
+    },
+    {
+     "a": "U.S. Bank",
+     "alt": [
+      "US Bank"
+     ]
+    },
+    {
+     "a": "PNC"
+    },
+    {
+     "a": "Truist"
+    },
+    {
+     "a": "Capital One"
+    }
+   ]
+  },
+  {
+   "id": "monopoly",
+   "text": "A property on the classic Monopoly board",
+   "answers": [
+    {
+     "a": "Mediterranean Avenue",
+     "alt": [
+      "Mediterranean"
+     ]
+    },
+    {
+     "a": "Baltic Avenue",
+     "alt": [
+      "Baltic"
+     ]
+    },
+    {
+     "a": "Oriental Avenue",
+     "alt": [
+      "Oriental"
+     ]
+    },
+    {
+     "a": "Vermont Avenue",
+     "alt": [
+      "Vermont"
+     ]
+    },
+    {
+     "a": "Connecticut Avenue",
+     "alt": [
+      "Connecticut"
+     ]
+    },
+    {
+     "a": "St. Charles Place",
+     "alt": [
+      "St Charles",
+      "Saint Charles"
+     ]
+    },
+    {
+     "a": "States Avenue",
+     "alt": [
+      "States"
+     ]
+    },
+    {
+     "a": "Virginia Avenue",
+     "alt": [
+      "Virginia"
+     ]
+    },
+    {
+     "a": "St. James Place",
+     "alt": [
+      "St James",
+      "Saint James"
+     ]
+    },
+    {
+     "a": "Tennessee Avenue",
+     "alt": [
+      "Tennessee"
+     ]
+    },
+    {
+     "a": "New York Avenue",
+     "alt": [
+      "New York"
+     ]
+    },
+    {
+     "a": "Kentucky Avenue",
+     "alt": [
+      "Kentucky"
+     ]
+    },
+    {
+     "a": "Indiana Avenue",
+     "alt": [
+      "Indiana"
+     ]
+    },
+    {
+     "a": "Illinois Avenue",
+     "alt": [
+      "Illinois"
+     ]
+    },
+    {
+     "a": "Atlantic Avenue",
+     "alt": [
+      "Atlantic"
+     ]
+    },
+    {
+     "a": "Ventnor Avenue",
+     "alt": [
+      "Ventnor"
+     ]
+    },
+    {
+     "a": "Marvin Gardens"
+    },
+    {
+     "a": "Pacific Avenue",
+     "alt": [
+      "Pacific"
+     ]
+    },
+    {
+     "a": "North Carolina Avenue",
+     "alt": [
+      "North Carolina"
+     ]
+    },
+    {
+     "a": "Pennsylvania Avenue",
+     "alt": [
+      "Pennsylvania"
+     ]
+    },
+    {
+     "a": "Park Place"
+    },
+    {
+     "a": "Boardwalk"
+    },
+    {
+     "a": "Reading Railroad",
+     "alt": [
+      "Reading"
+     ]
+    },
+    {
+     "a": "Pennsylvania Railroad"
+    },
+    {
+     "a": "B&O Railroad",
+     "alt": [
+      "B&O",
+      "B and O"
+     ]
+    },
+    {
+     "a": "Short Line",
+     "alt": [
+      "Short Line Railroad"
+     ]
+    },
+    {
+     "a": "Electric Company"
+    },
+    {
+     "a": "Water Works"
+    }
+   ]
+  },
+  {
+   "id": "colors",
+   "text": "A color of the rainbow, or a shade of blue",
+   "answers": [
+    {
+     "a": "Red"
+    },
+    {
+     "a": "Orange"
+    },
+    {
+     "a": "Yellow"
+    },
+    {
+     "a": "Green"
+    },
+    {
+     "a": "Blue"
+    },
+    {
+     "a": "Indigo"
+    },
+    {
+     "a": "Violet"
+    },
+    {
+     "a": "Navy"
+    },
+    {
+     "a": "Azure"
+    },
+    {
+     "a": "Cobalt"
+    },
+    {
+     "a": "Cyan"
+    },
+    {
+     "a": "Teal"
+    },
+    {
+     "a": "Turquoise"
+    },
+    {
+     "a": "Sapphire"
+    },
+    {
+     "a": "Cerulean"
+    },
+    {
+     "a": "Ultramarine"
+    },
+    {
+     "a": "Periwinkle"
+    },
+    {
+     "a": "Royal blue"
+    },
+    {
+     "a": "Sky blue"
+    },
+    {
+     "a": "Baby blue"
+    },
+    {
+     "a": "Powder blue"
+    },
+    {
+     "a": "Prussian blue"
+    },
+    {
+     "a": "Midnight blue"
+    },
+    {
+     "a": "Aquamarine"
+    },
+    {
+     "a": "Denim"
+    },
+    {
+     "a": "Steel blue"
+    },
+    {
+     "a": "Cornflower"
+    },
+    {
+     "a": "Electric blue"
+    }
+   ]
+  },
+  {
+   "id": "st-coast",
+   "text": "A US state on the Pacific or the Gulf of Mexico",
+   "answers": [
+    {
+     "a": "Washington"
+    },
+    {
+     "a": "Oregon"
+    },
+    {
+     "a": "California"
+    },
+    {
+     "a": "Alaska"
+    },
+    {
+     "a": "Hawaii"
+    },
+    {
+     "a": "Texas"
+    },
+    {
+     "a": "Louisiana"
+    },
+    {
+     "a": "Mississippi"
+    },
+    {
+     "a": "Alabama"
+    },
+    {
+     "a": "Florida"
+    }
+   ]
+  },
+  {
+   "id": "st-colorado",
+   "text": "A US state that borders Colorado",
+   "answers": [
+    {
+     "a": "Wyoming"
+    },
+    {
+     "a": "Nebraska"
+    },
+    {
+     "a": "Kansas"
+    },
+    {
+     "a": "Oklahoma"
+    },
+    {
+     "a": "New Mexico"
+    },
+    {
+     "a": "Arizona"
+    },
+    {
+     "a": "Utah"
+    }
+   ]
+  },
+  {
+   "id": "nordic",
+   "text": "A Nordic country or its capital",
+   "answers": [
+    {
+     "a": "Denmark"
+    },
+    {
+     "a": "Norway"
+    },
+    {
+     "a": "Sweden"
+    },
+    {
+     "a": "Finland"
+    },
+    {
+     "a": "Iceland"
+    },
+    {
+     "a": "Copenhagen"
+    },
+    {
+     "a": "Oslo"
+    },
+    {
+     "a": "Stockholm"
+    },
+    {
+     "a": "Helsinki"
+    },
+    {
+     "a": "Reykjavik"
+    }
+   ]
+  },
+  {
+   "id": "central-america",
+   "text": "A country in Central America",
+   "answers": [
+    {
+     "a": "Belize"
+    },
+    {
+     "a": "Costa Rica"
+    },
+    {
+     "a": "El Salvador"
+    },
+    {
+     "a": "Guatemala"
+    },
+    {
+     "a": "Honduras"
+    },
+    {
+     "a": "Nicaragua"
+    },
+    {
+     "a": "Panama"
+    }
+   ]
+  },
+  {
+   "id": "ivy",
+   "text": "An Ivy League school",
+   "answers": [
+    {
+     "a": "Brown"
+    },
+    {
+     "a": "Columbia"
+    },
+    {
+     "a": "Cornell"
+    },
+    {
+     "a": "Dartmouth"
+    },
+    {
+     "a": "Harvard"
+    },
+    {
+     "a": "University of Pennsylvania",
+     "alt": [
+      "Penn",
+      "UPenn"
+     ]
+    },
+    {
+     "a": "Princeton"
+    },
+    {
+     "a": "Yale"
+    }
+   ]
+  },
+  {
+   "id": "slams",
+   "text": "A tennis Grand Slam, or the city it's in",
+   "answers": [
+    {
+     "a": "Australian Open"
+    },
+    {
+     "a": "French Open",
+     "alt": [
+      "Roland Garros",
+      "Roland-Garros"
+     ]
+    },
+    {
+     "a": "Wimbledon"
+    },
+    {
+     "a": "US Open",
+     "alt": [
+      "U.S. Open"
+     ]
+    },
+    {
+     "a": "Melbourne"
+    },
+    {
+     "a": "Paris"
+    },
+    {
+     "a": "London"
+    },
+    {
+     "a": "New York",
+     "alt": [
+      "Queens"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orchestra",
+   "text": "An instrument in a symphony orchestra",
+   "answers": [
+    {
+     "a": "Violin"
+    },
+    {
+     "a": "Viola"
+    },
+    {
+     "a": "Cello",
+     "alt": [
+      "Violoncello"
+     ]
+    },
+    {
+     "a": "Double bass",
+     "alt": [
+      "Bass",
+      "Contrabass",
+      "Upright bass"
+     ]
+    },
+    {
+     "a": "Harp"
+    },
+    {
+     "a": "Flute"
+    },
+    {
+     "a": "Piccolo"
+    },
+    {
+     "a": "Oboe"
+    },
+    {
+     "a": "Clarinet"
+    },
+    {
+     "a": "Bassoon"
+    },
+    {
+     "a": "Contrabassoon"
+    },
+    {
+     "a": "English horn",
+     "alt": [
+      "Cor anglais"
+     ]
+    },
+    {
+     "a": "French horn",
+     "alt": [
+      "Horn"
+     ]
+    },
+    {
+     "a": "Trumpet"
+    },
+    {
+     "a": "Trombone"
+    },
+    {
+     "a": "Tuba"
+    },
+    {
+     "a": "Timpani",
+     "alt": [
+      "Kettle drum",
+      "Kettledrums"
+     ]
+    },
+    {
+     "a": "Snare drum",
+     "alt": [
+      "Snare"
+     ]
+    },
+    {
+     "a": "Bass drum"
+    },
+    {
+     "a": "Cymbals",
+     "alt": [
+      "Cymbal"
+     ]
+    },
+    {
+     "a": "Triangle"
+    },
+    {
+     "a": "Xylophone"
+    },
+    {
+     "a": "Glockenspiel"
+    },
+    {
+     "a": "Celesta"
+    },
+    {
+     "a": "Piano"
+    },
+    {
+     "a": "Marimba"
+    },
+    {
+     "a": "Gong",
+     "alt": [
+      "Tam-tam"
+     ]
+    },
+    {
+     "a": "Tubular bells",
+     "alt": [
+      "Chimes"
+     ]
+    },
+    {
+     "a": "Bass clarinet"
+    },
+    {
+     "a": "Saxophone",
+     "alt": [
+      "Sax"
+     ]
+    },
+    {
+     "a": "Organ"
+    },
+    {
+     "a": "Harpsichord"
+    },
+    {
+     "a": "Castanets"
+    },
+    {
+     "a": "Tambourine"
+    },
+    {
+     "a": "Vibraphone"
+    },
+    {
+     "a": "Wood block",
+     "alt": [
+      "Woodblock"
+     ]
+    },
+    {
+     "a": "Euphonium"
+    },
+    {
+     "a": "Cornet"
+    }
+   ]
+  },
+  {
+   "id": "one-letter",
+   "text": "An element with a one-letter symbol",
+   "answers": [
+    {
+     "a": "Hydrogen"
+    },
+    {
+     "a": "Boron"
+    },
+    {
+     "a": "Carbon"
+    },
+    {
+     "a": "Nitrogen"
+    },
+    {
+     "a": "Oxygen"
+    },
+    {
+     "a": "Fluorine"
+    },
+    {
+     "a": "Phosphorus"
+    },
+    {
+     "a": "Sulfur",
+     "alt": [
+      "Sulphur"
+     ]
+    },
+    {
+     "a": "Potassium"
+    },
+    {
+     "a": "Vanadium"
+    },
+    {
+     "a": "Yttrium"
+    },
+    {
+     "a": "Iodine"
+    },
+    {
+     "a": "Tungsten"
+    },
+    {
+     "a": "Uranium"
+    }
+   ]
+  },
+  {
+   "id": "planets",
+   "text": "A planet or dwarf planet",
+   "answers": [
+    {
+     "a": "Mercury"
+    },
+    {
+     "a": "Venus"
+    },
+    {
+     "a": "Earth"
+    },
+    {
+     "a": "Mars"
+    },
+    {
+     "a": "Jupiter"
+    },
+    {
+     "a": "Saturn"
+    },
+    {
+     "a": "Uranus"
+    },
+    {
+     "a": "Neptune"
+    },
+    {
+     "a": "Pluto"
+    },
+    {
+     "a": "Ceres"
+    },
+    {
+     "a": "Eris"
+    },
+    {
+     "a": "Haumea"
+    },
+    {
+     "a": "Makemake"
+    }
+   ]
+  },
+  {
+   "id": "zodiac",
+   "text": "A zodiac sign or Chinese zodiac animal",
+   "answers": [
+    {
+     "a": "Aries"
+    },
+    {
+     "a": "Taurus"
+    },
+    {
+     "a": "Gemini"
+    },
+    {
+     "a": "Cancer"
+    },
+    {
+     "a": "Leo"
+    },
+    {
+     "a": "Virgo"
+    },
+    {
+     "a": "Libra"
+    },
+    {
+     "a": "Scorpio",
+     "alt": [
+      "Scorpius"
+     ]
+    },
+    {
+     "a": "Sagittarius"
+    },
+    {
+     "a": "Capricorn",
+     "alt": [
+      "Capricornus"
+     ]
+    },
+    {
+     "a": "Aquarius"
+    },
+    {
+     "a": "Pisces"
+    },
+    {
+     "a": "Rat",
+     "alt": [
+      "Mouse"
+     ]
+    },
+    {
+     "a": "Ox",
+     "alt": [
+      "Cow",
+      "Buffalo"
+     ]
+    },
+    {
+     "a": "Tiger"
+    },
+    {
+     "a": "Rabbit",
+     "alt": [
+      "Hare"
+     ]
+    },
+    {
+     "a": "Dragon"
+    },
+    {
+     "a": "Snake"
+    },
+    {
+     "a": "Horse"
+    },
+    {
+     "a": "Goat",
+     "alt": [
+      "Sheep",
+      "Ram"
+     ]
+    },
+    {
+     "a": "Monkey"
+    },
+    {
+     "a": "Rooster",
+     "alt": [
+      "Chicken"
+     ]
+    },
+    {
+     "a": "Dog"
+    },
+    {
+     "a": "Pig",
+     "alt": [
+      "Boar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bond",
+   "text": "An actor who played James Bond",
+   "answers": [
+    {
+     "a": "Sean Connery",
+     "alt": [
+      "Connery"
+     ]
+    },
+    {
+     "a": "George Lazenby",
+     "alt": [
+      "Lazenby"
+     ]
+    },
+    {
+     "a": "Roger Moore",
+     "alt": [
+      "Moore"
+     ]
+    },
+    {
+     "a": "Timothy Dalton",
+     "alt": [
+      "Dalton"
+     ]
+    },
+    {
+     "a": "Pierce Brosnan",
+     "alt": [
+      "Brosnan"
+     ]
+    },
+    {
+     "a": "Daniel Craig",
+     "alt": [
+      "Craig"
+     ]
+    },
+    {
+     "a": "David Niven",
+     "alt": [
+      "Niven"
+     ]
+    },
+    {
+     "a": "Barry Nelson",
+     "alt": [
+      "Nelson"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hogwarts",
+   "text": "A Hogwarts house or one of its founders",
+   "answers": [
+    {
+     "a": "Gryffindor"
+    },
+    {
+     "a": "Hufflepuff"
+    },
+    {
+     "a": "Ravenclaw"
+    },
+    {
+     "a": "Slytherin"
+    },
+    {
+     "a": "Godric Gryffindor",
+     "alt": [
+      "Godric"
+     ]
+    },
+    {
+     "a": "Helga Hufflepuff",
+     "alt": [
+      "Helga"
+     ]
+    },
+    {
+     "a": "Rowena Ravenclaw",
+     "alt": [
+      "Rowena"
+     ]
+    },
+    {
+     "a": "Salazar Slytherin",
+     "alt": [
+      "Salazar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "new-wonders",
+   "text": "One of the New Seven Wonders, or a Pyramid",
+   "answers": [
+    {
+     "a": "Great Wall of China",
+     "alt": [
+      "Great Wall"
+     ]
+    },
+    {
+     "a": "Petra"
+    },
+    {
+     "a": "Christ the Redeemer",
+     "alt": [
+      "Cristo Redentor"
+     ]
+    },
+    {
+     "a": "Machu Picchu"
+    },
+    {
+     "a": "Chichén Itzá",
+     "alt": [
+      "Chichen Itza"
+     ]
+    },
+    {
+     "a": "Colosseum",
+     "alt": [
+      "Coliseum"
+     ]
+    },
+    {
+     "a": "Taj Mahal"
+    },
+    {
+     "a": "Great Pyramid of Giza",
+     "alt": [
+      "Great Pyramid",
+      "Pyramids of Giza",
+      "Pyramids"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "investments",
+   "text": "A type of investment",
+   "answers": [
+    {
+     "a": "Stocks",
+     "alt": [
+      "Stock",
+      "Shares",
+      "Equities"
+     ]
+    },
+    {
+     "a": "Bonds",
+     "alt": [
+      "Bond"
+     ]
+    },
+    {
+     "a": "Mutual fund",
+     "alt": [
+      "Mutual funds"
+     ]
+    },
+    {
+     "a": "ETF",
+     "alt": [
+      "Exchange-traded fund"
+     ]
+    },
+    {
+     "a": "Index fund"
+    },
+    {
+     "a": "Certificate of deposit",
+     "alt": [
+      "CD"
+     ]
+    },
+    {
+     "a": "Treasury bonds",
+     "alt": [
+      "Treasuries",
+      "Treasury",
+      "T-bills",
+      "T-bill"
+     ]
+    },
+    {
+     "a": "Annuity"
+    },
+    {
+     "a": "REIT",
+     "alt": [
+      "Real estate investment trust"
+     ]
+    },
+    {
+     "a": "Options",
+     "alt": [
+      "Option"
+     ]
+    },
+    {
+     "a": "Futures"
+    },
+    {
+     "a": "Commodities",
+     "alt": [
+      "Commodity"
+     ]
+    },
+    {
+     "a": "Gold"
+    },
+    {
+     "a": "Bitcoin",
+     "alt": [
+      "Crypto",
+      "Cryptocurrency"
+     ]
+    },
+    {
+     "a": "Real estate",
+     "alt": [
+      "Property"
+     ]
+    },
+    {
+     "a": "Savings account"
+    },
+    {
+     "a": "Money market"
+    },
+    {
+     "a": "IRA",
+     "alt": [
+      "Roth IRA"
+     ]
+    },
+    {
+     "a": "Hedge fund"
+    },
+    {
+     "a": "Private equity"
+    },
+    {
+     "a": "Venture capital"
+    },
+    {
+     "a": "Municipal bonds",
+     "alt": [
+      "Munis",
+      "Muni bonds"
+     ]
+    },
+    {
+     "a": "Junk bonds",
+     "alt": [
+      "High-yield bonds"
+     ]
+    },
+    {
+     "a": "Savings bonds"
+    },
+    {
+     "a": "Preferred stock"
+    },
+    {
+     "a": "Forex",
+     "alt": [
+      "Currencies"
+     ]
+    },
+    {
+     "a": "Art"
+    },
+    {
+     "a": "Collectibles"
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs",
+   "text": "A dinosaur (or a prehistoric reptile)",
+   "answers": [
+    {
+     "a": "Tyrannosaurus",
+     "alt": [
+      "T. rex",
+      "T rex",
+      "Trex",
+      "Tyrannosaurus rex"
+     ]
+    },
+    {
+     "a": "Triceratops"
+    },
+    {
+     "a": "Stegosaurus"
+    },
+    {
+     "a": "Velociraptor",
+     "alt": [
+      "Raptor"
+     ]
+    },
+    {
+     "a": "Brachiosaurus"
+    },
+    {
+     "a": "Diplodocus"
+    },
+    {
+     "a": "Apatosaurus",
+     "alt": [
+      "Brontosaurus"
+     ]
+    },
+    {
+     "a": "Ankylosaurus"
+    },
+    {
+     "a": "Spinosaurus"
+    },
+    {
+     "a": "Allosaurus"
+    },
+    {
+     "a": "Iguanodon"
+    },
+    {
+     "a": "Parasaurolophus"
+    },
+    {
+     "a": "Pachycephalosaurus"
+    },
+    {
+     "a": "Carnotaurus"
+    },
+    {
+     "a": "Giganotosaurus"
+    },
+    {
+     "a": "Gallimimus"
+    },
+    {
+     "a": "Compsognathus"
+    },
+    {
+     "a": "Dilophosaurus"
+    },
+    {
+     "a": "Oviraptor"
+    },
+    {
+     "a": "Protoceratops"
+    },
+    {
+     "a": "Deinonychus"
+    },
+    {
+     "a": "Maiasaura"
+    },
+    {
+     "a": "Edmontosaurus"
+    },
+    {
+     "a": "Argentinosaurus"
+    },
+    {
+     "a": "Therizinosaurus"
+    },
+    {
+     "a": "Microraptor"
+    },
+    {
+     "a": "Troodon"
+    },
+    {
+     "a": "Utahraptor"
+    },
+    {
+     "a": "Baryonyx"
+    },
+    {
+     "a": "Styracosaurus"
+    },
+    {
+     "a": "Megalosaurus"
+    },
+    {
+     "a": "Coelophysis"
+    },
+    {
+     "a": "Herrerasaurus"
+    },
+    {
+     "a": "Plateosaurus"
+    },
+    {
+     "a": "Mamenchisaurus"
+    },
+    {
+     "a": "Hadrosaurus"
+    },
+    {
+     "a": "Corythosaurus"
+    },
+    {
+     "a": "Ceratosaurus"
+    },
+    {
+     "a": "Kentrosaurus"
+    },
+    {
+     "a": "Pteranodon"
+    },
+    {
+     "a": "Pterodactyl"
+    },
+    {
+     "a": "Mosasaurus"
+    },
+    {
+     "a": "Plesiosaurus"
+    },
+    {
+     "a": "Ichthyosaurus"
+    },
+    {
+     "a": "Archaeopteryx"
+    },
+    {
+     "a": "Quetzalcoatlus"
+    }
+   ]
+  },
+  {
+   "id": "languages-code",
+   "text": "A programming language",
+   "answers": [
+    {
+     "a": "Python"
+    },
+    {
+     "a": "Java"
+    },
+    {
+     "a": "JavaScript",
+     "alt": [
+      "JS"
+     ]
+    },
+    {
+     "a": "C"
+    },
+    {
+     "a": "C Plus Plus",
+     "alt": [
+      "CPP",
+      "CPlusPlus"
+     ]
+    },
+    {
+     "a": "C Sharp",
+     "alt": [
+      "CSharp"
+     ]
+    },
+    {
+     "a": "Ruby"
+    },
+    {
+     "a": "Go",
+     "alt": [
+      "Golang"
+     ]
+    },
+    {
+     "a": "Rust"
+    },
+    {
+     "a": "Swift"
+    },
+    {
+     "a": "Kotlin"
+    },
+    {
+     "a": "PHP"
+    },
+    {
+     "a": "Perl"
+    },
+    {
+     "a": "R"
+    },
+    {
+     "a": "Scala"
+    },
+    {
+     "a": "Haskell"
+    },
+    {
+     "a": "Lisp",
+     "alt": [
+      "Common Lisp"
+     ]
+    },
+    {
+     "a": "Fortran"
+    },
+    {
+     "a": "COBOL"
+    },
+    {
+     "a": "Pascal"
+    },
+    {
+     "a": "BASIC",
+     "alt": [
+      "Visual Basic"
+     ]
+    },
+    {
+     "a": "TypeScript",
+     "alt": [
+      "TS"
+     ]
+    },
+    {
+     "a": "Dart"
+    },
+    {
+     "a": "Lua"
+    },
+    {
+     "a": "Julia"
+    },
+    {
+     "a": "MATLAB"
+    },
+    {
+     "a": "SQL"
+    },
+    {
+     "a": "Elixir"
+    },
+    {
+     "a": "Erlang"
+    },
+    {
+     "a": "Clojure"
+    },
+    {
+     "a": "F Sharp",
+     "alt": [
+      "FSharp"
+     ]
+    },
+    {
+     "a": "OCaml"
+    },
+    {
+     "a": "Assembly"
+    },
+    {
+     "a": "Objective-C",
+     "alt": [
+      "ObjC"
+     ]
+    },
+    {
+     "a": "Prolog"
+    },
+    {
+     "a": "Ada"
+    },
+    {
+     "a": "Groovy"
+    },
+    {
+     "a": "Zig"
+    },
+    {
+     "a": "Scratch"
+    },
+    {
+     "a": "Bash",
+     "alt": [
+      "Shell"
+     ]
+    },
+    {
+     "a": "Smalltalk"
+    },
+    {
+     "a": "Elm"
+    },
+    {
+     "a": "Solidity"
+    },
+    {
+     "a": "Delphi"
+    },
+    {
+     "a": "Racket"
+    },
+    {
+     "a": "Scheme"
+    },
+    {
+     "a": "Crystal"
+    },
+    {
+     "a": "Nim"
+    }
+   ]
+  },
+  {
+   "id": "painters",
+   "text": "A famous painter (last name is fine)",
+   "answers": [
+    {
+     "a": "Leonardo da Vinci",
+     "alt": [
+      "da Vinci",
+      "Leonardo"
+     ]
+    },
+    {
+     "a": "Michelangelo"
+    },
+    {
+     "a": "Raphael"
+    },
+    {
+     "a": "Rembrandt"
+    },
+    {
+     "a": "Vermeer"
+    },
+    {
+     "a": "Vincent van Gogh",
+     "alt": [
+      "Van Gogh"
+     ]
+    },
+    {
+     "a": "Monet"
+    },
+    {
+     "a": "Manet"
+    },
+    {
+     "a": "Renoir"
+    },
+    {
+     "a": "Degas"
+    },
+    {
+     "a": "Cézanne",
+     "alt": [
+      "Cezanne"
+     ]
+    },
+    {
+     "a": "Gauguin"
+    },
+    {
+     "a": "Picasso"
+    },
+    {
+     "a": "Matisse"
+    },
+    {
+     "a": "Dalí",
+     "alt": [
+      "Dali"
+     ]
+    },
+    {
+     "a": "Magritte"
+    },
+    {
+     "a": "Warhol"
+    },
+    {
+     "a": "Pollock"
+    },
+    {
+     "a": "Rothko"
+    },
+    {
+     "a": "Frida Kahlo",
+     "alt": [
+      "Kahlo"
+     ]
+    },
+    {
+     "a": "Diego Rivera",
+     "alt": [
+      "Rivera"
+     ]
+    },
+    {
+     "a": "O'Keeffe",
+     "alt": [
+      "Georgia O'Keeffe"
+     ]
+    },
+    {
+     "a": "Hopper"
+    },
+    {
+     "a": "Klimt"
+    },
+    {
+     "a": "Munch"
+    },
+    {
+     "a": "Goya"
+    },
+    {
+     "a": "Velázquez",
+     "alt": [
+      "Velazquez"
+     ]
+    },
+    {
+     "a": "El Greco"
+    },
+    {
+     "a": "Botticelli"
+    },
+    {
+     "a": "Caravaggio"
+    },
+    {
+     "a": "Titian"
+    },
+    {
+     "a": "Turner"
+    },
+    {
+     "a": "Constable"
+    },
+    {
+     "a": "Seurat"
+    },
+    {
+     "a": "Toulouse-Lautrec"
+    },
+    {
+     "a": "Kandinsky"
+    },
+    {
+     "a": "Mondrian"
+    },
+    {
+     "a": "Miró",
+     "alt": [
+      "Miro"
+     ]
+    },
+    {
+     "a": "Chagall"
+    },
+    {
+     "a": "Basquiat"
+    },
+    {
+     "a": "Haring"
+    },
+    {
+     "a": "Lichtenstein"
+    },
+    {
+     "a": "Hockney"
+    },
+    {
+     "a": "Francis Bacon",
+     "alt": [
+      "Bacon"
+     ]
+    },
+    {
+     "a": "Rubens"
+    },
+    {
+     "a": "Bosch"
+    },
+    {
+     "a": "Bruegel",
+     "alt": [
+      "Brueghel"
+     ]
+    },
+    {
+     "a": "Dürer",
+     "alt": [
+      "Durer"
+     ]
+    },
+    {
+     "a": "Holbein"
+    },
+    {
+     "a": "Whistler"
+    },
+    {
+     "a": "Sargent"
+    },
+    {
+     "a": "Cassatt"
+    },
+    {
+     "a": "Rockwell"
+    },
+    {
+     "a": "Wyeth"
+    },
+    {
+     "a": "Pissarro"
+    },
+    {
+     "a": "Modigliani"
+    },
+    {
+     "a": "Schiele"
+    },
+    {
+     "a": "Banksy"
+    },
+    {
+     "a": "Kusama"
+    },
+    {
+     "a": "Richter"
+    },
+    {
+     "a": "Hokusai"
+    },
+    {
+     "a": "Delacroix"
+    },
+    {
+     "a": "Courbet"
+    },
+    {
+     "a": "Ingres"
+    },
+    {
+     "a": "Caspar David Friedrich",
+     "alt": [
+      "Friedrich"
+     ]
+    },
+    {
+     "a": "Blake"
+    },
+    {
+     "a": "Gainsborough"
+    },
+    {
+     "a": "Hals"
+    },
+    {
+     "a": "Van Dyck"
+    },
+    {
+     "a": "Giotto"
+    },
+    {
+     "a": "Tintoretto"
+    },
+    {
+     "a": "Canaletto"
+    },
+    {
+     "a": "Fragonard"
+    },
+    {
+     "a": "Morisot"
+    },
+    {
+     "a": "Sisley"
+    },
+    {
+     "a": "Braque"
+    },
+    {
+     "a": "Klee"
+    },
+    {
+     "a": "Ernst"
+    },
+    {
+     "a": "Duchamp"
+    },
+    {
+     "a": "de Kooning"
+    },
+    {
+     "a": "Bob Ross",
+     "alt": [
+      "Ross"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "composers",
+   "text": "A classical composer (last name is fine)",
+   "answers": [
+    {
+     "a": "Bach"
+    },
+    {
+     "a": "Mozart"
+    },
+    {
+     "a": "Beethoven"
+    },
+    {
+     "a": "Haydn"
+    },
+    {
+     "a": "Handel"
+    },
+    {
+     "a": "Vivaldi"
+    },
+    {
+     "a": "Chopin"
+    },
+    {
+     "a": "Liszt"
+    },
+    {
+     "a": "Schubert"
+    },
+    {
+     "a": "Schumann"
+    },
+    {
+     "a": "Brahms"
+    },
+    {
+     "a": "Wagner"
+    },
+    {
+     "a": "Verdi"
+    },
+    {
+     "a": "Puccini"
+    },
+    {
+     "a": "Tchaikovsky"
+    },
+    {
+     "a": "Rachmaninoff",
+     "alt": [
+      "Rachmaninov"
+     ]
+    },
+    {
+     "a": "Stravinsky"
+    },
+    {
+     "a": "Debussy"
+    },
+    {
+     "a": "Ravel"
+    },
+    {
+     "a": "Mahler"
+    },
+    {
+     "a": "Strauss"
+    },
+    {
+     "a": "Dvořák",
+     "alt": [
+      "Dvorak"
+     ]
+    },
+    {
+     "a": "Grieg"
+    },
+    {
+     "a": "Sibelius"
+    },
+    {
+     "a": "Elgar"
+    },
+    {
+     "a": "Holst"
+    },
+    {
+     "a": "Vaughan Williams"
+    },
+    {
+     "a": "Britten"
+    },
+    {
+     "a": "Purcell"
+    },
+    {
+     "a": "Mendelssohn"
+    },
+    {
+     "a": "Berlioz"
+    },
+    {
+     "a": "Bizet"
+    },
+    {
+     "a": "Saint-Saëns",
+     "alt": [
+      "Saint-Saens"
+     ]
+    },
+    {
+     "a": "Fauré",
+     "alt": [
+      "Faure"
+     ]
+    },
+    {
+     "a": "Satie"
+    },
+    {
+     "a": "Prokofiev"
+    },
+    {
+     "a": "Shostakovich"
+    },
+    {
+     "a": "Mussorgsky"
+    },
+    {
+     "a": "Rimsky-Korsakov"
+    },
+    {
+     "a": "Borodin"
+    },
+    {
+     "a": "Gershwin"
+    },
+    {
+     "a": "Copland"
+    },
+    {
+     "a": "Bernstein"
+    },
+    {
+     "a": "Barber"
+    },
+    {
+     "a": "Glass",
+     "alt": [
+      "Philip Glass"
+     ]
+    },
+    {
+     "a": "Reich",
+     "alt": [
+      "Steve Reich"
+     ]
+    },
+    {
+     "a": "Ives"
+    },
+    {
+     "a": "Monteverdi"
+    },
+    {
+     "a": "Palestrina"
+    },
+    {
+     "a": "Scarlatti"
+    },
+    {
+     "a": "Telemann"
+    },
+    {
+     "a": "Rossini"
+    },
+    {
+     "a": "Donizetti"
+    },
+    {
+     "a": "Bellini"
+    },
+    {
+     "a": "Paganini"
+    },
+    {
+     "a": "Offenbach"
+    },
+    {
+     "a": "Gounod"
+    },
+    {
+     "a": "Bruckner"
+    },
+    {
+     "a": "Smetana"
+    },
+    {
+     "a": "Janáček",
+     "alt": [
+      "Janacek"
+     ]
+    },
+    {
+     "a": "Bartók",
+     "alt": [
+      "Bartok"
+     ]
+    },
+    {
+     "a": "Schoenberg"
+    },
+    {
+     "a": "Berg"
+    },
+    {
+     "a": "Webern"
+    },
+    {
+     "a": "Hindemith"
+    },
+    {
+     "a": "Orff"
+    },
+    {
+     "a": "Weill"
+    },
+    {
+     "a": "Poulenc"
+    },
+    {
+     "a": "Messiaen"
+    },
+    {
+     "a": "Pärt",
+     "alt": [
+      "Part",
+      "Arvo Part"
+     ]
+    },
+    {
+     "a": "Gluck"
+    },
+    {
+     "a": "Salieri"
+    },
+    {
+     "a": "Pachelbel"
+    },
+    {
+     "a": "Hans Zimmer",
+     "alt": [
+      "Zimmer"
+     ]
+    },
+    {
+     "a": "John Williams",
+     "alt": [
+      "Williams"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cats",
+   "text": "A breed of cat",
+   "answers": [
+    {
+     "a": "Siamese"
+    },
+    {
+     "a": "Persian"
+    },
+    {
+     "a": "Maine Coon"
+    },
+    {
+     "a": "Ragdoll"
+    },
+    {
+     "a": "Bengal"
+    },
+    {
+     "a": "Sphynx",
+     "alt": [
+      "Sphinx"
+     ]
+    },
+    {
+     "a": "British Shorthair"
+    },
+    {
+     "a": "Abyssinian"
+    },
+    {
+     "a": "Scottish Fold"
+    },
+    {
+     "a": "Russian Blue"
+    },
+    {
+     "a": "Birman"
+    },
+    {
+     "a": "Burmese"
+    },
+    {
+     "a": "Devon Rex"
+    },
+    {
+     "a": "Cornish Rex"
+    },
+    {
+     "a": "Siberian"
+    },
+    {
+     "a": "Norwegian Forest Cat",
+     "alt": [
+      "Norwegian Forest"
+     ]
+    },
+    {
+     "a": "Oriental",
+     "alt": [
+      "Oriental Shorthair"
+     ]
+    },
+    {
+     "a": "Exotic Shorthair",
+     "alt": [
+      "Exotic"
+     ]
+    },
+    {
+     "a": "American Shorthair"
+    },
+    {
+     "a": "Tonkinese"
+    },
+    {
+     "a": "Himalayan"
+    },
+    {
+     "a": "Manx"
+    },
+    {
+     "a": "Savannah"
+    },
+    {
+     "a": "Turkish Angora",
+     "alt": [
+      "Angora"
+     ]
+    },
+    {
+     "a": "Turkish Van"
+    },
+    {
+     "a": "Chartreux"
+    },
+    {
+     "a": "Bombay"
+    },
+    {
+     "a": "Ocicat"
+    },
+    {
+     "a": "Balinese"
+    },
+    {
+     "a": "Somali"
+    },
+    {
+     "a": "Egyptian Mau"
+    },
+    {
+     "a": "Japanese Bobtail"
+    },
+    {
+     "a": "Havana Brown"
+    },
+    {
+     "a": "Korat"
+    },
+    {
+     "a": "Singapura"
+    },
+    {
+     "a": "LaPerm"
+    },
+    {
+     "a": "Selkirk Rex"
+    },
+    {
+     "a": "Munchkin"
+    },
+    {
+     "a": "Ragamuffin"
+    },
+    {
+     "a": "Snowshoe"
+    },
+    {
+     "a": "Toyger"
+    },
+    {
+     "a": "Pixiebob"
+    },
+    {
+     "a": "Nebelung"
+    },
+    {
+     "a": "Lykoi"
+    },
+    {
+     "a": "Peterbald"
+    },
+    {
+     "a": "Burmilla"
+    },
+    {
+     "a": "Javanese"
+    },
+    {
+     "a": "Cymric"
+    }
+   ]
+  },
+  {
+   "id": "military",
+   "text": "A US military branch or rank",
+   "answers": [
+    {
+     "a": "Army"
+    },
+    {
+     "a": "Navy"
+    },
+    {
+     "a": "Air Force"
+    },
+    {
+     "a": "Marine Corps",
+     "alt": [
+      "Marines"
+     ]
+    },
+    {
+     "a": "Coast Guard"
+    },
+    {
+     "a": "Space Force"
+    },
+    {
+     "a": "National Guard"
+    },
+    {
+     "a": "Private"
+    },
+    {
+     "a": "Corporal"
+    },
+    {
+     "a": "Sergeant"
+    },
+    {
+     "a": "Lieutenant"
+    },
+    {
+     "a": "Captain"
+    },
+    {
+     "a": "Major"
+    },
+    {
+     "a": "Colonel"
+    },
+    {
+     "a": "General"
+    },
+    {
+     "a": "Admiral"
+    },
+    {
+     "a": "Ensign"
+    },
+    {
+     "a": "Commander"
+    },
+    {
+     "a": "Specialist"
+    },
+    {
+     "a": "Airman"
+    },
+    {
+     "a": "Seaman",
+     "alt": [
+      "Sailor"
+     ]
+    },
+    {
+     "a": "Petty Officer"
+    },
+    {
+     "a": "Warrant Officer"
+    },
+    {
+     "a": "Brigadier General"
+    },
+    {
+     "a": "Commodore"
+    }
+   ]
+  },
+  {
+   "id": "alloys",
+   "text": "A metal alloy",
+   "answers": [
+    {
+     "a": "Brass"
+    },
+    {
+     "a": "Bronze"
+    },
+    {
+     "a": "Steel"
+    },
+    {
+     "a": "Stainless steel"
+    },
+    {
+     "a": "Pewter"
+    },
+    {
+     "a": "Solder"
+    },
+    {
+     "a": "Electrum"
+    },
+    {
+     "a": "Sterling silver"
+    },
+    {
+     "a": "White gold"
+    },
+    {
+     "a": "Rose gold"
+    },
+    {
+     "a": "Nichrome"
+    },
+    {
+     "a": "Invar"
+    },
+    {
+     "a": "Duralumin"
+    },
+    {
+     "a": "Alnico"
+    },
+    {
+     "a": "Bell metal"
+    },
+    {
+     "a": "Gunmetal"
+    },
+    {
+     "a": "Cupronickel"
+    },
+    {
+     "a": "Nitinol"
+    },
+    {
+     "a": "Babbitt"
+    },
+    {
+     "a": "Britannia metal"
+    },
+    {
+     "a": "Constantan"
+    },
+    {
+     "a": "Manganin"
+    },
+    {
+     "a": "Wrought iron"
+    },
+    {
+     "a": "Cast iron"
+    },
+    {
+     "a": "Amalgam"
+    },
+    {
+     "a": "Permalloy"
+    },
+    {
+     "a": "Mu-metal"
+    },
+    {
+     "a": "Zamak"
+    },
+    {
+     "a": "Galinstan"
+    },
+    {
+     "a": "Hastelloy"
+    },
+    {
+     "a": "Inconel"
+    },
+    {
+     "a": "Monel"
+    },
+    {
+     "a": "Stellite"
+    },
+    {
+     "a": "Damascus steel"
+    },
+    {
+     "a": "Carbon steel"
+    },
+    {
+     "a": "Tool steel"
+    }
+   ]
+  },
+  {
+   "id": "nobel",
+   "text": "A Nobel Prize category, or a famous winner",
+   "answers": [
+    {
+     "a": "Physics"
+    },
+    {
+     "a": "Chemistry"
+    },
+    {
+     "a": "Medicine",
+     "alt": [
+      "Physiology or Medicine",
+      "Physiology"
+     ]
+    },
+    {
+     "a": "Literature"
+    },
+    {
+     "a": "Peace"
+    },
+    {
+     "a": "Economics",
+     "alt": [
+      "Economic Sciences"
+     ]
+    },
+    {
+     "a": "Albert Einstein",
+     "alt": [
+      "Einstein"
+     ]
+    },
+    {
+     "a": "Marie Curie",
+     "alt": [
+      "Curie"
+     ]
+    },
+    {
+     "a": "Martin Luther King Jr.",
+     "alt": [
+      "Martin Luther King",
+      "MLK"
+     ]
+    },
+    {
+     "a": "Nelson Mandela",
+     "alt": [
+      "Mandela"
+     ]
+    },
+    {
+     "a": "Malala Yousafzai",
+     "alt": [
+      "Malala"
+     ]
+    },
+    {
+     "a": "Mother Teresa"
+    },
+    {
+     "a": "Barack Obama",
+     "alt": [
+      "Obama"
+     ]
+    },
+    {
+     "a": "Ernest Hemingway",
+     "alt": [
+      "Hemingway"
+     ]
+    },
+    {
+     "a": "Bob Dylan",
+     "alt": [
+      "Dylan"
+     ]
+    },
+    {
+     "a": "Toni Morrison",
+     "alt": [
+      "Morrison"
+     ]
+    },
+    {
+     "a": "Niels Bohr",
+     "alt": [
+      "Bohr"
+     ]
+    },
+    {
+     "a": "Richard Feynman",
+     "alt": [
+      "Feynman"
+     ]
+    },
+    {
+     "a": "Dalai Lama"
+    },
+    {
+     "a": "Jimmy Carter",
+     "alt": [
+      "Carter"
+     ]
+    }
+   ]
+  }
+ ]
+}
