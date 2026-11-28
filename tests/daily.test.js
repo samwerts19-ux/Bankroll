@@ -52,17 +52,17 @@ test('small libraries rest prompts for floor(N/30)-1 days', () => {
   for (let i = 0; i < 40; i++) assert.equal(new Set(pickPromptIds(addDays('2026-11-28', i), ids)).size, 30);
 });
 
-test('loadDailyPuzzle prefers an override file', async () => {
+test('only requests override files listed in days/index.json', async () => {
   const lib = { prompts: ids.map((id) => ({ id, text: id, answers: [{ a: 'Ohio' }] })) };
-  const override = { prompts: [{ id: 'x', text: 'custom', answers: [{ a: 'Iowa' }] }] };
+  const requested = [];
   const fetchJson = async (path) => {
-    if (path.includes('days/2026-12-01')) return override;
-    if (path.includes('days/')) return null;
+    requested.push(path);
+    if (path === 'content/days/index.json') return ['2026-12-01'];
+    if (path === 'content/days/2026-12-01.json') return { prompts: [{ id: 'x', text: 'custom', answers: [{ a: 'Iowa' }] }] };
+    if (path.includes('days/')) throw new Error(`unexpected request ${path}`);
     return lib;
   };
-  const day = await loadDailyPuzzle('2026-12-01', fetchJson);
-  assert.equal(day.prompts[0].text, 'custom');
-  assert.equal(day.number, 4);
-  const other = await loadDailyPuzzle('2026-12-02', fetchJson);
-  assert.equal(other.prompts.length, 30);
+  assert.equal((await loadDailyPuzzle('2026-12-01', fetchJson)).prompts[0].text, 'custom');
+  assert.equal((await loadDailyPuzzle('2026-12-02', fetchJson)).prompts.length, 30);
+  assert.ok(!requested.includes('content/days/2026-12-02.json'));
 });

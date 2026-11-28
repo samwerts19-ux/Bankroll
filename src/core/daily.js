@@ -85,7 +85,9 @@ export function pickPromptIds(key, allIds) {
 /** fetchJson(path) resolves to parsed JSON, or null when the file is missing. */
 export async function loadDailyPuzzle(key, fetchJson) {
   const number = puzzleNumber(key);
-  const override = await fetchJson(`content/days/${key}.json`);
+  const index = await fetchJson('content/days/index.json');
+  const listed = Array.isArray(index) && index.includes(key);
+  const override = listed ? await fetchJson(`content/days/${key}.json`) : null;
   if (override && Array.isArray(override.prompts) && override.prompts.length) {
     return { key, number, prompts: override.prompts };
   }

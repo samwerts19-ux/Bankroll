@@ -8360,11 +8360,8 @@ bazillion
 bazillions
 bazooka
 bazookas
-bbl
 bdellium
 bdelliums
-bdl
-bdrm
 beach
 beachcomber
 beachcombers
@@ -10059,8 +10056,6 @@ bizarrenesses
 bizarrerie
 bize
 bkcy
-bkg
-bks
 blab
 blabbed
 blabber
@@ -10296,7 +10291,6 @@ blazoning
 blazonries
 blazonry
 blazons
-bldg
 bleach
 bleached
 bleacher
@@ -10447,7 +10441,6 @@ blivet
 blivets
 blizzard
 blizzards
-blk
 bloat
 bloated
 bloater
@@ -10757,7 +10750,6 @@ blustering
 blusterous
 blusters
 blustery
-blvd
 boa
 boar
 board
@@ -11635,8 +11627,6 @@ boysenberries
 boysenberry
 bozo
 bozos
-bpm
-bps
 bra
 brabble
 brabbled
@@ -12540,7 +12530,6 @@ bryophyte
 bryophytes
 bryozoan
 bryozoans
-btl
 btry
 bub
 bubal
@@ -13324,7 +13313,6 @@ buzzsaw
 buzzword
 buzzwords
 bwana
-bxs
 bye
 byes
 bygone
@@ -16547,7 +16535,6 @@ chewinks
 chews
 chewy
 chez
-chg
 chge
 chi
 chiack
@@ -16892,7 +16879,6 @@ chlorothiazides
 chlorous
 chlorpromazine
 chlorpromazines
-chm
 choanocyte
 choanocytes
 choc
@@ -17174,7 +17160,6 @@ chrysoprase
 chrysoprases
 chrysotile
 chrysotiles
-chs
 chthonian
 chthonic
 chub
@@ -18336,7 +18321,6 @@ clypeus
 clypeuses
 clyster
 clysters
-cml
 cnemis
 cnidarian
 cnidarians
@@ -22617,9 +22601,6 @@ coziest
 cozily
 coziness
 cozy
-cpd
-cpl
-cps
 craal
 crab
 crabbed
@@ -23614,16 +23595,11 @@ crystallizing
 crystallography
 crystalloid
 crystals
-csc
-csch
 ctenidia
 ctenidium
 ctenoid
 ctenophore
 ctenophores
-ctn
-ctr
-cts
 cub
 cubage
 cubature
@@ -24151,8 +24127,6 @@ cutworm
 cutworms
 cuvette
 cwm
-cwms
-cwt
 cyan
 cyanamide
 cyanamides
@@ -24794,10 +24768,8 @@ dazzlers
 dazzles
 dazzling
 dazzlingly
-dbl
 dded
 dding
-dds
 deacon
 deaconate
 deaconess
@@ -29506,8 +29478,6 @@ dizzying
 djebel
 djellaba
 djellabas
-dkl
-dlr
 dlvy
 doable
 dob
@@ -30234,7 +30204,6 @@ doziness
 dozing
 dozy
 dpi
-dpt
 drab
 drabber
 drabbest
@@ -31047,7 +31016,6 @@ dwindle
 dwindled
 dwindles
 dwindling
-dwt
 dyad
 dyadic
 dyads
@@ -37987,7 +37955,6 @@ flayer
 flayers
 flaying
 flays
-fld
 flea
 fleabag
 fleabags
@@ -38366,7 +38333,6 @@ flowing
 flowingly
 flown
 flows
-flt
 flu
 flub
 flubbed
@@ -39433,7 +39399,6 @@ foxtrotting
 foxy
 foyer
 foyers
-fps
 frabjous
 fracas
 fracases
@@ -40003,7 +39968,6 @@ frowziness
 frowzy
 froze
 frozen
-frt
 fructiferous
 fructification
 fructifications
@@ -40076,11 +40040,8 @@ fryable
 fryer
 fryers
 frying
-fth
-ftp
 ftpers
 ftping
-ftps
 fubsy
 fuchsia
 fuchsias
@@ -40461,7 +40422,6 @@ fuzzily
 fuzziness
 fuzzing
 fuzzy
-fwd
 fwy
 fyke
 fylfot
@@ -41145,7 +41105,6 @@ gazump
 gazumped
 gazumping
 gazumps
-gds
 gean
 geans
 geanticlinal
@@ -42241,7 +42200,6 @@ glowworms
 gloxinia
 gloxinias
 gloze
-glt
 glucagon
 glucagons
 glucinum
@@ -43713,7 +43671,6 @@ grunted
 grunter
 grunting
 grunts
-gtd
 guacamole
 guacharo
 guacharoes
@@ -45192,7 +45149,6 @@ hazing
 hazings
 hazmat
 hazy
-hdqrs
 head
 headache
 headaches
@@ -46151,9 +46107,7 @@ hexylresorcinol
 hey
 heyday
 heydays
-hgt
 hgwy
-hhd
 hiatal
 hiatus
 hiatuses
@@ -47461,7 +47415,6 @@ hoyden
 hoydenish
 hoydens
 hoys
-hrs
 hryvnia
 huarache
 huaraches
@@ -52966,7 +52919,6 @@ jazzing
 jazzman
 jazzmen
 jazzy
-jct
 jealous
 jealousies
 jealously
@@ -54521,7 +54473,6 @@ kowtowed
 kowtower
 kowtowing
 kowtows
-kph
 kraal
 kraals
 kraft
@@ -55504,8 +55455,6 @@ lazurite
 lazy
 lazybones
 lazying
-lbs
-lbw
 lea
 leach
 leached
@@ -56102,7 +56051,6 @@ lexis
 lexises
 ley
 leys
-lgth
 liabilities
 liability
 liable
@@ -57550,7 +57498,6 @@ loyalty
 lozenge
 lozenges
 lozengy
-ltd
 luau
 luaus
 lubber
@@ -60640,11 +60587,6 @@ mezzos
 mezzotint
 mezzotinter
 mezzotints
-mfd
-mfg
-mfr
-mfrs
-mgr
 mho
 mhos
 miasma
@@ -61923,8 +61865,6 @@ mizzled
 mizzles
 mizzling
 mkay
-mks
-mkt
 mneme
 mnemonic
 mnemonically
@@ -63052,9 +62992,6 @@ moxa
 moxie
 mozzarella
 mozzetta
-mpg
-mph
-mtg
 mtge
 much
 muchness
@@ -70689,7 +70626,6 @@ payt
 paywall
 paywalls
 payware
-pct
 pea
 peace
 peaceable
@@ -72440,7 +72376,6 @@ phototypography
 phototypy
 photovoltaic
 phots
-phr
 phrasal
 phrase
 phrasebook
@@ -73248,8 +73183,6 @@ pizzeria
 pizzerias
 pizzicati
 pizzicato
-pkg
-pkt
 pkwy
 placable
 placard
@@ -75127,9 +75060,6 @@ powwowing
 powwows
 pox
 poxes
-ppd
-ppm
-ppr
 practicability
 practicable
 practicably
@@ -77371,7 +77301,6 @@ proximation
 proximity
 proximo
 proxy
-prs
 prude
 prudence
 prudent
@@ -77442,7 +77371,6 @@ pseudosciences
 pseudoscope
 pseuds
 pseudy
-psf
 pshaw
 pshaws
 psi
@@ -77568,13 +77496,11 @@ pteropod
 pterosaur
 pterosaurs
 pteryla
-ptg
 ptisan
 ptomaine
 ptomaines
 ptoses
 ptosis
-pts
 ptyalin
 ptyalins
 ptyalism
@@ -78135,12 +78061,8 @@ puzzlers
 puzzles
 puzzling
 puzzlingly
-pvt
-pwn
 pwned
 pwning
-pwns
-pwt
 pya
 pyas
 pycnidium
@@ -78272,7 +78194,6 @@ qiviut
 qoph
 qophs
 qto
-qts
 qty
 qua
 quack
@@ -79622,8 +79543,6 @@ razzes
 razzia
 razzing
 razzmatazz
-rcd
-rcpt
 reabsorb
 reabsorbed
 reabsorbing
@@ -84136,7 +84055,6 @@ rivulet
 rivulets
 riyal
 riyals
-rms
 roach
 roached
 roaches
@@ -84700,9 +84618,6 @@ royally
 royals
 royalties
 royalty
-rpm
-rps
-rpt
 rte
 rub
 rubato
@@ -86282,7 +86197,6 @@ scents
 scepter
 sceptered
 scepters
-sch
 schadenfreude
 schappe
 schedule
@@ -86666,7 +86580,6 @@ scowling
 scowlingly
 scowls
 scows
-scr
 scrabble
 scrabbled
 scrabbler
@@ -88252,7 +88165,6 @@ sforzandos
 sforzati
 sforzato
 sfumato
-sgd
 sgraffiti
 sgraffito
 shabbier
@@ -89092,8 +89004,6 @@ showstoppers
 showstopping
 showtime
 showy
-shpt
-shr
 shrank
 shrapnel
 shred
@@ -89179,7 +89089,6 @@ shrugging
 shrugs
 shrunk
 shrunken
-shtg
 shtick
 shticks
 shuck
@@ -90325,7 +90234,6 @@ slayers
 slaying
 slayings
 slays
-sld
 sleave
 sleaze
 sleazebag
@@ -93053,7 +92961,6 @@ spouted
 spouter
 spouting
 spouts
-spp
 spraddle
 sprag
 sprags
@@ -93227,7 +93134,6 @@ spyings
 spymaster
 spymasters
 spyware
-sqq
 squab
 squabble
 squabbled
@@ -93404,7 +93310,6 @@ squishy
 sri
 sriracha
 sruti
-ssh
 stab
 stabbed
 stabber
@@ -93848,7 +93753,6 @@ staying
 stays
 staysail
 staysails
-std
 stdio
 stead
 steadfast
@@ -94170,7 +94074,6 @@ stewing
 stewpan
 stewpans
 stews
-stg
 stge
 sthenic
 stibine
@@ -94610,7 +94513,6 @@ stowaways
 stowed
 stowing
 stows
-str
 strabismal
 strabismic
 strabismus
@@ -98301,8 +98203,6 @@ taxpaying
 tayra
 tayras
 tazza
-tbs
-tbsp
 tea
 teabag
 teabags
@@ -100368,7 +100268,6 @@ tizzies
 tizzy
 tmeses
 tmesis
-tnpk
 toad
 toadeater
 toadfish
@@ -102530,7 +102429,6 @@ tsarevna
 tsarists
 tsetse
 tsetses
-tsp
 tsunami
 tsunamis
 ttys
@@ -103036,7 +102934,6 @@ twopenny
 twos
 twosome
 twosomes
-twp
 tychism
 tycoon
 tycoonery
@@ -107255,7 +107152,6 @@ vexillologist
 vexillology
 vexillum
 vexing
-vhf
 via
 viability
 viable
@@ -107819,7 +107715,6 @@ vizierial
 viziers
 viziership
 vizierships
-vlf
 voc
 vocab
 vocable
@@ -109289,7 +109184,6 @@ whetter
 whetting
 whew
 whey
-whf
 which
 whichever
 whichsoever
@@ -110111,7 +110005,6 @@ wizards
 wizen
 wizened
 wkly
-wmk
 woad
 woaded
 woadwaxen
@@ -110507,7 +110400,6 @@ wowed
 wowing
 wows
 wowser
-wpm
 wrack
 wracked
 wracking
@@ -110737,17 +110629,14 @@ xxii
 xxiii
 xxiv
 xxix
-xxv
 xxvi
 xxvii
 xxviii
-xxx
 xxxi
 xxxii
 xxxiii
 xxxiv
 xxxix
-xxxv
 xxxvi
 xxxvii
 xxxviii

@@ -42,7 +42,7 @@ export function recordDay(data, key, result) {
   return {
     ...data,
     balance: data.balance + result.total,
-    days: { ...data.days, [key]: { total: result.total, words: result.words, tilesBanked: result.tilesBanked, longest: result.longest ?? null } },
+    days: { ...data.days, [key]: { total: result.total, words: result.words, tilesBanked: result.tilesBanked, longest: result.longest ?? null, detail: result.detail ?? null } },
     inProgress: null,
   };
 }

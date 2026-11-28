@@ -70,7 +70,12 @@ def main():
                         if s[1]:
                             forms.update(apply(w, s))
         words.update(forms)
-    keep = sorted(w for w in words if re.fullmatch(r'[a-z]{3,15}', w))
+    # Words with no vowel (or y) are almost all abbreviations ("mph"); keep real ones.
+    VOWELLESS_OK = {'hmm', 'shh', 'brr', 'tsk', 'psst', 'pfft', 'nth', 'cwm', 'crwth', 'zzz', 'hmmm', 'grr'}
+    keep = sorted(
+        w for w in words
+        if re.fullmatch(r'[a-z]{3,15}', w) and (re.search(r'[aeiouy]', w) or w in VOWELLESS_OK)
+    )
     OUT.write_text('\n'.join(keep) + '\n')
     print(f'{len(keep)} words -> {OUT}')
 

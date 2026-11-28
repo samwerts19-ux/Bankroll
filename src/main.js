@@ -1,0 +1,417 @@
+import { BANK_SECONDS, CASH_SECONDS } from './core/config.js';
+import { dateKey, loadDailyPuzzle, puzzleNumber } from './core/daily.js';
+import { createBank, submit, skip, timeLeftMs, isOver, currentPrompt, nextSkipCost } from './core/bank.js';
+import { createCashIn, attachDictionary, tryCash, refund, available, cashTimeLeftMs } from './core/cashin.js';
+import { wordValue, dayTotal } from './core/score.js';
+import { loadDictionary, makeIsWord } from './core/dict.js';
+import { createStore, recordDay, stats } from './core/store.js';
+import { buy, equip, itemById } from './core/shop.js';
+import { shareText, money } from './core/share.js';
+import { h, tile, toast } from './ui/dom.js';
+import { shake, wobble, flyTile, flip, stamp, countUp, printReceipt, phaseCard, trayRise } from './ui/fx.js';
+import { sfx, setMuted, setPack } from './ui/audio.js';
+import * as S from './ui/screens.js';
+
+const app = document.getElementById('app');
+const store = createStore();
+let data = store.load();
+let loop = null;
+let keyHandler = null;
+
+const fetchJson = async (path) => {
+  try {
+    const r = await fetch(path, { cache: 'no-cache' });
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+};
+const fetchText = async (path) => (await fetch(path)).text();
+let dictPromise = null;
+const getDict = () => (dictPromise ??= loadDictionary(fetchText).then(makeIsWord));
+
+const today = () => dateKey(new Date());
+const save = () => store.save(data);
+
+function applyCosmetics() {
+  const root = document.documentElement;
+  root.dataset.tiles = data.equipped.tiles;
+  root.dataset.accent = data.equipped.accent;
+  setPack(data.equipped.sound);
+  setMuted(data.settings.muted);
+}
+
+function show(node) {
+  stopLoop();
+  app.replaceChildren(node);
+  window.scrollTo(0, 0);
+}
+
+function stopLoop() {
+  if (loop) cancelAnimationFrame(loop);
+  loop = null;
+  if (keyHandler) document.removeEventListener('keydown', keyHandler);
+  keyHandler = null;
+}
+
+function runTimer(timer, totalMs, getLeft, onEnd) {
+  let lastSec = null;
+  const frame = () => {
+    const left = getLeft();
+    const s = timer.update(left, totalMs);
+    if (left <= 10000 && s !== lastSec && left > 0) sfx.tick();
+    lastSec = s;
+    if (left <= 0) { loop = null; onEnd(); return; }
+    loop = requestAnimationFrame(frame);
+  };
+  frame();
+}
+
+/* ---------- Home ---------- */
+
+let countdownTimer = null;
+function nextMidnightCountdown(el) {
+  clearInterval(countdownTimer);
+  const tick = () => {
+    const now = new Date();
+    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const s = Math.max(0, Math.floor((next - now) / 1000));
+    el.textContent = `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}m`;
+    if (s === 0) { clearInterval(countdownTimer); home(); }
+  };
+  tick();
+  countdownTimer = setInterval(tick, 15000);
+}
+
+function home() {
+  const key = today();
+  const played = data.days[key];
+  const countdown = h('span');
+  show(S.homeScreen({
+    data,
+    number: puzzleNumber(key),
+    todayKey: key,
+    played,
+    stats: stats(data, key),
+    countdown,
+    onPlay: () => (Object.keys(data.days).length ? startGame() : howTo(true)),
+    onReceipt: () => receipt(key),
+    onShop: shop,
+    onStats: statement,
+    onHowTo: () => howTo(false),
+    onMute: () => { data.settings.muted = !data.settings.muted; save(); applyCosmetics(); home(); },
+  }));
+  if (played) nextMidnightCountdown(countdown);
+}
+
+function howTo(thenPlay) {
+  show(S.howToScreen({ onBack: home, onPlay: thenPlay ? startGame : null }));
+}
+
+/* ---------- Bank phase ---------- */
+
+async function startGame() {
+  const key = today();
+  if (data.days[key]) return home();
+  getDict();
+  const puzzle = await loadDailyPuzzle(key, fetchJson);
+  const bank = createBank(puzzle, Date.now());
+  data.inProgress = { dateKey: key, phase: 'bank', bank, cash: null };
+  save();
+  bankPhase(bank);
+}
+
+function bankPhase(bank) {
+  const timer = S.timerEl();
+  const skipLabel = () => `Skip (−${nextSkipCost(bank)}s)`;
+  const ui = S.bankScreen({
+    number: bank.number,
+    timer,
+    prompt: currentPrompt(bank)?.text ?? '',
+    tiles: bank.tiles,
+    skipLabel: skipLabel(),
+    onSubmit: (value) => {
+      if (!value.trim()) return;
+      const res = submit(bank, value, Date.now());
+      if (res.ok) {
+        const t = tile(res.letter);
+        ui.tray.append(t);
+        flyTile(ui.input, t);
+        sfx.bank(bank.tiles.length);
+        ui.count.textContent = bank.tiles.length;
+        ui.hint.className = 'hint good';
+        ui.hint.textContent = `Banked ${res.letter} for ${res.answer}`;
+        ui.input.value = '';
+        nextPrompt();
+      } else if (res.reason !== 'over') {
+        shake(ui.input);
+        sfx.miss();
+        ui.hint.className = 'hint bad';
+        ui.hint.textContent = res.reason === 'used' ? 'You already banked that answer today' : 'Not on the list. Try another answer';
+      }
+      save();
+      if (isOver(bank, Date.now())) endBank(bank);
+    },
+    onSkip: () => {
+      const r = skip(bank, Date.now());
+      save();
+      if (r.over) return endBank(bank);
+      ui.hint.className = 'hint';
+      ui.hint.textContent = `Skipped, −${r.costSec}s`;
+      ui.skipBtn.textContent = skipLabel();
+      ui.input.value = '';
+      nextPrompt();
+    },
+  });
+  function nextPrompt() {
+    const p = currentPrompt(bank);
+    if (!p) return;
+    ui.promptText.textContent = p.text;
+    ui.promptText.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+    ui.input.focus();
+  }
+  show(ui.root);
+  ui.input.focus();
+  runTimer(timer, BANK_SECONDS * 1000, () => timeLeftMs(bank, Date.now()), () => endBank(bank));
+}
+
+let ending = false;
+async function endBank(bank) {
+  if (ending) return;
+  ending = true;
+  stopLoop();
+  bank.done = true;
+  if (!bank.tiles.length) {
+    ending = false;
+    return finish(bank, null);
+  }
+  const reveal = await phaseCard('Market open', `${bank.tiles.length} tiles banked. You have 60 seconds to spell words.`);
+  const isWord = await getDict();
+  const cash = createCashIn(bank.tiles, isWord, Date.now());
+  data.inProgress = { ...data.inProgress, phase: 'cash', bank, cash };
+  save();
+  cashPhase(bank, cash, true);
+  await reveal();
+  ending = false;
+}
+
+/* ---------- Cash-in phase ---------- */
+
+function cashPhase(bank, cash, entering) {
+  const timer = S.timerEl();
+  let picked = []; // tile ids in the slot
+  const ui = S.cashScreen({
+    timer,
+    onCash: () => doCash(),
+    onClear: () => { picked = []; render(); },
+    onClose: () => endCash(),
+  });
+  const tileEls = new Map();
+  for (const t of cash.tiles) {
+    const el = tile(t.ch, { button: true, onclick: () => togglePick(t.id) });
+    tileEls.set(t.id, el);
+  }
+
+  function togglePick(id) {
+    const el = tileEls.get(id);
+    const before = el.getBoundingClientRect();
+    if (picked.includes(id)) picked = picked.filter((x) => x !== id);
+    else picked.push(id);
+    render();
+    flip(el, before);
+  }
+
+  function render() {
+    const free = available(cash).filter((t) => !picked.includes(t.id));
+    ui.slot.replaceChildren(...picked.map((id) => tileEls.get(id)));
+    ui.tray.replaceChildren(...free.map((t) => tileEls.get(t.id)));
+    const len = picked.length;
+    ui.slotValue.textContent = len >= 3 ? `${len} letters pays ${money(wordValue(len))}` : len ? 'Words need at least 3 letters' : '';
+    ui.cashBtn.disabled = len < 3;
+  }
+
+  function renderLedger(newIndex = -1) {
+    ui.ledger.replaceChildren(...cash.words.map((w, i) => {
+      const row = S.ledgerRow(w, () => {
+        const back = refund(cash, i);
+        save();
+        toast(`Returned the tiles from ${back.word.toUpperCase()}`);
+        render();
+        renderLedger();
+      });
+      if (i === newIndex) stamp(row);
+      return row;
+    }).reverse());
+    countUp(ui.total, cash.words.reduce((s, w) => s + w.value, 0), money, 400);
+  }
+
+  function doCash() {
+    if (picked.length < 3) return;
+    const res = tryCash(cash, picked);
+    if (res.ok) {
+      sfx.cash();
+      picked = [];
+      render();
+      renderLedger(cash.words.length - 1);
+      save();
+    } else {
+      wobble(ui.slot);
+      sfx.miss();
+      ui.slotValue.textContent = res.reason === 'dupe' ? 'You already cashed that word' : res.reason === 'notword' ? 'Not in the dictionary' : 'Words need at least 3 letters';
+      const ids = picked;
+      picked = [];
+      setTimeout(() => {
+        const rects = new Map(ids.map((id) => [id, tileEls.get(id).getBoundingClientRect()]));
+        render();
+        ui.slotValue.textContent = res.reason === 'notword' ? 'Not in the dictionary' : ui.slotValue.textContent;
+        ids.forEach((id) => flip(tileEls.get(id), rects.get(id)));
+      }, 380);
+    }
+  }
+
+  const onKey = (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Enter') { e.preventDefault(); doCash(); return; }
+    if (e.key === 'Backspace') { e.preventDefault(); if (picked.length) togglePick(picked[picked.length - 1]); return; }
+    if (e.key === 'Escape') { picked = []; render(); return; }
+    if (/^[a-z]$/i.test(e.key)) {
+      const t = available(cash).find((x) => x.ch === e.key.toUpperCase() && !picked.includes(x.id));
+      if (t) togglePick(t.id);
+      else wobble(ui.tray);
+    }
+  };
+
+  show(ui.root);
+  keyHandler = onKey; // set after show(), which clears the previous screen's handler
+  document.addEventListener('keydown', keyHandler);
+  render();
+  renderLedger();
+  if (entering) trayRise(ui.tray);
+  runTimer(timer, CASH_SECONDS * 1000, () => cashTimeLeftMs(cash, Date.now()), () => endCash());
+
+  let closed = false;
+  function endCash() {
+    if (closed) return;
+    closed = true;
+    stopLoop();
+    cash.done = true;
+    finish(bank, cash);
+  }
+}
+
+/* ---------- Finish & receipt ---------- */
+
+function finish(bank, cash) {
+  const words = cash ? cash.words.map((w) => w.word) : [];
+  const { interest, total } = dayTotal({ words, tilesBanked: bank.tiles.length });
+  const longest = [...words].sort((a, b) => b.length - a.length)[0] ?? null;
+  const detail = {
+    number: bank.number,
+    tilesBanked: bank.tiles.length,
+    interest,
+    wordValues: cash ? cash.words.map(({ word, value }) => ({ word, value })) : [],
+    banked: bank.banked,
+  };
+  data = recordDay(data, bank.dateKey, { total, words, tilesBanked: bank.tiles.length, longest, detail });
+  save();
+  receipt(bank.dateKey, true);
+}
+
+function receipt(key, fresh = false) {
+  const day = data.days[key];
+  if (!day) return home();
+  const number = day.detail?.number ?? puzzleNumber(key);
+  const ui = S.receiptScreen({
+    number,
+    dateKey: key,
+    detail: { ...day.detail, tilesBanked: day.tilesBanked },
+    total: day.total,
+    balance: data.balance,
+    onShare: () => share(number, day),
+    onHome: home,
+  });
+  show(ui.root);
+  if (fresh) {
+    printReceipt(ui.receipt).then(() => { sfx.total(); countUp(ui.totalEl, day.total, money, 1100); });
+  } else {
+    ui.totalEl.textContent = money(day.total);
+  }
+}
+
+async function share(number, day) {
+  const url = `${location.host}${location.pathname}`.replace(/\/$/, '');
+  const text = shareText({ number, total: day.total, tilesBanked: day.tilesBanked, words: day.words, longest: day.longest, url });
+  try {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      await navigator.share({ text });
+      return;
+    }
+    await navigator.clipboard.writeText(text);
+    toast('Copied your result');
+  } catch (e) {
+    if (e?.name !== 'AbortError') toast('Could not share. Try again');
+  }
+}
+
+/* ---------- Shop & statement ---------- */
+
+function shop() {
+  show(S.shopScreen({
+    data,
+    onBack: home,
+    onBuy: (id) => {
+      const r = buy(data, id);
+      if (r.ok) {
+        equip(data, id);
+        save();
+        applyCosmetics();
+        sfx.cash();
+        toast(`Bought ${itemById(id).name}`);
+      } else if (r.reason === 'funds') toast('Not enough cash yet');
+      shop();
+    },
+    onEquip: (id) => {
+      equip(data, id);
+      save();
+      applyCosmetics();
+      if (itemById(id).kind === 'sound') sfx.cash();
+      shop();
+    },
+  }));
+}
+
+function statement() {
+  show(S.statsScreen({ data, stats: stats(data, today()), onBack: home }));
+}
+
+/* ---------- Boot & resume ---------- */
+
+function resume() {
+  const ip = data.inProgress;
+  if (!ip) return false;
+  if (data.days[ip.dateKey]) { data.inProgress = null; save(); return false; }
+  const now = Date.now();
+  if (ip.phase === 'bank') {
+    if (isOver(ip.bank, now)) endBank(ip.bank);
+    else bankPhase(ip.bank);
+    return true;
+  }
+  if (ip.phase === 'cash' && ip.cash) {
+    getDict().then((isWord) => {
+      attachDictionary(ip.cash, isWord);
+      if (cashTimeLeftMs(ip.cash, Date.now()) <= 0) finish(ip.bank, ip.cash);
+      else cashPhase(ip.bank, ip.cash, false);
+    });
+    return true;
+  }
+  return false;
+}
+
+let shownKey = today();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && today() !== shownKey && !data.inProgress) {
+    shownKey = today();
+    home();
+  }
+});
+
+applyCosmetics();
+if (!resume()) home();

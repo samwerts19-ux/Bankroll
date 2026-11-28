@@ -10,6 +10,6 @@ test('dictionary loads real words and excludes proper nouns', async () => {
   assert.ok(set.size >= 80000, `only ${set.size} words`);
   const isWord = makeIsWord(set);
   for (const w of ['strange', 'cats', 'running', 'tee', 'quiz', 'banked']) assert.ok(isWord(w), w);
-  for (const w of ['paris', 'ibm', 'zz', 'xqzv']) assert.ok(!isWord(w), w);
+  for (const w of ['paris', 'ibm', 'zz', 'xqzv', 'mph', 'kph', 'mpg']) assert.ok(!isWord(w), w);
   assert.ok(isWord('STRANGE'), 'case-insensitive');
 });

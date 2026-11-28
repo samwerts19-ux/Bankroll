@@ -1,0 +1,74 @@
+/* Letter tiles: the hero of the game. Skins are set on <html data-tiles="..."> */
+:root, [data-tiles] {
+  --t-face: #fbfbf7; --t-face-2: #eef0ea; --t-edge: #b9c4b8; --t-letter: #15301f; --t-glow: none;
+  --t-bg: linear-gradient(180deg, var(--t-face) 0%, var(--t-face-2) 100%);
+}
+/* Skins are inherited from the nearest [data-tiles] ancestor, so previews can differ from the equipped skin. */
+[data-tiles='mintnote'] { --t-face: #5a9a74; --t-face-2: #3f7d59; --t-edge: #275a3d; --t-letter: #f3f8f1; }
+[data-tiles='marble'] {
+  --t-face: #fafafa; --t-face-2: #e6e6e3; --t-edge: #a9aaa6; --t-letter: #2b2b2b;
+  --t-bg:
+    linear-gradient(115deg, transparent 38%, rgba(120, 120, 120, 0.18) 40%, transparent 43%),
+    linear-gradient(60deg, transparent 60%, rgba(120, 120, 120, 0.14) 62%, transparent 65%),
+    linear-gradient(180deg, #fafafa, #e6e6e3);
+}
+[data-tiles='neon'] { --t-face: #18222b; --t-face-2: #0e151b; --t-edge: #050a0e; --t-letter: #7ff5e1; --t-glow: 0 0 6px rgba(127, 245, 225, 0.9), 0 0 14px rgba(127, 245, 225, 0.5); }
+[data-tiles='obsidian'] { --t-face: #2a2a2e; --t-face-2: #121214; --t-edge: #000; --t-letter: #e0bf6a; }
+[data-tiles='gold'] { --t-edge: #8a6414; --t-letter: #4a3407; --t-bg: linear-gradient(160deg, #fbe7a6 0%, #e1b74c 45%, #c08c23 100%); }
+[data-tiles='ivory'] { --t-face: #fbfbf7; }
+
+.tile {
+  --size: 46px;
+  position: relative;
+  width: var(--size);
+  height: calc(var(--size) * 1.08);
+  border-radius: calc(var(--size) * 0.2);
+  display: grid;
+  place-items: center;
+  font-family: var(--font);
+  font-variation-settings: 'wdth' 125;
+  font-weight: 900;
+  font-size: calc(var(--size) * 0.56);
+  line-height: 1;
+  color: var(--t-letter);
+  text-shadow: var(--t-glow);
+  background: var(--t-bg);
+  box-shadow:
+    0 calc(var(--size) * 0.09) 0 var(--t-edge),
+    0 calc(var(--size) * 0.16) calc(var(--size) * 0.22) -4px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  margin-bottom: calc(var(--size) * 0.09);
+  user-select: none;
+  flex: none;
+  border: 0;
+  padding: 0;
+  cursor: default;
+}
+button.tile { cursor: pointer; touch-action: manipulation; }
+button.tile:active { transform: translateY(calc(var(--size) * 0.06)); box-shadow: 0 calc(var(--size) * 0.03) 0 var(--t-edge), inset 0 1px 0 rgba(255,255,255,.7); }
+.tile.small { --size: 34px; }
+.tile.spent { opacity: 0.18; pointer-events: none; }
+
+/* Engraved corner mark, like a note's serial dot */
+.tile::after {
+  content: '';
+  position: absolute;
+  right: 16%;
+  bottom: 14%;
+  width: calc(var(--size) * 0.08);
+  height: calc(var(--size) * 0.08);
+  border-radius: 50%;
+  background: var(--t-letter);
+  opacity: 0.25;
+}
+
+/* Motion hooks */
+.tile.pop { animation: tile-pop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes tile-pop { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
+.shake { animation: shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes shake {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+.wobble { animation: wobble 0.45s ease; }
+@keyframes wobble { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }

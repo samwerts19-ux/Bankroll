@@ -69,3 +69,9 @@ test('shop: prices in range, free defaults owned, buy and equip', () => {
   assert.equal(d.equipped.tiles, 'gold');
   assert.equal(equip(d, 'neon'), false, 'cannot equip unowned');
 });
+
+test('recordDay keeps receipt detail for the day', () => {
+  const detail = { number: 4, wordValues: [{ word: 'cat', value: 100 }], banked: [{ prompt: 'p', answer: 'Ohio', letter: 'O' }], interest: 100 };
+  const d = recordDay(defaultData(), '2026-12-01', { ...result(200), detail });
+  assert.deepEqual(d.days['2026-12-01'].detail, detail);
+});

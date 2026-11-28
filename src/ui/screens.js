@@ -1,0 +1,212 @@
+import { h, tile } from './dom.js';
+import { money } from '../core/share.js';
+import { wordValue } from '../core/score.js';
+import { SHOP_ITEMS, itemById } from '../core/shop.js';
+
+const longDate = (key) => {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+};
+
+export function logo() {
+  return h('h1.logo', { 'aria-label': 'Bankroll' }, [...'BANKROLL'].map((c) => tile(c, { label: '' })));
+}
+
+export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, countdown }) {
+  const badge = data.equipped.badge ? itemById(data.equipped.badge)?.name : null;
+  return h('main.screen.home',
+    h('div.topbar',
+      h('span.muted', { style: 'font-weight:700' }, `#${number}`),
+      h('button.icon-btn', { onclick: onMute, 'aria-label': data.settings.muted ? 'Turn sound on' : 'Turn sound off' }, data.settings.muted ? '🔇' : '🔊'),
+    ),
+    h('section.home-hero',
+      logo(),
+      h('p.muted', { style: 'font-weight:600' }, longDate(todayKey)),
+      h('div.balance',
+        h('span.money', { 'data-value': data.balance }, money(data.balance)),
+        h('span.muted', 'in your bankroll'),
+        badge && h('span', { style: 'margin-top:6px;font-weight:700' }, badge),
+      ),
+      h('div.home-meta',
+        h('span', `🔥 ${stats.streak}-day streak`),
+        h('span', `${stats.played} played`),
+      ),
+    ),
+    h('div.home-actions',
+      played
+        ? [
+          h('p', { style: 'text-align:center;font-weight:700' }, `Today you earned ${money(played.total)}`),
+          h('button.btn.big', { onclick: onReceipt }, "See today's receipt"),
+          h('p.muted.small', { style: 'text-align:center' }, 'Next game in ', countdown),
+        ]
+        : h('button.btn.big', { onclick: onPlay }, "Play today's game"),
+      h('div.home-links',
+        h('button.link', { onclick: onHowTo }, 'How to play'),
+        h('button.link', { onclick: onShop }, 'Shop'),
+        h('button.link', { onclick: onStats }, 'Statement'),
+      ),
+    ),
+  );
+}
+
+export function howToScreen({ onBack, onPlay }) {
+  const rows = [3, 4, 5, 6, 7, 8].map((n) => [h('span', n === 8 ? '8+ letters' : `${n} letters`), h('span.money', n === 8 ? '$1,600 and up' : money(wordValue(n)))]);
+  return h('main.screen.howto',
+    h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span')),
+    h('h2', 'How to play'),
+    h('ol',
+      h('li', h('strong', 'Bank letters. '), 'You get 2 minutes of trivia. Every correct answer banks its first letter as a tile, so choose answers that give you letters you want. Skipping costs 2 seconds, then 4, 8 and so on.'),
+      h('li', h('strong', 'Cash in. '), 'You then have 1 minute to spell words with your tiles. Each tile can be used once, so to use two E’s you need to have banked two E’s.'),
+      h('li', h('strong', 'Get paid. '), 'Longer words pay much more. You also earn $25 interest for every tile you bank. Your cash adds up day after day, and you can spend it in the shop.'),
+    ),
+    h('div.pay-table', rows),
+    h('p.muted', 'Everyone gets the same game each day, and you get one play. A new game starts at midnight.'),
+    onPlay && h('button.btn.big', { onclick: onPlay, style: 'margin-top:auto' }, 'Start the game'),
+  );
+}
+
+export function timerEl() {
+  const fill = h('div.timer-fill');
+  const num = h('span.timer-num', '');
+  const root = h('div.timer', { role: 'timer' }, h('div.timer-track', fill), num);
+  return {
+    root,
+    update(msLeft, totalMs) {
+      fill.style.transform = `scaleX(${Math.max(0, msLeft / totalMs)})`;
+      const s = Math.ceil(msLeft / 1000);
+      num.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      root.classList.toggle('low', msLeft <= 10000);
+      return s;
+    },
+  };
+}
+
+export function bankScreen({ number, timer, prompt, tiles, skipLabel, onSubmit, onSkip }) {
+  const input = h('input.answer', {
+    type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
+    enterkeyhint: 'go', 'aria-label': 'Your answer', placeholder: 'Type an answer',
+  });
+  const promptText = h('p.prompt-text', { 'aria-live': 'polite' }, prompt);
+  const hint = h('p.hint', { 'aria-live': 'polite' });
+  const tray = h('div.tray', { 'aria-label': 'Banked letters' }, tiles.map((c) => tile(c)));
+  const skipBtn = h('button.btn.ghost.small', { type: 'button', onclick: onSkip }, skipLabel);
+  const count = h('span', `${tiles.length}`);
+  const form = h('form.answer-row', {
+    onsubmit: (e) => { e.preventDefault(); onSubmit(input.value); },
+  }, input, h('button.btn', { type: 'submit' }, 'Bank'));
+  const root = h('main.screen.bank',
+    h('div.topbar', h('span.phase-name', `Bank #${number}`), skipBtn),
+    timer.root,
+    h('section.prompt-card', promptText, form, hint),
+    h('section.tray-wrap', h('div.tray-head', h('span', 'Your bank'), h('span', count, ' tiles')), tray),
+  );
+  return { root, input, promptText, hint, tray, skipBtn, count };
+}
+
+export function cashScreen({ timer, onCash, onClear, onClose }) {
+  const slot = h('div.slot', { 'aria-label': 'Word you are spelling' });
+  const slotValue = h('p.slot-value');
+  const tray = h('div.tray', { 'aria-label': 'Your tiles' });
+  const ledger = h('div.ledger');
+  const total = h('span.money', '$0');
+  const cashBtn = h('button.btn', { onclick: onCash }, 'Cash in');
+  const root = h('main.screen.cash',
+    h('div.topbar', h('span.phase-name', 'Cash in'), h('button.btn.ghost.small', { onclick: onClose }, 'Close market')),
+    timer.root,
+    slot,
+    slotValue,
+    h('div.cash-actions', h('button.btn.ghost', { onclick: onClear }, 'Clear'), cashBtn),
+    h('section.tray-wrap', h('div.tray-head', h('span', 'Your tiles'), h('span.small', 'Type or tap')), tray),
+    h('section.ledger-wrap',
+      ledger,
+      h('div.ledger-total', h('span.muted', 'Cashed so far'), total),
+    ),
+  );
+  return { root, slot, slotValue, tray, ledger, total, cashBtn };
+}
+
+export function ledgerRow({ word, value }, onRefund) {
+  return h('button.ledger-row', { onclick: onRefund, 'aria-label': `${word}, ${money(value)}. Tap to return its tiles` },
+    h('span.w', word.toUpperCase()),
+    h('span.money', money(value)),
+  );
+}
+
+export function receiptScreen({ number, dateKey, detail, total, balance, onShare, onHome }) {
+  const words = detail?.wordValues ?? [];
+  const totalEl = h('span.money', { 'data-value': 0 }, money(0));
+  const receipt = h('section.receipt', { 'aria-label': 'Receipt', 'data-tiles': 'ivory' },
+    h('h2', `Bankroll #${number}`),
+    h('p.sub', longDate(dateKey)),
+    h('hr'),
+    words.length
+      ? words.map((w) => h('div.r-row', h('span.w', w.word.toUpperCase()), h('span', money(w.value))))
+      : h('p.r-empty', 'No words cashed'),
+    h('div.r-row', h('span', `Interest, ${detail?.tilesBanked ?? 0} tiles × $25`), h('span', money(detail?.interest ?? 0))),
+    h('hr'),
+    h('div.r-row.r-total', h('strong', 'Total'), totalEl),
+    h('div.r-row', h('span', 'New bankroll'), h('span', money(balance))),
+    detail?.banked?.length ? [
+      h('hr'),
+      h('p.r-head', 'Your answers'),
+      h('div.answers-list', detail.banked.map((b) => h('div.a-row',
+        tile(b.letter, { small: true, label: b.letter }),
+        h('div', h('strong', b.answer), h('span.small', b.prompt)),
+      ))),
+    ] : null,
+  );
+  const root = h('main.screen.receipt-screen',
+    receipt,
+    h('button.btn.big', { onclick: onShare }, 'Share result'),
+    h('button.link', { onclick: onHome, style: 'align-self:center' }, 'Back to home'),
+  );
+  return { root, receipt, totalEl, total };
+}
+
+const SECTION_NAMES = { tiles: 'Tile skins', accent: 'Accent colors', sound: 'Sounds', badge: 'Badges' };
+const ACCENT_HEX = { mint: '#2e6b4a', cobalt: '#2f5da8', ruby: '#b23a48', saffron: '#b87c0c', violet: '#6b4fa0' };
+
+export function shopScreen({ data, onBack, onBuy, onEquip }) {
+  const kinds = ['tiles', 'accent', 'sound', 'badge'];
+  return h('main.screen.shop',
+    h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span.money', money(data.balance))),
+    h('h2', 'Shop'),
+    h('p.muted', 'Cosmetics only. Nothing here changes your score.'),
+    kinds.map((kind) => h('section.shop-section',
+      h('h3', SECTION_NAMES[kind]),
+      h('div.shop-grid', SHOP_ITEMS.filter((i) => i.kind === kind).map((item) => {
+        const owned = data.owned.includes(item.id);
+        const equipped = data.equipped[kind] === item.id;
+        let preview = null;
+        if (kind === 'tiles') preview = h('div', { 'data-tiles': item.id, style: 'display:flex;gap:4px' }, tile('B', { small: true }), tile('$', { small: true }));
+        if (kind === 'accent') preview = h('div.swatch', { style: `background:${ACCENT_HEX[item.id]}` });
+        if (kind === 'sound') preview = h('span', { style: 'font-size:1.6rem' }, '🔔');
+        if (kind === 'badge') preview = h('span', { style: 'font-size:1.6rem' }, item.name.split(' ')[0]);
+        const label = kind === 'badge' ? item.name.split(' ').slice(1).join(' ') : item.name;
+        const btn = equipped
+          ? h('button.btn.small', { disabled: true }, 'Equipped')
+          : owned
+            ? h('button.btn.ghost.small', { onclick: () => onEquip(item.id) }, 'Equip')
+            : h('button.btn.small', { onclick: () => onBuy(item.id), disabled: data.balance < item.price, 'aria-label': `Buy ${item.name} for ${money(item.price)}` }, money(item.price));
+        return h(`div.shop-item${equipped ? '.equipped' : ''}`, preview, h('span.name', label), btn);
+      })),
+    )),
+  );
+}
+
+export function statsScreen({ data, stats, onBack }) {
+  const stat = (label, value, isMoney) => h('div.stat', h(isMoney ? 'span.money' : 'strong', { style: isMoney ? '' : 'font-size:1.6rem' }, value), h('span.muted.small', label));
+  return h('main.screen.stats',
+    h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span')),
+    h('h2', 'Statement'),
+    h('div.stat-grid',
+      stat('Bankroll', money(data.balance), true),
+      stat('Total earned', money(stats.totalEarned), true),
+      stat('Best day', money(stats.bestDay), true),
+      stat('Days played', String(stats.played)),
+      stat('Current streak', `${stats.streak}`),
+      stat('Best streak', `${stats.bestStreak}`),
+    ),
+    h('div.stat', h('strong', { style: 'font-size:1.4rem;font-variation-settings:var(--wide);letter-spacing:.04em' }, stats.longestWord ? stats.longestWord.toUpperCase() : 'None yet'), h('span.muted.small', 'Longest word')),
+  );
+}

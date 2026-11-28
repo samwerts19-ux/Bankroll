@@ -15,6 +15,6 @@ To set a specific day's puzzle, add `YYYY-MM-DD.json` here (local date):
 - `a` is the answer shown to players. `alt` holds other accepted spellings or names.
 - The first letter banked comes from the name the player typed (a leading "The" is ignored).
 - Give each day about 30 prompts. Most players get through 10–20 in two minutes.
-- If a file exists for today, it replaces the automatic pick from `content/prompts.json`.
+- Add the date to `content/days/index.json` (a list like `["2026-12-25"]`). A listed file replaces the automatic pick from `content/prompts.json` for that day.
 
 To edit the main library, change `scripts/prompts_*.py` and run `python3 scripts/build_prompts.py`, then `npm test`.
