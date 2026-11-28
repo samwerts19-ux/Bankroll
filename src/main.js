@@ -1,3 +1,4 @@
+import { inject } from '@vercel/analytics';
 import { BANK_SECONDS, CASH_SECONDS } from './core/config.js';
 import { dateKey, loadDailyPuzzle, loadRandomPuzzle, puzzleNumber } from './core/daily.js';
 import { createBank, submit, skip, timeLeftMs, isOver, currentPrompt, nextSkipCost } from './core/bank.js';
@@ -11,6 +12,9 @@ import { h, tile, toast } from './ui/dom.js';
 import { shake, wobble, flyTile, flip, stamp, countUp, printReceipt, phaseCard, trayRise } from './ui/fx.js';
 import { sfx, setMuted, setPack } from './ui/audio.js';
 import * as S from './ui/screens.js';
+
+// Initialize Vercel Web Analytics
+inject();
 
 const app = document.getElementById('app');
 const store = createStore();
