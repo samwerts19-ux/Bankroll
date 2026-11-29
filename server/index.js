@@ -5,6 +5,8 @@
  *   GET /room/<CODE>                (WebSocket upgrade) → that room's DuelRoom
  *   GET /result/<CODE>/<MATCH_ID>   a finished match's result, so a device that was
  *                                   away can settle its wager later
+ *   POST /friends/<sync|list|add|remove>
+ *                                   Friends: { secret, profile, code? } → the Players object
  *
  * The room's logic is pure and lives in src/duel/rules.js (shared with the tests);
  * this file only moves messages between sockets, storage and alarms. Sockets use
@@ -14,6 +16,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { parseClientMsg } from '../src/duel/protocol.js';
 import { alarm, closed, hello, isRoomCode, message, view, wakeAt } from '../src/duel/rules.js';
 import { makeContent } from '../src/duel/content.js';
+import { makeBook } from '../src/friends/book.js';
 import prompts from '../content/prompts.json';
 import removed from '../content/removed.json';
 import words from '../content/words.txt';
@@ -32,8 +35,30 @@ function originAllowed(origin, allowed) {
     : rule === origin));
 }
 
-const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS' };
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+
+const MAX_BODY = 4096;
+
+/** SHA-256 of the device secret: the server stores and compares only this. */
+async function keyOf(secret) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret));
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function friendsRoute(req, env, route) {
+  if (req.method !== 'POST') return json({ error: 'method' }, 405);
+  if (!originAllowed(req.headers.get('Origin'), env.ALLOWED_ORIGINS)) return json({ error: 'origin' }, 403);
+  const text = await req.text();
+  if (text.length > MAX_BODY) return json({ error: 'size' }, 413);
+  let body;
+  try { body = JSON.parse(text); } catch { return json({ error: 'json' }, 400); }
+  if (typeof body?.secret !== 'string' || body.secret.length < 16 || body.secret.length > 200) return json({ error: 'auth' }, 401);
+  // Every player lives in one Players object: small rows, and friend lookups need them all in one place.
+  const stub = env.PLAYERS.get(env.PLAYERS.idFromName('all'));
+  const out = await stub.handle(route, await keyOf(body.secret), { profile: body.profile, code: body.code });
+  return json(out, out.error ? 400 : 200);
+}
 
 export default {
   async fetch(req, env) {
@@ -44,6 +69,8 @@ export default {
       if (!isRoomCode(res[1])) return json({ error: 'bad code' }, 400);
       return env.ROOMS.get(env.ROOMS.idFromName(res[1])).result(res[2]).then((r) => json(r));
     }
+    const fr = /^\/friends\/(sync|list|add|remove)$/.exec(url.pathname);
+    if (fr) return friendsRoute(req, env, fr[1]);
     const m = /^\/room\/([A-Z]+)$/.exec(url.pathname);
     if (!m) return new Response('Bankroll match server', { status: url.pathname === '/' ? 200 : 404 });
     if (!isRoomCode(m[1])) return new Response('Bad room code', { status: 400 });
@@ -178,5 +205,46 @@ export class DuelRoom extends DurableObject {
     await this.ctx.storage.put('room', a.room);
     if (a.next != null) await this.ctx.storage.setAlarm(a.next);
     if (a.broadcast) this.broadcast(a.room);
+  }
+}
+
+/**
+ * Friends: every player's shared numbers and who is friends with whom, in SQLite.
+ * The rules live in src/friends/book.js; this class only maps them to tables.
+ */
+export class Players extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS players (
+      key TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
+      balance INTEGER NOT NULL DEFAULT 0, earned INTEGER NOT NULL DEFAULT 0, streak INTEGER NOT NULL DEFAULT 0,
+      day TEXT, day_total INTEGER, seen INTEGER)`);
+    this.sql.exec('CREATE TABLE IF NOT EXISTS friends (a TEXT NOT NULL, b TEXT NOT NULL, PRIMARY KEY (a, b))');
+    const COLS = { name: 'name', balance: 'balance', earned: 'earned', streak: 'streak', day: 'day', dayTotal: 'day_total', seen: 'seen' };
+    const row = (r) => (r ? { key: r.key, code: r.code, name: r.name, balance: r.balance, earned: r.earned, streak: r.streak, day: r.day, dayTotal: r.day_total, seen: r.seen } : null);
+    const one = (q, ...args) => row(this.sql.exec(q, ...args).toArray()[0]);
+    this.book = makeBook({
+      byKey: (key) => one('SELECT * FROM players WHERE key = ?', key),
+      byCode: (code) => one('SELECT * FROM players WHERE code = ?', code),
+      insert: (r) => this.sql.exec(
+        'INSERT INTO players (key, code, name, balance, earned, streak, day, day_total, seen) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        r.key, r.code, r.name, r.balance, r.earned, r.streak, r.day, r.dayTotal, r.seen,
+      ),
+      update: (key, fields) => {
+        const names = Object.keys(fields).filter((f) => COLS[f]);
+        if (!names.length) return;
+        this.sql.exec(`UPDATE players SET ${names.map((f) => `${COLS[f]} = ?`).join(', ')} WHERE key = ?`, ...names.map((f) => fields[f]), key);
+      },
+      link: (a, b) => this.sql.exec('INSERT OR IGNORE INTO friends (a, b) VALUES (?, ?), (?, ?)', a, b, b, a),
+      unlink: (a, b) => this.sql.exec('DELETE FROM friends WHERE (a = ? AND b = ?) OR (a = ? AND b = ?)', a, b, b, a),
+      friendsOf: (code) => this.sql.exec('SELECT p.* FROM friends f JOIN players p ON p.code = f.b WHERE f.a = ?', code).toArray().map(row),
+      countFriends: (code) => this.sql.exec('SELECT COUNT(*) AS n FROM friends WHERE a = ?', code).one().n,
+    });
+  }
+
+  /** One friends request. Runs inside the object, so requests never interleave. */
+  handle(route, key, body) {
+    return this.book[route](key, body);
   }
 }
