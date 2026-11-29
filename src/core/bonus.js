@@ -122,20 +122,4 @@ export function pickBonusWord(key, promptsOn, { launch, todays = null } = {}) {
   return choose(target, todays, recent);
 }
 
-/** The word's letters in a fixed scrambled order (never the word itself), for the hint. */
-export function scramble(word) {
-  const letters = [...word.toUpperCase()];
-  let seed = 0;
-  for (const ch of word) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-  const rand = mulberry32(seed);
-  for (let tries = 0; tries < 10; tries++) {
-    for (let i = letters.length - 1; i > 0; i--) {
-      const j = Math.floor(rand() * (i + 1));
-      [letters[i], letters[j]] = [letters[j], letters[i]];
-    }
-    if (letters.join('') !== word.toUpperCase()) break;
-  }
-  return letters.join('');
-}
-
 export const foundBonus = (words, bonusWord) => !!bonusWord && words.includes(bonusWord);
