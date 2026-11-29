@@ -1,0 +1,2 @@
+# Copy to server/.dev.vars for `npm run server:dev`: lets any page (localhost) connect.
+ALLOWED_ORIGINS=*

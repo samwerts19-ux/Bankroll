@@ -6,7 +6,7 @@ import { BONUS_WORD_VALUE } from './core/bonus.js';
 import { longestPossible, longestSummary } from './core/longest.js';
 import { wordValue, dayTotal } from './core/score.js';
 import { loadDictionary, makeIsWord } from './core/dict.js';
-import { createStore, recordDay, recordUnlimited, stats } from './core/store.js';
+import { createStore, recordDay, recordUnlimited, stats, escrowDuel, settleDuel, unsettledDuels, duelRecord } from './core/store.js';
 import { buy, equip, itemById, retireItems } from './core/shop.js';
 import { compareTiles } from './core/tiles.js';
 import { shareText, money } from './core/share.js';
@@ -14,6 +14,9 @@ import { h, tile, toast } from './ui/dom.js';
 import { shake, wobble, flyTile, flip, stamp, countUp, printReceipt, phaseCard, trayRise } from './ui/fx.js';
 import { sfx, setMuted, setPack, previewPack } from './ui/audio.js';
 import * as S from './ui/screens.js';
+import * as D from './ui/duel-screens.js';
+import { DuelClient, duelServer, fetchResult } from './duel/client.js';
+import { randomCode, isRoomCode, payout, CARD_MS } from './duel/rules.js';
 
 const app = document.getElementById('app');
 const store = createStore();
@@ -31,6 +34,10 @@ let unlimitedRound = false;
 // Bumped when a round starts or is abandoned, so a step still waiting (like the
 // "Market open" card) can tell its round is gone and stop.
 let roundId = 0;
+// Multiplayer: set while this device is in a head-to-head room (see "Multiplayer" below).
+let duel = null;
+// True while a head-to-head match is being played on this screen.
+let duelRound = false;
 
 /** Leave an Unlimited round for the home screen. Nothing is recorded. */
 function quitUnlimited() {
@@ -131,6 +138,7 @@ function home() {
     countdown,
     onPlay: () => (Object.keys(data.days).length ? startGame() : howTo(true)),
     onUnlimited: startUnlimited,
+    onMultiplayer: () => duelMenu(),
     onReceipt: () => receipt(key),
     onShop: shop,
     onStats: statement,
@@ -138,6 +146,7 @@ function home() {
     onMute: () => { data.settings.muted = !data.settings.muted; save(); applyCosmetics(); home(); },
   }));
   if (played) nextMidnightCountdown(countdown);
+  settlePending();
 }
 
 function howTo(thenPlay) {
@@ -189,17 +198,22 @@ async function startUnlimited() {
 function bankPhase(bank) {
   const timer = S.timerEl();
   const skipLabel = () => `Skip (−${nextSkipCost(bank)}s)`;
+  if (duelRound) duel.bank = bank;
   const ui = S.bankScreen({
     number: bank.number,
+    label: duelRound ? 'Head to head' : undefined,
+    menuLabel: duelRound ? 'Forfeit' : undefined,
     timer,
     prompt: currentPrompt(bank)?.text ?? '',
     tiles: bank.tiles,
     skipLabel: skipLabel(),
-    onMenu: unlimitedRound ? quitUnlimited : null,
+    onMenu: duelRound ? forfeitTap : unlimitedRound ? quitUnlimited : null,
     bonusWord: bank.bonusWord,
     onSubmit: (value) => {
       if (!value.trim()) return;
       const res = submit(bank, value, Date.now());
+      // The match server checks the same answer against its own copy; its totals decide the match.
+      if (duelRound && res.ok) duelAsk({ t: 'answer', text: value });
       if (res.ok) {
         const t = tile(res.letter);
         // Keep the tray sorted: vowels first, then consonants, A to Z.
@@ -219,13 +233,14 @@ function bankPhase(bank) {
         shake(ui.input);
         sfx.miss();
         ui.hint.className = 'hint bad';
-        ui.hint.textContent = res.reason === 'used' ? `You already banked that answer ${unlimitedRound ? 'this round' : 'today'}` : 'Not on the list. Try another answer';
+        ui.hint.textContent = res.reason === 'used' ? `You already banked that answer ${duelRound ? 'this match' : unlimitedRound ? 'this round' : 'today'}` : 'Not on the list. Try another answer';
       }
       save();
       if (isOver(bank, Date.now())) endBank(bank);
     },
     onSkip: () => {
       const r = skip(bank, Date.now());
+      if (duelRound && r.costSec) duelAsk({ t: 'skip' });
       save();
       if (r.over) return endBank(bank);
       ui.hint.className = 'hint';
@@ -244,6 +259,7 @@ function bankPhase(bank) {
     ui.input.focus();
   }
   show(ui.root);
+  if (duelRound) attachDuelBar(ui.root);
   // Tab skips on keyboards (set after show(), which clears the previous screen's handler).
   keyHandler = (e) => {
     if (e.key !== 'Tab' || e.shiftKey || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -257,6 +273,7 @@ function bankPhase(bank) {
 
 let ending = false;
 async function endBank(bank) {
+  if (duelRound) return duelEndBank(bank);
   if (ending) return;
   ending = true;
   const id = roundId;
@@ -292,13 +309,15 @@ async function endBank(bank) {
 
 function cashPhase(bank, cash, entering) {
   const timer = S.timerEl();
+  if (duelRound) { duel.bank = bank; duel.cash = cash; }
   let picked = []; // tile ids in the slot
   const ui = S.cashScreen({
     timer,
     onCash: () => doCash(),
     onClear: () => { picked = []; render(); },
     onClose: () => endCash(),
-    onMenu: unlimitedRound ? quitUnlimited : null,
+    onMenu: duelRound ? forfeitTap : unlimitedRound ? quitUnlimited : null,
+    menuLabel: duelRound ? 'Forfeit' : undefined,
     bonusWord: cash.bonusWord ?? null,
   });
   const tileEls = new Map();
@@ -330,6 +349,7 @@ function cashPhase(bank, cash, entering) {
     ui.ledger.replaceChildren(...cash.words.map((w, i) => {
       const row = S.ledgerRow(w, () => {
         const back = refund(cash, i);
+        if (duelRound) duelAsk({ t: 'refund', index: i });
         save();
         toast(`Returned the tiles from ${back.word.toUpperCase()}`);
         render();
@@ -344,7 +364,9 @@ function cashPhase(bank, cash, entering) {
 
   function doCash() {
     if (picked.length < 3) return;
+    const ids = [...picked];
     const res = tryCash(cash, picked);
+    if (res.ok && duelRound) duelAsk({ t: 'cash', tiles: ids });
     if (res.ok) {
       sfx.cash();
       picked = [];
@@ -356,7 +378,6 @@ function cashPhase(bank, cash, entering) {
       wobble(ui.slot);
       sfx.miss();
       ui.slotValue.textContent = res.reason === 'dupe' ? 'You already cashed that word' : res.reason === 'notword' ? 'Not in the dictionary' : 'Words need at least 3 letters';
-      const ids = picked;
       picked = [];
       setTimeout(() => {
         const rects = new Map(ids.map((id) => [id, tileEls.get(id).getBoundingClientRect()]));
@@ -380,6 +401,7 @@ function cashPhase(bank, cash, entering) {
   };
 
   show(ui.root);
+  if (duelRound) attachDuelBar(ui.root);
   keyHandler = onKey; // set after show(), which clears the previous screen's handler
   document.addEventListener('keydown', keyHandler);
   render();
@@ -411,6 +433,10 @@ function canSpell(word, tiles) {
 }
 
 function finish(bank, cash) {
+  if (duelRound) {
+    duel.client.send({ t: 'close' });
+    return duelFinished();
+  }
   const words = cash ? cash.words.map((w) => w.word) : [];
   const bonusWord = bank.bonusWord ?? null;
   const { interest, total, bonusFound } = dayTotal({ words, tilesBanked: bank.tiles.length, bonusWord });
@@ -515,7 +541,442 @@ function shop() {
 }
 
 function statement() {
-  show(S.statsScreen({ data, stats: stats(data, today()), onBack: home }));
+  show(S.statsScreen({ data, stats: stats(data, today()), duels: duelRecord(data), onBack: home }));
+}
+
+/* ---------- Multiplayer: head to head ---------- */
+//
+// Two players in a room on the match server (server/, a Cloudflare Worker) play the
+// same 30 prompts at the same time. The page plays each phase exactly as a normal
+// round and sends every action to the server, which replays it with the same game
+// code; the server's totals decide the match and the wager. Bankrolls stay on each
+// device: a match's stake leaves the bankroll when it starts, and the pot (or the
+// stake, on a tie) comes back once when the server says how it ended.
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
+const inviteUrl = (code) => `${location.origin}${location.pathname}?duel=${code}`;
+const opponentOf = (room) => room?.players.find((p) => p.id !== duel?.you) ?? null;
+
+function setDuelUrl(code) {
+  try { history.replaceState(null, '', code ? `?duel=${code}` : location.pathname); } catch { /* sandboxed */ }
+}
+
+function duelMenu(code = '') {
+  show(D.duelMenuScreen({
+    name: data.settings.name ?? '',
+    code,
+    onBack: home,
+    onCreate: (name) => { rememberName(name); startDuel(randomCode(), true); },
+    onJoin: (name, c) => {
+      rememberName(name);
+      if (!isRoomCode(c)) return toast('That code isn’t right. Codes are 4 letters');
+      startDuel(c, false);
+    },
+  }));
+}
+
+function rememberName(name) {
+  data.settings.name = name.slice(0, 20);
+  save();
+}
+
+/** Open a room: create it (a fresh code) or join or rejoin one. */
+function startDuel(code, create, tries = 0) {
+  duel?.client.close();
+  duel = { code, you: null, room: null, lastDone: null, phase: 'connecting', conn: 'connecting', matchId: null, prompts: null, promptsFor: null, bar: null, bank: null, cash: null, forfeitArmed: 0, rematchAsked: false };
+  const self = duel;
+  data.duelActive = { code };
+  save();
+  setDuelUrl(code);
+  show(D.connectingScreen({ code, onBack: duelLeave }));
+  duel.client = new DuelClient(duelServer(), code, { name: data.settings.name || 'Player', balance: () => data.balance, create }, {
+    welcome: (you) => { if (duel === self) duel.you = you; },
+    state: (room) => { if (duel === self) onDuelState(room); },
+    status: (st) => {
+      if (duel !== self) return;
+      duel.conn = st;
+      if (st === 'reconnecting' && duel.phase === 'connecting' && self.client.tries >= 3) {
+        show(D.connectingScreen({ code, text: 'Can’t reach the match server. Still trying…', onBack: duelLeave }));
+      }
+      if (duel.phase === 'lobby' && duel.room) renderLobby();
+      if (st === 'reconnecting' && ['bank', 'cash'].includes(duel.phase)) duel.bar?.update(`Reconnecting…`, null);
+    },
+    notice: (c) => toast(c === 'funds' ? 'Your bankroll can’t cover that stake' : 'That’s more than one of you has in the bank'),
+    error: (c) => {
+      if (duel !== self) return;
+      if (c === 'taken' && tries < 4) return startDuel(randomCode(), true, tries + 1);
+      const msg = {
+        missing: `There’s no match with code ${code}. It may have ended`,
+        full: 'That match already has two players',
+        started: 'That match has already started',
+        taken: 'Couldn’t make a match. Try again',
+      }[c] ?? 'Couldn’t join that match';
+      endDuelSession();
+      toast(msg, 2800);
+      duelMenu();
+    },
+  });
+}
+
+/** Forget the room on this device (the server may still hold it). */
+function endDuelSession() {
+  duel?.client.close();
+  duel = null;
+  duelRound = false;
+  roundId++;
+  ending = false;
+  delete data.duelActive;
+  save();
+  setDuelUrl(null);
+}
+
+function duelLeave() {
+  duel?.client.send({ t: 'leave' });
+  endDuelSession();
+  home();
+}
+
+/** Every change on the server lands here. */
+function onDuelState(room) {
+  duel.room = room;
+  const m = room.match;
+  if (m && m.id !== duel.matchId) {
+    duel.matchId = m.id;
+    duel.rematchAsked = false;
+    // The stake leaves the bankroll as the match starts (once per match, even after a reload).
+    data = escrowDuel(data, { matchId: m.id, code: room.code, stake: m.stake, opponent: opponentOf(room)?.name ?? '', you: duel.you });
+    save();
+  }
+  if (room.status === 'done' && m?.result) {
+    settleFromResult(m.id, m.result, duel.you);
+    duel.lastDone = room;
+  }
+
+  switch (duel.phase) {
+    case 'connecting':
+    case 'lobby':
+      if (room.status === 'lobby') { duel.phase = 'lobby'; return renderLobby(); }
+      if (room.status === 'playing') return enterMatch();
+      return showDuelResult();
+    case 'loading':
+      return;
+    case 'countdown':
+    case 'bank':
+    case 'cash':
+      if (room.status === 'done') { stopLoop(); return showDuelResult(); }
+      updateDuelBar();
+      return checkSync();
+    case 'waiting':
+      if (room.status === 'done') return showDuelResult();
+      return updateDuelBar();
+    case 'result':
+      if (room.status === 'lobby') {
+        // The other player pressed Rematch (or left).
+        if (!opponentOf(room)) toast(`${opponentOf(duel.lastDone)?.name ?? 'Your opponent'} left the match`);
+        duel.rematchAsked = !!opponentOf(room);
+        return showDuelResult();
+      }
+      if (room.status === 'playing') return enterMatch();
+  }
+}
+
+function settleFromResult(matchId, result, you) {
+  const paid = payout(result, you);
+  const outcome = result.winner == null ? 'tie' : result.winner === you ? 'won' : 'lost';
+  const oppId = Object.keys(result.totals).find((id) => id !== you);
+  data = settleDuel(data, matchId, { paid, outcome, total: result.totals[you] ?? null, opponentTotal: result.totals[oppId] ?? null });
+  save();
+}
+
+/** Wagers from matches that ended while this device was away (or left early). */
+let settling = false;
+async function settlePending() {
+  if (settling) return;
+  const open = unsettledDuels(data).filter((d) => d.matchId !== duel?.matchId);
+  if (!open.length) return;
+  settling = true;
+  try {
+    for (const d of open) {
+      const r = await fetchResult(d.code, d.matchId);
+      if (r?.status === 'done') {
+        settleFromResult(d.matchId, r.result, d.you);
+      } else if (r?.status === 'gone') {
+        // The room was forgotten before this device heard the result: give the stake back.
+        data = settleDuel(data, d.matchId, { paid: d.stake, outcome: 'void' });
+        save();
+      }
+    }
+  } finally {
+    settling = false;
+  }
+}
+
+function renderLobby() {
+  const room = duel.room;
+  const prev = app.querySelector('.lobby input');
+  const typed = prev?.value ?? '';
+  const focused = prev && document.activeElement === prev;
+  const ui = D.lobbyScreen({
+    room,
+    you: duel.you,
+    conn: duel.conn,
+    onLeave: duelLeave,
+    onInvite: () => shareInvite(room.code),
+    onStake: (n) => {
+      if (n > room.maxStake) return toast(`The most you can wager is ${money(room.maxStake)}`);
+      duel.client.send({ t: 'stake', amount: n });
+    },
+    onReady: (ready) => {
+      if (ready && room.stake > data.balance) return toast('Your bankroll can’t cover that stake');
+      duel.client.send({ t: 'ready', ready, balance: data.balance });
+    },
+  });
+  show(ui.root);
+  ui.custom.value = typed;
+  if (focused) ui.custom.focus();
+}
+
+async function shareInvite(code) {
+  const url = inviteUrl(code);
+  try {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      await navigator.share({ text: `Play me head to head in Bankroll. Code ${code}`, url });
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    toast('Copied the invite link');
+  } catch (e) {
+    if (e?.name !== 'AbortError') toast(`Send your friend the code ${code}`);
+  }
+}
+
+/** The prompts for this match, from the same library file the page already uses. */
+async function duelPrompts(ids) {
+  if (duel.promptsFor === ids.join()) return duel.prompts;
+  const lib = await fetchJson('content/prompts.json');
+  const byId = new Map((lib?.prompts ?? []).map((p) => [p.id, p]));
+  const prompts = ids.map((id) => byId.get(id));
+  if (prompts.some((p) => !p)) throw new Error('This page is behind the match server');
+  duel.prompts = prompts;
+  duel.promptsFor = ids.join();
+  return prompts;
+}
+
+async function enterMatch() {
+  duel.phase = 'loading';
+  const id = ++roundId;
+  duelRound = true;
+  unlimitedRound = false;
+  ending = false;
+  try {
+    await Promise.all([duelPrompts(duel.room.match.promptIds), getWords()]);
+  } catch {
+    duel.phase = 'connecting';
+    return loadError(() => enterMatch(), { canGoHome: false });
+  }
+  if (id !== roundId || !duel) return;
+  const room = duel.room;
+  if (room.status !== 'playing') { duel.phase = 'connecting'; return onDuelState(room); }
+  const startLocal = duel.client.local(room.match.startAt);
+  if (Date.now() < startLocal) return duelCountdown(startLocal);
+  resumeRun();
+}
+
+function duelCountdown(startLocal) {
+  duel.phase = 'countdown';
+  const room = duel.room;
+  const ui = D.countdownScreen({ opponent: opponentOf(room)?.name ?? 'your friend', stake: room.match.stake });
+  show(ui.root);
+  let last = null;
+  const frame = () => {
+    const left = startLocal - Date.now();
+    if (left <= 0) { loop = null; return resumeRun(); }
+    const n = Math.ceil(left / 1000);
+    if (n !== last) {
+      last = n;
+      ui.num.textContent = n > 3 ? 'Ready' : String(n);
+      ui.num.animate([{ transform: 'scale(1.3)', opacity: 0.4 }, { transform: 'scale(1)', opacity: 1 }], { duration: 300, easing: 'ease-out' });
+      if (n <= 3) sfx.tick();
+    }
+    loop = requestAnimationFrame(frame);
+  };
+  frame();
+}
+
+/** Pick the match up wherever the server says this player is: bank, cash in or done. */
+function resumeRun() {
+  const m = duel.room.match;
+  const you = m.you;
+  roundId++;
+  ending = false;
+  duelRound = true;
+  if (!you || you.endedAt != null) return duelFinished();
+  const bank = {
+    dateKey: 'duel', number: 0, prompts: duel.prompts,
+    index: you.index, tiles: [...you.tiles], banked: you.banked.map((b) => ({ ...b })), usedAnswers: [...you.usedAnswers],
+    skips: you.skips, skipped: [...you.skipped], penaltyMs: you.penaltyMs,
+    startMs: duel.client.local(m.startAt), done: false,
+  };
+  duel.cash = null;
+  if (you.bankEnd == null) {
+    duel.phase = 'bank';
+    return bankPhase(bank);
+  }
+  bank.done = true;
+  const cash = attachDictionary({
+    tiles: you.cash.tiles.map((t) => ({ ...t })),
+    words: you.cash.words.map((w) => ({ ...w, tileIds: [...w.tileIds] })),
+    startMs: duel.client.local(you.cash.startMs),
+    done: false,
+  }, makeIsWord(dictWords));
+  duel.phase = 'cash';
+  cashPhase(bank, cash, false);
+}
+
+/**
+ * The page and the server play the same rules, so they agree. If they ever don't
+ * (an action lost while offline, an answer that landed after the buzzer), the
+ * server's copy wins and the screen picks up from it.
+ */
+function checkSync() {
+  const you = duel.room.match?.you;
+  if (!you || ending || duel.client.pending.size) return;
+  if (duel.phase === 'bank' && duel.bank && you.bankEnd == null) {
+    const b = duel.bank;
+    if (b.index !== you.index || b.tiles.length !== you.tiles.length || b.penaltyMs !== you.penaltyMs) resync();
+  } else if (duel.phase === 'cash' && duel.cash && you.cash) {
+    const mine = duel.cash.words.map((w) => w.word).join();
+    if (mine !== you.cash.words.map((w) => w.word).join()) resync();
+  }
+}
+
+function resync() {
+  stopLoop();
+  toast('Caught up with the match server');
+  resumeRun();
+}
+
+function duelAsk(msg) {
+  const self = duel;
+  self.client.ask(msg).then((res) => {
+    if (duel !== self || !res || res.ok) return;
+    // The server turned down something this page accepted: catch up with it.
+    if (duel.room?.status === 'playing' && ['bank', 'cash'].includes(duel.phase) && !ending) resync();
+  });
+}
+
+function forfeitTap() {
+  const now = Date.now();
+  if (now - duel.forfeitArmed > 3000) {
+    duel.forfeitArmed = now;
+    toast(duel.room?.match?.stake ? `Tap Forfeit again to give up the match and your ${money(duel.room.match.stake)} stake` : 'Tap Forfeit again to give up the match', 2600);
+    return;
+  }
+  duel.client.send({ t: 'forfeit' });
+  stopLoop();
+  roundId++;
+  ending = false;
+  duelFinished();
+}
+
+function attachDuelBar(root) {
+  duel.bar = D.opponentBar();
+  const timer = root.querySelector('.timer');
+  timer?.after(duel.bar.root);
+  updateDuelBar();
+}
+
+function updateDuelBar() {
+  const room = duel?.room;
+  const opp = opponentOf(room);
+  if (!duel.bar || !opp || !room.match) return;
+  duel.bar.update(opp.name, room.match.progress[opp.id], opp.connected);
+}
+
+async function duelEndBank(bank) {
+  if (ending) return;
+  ending = true;
+  const id = roundId;
+  stopLoop();
+  bank.done = true;
+  const bankEnd = Math.min(Date.now(), bank.startMs + BANK_SECONDS * 1000 - bank.penaltyMs);
+  if (!bank.tiles.length) {
+    ending = false;
+    return duelFinished();
+  }
+  const isWord = makeIsWord(dictWords);
+  const n = bank.tiles.length;
+  const reveal = await phaseCard('Market open', `${n} ${n === 1 ? 'tile' : 'tiles'} banked. You have ${cashSeconds(n)} seconds to spell words.`);
+  // Cash-in time starts once the card has gone, at the same moment on the server.
+  const cashStart = bankEnd + CARD_MS;
+  await sleep(cashStart - Date.now());
+  if (id !== roundId || !duel) { await reveal(); return; }
+  const cash = createCashIn(bank.tiles, isWord, cashStart);
+  duel.phase = 'cash';
+  cashPhase(bank, cash, true);
+  await reveal();
+  ending = false;
+}
+
+function duelFinished() {
+  stopLoop();
+  duel.phase = 'waiting';
+  duel.bank = null;
+  duel.cash = null;
+  const room = duel.room;
+  if (room?.status === 'done') return showDuelResult();
+  const mine = room?.match?.progress?.[duel.you];
+  duel.bar = D.opponentBar();
+  show(D.waitingScreen({ total: mine?.total ?? 0, opponent: opponentOf(room)?.name ?? 'your opponent', bar: duel.bar }));
+  updateDuelBar();
+}
+
+function showDuelResult() {
+  stopLoop();
+  duelRound = false;
+  const room = duel.lastDone;
+  if (!room?.match?.result) { duel.phase = 'lobby'; return renderLobby(); }
+  const fresh = duel.phase !== 'result';
+  duel.phase = 'result';
+  const res = room.match.result;
+  const outcome = res.winner == null ? 'tie' : res.winner === duel.you ? 'won' : 'lost';
+  const screen = D.duelReceiptScreen({
+    room,
+    you: duel.you,
+    outcome,
+    paid: payout(res, duel.you),
+    balance: data.balance,
+    rematchAsked: duel.rematchAsked,
+    opponentHere: !!opponentOf(duel.room),
+    onRematch: () => {
+      if (duel.room.status === 'done') duel.client.send({ t: 'rematch' });
+      duel.phase = 'lobby';
+      if (duel.room.status === 'lobby') renderLobby();
+    },
+    onHome: duelLeave,
+  });
+  show(screen);
+  if (fresh) {
+    const receiptEl = screen.querySelector('.receipt');
+    printReceipt(receiptEl).then(() => { if (outcome === 'won') sfx.total(); });
+  }
+}
+
+/** On load: back into a room this device was in, or a friend's invite link. */
+function resumeDuel() {
+  const param = new URLSearchParams(location.search).get('duel')?.toUpperCase();
+  const active = data.duelActive?.code;
+  if (active && (!param || param === active)) {
+    startDuel(active, false);
+    return true;
+  }
+  if (param && isRoomCode(param)) {
+    if (data.inProgress) return false; // finish today's round first; the link still works after
+    if (data.settings.name) startDuel(param, false);
+    else duelMenu(param);
+    return true;
+  }
+  return false;
 }
 
 /* ---------- Boot & resume ---------- */
@@ -550,5 +1011,5 @@ document.addEventListener('visibilitychange', () => {
 });
 
 applyCosmetics();
-if (!resume()) home();
+if (!resumeDuel() && !resume()) home();
 if (badgeRefund) toast(`Badges are gone from the shop. ${money(badgeRefund)} refunded`, 3200);

@@ -46,6 +46,29 @@ Bankroll is a static site, so it deploys to any static host. For a private GitHu
 
 Every push to `main` then goes live automatically.
 
+## Multiplayer: head to head
+
+**Multiplayer** on the home screen lets two players play the same 30 prompts at the same time. One player taps **Start a match** and gets a 4-letter code and an invite link (`?duel=ABCD`); the friend opens the link or types the code. Either player can propose a **wager**, from nothing up to the smaller of the two bankrolls. Both have to accept the same stake, and any change clears both. Then a 3-2-1, the usual Bank (120s) and Cash in (60s + 2s per tile), each player on their own clock, with the opponent's progress shown live. The higher total wins the pot; a tie gives both stakes back. Forfeiting, or being disconnected for more than a minute, loses the match. Match totals never go into the bankroll: only the wager moves.
+
+**How it's built** (the same way as Topple's race server): a **Cloudflare Worker** with one **Durable Object** per room (`server/`), using the pure room logic in `src/duel/rules.js` (tested in `tests/duel.test.js`). The page plays each phase with its usual code and sends every answer, skip and word to the server, which replays it with the same game code against its own copy of `content/` (the prompts, removals and dictionary are bundled into the worker). The server's totals decide the match. A reloaded or reconnected player gets their seat back and picks up where the server says they are. Rooms in the lobby are forgotten after 30 minutes; rooms with finished matches are kept 7 days so a device that was away can still settle its wager (`GET /result/<code>/<match>`).
+
+**Wagers and bankrolls.** Bankrolls still live on each device (`src/core/store.js`): `escrowDuel` takes the stake out once when a match starts, and `settleDuel` pays back once when the server says how it ended. That's honest between friends, but someone who edits their browser's storage could fake a bigger bankroll; accounts would close that gap later.
+
+**Locally** (no Cloudflare account needed):
+
+```bash
+cp server/.dev.vars.example server/.dev.vars
+npm run server:dev            # the match server on :8787 (localhost pages connect to it on their own)
+python3 -m http.server 8080   # in a second terminal; open localhost:8080 in two browser windows
+```
+
+**Going live:**
+1. Use the same free Cloudflare account as Topple. Run `npx wrangler login`, then `npm run server:deploy`. It prints the address, `https://bankroll-duel.<your-subdomain>.workers.dev`.
+2. The page connects to `LIVE_SERVER` in `src/duel/client.js` (`wss://bankroll-duel.toppletop.workers.dev`). If the printed address differs, change it there.
+3. **Keep it up to date on its own (recommended).** The server keeps its own copy of the prompts, so it must be redeployed when content changes. `.github/workflows/match-server.yml` does that on every push to `main` (admin removals included) once the repo has two secrets (GitHub → Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → **Edit Cloudflare Workers** template; Topple's token works) and `CLOUDFLARE_ACCOUNT_ID`.
+
+Which sites may connect is set by `ALLOWED_ORIGINS` in `server/wrangler.jsonc` (bankroll-ecru.vercel.app and the Vercel previews). Add a custom domain there when there is one.
+
 ## Layout
 
 ```
@@ -53,7 +76,9 @@ index.html            page shell
 styles/               base.css (layout, screens), tiles.css (tiles and skins)
 src/core/             game logic with no DOM, unit tested
 src/ui/               screens, animation (fx.js), sound (audio.js)
+src/duel/             Multiplayer: room rules, protocol, server content, client
 src/main.js           wires screens to the game and saves progress
+server/               the Multiplayer match server (Cloudflare Worker)
 content/              prompts.json, words.txt, days/
 scripts/              content builders and the screenshot script
 docs/superpowers/     design and implementation plan

@@ -37,7 +37,7 @@ export function logo() {
   return h('h1.logo', { 'aria-label': 'Bankroll' }, [...'BANKROLL'].map((c) => tile(c, { label: '' })));
 }
 
-export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, onUnlimited, countdown }) {
+export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, onUnlimited, onMultiplayer, countdown }) {
   return h('main.screen.home',
     h('div.topbar',
       h('div.topbar-left', h('span.muted', { style: 'font-weight:700' }, `#${number}`), h('span.beta-tag', 'Open beta')),
@@ -66,7 +66,7 @@ export function homeScreen({ data, number, todayKey, played, stats, onPlay, onRe
         : h('button.btn.big', { onclick: onPlay }, "Play today's game"),
       h('div.mode-btns',
         h('button.btn.ghost', { onclick: onUnlimited }, 'Unlimited'),
-        h('button.btn.ghost', { disabled: true, 'aria-disabled': 'true' }, 'Multiplayer', h('span.soon', 'Coming soon')),
+        h('button.btn.ghost', { onclick: onMultiplayer }, 'Multiplayer', h('span.soon', 'Head to head')),
       ),
       h('div.home-links',
         h('button.link', { onclick: onHowTo }, 'How to play'),
@@ -111,8 +111,9 @@ export function timerEl() {
 }
 
 // In Unlimited, a "Menu" button beside the phase name leaves the round for the home screen.
-const phaseLabel = (name, onMenu) => (onMenu
-  ? h('div.topbar-left', h('button.link', { type: 'button', onclick: onMenu }, '‹ Menu'), h('span.phase-name', name))
+// In a head-to-head match the same button forfeits instead (menuLabel).
+const phaseLabel = (name, onMenu, menuLabel = '‹ Menu') => (onMenu
+  ? h('div.topbar-left', h('button.link.menu-btn', { type: 'button', onclick: onMenu }, menuLabel), h('span.phase-name', name))
   : h('span.phase-name', name));
 
 /**
@@ -137,7 +138,7 @@ export function bonusStrip(word) {
   return { root, update };
 }
 
-export function bankScreen({ number, timer, prompt, tiles, skipLabel, onSubmit, onSkip, onMenu, bonusWord = null }) {
+export function bankScreen({ number, label, menuLabel, timer, prompt, tiles, skipLabel, onSubmit, onSkip, onMenu, bonusWord = null }) {
   const input = h('input.answer', {
     type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
     enterkeyhint: 'go', 'aria-label': 'Your answer', placeholder: 'Type an answer',
@@ -162,7 +163,7 @@ export function bankScreen({ number, timer, prompt, tiles, skipLabel, onSubmit, 
     onsubmit: (e) => { e.preventDefault(); onSubmit(input.value); },
   }, field, h('button.btn', { type: 'submit' }, 'Bank'));
   const root = h('main.screen.bank',
-    h('div.topbar', phaseLabel(number ? `Bank #${number}` : 'Unlimited', onMenu), skipBtn),
+    h('div.topbar', phaseLabel(label ?? (number ? `Bank #${number}` : 'Unlimited'), onMenu, menuLabel), skipBtn),
     timer.root,
     h('section.prompt-card', promptText, form, hint),
     h('section.tray-wrap', h('div.tray-head', h('span', 'Your bank'), count), tray),
@@ -171,7 +172,7 @@ export function bankScreen({ number, timer, prompt, tiles, skipLabel, onSubmit, 
   return { root, input, paint, promptText, hint, tray, skipBtn, count };
 }
 
-export function cashScreen({ timer, onCash, onClear, onClose, onMenu, bonusWord = null }) {
+export function cashScreen({ timer, onCash, onClear, onClose, onMenu, menuLabel, bonusWord = null }) {
   const slot = h('div.slot', { 'aria-label': 'Word you are spelling' });
   const slotValue = h('p.slot-value');
   const tray = h('div.tray', { 'aria-label': 'Your tiles' });
@@ -180,7 +181,7 @@ export function cashScreen({ timer, onCash, onClear, onClose, onMenu, bonusWord 
   const cashBtn = h('button.btn', { onclick: onCash }, 'Cash in');
   const bonus = bonusWord ? bonusStrip(bonusWord) : null;
   const root = h('main.screen.cash',
-    h('div.topbar', phaseLabel('Cash in', onMenu), h('button.btn.ghost.small', { onclick: onClose }, 'Close market')),
+    h('div.topbar', phaseLabel('Cash in', onMenu, menuLabel), h('button.btn.ghost.small', { onclick: onClose }, 'Close market')),
     timer.root,
     slot,
     slotValue,
@@ -289,7 +290,7 @@ export function shopScreen({ data, onBack, onBuy, onEquip, onPreview }) {
   );
 }
 
-export function statsScreen({ data, stats, onBack }) {
+export function statsScreen({ data, stats, duels, onBack }) {
   // Laid out like a bank statement: labelled lines with the figure on the right.
   const line = (label, value, cls = '') => h(`div.st-row${cls}`, h('span', label), h('span.money', value));
   return h('main.screen.stats',
@@ -304,6 +305,11 @@ export function statsScreen({ data, stats, onBack }) {
       line('Days played', String(stats.played)),
       line('Current streak', plural(stats.streak, 'day')),
       line('Best streak', plural(stats.bestStreak, 'day')),
+      duels?.played ? [
+        h('hr'),
+        line('Head to head', `${duels.won} won, ${duels.lost} lost`),
+        line('Net from wagers', `${duels.net < 0 ? '−' : '+'}${money(Math.abs(duels.net))}`),
+      ] : null,
       h('hr'),
       line('Longest word', stats.longestWord ? stats.longestWord.toUpperCase() : 'None yet', stats.longestWord ? '.st-word' : ''),
     ),
