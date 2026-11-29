@@ -97,13 +97,19 @@ export async function loadDailyPuzzle(key, fetchJson) {
   return { key, number, prompts };
 }
 
-/** Dev mode: a random draw from the whole library, ignoring the daily schedule. */
+/**
+ * Unlimited: a random draw from the library. Today's daily prompts are left out so an
+ * unlimited round can't preview the daily game. Resolves to null if the library won't load.
+ */
 export async function loadRandomPuzzle(key, fetchJson, rand = Math.random) {
   const lib = await fetchJson('content/prompts.json');
-  const out = [...lib.prompts];
+  if (!lib || !Array.isArray(lib.prompts)) return null;
+  const todays = new Set(pickPromptIds(key, lib.prompts.map((p) => p.id)));
+  const rest = lib.prompts.filter((p) => !todays.has(p.id));
+  const out = rest.length >= PROMPTS_PER_DAY ? rest : [...lib.prompts];
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     [out[i], out[j]] = [out[j], out[i]];
   }
-  return { key, number: 0, dev: true, prompts: out.slice(0, PROMPTS_PER_DAY) };
+  return { key, number: 0, unlimited: true, prompts: out.slice(0, PROMPTS_PER_DAY) };
 }

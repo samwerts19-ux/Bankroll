@@ -77,3 +77,9 @@ export function stats(data, todayKey) {
     longestWord,
   };
 }
+
+/** Record a finished unlimited round. It never touches the bankroll, days or streak. */
+export function recordUnlimited(data, total) {
+  const prev = data.unlimited ?? { played: 0, best: 0 };
+  return { ...data, unlimited: { played: prev.played + 1, best: Math.max(prev.best, total) } };
+}

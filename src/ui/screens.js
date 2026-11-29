@@ -12,7 +12,7 @@ export function logo() {
   return h('h1.logo', { 'aria-label': 'Bankroll' }, [...'BANKROLL'].map((c) => tile(c, { label: '' })));
 }
 
-export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, onDev, countdown }) {
+export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, onUnlimited, countdown }) {
   const badge = data.equipped.badge ? itemById(data.equipped.badge)?.name : null;
   return h('main.screen.home',
     h('div.topbar',
@@ -40,8 +40,10 @@ export function homeScreen({ data, number, todayKey, played, stats, onPlay, onRe
           h('p.muted.small', { style: 'text-align:center' }, 'Next game in ', countdown),
         ]
         : h('button.btn.big', { onclick: onPlay }, "Play today's game"),
-      onDev && h('button.btn.ghost', { onclick: onDev }, 'Dev: play random prompts'),
-      onDev && h('p.muted.small', { style: 'text-align:center' }, 'Dev rounds are not saved and never change your bankroll or stats.'),
+      h('div.mode-btns',
+        h('button.btn.ghost', { onclick: onUnlimited }, 'Unlimited'),
+        h('button.btn.ghost', { disabled: true, 'aria-disabled': 'true' }, 'Multiplayer', h('span.soon', 'Coming soon')),
+      ),
       h('div.home-links',
         h('button.link', { onclick: onHowTo }, 'How to play'),
         h('button.link', { onclick: onShop }, 'Shop'),
@@ -97,7 +99,7 @@ export function bankScreen({ number, timer, prompt, tiles, skipLabel, onSubmit, 
     onsubmit: (e) => { e.preventDefault(); onSubmit(input.value); },
   }, input, h('button.btn', { type: 'submit' }, 'Bank'));
   const root = h('main.screen.bank',
-    h('div.topbar', h('span.phase-name', number ? `Bank #${number}` : 'Dev round'), skipBtn),
+    h('div.topbar', h('span.phase-name', number ? `Bank #${number}` : 'Unlimited'), skipBtn),
     timer.root,
     h('section.prompt-card', promptText, form, hint),
     h('section.tray-wrap', h('div.tray-head', h('span', 'Your bank'), h('span', count, ' tiles')), tray),
@@ -134,11 +136,12 @@ export function ledgerRow({ word, value }, onRefund) {
   );
 }
 
-export function receiptScreen({ number, dev = false, dateKey, detail, total, balance, onShare, onPlayAgain, onHome }) {
+export function receiptScreen({ number, unlimited = null, dateKey, detail, total, balance, onShare, onPlayAgain, onHome }) {
   const words = detail?.wordValues ?? [];
   const totalEl = h('span.money', { 'data-value': 0 }, money(0));
   const receipt = h('section.receipt', { 'aria-label': 'Receipt', 'data-tiles': 'ivory' },
-    h('h2', dev ? 'Dev round' : `Bankroll #${number}`),
+    h('h2', unlimited ? 'Unlimited' : `Bankroll #${number}`),
+    unlimited && h('p.sub', `Round ${unlimited.played}`),
     h('p.sub', longDate(dateKey)),
     h('hr'),
     words.length
@@ -147,7 +150,12 @@ export function receiptScreen({ number, dev = false, dateKey, detail, total, bal
     h('div.r-row', h('span', `Interest, ${detail?.tilesBanked ?? 0} tiles × $25`), h('span', money(detail?.interest ?? 0))),
     h('hr'),
     h('div.r-row.r-total', h('strong', 'Total'), totalEl),
-    dev ? h('div.r-row', h('span', 'Not saved'), h('span', '—')) : h('div.r-row', h('span', 'New bankroll'), h('span', money(balance))),
+    unlimited
+      ? [
+        h('div.r-row', h('span', unlimited.newBest ? 'New best round' : 'Best round'), h('span', money(unlimited.best))),
+        h('p.r-note', 'Practice only. Unlimited rounds don\u2019t change your bankroll or streak.'),
+      ]
+      : h('div.r-row', h('span', 'New bankroll'), h('span', money(balance))),
     detail?.banked?.length ? [
       h('hr'),
       h('p.r-head', 'Your answers'),
@@ -159,7 +167,7 @@ export function receiptScreen({ number, dev = false, dateKey, detail, total, bal
   );
   const root = h('main.screen.receipt-screen',
     receipt,
-    onPlayAgain ? h('button.btn.big', { onclick: onPlayAgain }, 'New random round') : h('button.btn.big', { onclick: onShare }, 'Share result'),
+    onPlayAgain ? h('button.btn.big', { onclick: onPlayAgain }, 'Play again') : h('button.btn.big', { onclick: onShare }, 'Share result'),
     h('button.link', { onclick: onHome, style: 'align-self:center' }, 'Back to home'),
   );
   return { root, receipt, totalEl, total };
