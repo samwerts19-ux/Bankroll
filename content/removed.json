@@ -1,3 +1,304 @@
 {
- "removed": []
+ "removed": [
+  {
+   "id": "yugoslavia",
+   "text": "A country that was part of Yugoslavia",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "cap-africa",
+   "text": "A capital city in Africa",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "australia",
+   "text": "An Australian state or territory",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "mexico",
+   "text": "A Mexican state",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "wonders",
+   "text": "One of the Seven Wonders of the Ancient World",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "fed-chairs",
+   "text": "A chair of the Federal Reserve",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "noble-gas",
+   "text": "A noble gas",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "alkali",
+   "text": "An alkali or alkaline earth metal",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "moons",
+   "text": "A moon in our solar system (besides ours)",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "constellations",
+   "text": "A constellation",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "clouds",
+   "text": "A type of cloud",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "muses",
+   "text": "One of the nine Muses or three Graces",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "norse",
+   "text": "A Norse god, goddess or giant",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "henry8",
+   "text": "A wife of Henry VIII",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "dwarfs",
+   "text": "One of Snow White's seven dwarfs",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "months31",
+   "text": "A month with 31 days, or a day in French",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "indexes",
+   "text": "A stock market index",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "colors",
+   "text": "A color of the rainbow, or a shade of blue",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "new-wonders",
+   "text": "One of the New Seven Wonders, or a Pyramid",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "investments",
+   "text": "A type of investment",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "nobel",
+   "text": "A Nobel Prize category, or a famous winner",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "st-kentucky",
+   "text": "A US state that borders Kentucky",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "old-city-names",
+   "text": "A former name of a city (e.g. Bombay)",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "old-country-names",
+   "text": "An old name for a country (e.g. Siam)",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "st-georgia-texas",
+   "text": "A US state that borders Georgia or Texas",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "st-penn",
+   "text": "A US state that borders Pennsylvania",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "st-nicknames",
+   "text": "A US state's nickname (e.g. Lone Star State)",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "greek-myth",
+   "text": "A hero or monster from Greek myth",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "chess-terms",
+   "text": "A chess term (e.g. gambit)",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "arthurian",
+   "text": "A figure or place from King Arthur legends",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "ghibli",
+   "text": "A Studio Ghibli film",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "best-picture-old",
+   "text": "A Best Picture winner from before 2000",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "hitchcock",
+   "text": "An Alfred Hitchcock film",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "transition-metals",
+   "text": "A transition metal",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "bio-chem-scientists",
+   "text": "A famous biologist or chemist (last name)",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "physicists",
+   "text": "A famous physicist (last name is fine)",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "phobias",
+   "text": "A phobia (e.g. arachnophobia)",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "generals",
+   "text": "A famous US general or admiral (last name)",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "civil-war-battles",
+   "text": "A battle of the American Civil War",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "philosophers-modern",
+   "text": "A philosopher from 1500 onward (last name)",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "euro-legacy",
+   "text": "A national currency the euro replaced",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "insurance-terms",
+   "text": "An insurance term (e.g. premium)",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "vowel-capitals",
+   "text": "A national capital that starts with a vowel",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "tube-lines",
+   "text": "A London Underground or Overground line",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "old-testament",
+   "text": "A book of the Old Testament",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "new-testament",
+   "text": "A book of the New Testament",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "wild-west",
+   "text": "A famous figure of the Wild West",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "christie",
+   "text": "An Agatha Christie novel or detective",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "motown",
+   "text": "A Motown act",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  },
+  {
+   "id": "rat-brat-pack",
+   "text": "A member of the Rat Pack or the Brat Pack",
+   "from": "2026-11-29",
+   "at": "2026-11-29T00:43:26.969Z"
+  }
+ ]
 }
