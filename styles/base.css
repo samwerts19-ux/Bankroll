@@ -119,6 +119,9 @@ button { font: inherit; color: inherit; }
 .home-meta { display: flex; gap: 18px; justify-content: center; color: var(--ink-2); font-weight: 600; }
 .home-actions { display: flex; flex-direction: column; gap: 12px; }
 .home-links { display: flex; justify-content: center; gap: 22px; }
+.mode-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mode-btns .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px 14px; border-radius: 18px; }
+.mode-btns .soon { font-size: 0.72rem; font-weight: 600; color: var(--ink-2); }
 
 /* Timer */
 .timer { display: flex; align-items: center; gap: 12px; }
@@ -211,6 +214,7 @@ button { font: inherit; color: inherit; }
 .r-total { font-size: 1.5rem; }
 .r-total .money { font-size: 1.9rem; }
 .r-empty { color: #4d6455; text-align: center; }
+.r-note { color: #4d6455; text-align: center; font-size: 0.85rem; margin-top: 6px; }
 .r-head { font-weight: 800; margin-bottom: 10px; }
 .answers-list { display: flex; flex-direction: column; gap: 10px; }
 .a-row { display: flex; gap: 12px; align-items: center; }

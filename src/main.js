@@ -5,7 +5,7 @@ import { createCashIn, attachDictionary, tryCash, refund, available, cashTimeLef
 import { longestPossible, longestSummary } from './core/longest.js';
 import { wordValue, dayTotal } from './core/score.js';
 import { loadDictionary, makeIsWord } from './core/dict.js';
-import { createStore, recordDay, stats } from './core/store.js';
+import { createStore, recordDay, recordUnlimited, stats } from './core/store.js';
 import { buy, equip, itemById, retireItems } from './core/shop.js';
 import { compareTiles } from './core/tiles.js';
 import { shareText, money } from './core/share.js';
@@ -23,10 +23,10 @@ if (badgeRefund) store.save(data);
 let loop = null;
 let keyHandler = null;
 
-// Dev mode (?dev=1): replayable rounds with random library prompts. A dev round is
-// never saved, so it can't touch the bankroll, streak, stats or today's real game.
-const DEV_MODE = new URLSearchParams(location.search).get('dev') === '1';
-let devRound = false;
+// Unlimited: replayable rounds of random library prompts. An unlimited round is never
+// saved mid-play and never touches the bankroll, streak, daily stats or today's game.
+// Only a small personal record (rounds played, best total) is kept.
+let unlimitedRound = false;
 
 const fetchJson = async (path) => {
   try {
@@ -118,7 +118,7 @@ function home() {
     stats: stats(data, key),
     countdown,
     onPlay: () => (Object.keys(data.days).length ? startGame() : howTo(true)),
-    onDev: DEV_MODE ? startDevGame : null,
+    onUnlimited: startUnlimited,
     onReceipt: () => receipt(key),
     onShop: shop,
     onStats: statement,
@@ -146,7 +146,7 @@ async function startGame() {
     // Load the dictionary up front too, so a round never starts that can't be cashed in.
     const [puzzle] = await Promise.all([loadDailyPuzzle(key, fetchJson), getWords()]);
     if (data.days[key]) return home();
-    devRound = false;
+    unlimitedRound = false;
     const bank = createBank(puzzle, Date.now());
     data.inProgress = { dateKey: key, phase: 'bank', bank, cash: null };
     save();
@@ -158,15 +158,15 @@ async function startGame() {
   }
 }
 
-async function startDevGame() {
-  if (starting) return;
+async function startUnlimited() {
+  if (starting) return; // ignore a double tap while the prompts load
   starting = true;
   try {
     const [puzzle] = await Promise.all([loadRandomPuzzle(today(), fetchJson), getWords()]);
-    devRound = true;
+    unlimitedRound = true;
     bankPhase(createBank(puzzle, Date.now()));
   } catch {
-    loadError(startDevGame);
+    loadError(startUnlimited);
   } finally {
     starting = false;
   }
@@ -203,7 +203,7 @@ function bankPhase(bank) {
         shake(ui.input);
         sfx.miss();
         ui.hint.className = 'hint bad';
-        ui.hint.textContent = res.reason === 'used' ? 'You already banked that answer today' : 'Not on the list. Try another answer';
+        ui.hint.textContent = res.reason === 'used' ? `You already banked that answer ${unlimitedRound ? 'this round' : 'today'}` : 'Not on the list. Try another answer';
       }
       save();
       if (isOver(bank, Date.now())) endBank(bank);
@@ -260,7 +260,7 @@ async function endBank(bank) {
   const n = bank.tiles.length;
   const reveal = await phaseCard('Market open', `${n} ${n === 1 ? 'tile' : 'tiles'} banked. You have ${cashSeconds(n)} seconds to spell words.`);
   const cash = createCashIn(bank.tiles, isWord, Date.now());
-  if (!devRound) {
+  if (!unlimitedRound) {
     data.inProgress = { ...data.inProgress, phase: 'cash', bank, cash };
     save();
   }
@@ -389,30 +389,34 @@ function finish(bank, cash) {
     // The longest word the banked tiles could spell, for the receipt.
     longestPossible: bank.tiles.length && dictWords ? longestPossible(bank.tiles, dictWords) : null,
   };
-  if (devRound) {
-    devRound = false;
-    return receipt(bank.dateKey, true, { total, words, tilesBanked: bank.tiles.length, longest, detail });
+  if (unlimitedRound) {
+    unlimitedRound = false;
+    const prevBest = data.unlimited?.best ?? 0;
+    data = recordUnlimited(data, total);
+    save();
+    const record = { ...data.unlimited, newBest: total > prevBest && total > 0 };
+    return receipt(bank.dateKey, true, { total, words, tilesBanked: bank.tiles.length, longest, detail, record });
   }
   data = recordDay(data, bank.dateKey, { total, words, tilesBanked: bank.tiles.length, longest, detail });
   save();
   receipt(bank.dateKey, true);
 }
 
-function receipt(key, fresh = false, devDay = null) {
-  const day = devDay ?? data.days[key];
+function receipt(key, fresh = false, unlimitedDay = null) {
+  const day = unlimitedDay ?? data.days[key];
   if (!day) return home();
   const number = day.detail?.number ?? puzzleNumber(key);
   const ui = S.receiptScreen({
     number,
-    dev: !!devDay,
+    unlimited: unlimitedDay?.record ?? null,
     dateKey: key,
     detail: { ...day.detail, tilesBanked: day.tilesBanked },
     longest: longestSummary(day.longest, day.detail?.longestPossible),
     playerLongest: day.longest,
     total: day.total,
     balance: data.balance,
-    onShare: devDay ? () => toast('Sharing is off for dev rounds') : () => share(number, day),
-    onPlayAgain: devDay ? startDevGame : null,
+    onShare: () => share(number, day),
+    onPlayAgain: unlimitedDay ? startUnlimited : null,
     onHome: home,
   });
   show(ui.root);

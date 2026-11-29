@@ -74,8 +74,18 @@ test('loadRandomPuzzle draws 30 distinct library prompts and changes between dra
   const b = await loadRandomPuzzle('2026-12-01', fetchJson, mulberry32(2));
   assert.equal(a.prompts.length, 30);
   assert.equal(new Set(a.prompts.map((p) => p.id)).size, 30);
-  assert.equal(a.dev, true);
+  assert.equal(a.unlimited, true);
   assert.notDeepEqual(a.prompts.map((p) => p.id), b.prompts.map((p) => p.id));
+});
+
+test('loadRandomPuzzle leaves out today\'s daily prompts', async () => {
+  const lib = { prompts: ids.map((id) => ({ id, text: id, answers: [] })) };
+  const fetchJson = async (p) => (p === 'content/prompts.json' ? lib : null);
+  const todays = new Set(pickPromptIds('2026-12-01', ids));
+  for (let seed = 1; seed <= 20; seed++) {
+    const r = await loadRandomPuzzle('2026-12-01', fetchJson, mulberry32(seed));
+    assert.ok(r.prompts.every((p) => !todays.has(p.id)));
+  }
 });
 
 test('loading throws a clear error when the prompt library is unreachable', async () => {
