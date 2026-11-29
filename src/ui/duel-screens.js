@@ -147,7 +147,7 @@ export function duelReceiptScreen({ room, you, outcome, paid, balance, rematchAs
   const col = (id, name) => {
     const st = m.statements[id];
     return h(`div.duel-col${res.winner === id ? '.winner' : ''}`,
-      h('p.r-head', name, res.winner === id ? ' 🏆' : ''),
+      h('p.r-head', name, res.winner === id ? h('span.win-tag', 'Winner') : null),
       st.forfeit ? h('p.r-empty', 'Forfeited') : null,
       st.words.length ? st.words.map((w) => h('div.r-row', h('span.w', w.word.toUpperCase()), h('span', money(w.value)))) : st.forfeit ? null : h('p.r-empty', 'No words'),
       h('div.r-row', h('span', `Interest ×${st.tiles.length}`), h('span', money(st.interest))),
