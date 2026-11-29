@@ -205,7 +205,7 @@ function bankPhase(bank) {
         ui.tray.insertBefore(t, after ?? null);
         flyTile(ui.input, t);
         sfx.bank(bank.tiles.length);
-        ui.count.textContent = bank.tiles.length;
+        ui.count.textContent = S.tileCount(bank.tiles.length);
         ui.hint.className = 'hint good';
         ui.hint.textContent = res.corrected
           ? `Did you mean ${res.spelled}? Banked ${res.letter}`
