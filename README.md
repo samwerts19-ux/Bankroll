@@ -69,6 +69,14 @@ python3 -m http.server 8080   # in a second terminal; open localhost:8080 in two
 
 Which sites may connect is set by `ALLOWED_ORIGINS` in `server/wrangler.jsonc` (bankroll-ecru.vercel.app and the Vercel previews). Add a custom domain there when there is one.
 
+## Friends
+
+**Friends** on the home screen shows each friend's live bankroll and lifetime earnings (everything their daily games have deposited), their streak and whether they've played today, richest first, with you in the list too. The first visit asks for a name and gives the device a 6-character friend code (no I, O, 0 or 1). Share the code or the link (`?friend=K7QM2P`); whoever opens it and taps Add is friends with you straight away, on both sides. Either side can remove the other.
+
+There are no accounts. A device is known by the same random secret Multiplayer uses to rejoin rooms (`duelSecret()` in `src/duel/client.js`), and the server stores only its SHA-256 hash. Clearing the browser's storage loses the friend code along with the bankroll.
+
+**How it's built:** the match server gains a second Durable Object, `Players` (one SQLite object for everyone), behind `POST /friends/<sync|list|add|remove>`. The rules are in `src/friends/book.js` (tested in `tests/friends.test.js` against an in-memory db). The page pushes its numbers 1.5s after any save once it has a friend code (`src/friends/profile.js`), and the Friends screen refreshes every 20 seconds while it's open. Numbers are self-reported by each device, the same trust as wagers. It deploys with the match server: nothing extra to set up.
+
 ## Layout
 
 ```
@@ -77,8 +85,9 @@ styles/               base.css (layout, screens), tiles.css (tiles and skins)
 src/core/             game logic with no DOM, unit tested
 src/ui/               screens, animation (fx.js), sound (audio.js)
 src/duel/             Multiplayer: room rules, protocol, server content, client
+src/friends/          Friends: rules (book.js), shared numbers, client
 src/main.js           wires screens to the game and saves progress
-server/               the Multiplayer match server (Cloudflare Worker)
+server/               the match server for Multiplayer and Friends (Cloudflare Worker)
 content/              prompts.json, words.txt, days/
 scripts/              content builders and the screenshot script
 docs/superpowers/     design and implementation plan

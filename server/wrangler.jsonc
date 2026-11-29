@@ -9,12 +9,18 @@
   // The worker bundles content/prompts.json, removed.json and words.txt as they are.
   "rules": [{ "type": "Text", "globs": ["**/*.txt"], "fallthrough": true }],
   "durable_objects": {
-    "bindings": [{ "name": "ROOMS", "class_name": "DuelRoom" }]
+    "bindings": [
+      { "name": "ROOMS", "class_name": "DuelRoom" },
+      { "name": "PLAYERS", "class_name": "Players" }
+    ]
   },
   // SQLite-backed Durable Objects are the ones on the free plan.
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DuelRoom"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["DuelRoom"] },
+    { "tag": "v2", "new_sqlite_classes": ["Players"] }
+  ],
   "vars": {
-    // The live site and its Vercel previews. Local dev allows any origin (see .dev.vars.example).
+    // The live site and its Vercel previews (match sockets and friends requests). Local dev allows any origin (see .dev.vars.example).
     "ALLOWED_ORIGINS": "https://bankroll-ecru.vercel.app,https://bankroll-*-sam-werts-projects.vercel.app"
   },
   "observability": { "enabled": true }

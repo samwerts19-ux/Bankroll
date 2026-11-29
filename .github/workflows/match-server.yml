@@ -7,7 +7,7 @@ name: Match server
 on:
   push:
     branches: [main]
-    paths: ['content/**', 'server/**', 'src/duel/**', 'src/core/**']
+    paths: ['content/**', 'server/**', 'src/duel/**', 'src/friends/**', 'src/core/**']
   workflow_dispatch:
 
 concurrency: match-server-deploy

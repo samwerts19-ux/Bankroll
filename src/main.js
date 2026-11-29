@@ -16,6 +16,10 @@ import * as S from './ui/screens.js';
 import * as D from './ui/duel-screens.js';
 import { DuelClient, duelServer, fetchResult } from './duel/client.js';
 import { randomCode, isRoomCode, payout, CARD_MS } from './duel/rules.js';
+import { friendsScreen } from './ui/friends-screens.js';
+import { friendsCall, friendLink, FRIEND_ERRORS } from './friends/client.js';
+import { friendProfile } from './friends/profile.js';
+import { normalizeCode, isFriendCode } from './friends/book.js';
 
 const app = document.getElementById('app');
 const store = createStore();
@@ -37,6 +41,11 @@ let roundId = 0;
 let duel = null;
 // True while a head-to-head match is being played on this screen.
 let duelRound = false;
+// Friends: the refresh timer while the Friends screen is open, the last list seen,
+// and the pending push of this device's numbers (see "Friends" below).
+let friendsPoll = 0;
+let friendsCache = null;
+let friendSyncTimer = 0;
 
 /** Leave an Unlimited round for the home screen. Nothing is recorded. */
 function quitUnlimited() {
@@ -72,7 +81,7 @@ function loadError(onRetry, { canGoHome = true } = {}) {
 }
 
 const today = () => dateKey(new Date());
-const save = () => store.save(data);
+const save = () => { store.save(data); queueFriendSync(); };
 
 function applyCosmetics() {
   const root = document.documentElement;
@@ -84,6 +93,7 @@ function applyCosmetics() {
 
 function show(node) {
   stopLoop();
+  clearInterval(friendsPoll);
   app.replaceChildren(node);
   window.scrollTo(0, 0);
 }
@@ -141,6 +151,7 @@ function home() {
     onReceipt: () => receipt(key),
     onShop: shop,
     onStats: statement,
+    onFriends: () => friends(),
     onHowTo: () => howTo(false),
     onMute: () => { data.settings.muted = !data.settings.muted; save(); applyCosmetics(); home(); },
   }));
@@ -520,6 +531,127 @@ function shop() {
 
 function statement() {
   show(S.statsScreen({ data, stats: stats(data, today()), duels: duelRecord(data), onBack: home }));
+}
+
+/* ---------- Friends ---------- */
+//
+// Friends see each other's bankroll and lifetime earnings. The match server keeps
+// each player's latest numbers (server/index.js → Players); this device pushes its
+// own a moment after every save, once it has a friend code, and the Friends screen
+// pulls everyone's every 20 seconds while it's open.
+
+const FRIENDS_REFRESH_MS = 20000;
+const friendProfileNow = () => friendProfile(data, today());
+
+function queueFriendSync() {
+  if (!data.settings.friendCode) return;
+  clearTimeout(friendSyncTimer);
+  friendSyncTimer = setTimeout(() => friendsCall('sync', { profile: friendProfileNow() }), 1500);
+}
+
+const OFFLINE = "Can't reach the server. Try again in a moment";
+
+/** A server answer for this device: remember its code, or forget a code the server no longer knows. */
+function takeFriends(r) {
+  if (r?.me) {
+    friendsCache = { me: r.me, friends: r.friends };
+    if (data.settings.friendCode !== r.me.code) { data.settings.friendCode = r.me.code; store.save(data); }
+  }
+  return r;
+}
+
+function friends(pendingCode = null) {
+  const hasCode = Boolean(data.settings.friendCode);
+  const cached = hasCode && friendsCache?.me.code === data.settings.friendCode ? friendsCache : null;
+  const me = hasCode ? (cached?.me ?? { ...friendProfileNow(), code: data.settings.friendCode, name: data.settings.name || 'You' }) : null;
+  const ui = friendsScreen({
+    name: data.settings.name ?? '',
+    me,
+    friends: cached?.friends ?? [],
+    state: 'loading',
+    todayKey: today(),
+    pendingCode,
+    onBack: home,
+    onShare: () => shareFriendCode(data.settings.friendCode),
+    onJoin: async (name) => {
+      rememberName(name);
+      const r = takeFriends(await friendsCall('list', { profile: friendProfileNow() }));
+      if (!ui.isConnected) return;
+      if (!r || r.error) { toast(FRIEND_ERRORS[r?.error] ?? OFFLINE); return; }
+      if (pendingCode) {
+        const a = takeFriends(await friendsCall('add', { profile: friendProfileNow(), code: pendingCode }));
+        if (!ui.isConnected) return;
+        toast(a?.added ? `Added ${a.added.name}` : FRIEND_ERRORS[a?.error] ?? OFFLINE);
+      }
+      friends();
+    },
+    onAdd: async (code) => {
+      const r = takeFriends(await friendsCall('add', { profile: friendProfileNow(), code }));
+      if (!ui.isConnected) return false;
+      if (!r) { toast(OFFLINE); return false; }
+      if (r.error) { toast(FRIEND_ERRORS[r.error] ?? OFFLINE); return false; }
+      ui.update({ me: r.me, friends: r.friends, state: 'ok' });
+      toast(r.already ? `${r.added.name} is already a friend` : `Added ${r.added.name}`);
+      return true;
+    },
+    onRemove: async (code) => {
+      const r = takeFriends(await friendsCall('remove', { profile: friendProfileNow(), code }));
+      if (!ui.isConnected) return;
+      if (!r || r.error) { toast(OFFLINE); return; }
+      ui.update({ me: r.me, friends: r.friends, state: 'ok' });
+    },
+  });
+  show(ui);
+  if (!hasCode) return;
+  clearTimeout(friendSyncTimer); // the refresh below carries this device's numbers
+  const refresh = async () => {
+    const r = await friendsCall('list', { profile: friendProfileNow() });
+    if (!ui.isConnected) return;
+    if (r?.error === 'name') {
+      // The server has no record of this device any more: start again with a name.
+      delete data.settings.friendCode;
+      store.save(data);
+      friends(pendingCode);
+      return;
+    }
+    if (!r || r.error) { ui.update({ state: 'offline' }); return; }
+    takeFriends(r);
+    ui.update({ me: r.me, friends: r.friends, state: 'ok' });
+  };
+  refresh();
+  friendsPoll = setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, FRIENDS_REFRESH_MS);
+}
+
+async function shareFriendCode(code) {
+  const url = friendLink(code);
+  try {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      await navigator.share({ text: `Add me on Bankroll. My friend code is ${code}`, url });
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    toast('Copied your friend link');
+  } catch (e) {
+    if (e?.name !== 'AbortError') toast(`Send your friend the code ${code}`);
+  }
+}
+
+/** On load: a friend's link (?friend=CODE). With a friend code already, they're added straight away. */
+function resumeFriendLink() {
+  const code = normalizeCode(new URLSearchParams(location.search).get('friend'));
+  if (!isFriendCode(code)) return false;
+  try { history.replaceState(null, '', location.pathname); } catch { /* sandboxed */ }
+  if (data.inProgress) return false; // finish today's round first
+  if (code === data.settings.friendCode) { friends(); return true; }
+  if (!data.settings.friendCode) { friends(code); return true; }
+  friends();
+  friendsCall('add', { profile: friendProfileNow(), code }).then((r) => {
+    takeFriends(r);
+    if (!r) toast(OFFLINE);
+    else if (r.error) toast(FRIEND_ERRORS[r.error] ?? OFFLINE);
+    else { toast(r.already ? `${r.added.name} is already a friend` : `Added ${r.added.name}`); friends(); }
+  });
+  return true;
 }
 
 /* ---------- Multiplayer: head to head ---------- */
@@ -989,5 +1121,6 @@ document.addEventListener('visibilitychange', () => {
 });
 
 applyCosmetics();
-if (!resumeDuel() && !resume()) home();
+if (!resumeDuel() && !resume() && !resumeFriendLink()) home();
+queueFriendSync();
 if (badgeRefund) toast(`Badges are gone from the shop. ${money(badgeRefund)} refunded`, 3200);

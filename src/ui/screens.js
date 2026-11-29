@@ -36,7 +36,7 @@ export function logo() {
   return h('h1.logo', { 'aria-label': 'Bankroll' }, [...'BANKROLL'].map((c) => tile(c, { label: '' })));
 }
 
-export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, onUnlimited, onMultiplayer, countdown }) {
+export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, onUnlimited, onMultiplayer, onFriends, countdown }) {
   return h('main.screen.home',
     h('div.topbar',
       h('div.topbar-left', h('span.muted', { style: 'font-weight:700' }, `#${number}`), h('span.beta-tag', 'Open beta')),
@@ -72,6 +72,7 @@ export function homeScreen({ data, number, todayKey, played, stats, onPlay, onRe
         h('button.link', { onclick: onHowTo }, 'How to play'),
         h('button.link', { onclick: onShop }, 'Shop'),
         h('button.link', { onclick: onStats }, 'Statement'),
+        h('button.link', { onclick: onFriends }, 'Friends'),
       ),
     ),
   );
