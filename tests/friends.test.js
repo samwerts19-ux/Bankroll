@@ -135,3 +135,31 @@ test('the device shares its bankroll, daily earnings, streak and latest day', ()
   assert.equal(p.day, '2026-11-29');
   assert.equal(p.dayTotal, 500);
 });
+
+test('friend calls tell a network failure, a refusal and a server crash apart', async () => {
+  const { friendsCall, friendError } = await import('../src/friends/client.js');
+  const opts = (fetchFn) => ({ fetchFn, server: () => 'http://x', secret: () => 's'.repeat(32) });
+  const quiet = console.warn;
+  console.warn = () => {};
+  try {
+    const down = await friendsCall('list', {}, opts(async () => { throw new TypeError('Failed to fetch'); }));
+    assert.equal(down, null);
+    assert.match(friendError(down), /Can't reach the server/);
+
+    const refused = await friendsCall('add', {}, opts(async () => ({ status: 400, json: async () => ({ error: 'unknown' }) })));
+    assert.equal(friendError(refused), 'No player has that code');
+
+    const crashed = await friendsCall('list', {}, opts(async () => ({ status: 500, json: async () => { throw new SyntaxError('html'); } })));
+    assert.deepEqual(crashed, { error: 'http', status: 500 });
+    assert.match(friendError(crashed), /friends server had a problem \(http 500\)/);
+
+    let sent = null;
+    const ok = await friendsCall('sync', { profile: { name: 'Sam' } }, opts(async (url, init) => { sent = { url, body: JSON.parse(init.body) }; return { status: 200, json: async () => ({ code: 'AAAAAA' }) }; }));
+    assert.deepEqual(ok, { code: 'AAAAAA' });
+    assert.equal(sent.url, 'http://x/friends/sync');
+    assert.equal(sent.body.secret.length, 32);
+    assert.equal(sent.body.profile.name, 'Sam');
+  } finally {
+    console.warn = quiet;
+  }
+});

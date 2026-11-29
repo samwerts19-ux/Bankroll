@@ -48,16 +48,23 @@ async function keyOf(secret) {
 
 async function friendsRoute(req, env, route) {
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
-  if (!originAllowed(req.headers.get('Origin'), env.ALLOWED_ORIGINS)) return json({ error: 'origin' }, 403);
+  // No origin gate here: the device secret is what proves who is asking, and the
+  // answer only ever goes back to the device that holds it (CORS is open, like /result).
   const text = await req.text();
   if (text.length > MAX_BODY) return json({ error: 'size' }, 413);
   let body;
   try { body = JSON.parse(text); } catch { return json({ error: 'json' }, 400); }
   if (typeof body?.secret !== 'string' || body.secret.length < 16 || body.secret.length > 200) return json({ error: 'auth' }, 401);
   // Every player lives in one Players object: small rows, and friend lookups need them all in one place.
-  const stub = env.PLAYERS.get(env.PLAYERS.idFromName('all'));
-  const out = await stub.handle(route, await keyOf(body.secret), { profile: body.profile, code: body.code });
-  return json(out, out.error ? 400 : 200);
+  try {
+    const stub = env.PLAYERS.get(env.PLAYERS.idFromName('all'));
+    const out = await stub.handle(route, await keyOf(body.secret), { profile: body.profile, code: body.code });
+    return json(out, out.error ? 400 : 200);
+  } catch (e) {
+    // Shows up in the worker's logs (observability is on), and the page can read it.
+    console.error('friends', route, e?.stack ?? e);
+    return json({ error: 'server', detail: String(e?.message ?? e).slice(0, 200) }, 500);
+  }
 }
 
 export default {

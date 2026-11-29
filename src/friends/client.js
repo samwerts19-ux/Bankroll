@@ -5,19 +5,37 @@
  */
 import { duelSecret, httpServer } from '../duel/client.js';
 
-/** → the server's answer ({ error } for a refusal), or null when the server can't be reached. */
-export async function friendsCall(route, body = {}) {
+/**
+ * → the server's answer ({ error } for a refusal), or null when the server can't be
+ * reached at all. An answer that isn't JSON comes back as { error: 'http', status }.
+ * Failures are logged to the console so they can be told apart.
+ */
+export async function friendsCall(route, body = {}, { fetchFn = globalThis.fetch, server = httpServer, secret = duelSecret } = {}) {
+  const url = `${server()}/friends/${route}`;
+  let r;
   try {
-    const r = await fetch(`${httpServer()}/friends/${route}`, {
+    r = await fetchFn(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ secret: duelSecret(), ...body }),
+      body: JSON.stringify({ secret: secret(), ...body }),
       cache: 'no-store',
     });
-    return await r.json();
-  } catch {
+  } catch (e) {
+    console.warn('[friends] could not reach', url, e);
     return null;
   }
+  let out = null;
+  try { out = await r.json(); } catch { /* not JSON */ }
+  if (!out || typeof out !== 'object') out = { error: 'http', status: r.status };
+  if (out.error) console.warn('[friends]', route, r.status, out);
+  return out;
+}
+
+/** The toast for a failed call: offline, a refusal we can explain, or a server problem with its code. */
+export function friendError(r) {
+  if (!r) return "Can't reach the server. Try again in a moment";
+  if (FRIEND_ERRORS[r.error]) return FRIEND_ERRORS[r.error];
+  return `The friends server had a problem (${r.error}${r.status ? ` ${r.status}` : ''}). Try again soon`;
 }
 
 export const friendLink = (code) => `${location.origin}${location.pathname}?friend=${code}`;
