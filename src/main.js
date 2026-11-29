@@ -6,16 +6,20 @@ import { longestPossible, longestSummary } from './core/longest.js';
 import { wordValue, dayTotal } from './core/score.js';
 import { loadDictionary, makeIsWord } from './core/dict.js';
 import { createStore, recordDay, stats } from './core/store.js';
-import { buy, equip, itemById } from './core/shop.js';
+import { buy, equip, itemById, retireItems } from './core/shop.js';
+import { compareTiles } from './core/tiles.js';
 import { shareText, money } from './core/share.js';
 import { h, tile, toast } from './ui/dom.js';
 import { shake, wobble, flyTile, flip, stamp, countUp, printReceipt, phaseCard, trayRise } from './ui/fx.js';
-import { sfx, setMuted, setPack } from './ui/audio.js';
+import { sfx, setMuted, setPack, previewPack } from './ui/audio.js';
 import * as S from './ui/screens.js';
 
 const app = document.getElementById('app');
 const store = createStore();
 let data = store.load();
+// Badges left the shop; anyone who bought one gets their cash back.
+const badgeRefund = retireItems(data);
+if (badgeRefund) store.save(data);
 let loop = null;
 let keyHandler = null;
 
@@ -182,7 +186,9 @@ function bankPhase(bank) {
       const res = submit(bank, value, Date.now());
       if (res.ok) {
         const t = tile(res.letter);
-        ui.tray.append(t);
+        // Keep the tray sorted: vowels first, then consonants, A to Z.
+        const after = [...ui.tray.children].find((el) => compareTiles(el.textContent, res.letter) > 0);
+        ui.tray.insertBefore(t, after ?? null);
         flyTile(ui.input, t);
         sfx.bank(bank.tiles.length);
         ui.count.textContent = bank.tiles.length;
@@ -191,6 +197,7 @@ function bankPhase(bank) {
           ? `Did you mean ${res.spelled}? Banked ${res.letter}`
           : `Banked ${res.letter} for ${res.answer}`;
         ui.input.value = '';
+        ui.paint();
         nextPrompt();
       } else if (res.reason !== 'over') {
         shake(ui.input);
@@ -209,6 +216,7 @@ function bankPhase(bank) {
       ui.hint.textContent = `Skipped, −${r.costSec}s`;
       ui.skipBtn.textContent = skipLabel();
       ui.input.value = '';
+      ui.paint();
       nextPrompt();
     },
   });
@@ -288,7 +296,8 @@ function cashPhase(bank, cash, entering) {
   }
 
   function render() {
-    const free = available(cash).filter((t) => !picked.includes(t.id));
+    const free = available(cash).filter((t) => !picked.includes(t.id))
+      .sort((a, b) => compareTiles(a.ch, b.ch) || a.id - b.id);
     ui.slot.replaceChildren(...picked.map((id) => tileEls.get(id)));
     ui.tray.replaceChildren(...free.map((t) => tileEls.get(t.id)));
     const len = picked.length;
@@ -453,6 +462,10 @@ function shop() {
       if (itemById(id).kind === 'sound') sfx.cash();
       shop();
     },
+    onPreview: (id, btn) => {
+      previewPack(id);
+      btn?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
+    },
   }));
 }
 
@@ -493,3 +506,4 @@ document.addEventListener('visibilitychange', () => {
 
 applyCosmetics();
 if (!resume()) home();
+if (badgeRefund) toast(`Badges are gone from the shop. ${money(badgeRefund)} refunded`, 3200);
