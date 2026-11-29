@@ -27,6 +27,17 @@ let keyHandler = null;
 // saved mid-play and never touches the bankroll, streak, daily stats or today's game.
 // Only a small personal record (rounds played, best total) is kept.
 let unlimitedRound = false;
+// Bumped when a round starts or is abandoned, so a step still waiting (like the
+// "Market open" card) can tell its round is gone and stop.
+let roundId = 0;
+
+/** Leave an Unlimited round for the home screen. Nothing is recorded. */
+function quitUnlimited() {
+  roundId++;
+  unlimitedRound = false;
+  ending = false;
+  home();
+}
 
 const fetchJson = async (path) => {
   try {
@@ -147,6 +158,7 @@ async function startGame() {
     const [puzzle] = await Promise.all([loadDailyPuzzle(key, fetchJson), getWords()]);
     if (data.days[key]) return home();
     unlimitedRound = false;
+    roundId++;
     const bank = createBank(puzzle, Date.now());
     data.inProgress = { dateKey: key, phase: 'bank', bank, cash: null };
     save();
@@ -164,6 +176,7 @@ async function startUnlimited() {
   try {
     const [puzzle] = await Promise.all([loadRandomPuzzle(today(), fetchJson), getWords()]);
     unlimitedRound = true;
+    roundId++;
     bankPhase(createBank(puzzle, Date.now()));
   } catch {
     loadError(startUnlimited);
@@ -181,6 +194,7 @@ function bankPhase(bank) {
     prompt: currentPrompt(bank)?.text ?? '',
     tiles: bank.tiles,
     skipLabel: skipLabel(),
+    onMenu: unlimitedRound ? quitUnlimited : null,
     onSubmit: (value) => {
       if (!value.trim()) return;
       const res = submit(bank, value, Date.now());
@@ -243,6 +257,7 @@ let ending = false;
 async function endBank(bank) {
   if (ending) return;
   ending = true;
+  const id = roundId;
   stopLoop();
   bank.done = true;
   if (!bank.tiles.length) {
@@ -258,7 +273,9 @@ async function endBank(bank) {
     return loadError(() => endBank(bank), { canGoHome: false });
   }
   const n = bank.tiles.length;
+  if (id !== roundId) return;
   const reveal = await phaseCard('Market open', `${n} ${n === 1 ? 'tile' : 'tiles'} banked. You have ${cashSeconds(n)} seconds to spell words.`);
+  if (id !== roundId) { await reveal(); return; }
   const cash = createCashIn(bank.tiles, isWord, Date.now());
   if (!unlimitedRound) {
     data.inProgress = { ...data.inProgress, phase: 'cash', bank, cash };
@@ -279,6 +296,7 @@ function cashPhase(bank, cash, entering) {
     onCash: () => doCash(),
     onClear: () => { picked = []; render(); },
     onClose: () => endCash(),
+    onMenu: unlimitedRound ? quitUnlimited : null,
   });
   const tileEls = new Map();
   for (const t of cash.tiles) {

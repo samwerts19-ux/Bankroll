@@ -84,7 +84,12 @@ export function timerEl() {
   };
 }
 
-export function bankScreen({ number, timer, prompt, tiles, skipLabel, onSubmit, onSkip }) {
+// In Unlimited, a "Menu" button beside the phase name leaves the round for the home screen.
+const phaseLabel = (name, onMenu) => (onMenu
+  ? h('div.topbar-left', h('button.link', { type: 'button', onclick: onMenu }, '‹ Menu'), h('span.phase-name', name))
+  : h('span.phase-name', name));
+
+export function bankScreen({ number, timer, prompt, tiles, skipLabel, onSubmit, onSkip, onMenu }) {
   const input = h('input.answer', {
     type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
     enterkeyhint: 'go', 'aria-label': 'Your answer', placeholder: 'Type an answer',
@@ -109,7 +114,7 @@ export function bankScreen({ number, timer, prompt, tiles, skipLabel, onSubmit, 
     onsubmit: (e) => { e.preventDefault(); onSubmit(input.value); },
   }, field, h('button.btn', { type: 'submit' }, 'Bank'));
   const root = h('main.screen.bank',
-    h('div.topbar', h('span.phase-name', number ? `Bank #${number}` : 'Unlimited'), skipBtn),
+    h('div.topbar', phaseLabel(number ? `Bank #${number}` : 'Unlimited', onMenu), skipBtn),
     timer.root,
     h('section.prompt-card', promptText, form, hint),
     h('section.tray-wrap', h('div.tray-head', h('span', 'Your bank'), h('span', count, ' tiles')), tray),
@@ -117,7 +122,7 @@ export function bankScreen({ number, timer, prompt, tiles, skipLabel, onSubmit, 
   return { root, input, paint, promptText, hint, tray, skipBtn, count };
 }
 
-export function cashScreen({ timer, onCash, onClear, onClose }) {
+export function cashScreen({ timer, onCash, onClear, onClose, onMenu }) {
   const slot = h('div.slot', { 'aria-label': 'Word you are spelling' });
   const slotValue = h('p.slot-value');
   const tray = h('div.tray', { 'aria-label': 'Your tiles' });
@@ -125,7 +130,7 @@ export function cashScreen({ timer, onCash, onClear, onClose }) {
   const total = h('span.money', '$0');
   const cashBtn = h('button.btn', { onclick: onCash }, 'Cash in');
   const root = h('main.screen.cash',
-    h('div.topbar', h('span.phase-name', 'Cash in'), h('button.btn.ghost.small', { onclick: onClose }, 'Close market')),
+    h('div.topbar', phaseLabel('Cash in', onMenu), h('button.btn.ghost.small', { onclick: onClose }, 'Close market')),
     timer.root,
     slot,
     slotValue,
