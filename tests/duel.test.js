@@ -28,8 +28,8 @@ const send = (room, id, msg, now) => message(room, id, msg, now, content, seq())
 function started(stake = 1000) {
   const { room, a, b } = lobby();
   let r = send(room, a, { t: 'stake', amount: stake }, T0).room;
-  r = send(r, a, { t: 'ready', ready: true, balance: 5000 }, T0).room;
   r = send(r, b, { t: 'ready', ready: true, balance: 3000 }, T0).room;
+  r = send(r, a, { t: 'start', balance: 5000 }, T0).room;
   return { room: r, a, b };
 }
 
@@ -50,7 +50,10 @@ test('joining: create, join, full, missing, rejoin keeps the seat', () => {
   const { room, a, b } = lobby();
   assert.equal(room.players.length, 2);
   assert.equal(room.host, a);
-  assert.equal(hello(room, 'ABCD', { secret: 'c'.repeat(20), name: 'Max', balance: 0 }, T0).send[0].code, 'full');
+  let full = room;
+  for (const ch of 'cd') full = hello(full, 'ABCD', { secret: ch.repeat(20), name: `P${ch}`, balance: 0 }, T0).room;
+  assert.equal(full.players.length, 4);
+  assert.equal(hello(full, 'ABCD', { secret: 'e'.repeat(20), name: 'Max', balance: 0 }, T0).send[0].code, 'full');
   assert.equal(hello(null, 'WXYZ', { secret: 'c'.repeat(20), name: 'Max', balance: 0 }, T0).send[0].code, 'missing');
   assert.equal(hello(room, 'ABCD', { secret: 'c'.repeat(20), name: 'Max', balance: 0, create: true }, T0).send[0].code, 'taken');
   const gone = closed(room, b, T0).room;
@@ -75,7 +78,10 @@ test('stake is capped by the smaller bankroll and clears Ready', () => {
   assert.equal(e.room.status, 'lobby');
 });
 
-test('both ready starts the match with the same 30 prompts and a countdown', () => {
+test('the host starts once the others are ready: same 30 prompts and a countdown', () => {
+  const l = lobby();
+  assert.equal(send(l.room, l.a, { t: 'start', balance: 5000 }, T0).send[0].code, 'notready');
+  assert.equal(send(l.room, l.b, { t: 'start', balance: 3000 }, T0).room.status, 'lobby', 'only the host starts');
   const { room } = started();
   assert.equal(room.status, 'playing');
   assert.equal(room.match.promptIds.length, 30);
@@ -220,4 +226,59 @@ test('wallet: a stake is taken once at the start and paid back once at the end',
   d = settleDuel(d, 'm2', { paid: 0, outcome: 'lost' });
   assert.equal(d.balance, 5500);
   assert.deepEqual(duelRecord(d), { played: 2, won: 1, lost: 1, net: 500 });
+});
+
+import { outcomeFor } from '../src/duel/rules.js';
+
+/** A lobby of n players (host first) with the given bankrolls, started with a stake. */
+function startedN(balances, stake) {
+  const rnd = seq();
+  let room = null;
+  const ids = [];
+  balances.forEach((balance, i) => {
+    const e = hello(room, 'WXYZ', { secret: String(i).repeat(20), name: `P${i}`, balance, create: i === 0 }, T0, rnd);
+    room = e.room;
+    ids.push(e.bind);
+  });
+  room = send(room, ids[0], { t: 'stake', amount: stake }, T0).room;
+  for (const [i, id] of ids.entries()) if (i) room = send(room, id, { t: 'ready', ready: true, balance: balances[i] }, T0).room;
+  room = send(room, ids[0], { t: 'start', balance: balances[0] }, T0).room;
+  return { room, ids };
+}
+
+test('four players: everyone stakes the same, the top total takes the whole pot', () => {
+  let { room, ids } = startedN([9000, 4000, 2500, 6000], 2500);
+  assert.equal(room.status, 'playing');
+  assert.equal(maxStake(room), 2500);
+  const t = T0 + COUNTDOWN_MS + 2000;
+  [3, 6, 1, 0].forEach((n, i) => { room = bankSome(room, ids[i], n, t); });
+  room = alarm(room, T0 + COUNTDOWN_MS + 120_000 + GRACE_MS + 1, 4, content).room;
+  for (const id of ids) if (room.match.runs[id].cash) room = send(room, id, { t: 'close' }, T0 + COUNTDOWN_MS + 125_000).room;
+  assert.equal(room.status, 'done');
+  const res = room.match.result;
+  assert.equal(res.pot, 10_000);
+  assert.deepEqual(res.winners, [ids[1]]);
+  assert.equal(payout(res, ids[1]), 10_000);
+  for (const i of [0, 2, 3]) assert.equal(payout(res, ids[i]), 0);
+  assert.equal(outcomeFor(res, ids[1]), 'won');
+  assert.equal(outcomeFor(res, ids[0]), 'lost');
+});
+
+test('a tie for the top splits the pot; everyone forfeiting refunds everyone', () => {
+  let { room, ids } = startedN([3000, 3000, 3000], 1000);
+  const t = T0 + COUNTDOWN_MS + 2000;
+  room = send(room, ids[2], { t: 'forfeit' }, t).room;
+  room = alarm(room, T0 + COUNTDOWN_MS + 120_000 + GRACE_MS + 1, 3, content).room;
+  const res = room.match.result;
+  assert.deepEqual([...res.winners].sort(), [ids[0], ids[1]].sort());
+  assert.equal(payout(res, ids[0]), 1500);
+  assert.equal(payout(res, ids[1]), 1500);
+  assert.equal(payout(res, ids[2]), 0);
+  assert.equal(outcomeFor(res, ids[0]), 'split');
+
+  ({ room, ids } = startedN([3000, 3000, 3000], 1000));
+  for (const id of ids) room = send(room, id, { t: 'forfeit' }, t).room;
+  assert.equal(room.match.result.winners.length, 0);
+  for (const id of ids) assert.equal(payout(room.match.result, id), 1000);
+  assert.equal(outcomeFor(room.match.result, ids[0]), 'refund');
 });

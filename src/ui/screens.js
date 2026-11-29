@@ -65,9 +65,8 @@ export function homeScreen({ data, number, todayKey, played, stats, onPlay, onRe
         ]
         : h('button.btn.big', { onclick: onPlay }, "Play today's game"),
       h('div.mode-btns',
-        h('button.btn.ghost', { onclick: onUnlimited, 'aria-describedby': 'unlimited-note' }, 'Unlimited'),
-        h('button.btn.ghost', { onclick: onMultiplayer }, 'Multiplayer', h('span.soon', 'Head to head')),
-        h('p.mode-note', { id: 'unlimited-note' }, "Won't add to your bankroll"),
+        h('button.btn.ghost', { onclick: onUnlimited }, 'Unlimited', h('span.soon', 'Won\u2019t add to your bankroll')),
+        h('button.btn.ghost', { onclick: onMultiplayer }, 'Multiplayer', h('span.soon', 'Up to 4 players')),
       ),
       h('div.home-links',
         h('button.link', { onclick: onHowTo }, 'How to play'),
@@ -309,7 +308,7 @@ export function statsScreen({ data, stats, duels, onBack }) {
       line('Best streak', plural(stats.bestStreak, 'day')),
       duels?.played ? [
         h('hr'),
-        line('Head to head', `${duels.won} won, ${duels.lost} lost`),
+        line('Multiplayer', `${duels.won} won, ${duels.lost} lost`),
         line('Net from wagers', `${duels.net < 0 ? '−' : '+'}${money(Math.abs(duels.net))}`),
       ] : null,
       h('hr'),

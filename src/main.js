@@ -16,7 +16,7 @@ import { sfx, setMuted, setPack, previewPack } from './ui/audio.js';
 import * as S from './ui/screens.js';
 import * as D from './ui/duel-screens.js';
 import { DuelClient, duelServer, fetchResult } from './duel/client.js';
-import { randomCode, isRoomCode, payout, CARD_MS } from './duel/rules.js';
+import { randomCode, isRoomCode, payout, outcomeFor, CARD_MS, MAX_PLAYERS } from './duel/rules.js';
 import { friendsScreen } from './ui/friends-screens.js';
 import { friendsCall, friendLink, FRIEND_ERRORS } from './friends/client.js';
 import { friendProfile } from './friends/profile.js';
@@ -212,7 +212,7 @@ function bankPhase(bank) {
   if (duelRound) duel.bank = bank;
   const ui = S.bankScreen({
     number: bank.number,
-    label: duelRound ? 'Head to head' : undefined,
+    label: duelRound ? 'Multiplayer' : undefined,
     menuLabel: duelRound ? 'Forfeit' : undefined,
     timer,
     prompt: currentPrompt(bank)?.text ?? '',
@@ -687,7 +687,8 @@ function resumeFriendLink() {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
 const inviteUrl = (code) => `${location.origin}${location.pathname}?duel=${code}`;
-const opponentOf = (room) => room?.players.find((p) => p.id !== duel?.you) ?? null;
+const opponentsOf = (room) => room?.players.filter((p) => p.id !== duel?.you) ?? [];
+const names = (list) => (list.length <= 2 ? list.join(' and ') : `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`);
 
 function setDuelUrl(code) {
   try { history.replaceState(null, '', code ? `?duel=${code}` : location.pathname); } catch { /* sandboxed */ }
@@ -776,7 +777,7 @@ function onDuelState(room) {
     duel.matchId = m.id;
     duel.rematchAsked = false;
     // The stake leaves the bankroll as the match starts (once per match, even after a reload).
-    data = escrowDuel(data, { matchId: m.id, code: room.code, stake: m.stake, opponent: opponentOf(room)?.name ?? '', you: duel.you });
+    data = escrowDuel(data, { matchId: m.id, code: room.code, stake: m.stake, opponent: names(opponentsOf(room).map((p) => p.name)), you: duel.you });
     save();
   }
   if (room.status === 'done' && m?.result) {
@@ -803,9 +804,11 @@ function onDuelState(room) {
       return updateDuelBar();
     case 'result':
       if (room.status === 'lobby') {
-        // The other player pressed Rematch (or left).
-        if (!opponentOf(room)) toast(`${opponentOf(duel.lastDone)?.name ?? 'Your opponent'} left the match`);
-        duel.rematchAsked = !!opponentOf(room);
+        // Someone pressed Rematch, or left.
+        const gone = opponentsOf(duel.lastDone).filter((p) => !room.players.some((q) => q.id === p.id));
+        for (const p of gone) if (!duel.gone?.has(p.id)) toast(`${p.name} left the match`);
+        duel.gone = new Set(gone.map((p) => p.id));
+        duel.rematchAsked = opponentsOf(room).length > 0;
         return showDuelResult();
       }
       if (room.status === 'playing') return enterMatch();
@@ -814,9 +817,9 @@ function onDuelState(room) {
 
 function settleFromResult(matchId, result, you) {
   const paid = payout(result, you);
-  const outcome = result.winner == null ? 'tie' : result.winner === you ? 'won' : 'lost';
-  const oppId = Object.keys(result.totals).find((id) => id !== you);
-  data = settleDuel(data, matchId, { paid, outcome, total: result.totals[you] ?? null, opponentTotal: result.totals[oppId] ?? null });
+  const outcome = outcomeFor(result, you);
+  const best = Math.max(...Object.entries(result.totals).filter(([id]) => id !== you).map(([, t]) => t));
+  data = settleDuel(data, matchId, { paid, outcome, total: result.totals[you] ?? null, opponentTotal: Number.isFinite(best) ? best : null });
   save();
 }
 
@@ -852,7 +855,12 @@ function renderLobby() {
     room,
     you: duel.you,
     conn: duel.conn,
+    maxPlayers: MAX_PLAYERS,
     onLeave: duelLeave,
+    onStart: () => {
+      if (room.stake > data.balance) return toast('Your bankroll can\u2019t cover that stake');
+      duel.client.send({ t: 'start', balance: data.balance });
+    },
     onInvite: () => shareInvite(room.code),
     onStake: (n) => {
       if (n > room.maxStake) return toast(`The most you can wager is ${money(room.maxStake)}`);
@@ -872,7 +880,7 @@ async function shareInvite(code) {
   const url = inviteUrl(code);
   try {
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      await navigator.share({ text: `Play me head to head in Bankroll. Code ${code}`, url });
+      await navigator.share({ text: `Play me in Bankroll. Code ${code}`, url });
       return;
     }
     await navigator.clipboard.writeText(url);
@@ -917,7 +925,7 @@ async function enterMatch() {
 function duelCountdown(startLocal) {
   duel.phase = 'countdown';
   const room = duel.room;
-  const ui = D.countdownScreen({ opponent: opponentOf(room)?.name ?? 'your friend', stake: room.match.stake });
+  const ui = D.countdownScreen({ opponent: names(opponentsOf(room).map((p) => p.name)) || 'your friends', stake: room.match.stake, players: room.players.length });
   show(ui.root);
   let last = null;
   const frame = () => {
@@ -1020,9 +1028,8 @@ function attachDuelBar(root) {
 
 function updateDuelBar() {
   const room = duel?.room;
-  const opp = opponentOf(room);
-  if (!duel.bar || !opp || !room.match) return;
-  duel.bar.update(opp.name, room.match.progress[opp.id], opp.connected);
+  if (!duel.bar || !room?.match) return;
+  duel.bar.update(opponentsOf(room).map((p) => ({ name: p.name, prog: room.match.progress[p.id], connected: p.connected })));
 }
 
 async function duelEndBank(bank) {
@@ -1059,7 +1066,8 @@ function duelFinished() {
   if (room?.status === 'done') return showDuelResult();
   const mine = room?.match?.progress?.[duel.you];
   duel.bar = D.opponentBar();
-  show(D.waitingScreen({ total: mine?.total ?? 0, opponent: opponentOf(room)?.name ?? 'your opponent', bar: duel.bar }));
+  const still = opponentsOf(room).filter((p) => !room.match?.progress[p.id]?.ended).map((p) => p.name);
+  show(D.waitingScreen({ total: mine?.total ?? 0, waitingOn: names(still) || 'everyone', bar: duel.bar }));
   updateDuelBar();
 }
 
@@ -1071,7 +1079,7 @@ function showDuelResult() {
   const fresh = duel.phase !== 'result';
   duel.phase = 'result';
   const res = room.match.result;
-  const outcome = res.winner == null ? 'tie' : res.winner === duel.you ? 'won' : 'lost';
+  const outcome = outcomeFor(res, duel.you);
   const screen = D.duelReceiptScreen({
     room,
     you: duel.you,
@@ -1079,7 +1087,7 @@ function showDuelResult() {
     paid: payout(res, duel.you),
     balance: data.balance,
     rematchAsked: duel.rematchAsked,
-    opponentHere: !!opponentOf(duel.room),
+    opponentsHere: opponentsOf(duel.room).length > 0,
     onRematch: () => {
       if (duel.room.status === 'done') duel.client.send({ t: 'rematch' });
       duel.phase = 'lobby';

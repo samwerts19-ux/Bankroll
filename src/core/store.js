@@ -109,7 +109,7 @@ export function escrowDuel(data, { matchId, code, stake, opponent, you = null },
 
 /**
  * A match is decided (or gone): pay back what the server says this player is owed,
- * once. outcome is 'won' | 'lost' | 'tie' | 'void'.
+ * once. outcome is 'won' | 'split' | 'lost' | 'refund' | 'void' ('tie' in older saves).
  */
 export function settleDuel(data, matchId, { paid, outcome, total = null, opponentTotal = null }) {
   const d = data.duels?.[matchId];
@@ -125,10 +125,10 @@ export function settleDuel(data, matchId, { paid, outcome, total = null, opponen
 export const unsettledDuels = (data) => Object.entries(data.duels ?? {}).filter(([, d]) => !d.settled).map(([id, d]) => ({ matchId: id, ...d }));
 
 export function duelRecord(data) {
-  const all = Object.values(data.duels ?? {}).filter((d) => d.settled && d.outcome !== 'void');
+  const all = Object.values(data.duels ?? {}).filter((d) => d.settled && d.outcome !== 'void' && d.outcome !== 'refund');
   return {
     played: all.length,
-    won: all.filter((d) => d.outcome === 'won').length,
+    won: all.filter((d) => d.outcome === 'won' || d.outcome === 'split').length,
     lost: all.filter((d) => d.outcome === 'lost').length,
     net: all.reduce((s, d) => s + (d.paid ?? 0) - d.stake, 0),
   };
