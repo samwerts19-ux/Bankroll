@@ -21,7 +21,7 @@ export function available(s) {
   return s.tiles.filter((t) => !t.spent);
 }
 
-/** Cash-in length: 60s base plus 10s for each banked tile. */
+/** Cash-in length: 60s base plus 2s for each banked tile. */
 export function cashSeconds(tileCount) {
   return CASH_SECONDS + CASH_SECONDS_PER_TILE * tileCount;
 }
