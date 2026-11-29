@@ -40,8 +40,9 @@ export function homeScreen({ data, number, todayKey, played, stats, onPlay, onRe
         ]
         : h('button.btn.big', { onclick: onPlay }, "Play today's game"),
       h('div.mode-btns',
-        h('button.btn.ghost', { onclick: onUnlimited }, 'Unlimited'),
+        h('button.btn.ghost', { onclick: onUnlimited, 'aria-describedby': 'unlimited-note' }, 'Unlimited'),
         h('button.btn.ghost', { disabled: true, 'aria-disabled': 'true' }, 'Multiplayer', h('span.soon', 'Coming soon')),
+        h('p.mode-note', { id: 'unlimited-note' }, "Won't add to your bankroll"),
       ),
       h('div.home-links',
         h('button.link', { onclick: onHowTo }, 'How to play'),
