@@ -1,7 +1,7 @@
 import { h, tile } from './dom.js';
 import { money } from '../core/share.js';
 import { wordValue } from '../core/score.js';
-import { BONUS_WORD_VALUE, scramble } from '../core/bonus.js';
+import { BONUS_WORD_VALUE } from '../core/bonus.js';
 import { SHOP_ITEMS, portfolioBonus } from '../core/shop.js';
 import { sortTiles, bankedIndex } from '../core/tiles.js';
 
@@ -118,25 +118,14 @@ const phaseLabel = (name, onMenu, menuLabel = '‹ Menu') => (onMenu
   ? h('div.topbar-left', h('button.link.menu-btn', { type: 'button', onclick: onMenu }, menuLabel), h('span.phase-name', name))
   : h('span.phase-name', name));
 
-/**
- * The word of the day: its letters, scrambled, so players know what to bank and still
- * have to work out the word. Once cashed it shows the word itself.
- */
+/** The word of the day, spelled out. The border turns solid once it's cashed. */
 export function bonusStrip(word) {
-  const letters = h('div.bonus-tiles');
-  const note = h('span.bonus-note');
-  const root = h('section.bonus-strip', { 'aria-live': 'polite' },
-    h('div.bonus-head', h('span', 'Word of the day'), note),
-    letters,
+  const shown = word.toUpperCase();
+  const root = h('section.bonus-strip', { 'aria-label': `Word of the day, ${shown}, pays ${money(BONUS_WORD_VALUE)} more` },
+    h('div.bonus-head', h('span', `Word of the day (+${money(BONUS_WORD_VALUE)})`)),
+    h('div.bonus-tiles', [...shown].map((c) => tile(c, { small: true, label: '' }))),
   );
-  const update = (found) => {
-    root.classList.toggle('found', found);
-    const shown = found ? word.toUpperCase() : scramble(word);
-    letters.replaceChildren(...[...shown].map((c) => tile(c, { small: true, label: '' })));
-    letters.setAttribute('aria-label', found ? `Found: ${word.toUpperCase()}` : `Scrambled letters ${[...shown].join(' ')}`);
-    note.textContent = found ? `Found, +${money(BONUS_WORD_VALUE)}` : `Spell it for +${money(BONUS_WORD_VALUE)}`;
-  };
-  update(false);
+  const update = (found) => root.classList.toggle('found', found);
   return { root, update };
 }
 
