@@ -8,6 +8,7 @@ export function createBank(puzzle, startMs) {
     dateKey: puzzle.key,
     number: puzzle.number,
     prompts: puzzle.prompts,
+    bonusWord: puzzle.bonusWord ?? null, // the day's 8-letter word of the day (daily only)
     index: 0,
     tiles: [],
     banked: [], // {prompt, answer, letter}

@@ -1,5 +1,6 @@
 import { CASH_SECONDS, CASH_SECONDS_PER_TILE } from './config.js';
 import { wordValue } from './score.js';
+import { BONUS_WORD_VALUE } from './bonus.js';
 
 /** Re-attach the dictionary after restoring a saved state (functions don't serialize). */
 export function attachDictionary(s, isWord) {
@@ -7,10 +8,11 @@ export function attachDictionary(s, isWord) {
   return s;
 }
 
-export function createCashIn(letters, isWord, startMs) {
+export function createCashIn(letters, isWord, startMs, bonusWord = null) {
   const s = {
     tiles: letters.map((ch, id) => ({ id, ch: ch.toUpperCase(), spent: false })),
-    words: [], // {word, tileIds, value}
+    words: [], // {word, tileIds, value, bonus?}
+    bonusWord,
     startMs,
     done: false,
   };
@@ -43,9 +45,15 @@ export function tryCash(s, tileIds) {
   if (s.words.some((w) => w.word === word)) return { ok: false, reason: 'dupe' };
   if (!s.isWord(word)) return { ok: false, reason: 'notword' };
   const value = wordValue(word.length);
+  const bonus = s.bonusWord && word === s.bonusWord ? BONUS_WORD_VALUE : 0;
   tiles.forEach((t) => { t.spent = true; });
-  s.words.push({ word, tileIds: [...tileIds], value });
-  return { ok: true, word, value };
+  s.words.push(bonus ? { word, tileIds: [...tileIds], value, bonus } : { word, tileIds: [...tileIds], value });
+  return bonus ? { ok: true, word, value, bonus } : { ok: true, word, value };
+}
+
+/** Everything cashed so far, word of the day bonus included. */
+export function cashedTotal(s) {
+  return s.words.reduce((sum, w) => sum + w.value + (w.bonus ?? 0), 0);
 }
 
 export function refund(s, wordIndex) {

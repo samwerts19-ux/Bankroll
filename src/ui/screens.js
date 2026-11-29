@@ -1,6 +1,7 @@
 import { h, tile } from './dom.js';
 import { money } from '../core/share.js';
 import { wordValue } from '../core/score.js';
+import { BONUS_WORD_VALUE, scramble } from '../core/bonus.js';
 import { SHOP_ITEMS, portfolioBonus } from '../core/shop.js';
 import { sortTiles, bankedIndex } from '../core/tiles.js';
 
@@ -87,6 +88,7 @@ export function howToScreen({ onBack, onPlay }) {
       h('li', h('strong', 'Bank letters (2 min). '), 'Answer trivia. Each answer banks its first letter as a tile, so pick answers for the letters you want. Skipping (or Tab) costs 2s, then 4s, then 8s, doubling each time.'),
       h('li', h('strong', 'Cash in (1 min, plus 2s per tile). '), 'Spell words of 3+ letters. Each tile works once, and every tile you bank buys you more time.'),
       h('li', h('strong', 'Get paid. '), 'Longer words pay more, plus $25 per tile banked.'),
+      h('li', h('strong', 'Word of the day. '), `Each day has one 8-letter word, shown scrambled. Bank its letters and spell it for an extra ${money(BONUS_WORD_VALUE)}.`),
     ),
     h('div.pay-table', rows),
     h('p.muted', 'One game a day, the same for everyone.'),
@@ -116,7 +118,29 @@ const phaseLabel = (name, onMenu, menuLabel = '‹ Menu') => (onMenu
   ? h('div.topbar-left', h('button.link.menu-btn', { type: 'button', onclick: onMenu }, menuLabel), h('span.phase-name', name))
   : h('span.phase-name', name));
 
-export function bankScreen({ number, label, menuLabel, timer, prompt, tiles, skipLabel, onSubmit, onSkip, onMenu }) {
+/**
+ * The word of the day: its letters, scrambled, so players know what to bank and still
+ * have to work out the word. Once cashed it shows the word itself.
+ */
+export function bonusStrip(word) {
+  const letters = h('div.bonus-tiles');
+  const note = h('span.bonus-note');
+  const root = h('section.bonus-strip', { 'aria-live': 'polite' },
+    h('div.bonus-head', h('span', 'Word of the day'), note),
+    letters,
+  );
+  const update = (found) => {
+    root.classList.toggle('found', found);
+    const shown = found ? word.toUpperCase() : scramble(word);
+    letters.replaceChildren(...[...shown].map((c) => tile(c, { small: true, label: '' })));
+    letters.setAttribute('aria-label', found ? `Found: ${word.toUpperCase()}` : `Scrambled letters ${[...shown].join(' ')}`);
+    note.textContent = found ? `Found, +${money(BONUS_WORD_VALUE)}` : `Spell it for +${money(BONUS_WORD_VALUE)}`;
+  };
+  update(false);
+  return { root, update };
+}
+
+export function bankScreen({ number, label, menuLabel, timer, prompt, tiles, skipLabel, onSubmit, onSkip, onMenu, bonusWord = null }) {
   const input = h('input.answer', {
     type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
     enterkeyhint: 'go', 'aria-label': 'Your answer', placeholder: 'Type an answer',
@@ -145,17 +169,19 @@ export function bankScreen({ number, label, menuLabel, timer, prompt, tiles, ski
     timer.root,
     h('section.prompt-card', promptText, form, hint),
     h('section.tray-wrap', h('div.tray-head', h('span', 'Your bank'), count), tray),
+    bonusWord && bonusStrip(bonusWord).root,
   );
   return { root, input, paint, promptText, hint, tray, skipBtn, count };
 }
 
-export function cashScreen({ timer, onCash, onClear, onClose, onMenu, menuLabel }) {
+export function cashScreen({ timer, onCash, onClear, onClose, onMenu, menuLabel, bonusWord = null }) {
   const slot = h('div.slot', { 'aria-label': 'Word you are spelling' });
   const slotValue = h('p.slot-value');
   const tray = h('div.tray', { 'aria-label': 'Your tiles' });
   const ledger = h('div.ledger');
   const total = h('span.money', '$0');
   const cashBtn = h('button.btn', { onclick: onCash }, 'Cash in');
+  const bonus = bonusWord ? bonusStrip(bonusWord) : null;
   const root = h('main.screen.cash',
     h('div.topbar', phaseLabel('Cash in', onMenu, menuLabel), h('button.btn.ghost.small', { onclick: onClose }, 'Close market')),
     timer.root,
@@ -163,18 +189,20 @@ export function cashScreen({ timer, onCash, onClear, onClose, onMenu, menuLabel 
     slotValue,
     h('div.cash-actions', h('button.btn.ghost', { onclick: onClear }, 'Clear'), cashBtn),
     h('section.tray-wrap', h('div.tray-head', h('span', 'Your tiles'), h('span.small', 'Type or tap')), tray),
+    bonus?.root,
     h('section.ledger-wrap',
       ledger,
       h('div.ledger-total', h('span.muted', 'Cashed so far'), total),
     ),
   );
-  return { root, slot, slotValue, tray, ledger, total, cashBtn };
+  return { root, slot, slotValue, tray, ledger, total, cashBtn, bonus };
 }
 
-export function ledgerRow({ word, value }, onRefund) {
-  return h('button.ledger-row', { onclick: onRefund, 'aria-label': `${word}, ${money(value)}. Tap to return its tiles` },
-    h('span.w', word.toUpperCase()),
-    h('span.money', money(value)),
+export function ledgerRow({ word, value, bonus = 0 }, onRefund) {
+  const pays = value + bonus;
+  return h(`button.ledger-row${bonus ? '.bonus-row' : ''}`, { onclick: onRefund, 'aria-label': `${word}, ${money(pays)}${bonus ? ', word of the day' : ''}. Tap to return its tiles` },
+    h('span.w', word.toUpperCase(), bonus ? h('span.bonus-tag', 'Word of the day') : null),
+    h('span.money', money(pays)),
   );
 }
 
@@ -190,6 +218,7 @@ export function receiptScreen({ number, unlimited = null, dateKey, detail, total
       ? words.map((w) => h('div.r-row', h('span.w', w.word.toUpperCase()), h('span', money(w.value))))
       : h('p.r-empty', 'No words cashed'),
     h('div.r-row', h('span', `Interest, ${tileCount(detail?.tilesBanked ?? 0)} × $25`), h('span', money(detail?.interest ?? 0))),
+    detail?.bonusFound ? h('div.r-row', h('span', 'Word of the day bonus'), h('span', money(BONUS_WORD_VALUE))) : null,
     h('hr'),
     h('div.r-row.r-total', h('strong', 'Total'), totalEl),
     unlimited
@@ -204,6 +233,7 @@ export function receiptScreen({ number, unlimited = null, dateKey, detail, total
         ] : null,
         h('div.r-row', h('span', 'New bankroll'), h('span', money(balance))),
       ],
+    detail?.bonusWord && !detail.bonusFound ? [h('hr'), bonusMissedLine(detail)] : null,
     longest ? [h('hr'), longestLine(longest, playerLongest)] : null,
     detail?.banked?.length ? [
       h('hr'),
@@ -289,6 +319,16 @@ export function statsScreen({ data, stats, duels, onBack }) {
 }
 
 const letters = (n) => `${n} letters`;
+
+/** Receipt line when the word of the day wasn't cashed: reveal it, and say if the tiles had it. */
+function bonusMissedLine({ bonusWord, bonusPossible }) {
+  return h('div.r-best',
+    h('div.r-row', h('span', 'Word of the day'), h('span.w', bonusWord.toUpperCase())),
+    h('p.r-note', bonusPossible
+      ? `Your tiles could spell it. That was another ${money(BONUS_WORD_VALUE)}.`
+      : `Bank its letters next time for ${money(BONUS_WORD_VALUE)} more.`),
+  );
+}
 
 /** Receipt line: the longest word the banked tiles could spell, and whether the player found it. */
 function longestLine({ word, length, found }, playerLongest) {
