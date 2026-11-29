@@ -7,6 +7,7 @@ Usage: python3 scripts/build_prompts.py
 import json, pathlib, re, sys, unicodedata
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import prompts_geo, prompts_us, prompts_misc, prompts_more
+from topics import TOPIC_OF
 import prompts_geo2, prompts_sports2, prompts_culture2, prompts_science2, prompts_money2, prompts_more2
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'content' / 'prompts.json'
@@ -43,7 +44,16 @@ prompts = []
 for mod in (prompts_geo, prompts_us, prompts_misc, prompts_more,
             prompts_geo2, prompts_sports2, prompts_culture2, prompts_science2, prompts_money2, prompts_more2):
     for pid, text, answers in mod.PROMPTS:
-        prompts.append({'id': pid, 'text': text, 'answers': parse(answers)})
+        prompts.append({'id': pid, 'text': text, 'topic': TOPIC_OF.get(pid, 'Other'), 'answers': parse(answers)})
+
+untagged = [p['id'] for p in prompts if p['topic'] == 'Other']
+if untagged:
+    print('note: no topic in scripts/topics.py for ' + ', '.join(untagged))
+REMOVED = OUT.parent / 'removed.json'
+known = {p['id'] for p in prompts}
+for r in json.loads(REMOVED.read_text()).get('removed', []) if REMOVED.exists() else []:
+    if r.get('id') not in known:
+        print(f"warning: content/removed.json names {r.get('id')!r}, which is no longer in the library")
 
 OUT.write_text(json.dumps({'prompts': prompts}, ensure_ascii=False, indent=1) + '\n')
 print(f'{len(prompts)} prompts -> {OUT}')

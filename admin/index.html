@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bankroll admin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='4' width='52' height='50' rx='11' fill='%2315301f'/><text x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23fbfbf7'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Bankroll <span>admin</span></h1>
+      <p class="sub" id="summary">Loading prompts…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <details class="panel" id="connect">
+      <summary><span id="conn-label">Connect GitHub to publish changes</span></summary>
+      <div class="panel-body">
+        <p>Browsing works without this. To remove prompts from the game, paste a GitHub token that can write to
+          <code>samwerts19-ux/bankroll</code>. It is kept only in this browser and sent only to api.github.com.</p>
+        <ol class="steps">
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
+          <li>Repository access: <b>Only select repositories</b> → <b>bankroll</b>.</li>
+          <li>Permissions → Repository → <b>Contents: Read and write</b>. Nothing else.</li>
+          <li>Generate, copy, paste below.</li>
+        </ol>
+        <form id="token-form" class="row">
+          <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub token">
+          <button type="submit" class="btn">Save</button>
+          <button type="button" class="btn ghost" id="forget">Forget</button>
+        </form>
+        <p class="note" id="conn-status"></p>
+      </div>
+    </details>
+
+    <section class="controls">
+      <input id="q" type="search" placeholder="Search prompts and answers" aria-label="Search">
+      <select id="topic" aria-label="Topic"></select>
+      <select id="status" aria-label="Status">
+        <option value="all">All prompts</option>
+        <option value="live">In rotation</option>
+        <option value="removed">Removed</option>
+        <option value="today">In today's puzzle</option>
+        <option value="pending">Unpublished changes</option>
+      </select>
+    </section>
+    <div class="count-row"><p class="count" id="count"></p><label class="check"><input type="checkbox" id="show-answers"> Show all answers</label></div>
+    <ul class="list" id="list"></ul>
+  </main>
+
+  <div class="bar" id="bar" hidden>
+    <div class="wrap bar-in">
+      <div>
+        <b id="bar-count"></b>
+        <label class="check"><input type="checkbox" id="pull-today"> Also pull removed prompts from today's puzzle</label>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="discard">Discard</button>
+        <button class="btn" id="publish">Publish to the game</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

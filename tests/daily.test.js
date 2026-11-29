@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dateKey, puzzleNumber, pickPromptIds, mulberry32, loadDailyPuzzle, loadRandomPuzzle, repeatWindow } from '../src/core/daily.js';
+import { dateKey, puzzleNumber, pickPromptIds, mulberry32, loadDailyPuzzle, loadRandomPuzzle, repeatWindow, isRemoved } from '../src/core/daily.js';
 
 const ids = Array.from({ length: 200 }, (_, i) => `p${i}`);
 function addDays(key, n) {
@@ -76,4 +76,56 @@ test('loadRandomPuzzle draws 30 distinct library prompts and changes between dra
   assert.equal(new Set(a.prompts.map((p) => p.id)).size, 30);
   assert.equal(a.dev, true);
   assert.notDeepEqual(a.prompts.map((p) => p.id), b.prompts.map((p) => p.id));
+});
+
+test('a removal leaves earlier days untouched and keeps the prompt out from its date', () => {
+  const before = Array.from({ length: 10 }, (_, i) => pickPromptIds(addDays('2026-11-28', i), ids));
+  const victim = before[9][0];
+  const removed = [{ id: victim, from: addDays('2026-11-28', 10) }];
+  for (let i = 0; i < 10; i++) assert.deepEqual(pickPromptIds(addDays('2026-11-28', i), ids, removed), before[i]);
+  for (let i = 10; i < 60; i++) {
+    const pick = pickPromptIds(addDays('2026-11-28', i), ids, removed);
+    assert.equal(pick.length, 30);
+    assert.equal(new Set(pick).size, 30);
+    assert.ok(!pick.includes(victim), `removed prompt back on day ${i}`);
+  }
+});
+
+test('a restored prompt can return from its back date', () => {
+  const removed = [{ id: 'p5', from: '2026-12-01', back: '2026-12-05' }];
+  const check = (k) => pickPromptIds(k, ids, removed);
+  for (let i = 0; i < 4; i++) assert.ok(!check(addDays('2026-12-01', i)).includes('p5'));
+  const later = Array.from({ length: 30 }, (_, i) => check(addDays('2026-12-05', i))).flat();
+  assert.ok(later.includes('p5'));
+  assert.equal(isRemoved('p5', '2026-12-04', removed), true);
+  assert.equal(isRemoved('p5', '2026-12-05', removed), false);
+  assert.equal(isRemoved('p5', '2026-11-30', removed), false);
+});
+
+test('rest days shrink with the live library after removals', () => {
+  const lib = Array.from({ length: 150 }, (_, i) => `r${i}`); // window 4
+  const removed = lib.slice(0, 60).map((id) => ({ id, from: '2026-11-28' })); // 90 live -> window 2
+  assert.equal(repeatWindow(90), 2);
+  const seen = new Map();
+  for (let i = 0; i < 3; i++) {
+    for (const id of pickPromptIds(addDays('2026-12-01', i), lib, removed)) {
+      assert.ok(id >= 'r' && !removed.some((r) => r.id === id));
+      assert.ok(!seen.has(id), `${id} repeated`);
+      seen.set(id, i);
+    }
+  }
+});
+
+test('daily and dev loads skip removed prompts listed in content/removed.json', async () => {
+  const lib = { prompts: ids.map((id) => ({ id, text: id, answers: [] })) };
+  const removed = { removed: ids.slice(0, 150).map((id) => ({ id, from: '2026-11-28' })) };
+  const fetchJson = async (p) => (p === 'content/prompts.json' ? lib : p === 'content/removed.json' ? removed : null);
+  const gone = new Set(removed.removed.map((r) => r.id));
+  const daily = await loadDailyPuzzle('2026-12-03', fetchJson);
+  assert.equal(daily.prompts.length, 30);
+  assert.ok(daily.prompts.every((p) => !gone.has(p.id)));
+  const dev = await loadRandomPuzzle('2026-12-03', fetchJson, mulberry32(3));
+  assert.ok(dev.prompts.every((p) => !gone.has(p.id)));
+  const missing = async (p) => (p === 'content/prompts.json' ? lib : null);
+  assert.equal((await loadDailyPuzzle('2026-12-03', missing)).prompts.length, 30);
 });
