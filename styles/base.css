@@ -134,6 +134,7 @@ button { font: inherit; color: inherit; }
 
 /* Bank */
 .phase-name { font-weight: 700; color: var(--ink-2); }
+.topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .prompt-card { display: flex; flex-direction: column; gap: 16px; padding-top: 2vh; }
 .prompt-text { font-size: clamp(1.5rem, 6.5vw, 2rem); font-weight: 800; line-height: 1.15; min-height: 2.3em; }
 .answer-row { display: flex; gap: 10px; }
