@@ -66,6 +66,35 @@ export function isRemoved(id, key, removed) {
   return removalCheck(removed)(id, keyToDayIndex(key));
 }
 
+/**
+ * At most this many returning prompts may come from the same earlier day, so a day's
+ * prompts don't come back together as a group. New prompts (never used) aren't limited,
+ * so the first pass through the library is unaffected.
+ */
+export const MAX_FROM_ONE_DAY = 10;
+
+function spreadPick(fresh, lastUsed) {
+  const pick = [];
+  const chosen = new Set();
+  const perDay = new Map();
+  for (const id of fresh) {
+    if (pick.length === PROMPTS_PER_DAY) break;
+    const last = lastUsed.get(id);
+    if (last !== undefined) {
+      if ((perDay.get(last) ?? 0) >= MAX_FROM_ONE_DAY) continue;
+      perDay.set(last, (perDay.get(last) ?? 0) + 1);
+    }
+    pick.push(id);
+    chosen.add(id);
+  }
+  // Too few distinct days to spread across: top up from the rest of the fresh list.
+  for (const id of fresh) {
+    if (pick.length === PROMPTS_PER_DAY) break;
+    if (!chosen.has(id)) pick.push(id);
+  }
+  return pick;
+}
+
 const cache = new Map();
 
 export function pickPromptIds(key, allIds, removed = []) {
@@ -90,7 +119,7 @@ export function pickPromptIds(key, allIds, removed = []) {
       const last = entry.lastUsed.get(id);
       return last === undefined || day - last > window;
     });
-    let pick = fresh.slice(0, PROMPTS_PER_DAY);
+    let pick = spreadPick(fresh, entry.lastUsed);
     if (pick.length < PROMPTS_PER_DAY) {
       const chosen = new Set(pick);
       const lru = order

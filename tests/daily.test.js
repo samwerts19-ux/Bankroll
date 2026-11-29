@@ -145,3 +145,32 @@ test('loading throws a clear error when the prompt library is unreachable', asyn
   await assert.rejects(loadDailyPuzzle('2026-12-01', offline), /prompt library/);
   await assert.rejects(loadRandomPuzzle('2026-12-01', offline), /prompt library/);
 });
+
+test('returning prompts come back in a new order, not with the same group', () => {
+  const lib = Array.from({ length: 329 }, (_, i) => `q${i}`);
+  const days = Array.from({ length: 120 }, (_, i) => pickPromptIds(addDays('2026-11-28', i), lib));
+  let kept = 0, pairs = 0, overlap = 0, overlapDays = 0;
+  for (let a = 0; a < days.length; a++) {
+    for (let b = a + 1; b < days.length; b++) {
+      const later = new Map(days[b].map((id, i) => [id, i]));
+      const shared = days[a].filter((id) => later.has(id));
+      for (let i = 0; i < shared.length; i++) for (let j = i + 1; j < shared.length; j++) {
+        pairs++;
+        if (later.get(shared[i]) < later.get(shared[j])) kept++;
+      }
+      assert.ok(shared.length <= 16, `days ${a} and ${b} share ${shared.length} prompts`);
+      if (b - a === 10) { overlap += shared.length; overlapDays++; }
+    }
+  }
+  assert.ok(Math.abs(kept / pairs - 0.5) < 0.05, `order kept ${kept}/${pairs}`);
+  // A prompt is rarely followed by the same prompt as last time.
+  const next = new Set();
+  let repeats = 0, adj = 0;
+  for (const d of days) for (let i = 1; i < d.length; i++) {
+    adj++;
+    if (next.has(`${d[i - 1]}>${d[i]}`)) repeats++;
+    next.add(`${d[i - 1]}>${d[i]}`);
+  }
+  assert.ok(repeats / adj < 0.06, `${repeats} of ${adj} back-to-back pairs repeated`);
+  assert.ok(overlap / overlapDays <= 12, `avg ${overlap / overlapDays} prompts return together`);
+});
