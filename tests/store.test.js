@@ -56,7 +56,7 @@ test('streak counts consecutive days ending today or yesterday', () => {
 });
 
 test('shop: prices in range, free defaults owned, buy and equip', () => {
-  for (const it of SHOP_ITEMS) if (it.price) assert.ok(it.price >= 2500 && it.price <= 30000, it.id);
+  for (const it of SHOP_ITEMS) if (it.price) assert.ok(it.price >= 4000 && it.price <= 50000, it.id);
   const d = defaultData();
   for (const id of ['ivory', 'mint', 'chaching']) assert.ok(d.owned.includes(id));
   const gold = SHOP_ITEMS.find((i) => i.id === 'gold');
