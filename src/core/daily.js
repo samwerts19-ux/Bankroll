@@ -106,7 +106,13 @@ export function pickPromptIds(key, allIds, removed = []) {
 
 const removedList = (json) => (Array.isArray(json?.removed) ? json.removed : []);
 
-/** fetchJson(path) resolves to parsed JSON, or null when the file is missing. */
+function requireLibrary(lib) {
+  if (!Array.isArray(lib?.prompts) || !lib.prompts.length) throw new Error('Could not load the prompt library');
+  return lib;
+}
+
+/** fetchJson(path) resolves to parsed JSON, or null when the file is missing or unreachable.
+ *  Throws when the prompt library can't be loaded (e.g. offline). */
 export async function loadDailyPuzzle(key, fetchJson) {
   const number = puzzleNumber(key);
   const index = await fetchJson('content/days/index.json');
@@ -115,21 +121,30 @@ export async function loadDailyPuzzle(key, fetchJson) {
   if (override && Array.isArray(override.prompts) && override.prompts.length) {
     return { key, number, prompts: override.prompts };
   }
-  const [lib, removed] = await Promise.all([fetchJson('content/prompts.json'), fetchJson('content/removed.json')]);
+  const [rawLib, removed] = await Promise.all([fetchJson('content/prompts.json'), fetchJson('content/removed.json')]);
+  const lib = requireLibrary(rawLib);
   const byId = new Map(lib.prompts.map((p) => [p.id, p]));
   const prompts = pickPromptIds(key, [...byId.keys()], removedList(removed)).map((id) => byId.get(id));
   return { key, number, prompts };
 }
 
-/** Dev mode: a random draw from the whole library, ignoring the daily schedule. */
+/**
+ * Unlimited: a random draw from the library. Today's daily prompts are left out so an
+ * unlimited round can't preview the daily game. Resolves to null if the library won't load.
+ */
 export async function loadRandomPuzzle(key, fetchJson, rand = Math.random) {
-  const [lib, removed] = await Promise.all([fetchJson('content/prompts.json'), fetchJson('content/removed.json')]);
-  const gone = removalCheck(removedList(removed));
+  const [rawLib, removedJson] = await Promise.all([fetchJson('content/prompts.json'), fetchJson('content/removed.json')]);
+  const lib = requireLibrary(rawLib);
+  const removed = removedList(removedJson);
+  const gone = removalCheck(removed);
   const day = keyToDayIndex(key);
-  const out = lib.prompts.filter((p) => !gone(p.id, day));
+  const live = lib.prompts.filter((p) => !gone(p.id, day));
+  const todays = new Set(pickPromptIds(key, lib.prompts.map((p) => p.id), removed));
+  const rest = live.filter((p) => !todays.has(p.id));
+  const out = rest.length >= PROMPTS_PER_DAY ? rest : [...live];
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     [out[i], out[j]] = [out[j], out[i]];
   }
-  return { key, number: 0, dev: true, prompts: out.slice(0, PROMPTS_PER_DAY) };
+  return { key, number: 0, unlimited: true, prompts: out.slice(0, PROMPTS_PER_DAY) };
 }

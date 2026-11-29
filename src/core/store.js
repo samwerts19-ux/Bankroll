@@ -6,7 +6,7 @@ export function defaultData() {
     v: VERSION,
     balance: 0,
     owned: ['ivory', 'mint', 'chaching'],
-    equipped: { tiles: 'ivory', accent: 'mint', sound: 'chaching', badge: null },
+    equipped: { tiles: 'ivory', accent: 'mint', sound: 'chaching' },
     days: {},
     inProgress: null,
     settings: { muted: false },
@@ -76,4 +76,10 @@ export function stats(data, todayKey) {
     bestDay: days.reduce((m, d) => Math.max(m, d.total), 0),
     longestWord,
   };
+}
+
+/** Record a finished unlimited round. It never touches the bankroll, days or streak. */
+export function recordUnlimited(data, total) {
+  const prev = data.unlimited ?? { played: 0, best: 0 };
+  return { ...data, unlimited: { played: prev.played + 1, best: Math.max(prev.best, total) } };
 }

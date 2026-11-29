@@ -74,7 +74,7 @@ test('loadRandomPuzzle draws 30 distinct library prompts and changes between dra
   const b = await loadRandomPuzzle('2026-12-01', fetchJson, mulberry32(2));
   assert.equal(a.prompts.length, 30);
   assert.equal(new Set(a.prompts.map((p) => p.id)).size, 30);
-  assert.equal(a.dev, true);
+  assert.equal(a.unlimited, true);
   assert.notDeepEqual(a.prompts.map((p) => p.id), b.prompts.map((p) => p.id));
 });
 
@@ -116,7 +116,7 @@ test('rest days shrink with the live library after removals', () => {
   }
 });
 
-test('daily and dev loads skip removed prompts listed in content/removed.json', async () => {
+test('daily and unlimited loads skip removed prompts listed in content/removed.json', async () => {
   const lib = { prompts: ids.map((id) => ({ id, text: id, answers: [] })) };
   const removed = { removed: ids.slice(0, 150).map((id) => ({ id, from: '2026-11-28' })) };
   const fetchJson = async (p) => (p === 'content/prompts.json' ? lib : p === 'content/removed.json' ? removed : null);
@@ -128,4 +128,20 @@ test('daily and dev loads skip removed prompts listed in content/removed.json', 
   assert.ok(dev.prompts.every((p) => !gone.has(p.id)));
   const missing = async (p) => (p === 'content/prompts.json' ? lib : null);
   assert.equal((await loadDailyPuzzle('2026-12-03', missing)).prompts.length, 30);
+});
+
+test('loadRandomPuzzle leaves out today\'s daily prompts', async () => {
+  const lib = { prompts: ids.map((id) => ({ id, text: id, answers: [] })) };
+  const fetchJson = async (p) => (p === 'content/prompts.json' ? lib : null);
+  const todays = new Set(pickPromptIds('2026-12-01', ids));
+  for (let seed = 1; seed <= 20; seed++) {
+    const r = await loadRandomPuzzle('2026-12-01', fetchJson, mulberry32(seed));
+    assert.ok(r.prompts.every((p) => !todays.has(p.id)));
+  }
+});
+
+test('loading throws a clear error when the prompt library is unreachable', async () => {
+  const offline = async () => null;
+  await assert.rejects(loadDailyPuzzle('2026-12-01', offline), /prompt library/);
+  await assert.rejects(loadRandomPuzzle('2026-12-01', offline), /prompt library/);
 });
