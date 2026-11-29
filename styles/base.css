@@ -135,6 +135,10 @@ button { font: inherit; color: inherit; }
 /* Bank */
 .phase-name { font-weight: 700; color: var(--ink-2); }
 .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.beta-tag {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid currentColor; border-radius: 99px; padding: 2px 8px; white-space: nowrap;
+}
 .prompt-card { display: flex; flex-direction: column; gap: 16px; padding-top: 2vh; }
 .prompt-text { font-size: clamp(1.5rem, 6.5vw, 2rem); font-weight: 800; line-height: 1.15; min-height: 2.3em; }
 .answer-row { display: flex; gap: 10px; }

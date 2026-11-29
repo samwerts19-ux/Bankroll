@@ -16,7 +16,7 @@ export function logo() {
 export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, onUnlimited, countdown }) {
   return h('main.screen.home',
     h('div.topbar',
-      h('span.muted', { style: 'font-weight:700' }, `#${number}`),
+      h('div.topbar-left', h('span.muted', { style: 'font-weight:700' }, `#${number}`), h('span.beta-tag', 'Open beta')),
       h('button.icon-btn', { onclick: onMute, 'aria-label': data.settings.muted ? 'Turn sound on' : 'Turn sound off' }, data.settings.muted ? '🔇' : '🔊'),
     ),
     h('section.home-hero',
