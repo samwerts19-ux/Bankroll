@@ -11,6 +11,7 @@
  *   hello   { secret, name, balance, create? }
  *   stake   { amount }               propose a wager (clears both players' Ready)
  *   ready   { ready, balance }       accept the current stake and get ready
+ *   start   { balance }              host only: start once 2–4 players are in and the others are ready
  *   answer  { text, req }            bank phase
  *   skip    { req }
  *   cash    { tiles: [ids], req }    cash-in phase
@@ -20,7 +21,7 @@
  *
  * Server → client:
  *   welcome { you }   state { room }   result { req, ok, ... }
- *   error { code: missing|taken|full|started }   notice { code: stake|funds }   pong { c, s }
+ *   error { code: missing|taken|full|started }   notice { code: stake|funds|notready }   pong { c, s }
  */
 
 const MAX_MSG = 4096;
@@ -43,6 +44,8 @@ export function parseClientMsg(raw) {
       return int(m.amount) && m.amount >= 0 && m.amount <= 1e12 ? { t: 'stake', amount: m.amount } : null;
     case 'ready':
       return num(m.balance) ? { t: 'ready', ready: m.ready === true, balance: m.balance } : null;
+    case 'start':
+      return num(m.balance) ? { t: 'start', balance: m.balance } : null;
     case 'answer':
       return str(m.text, 200) ? { t: 'answer', text: m.text, req } : null;
     case 'skip':

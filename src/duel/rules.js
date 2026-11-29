@@ -14,7 +14,8 @@ import { dayTotal } from '../core/score.js';
 
 export const CODE_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ';
 export const CODE_LENGTH = 4;
-export const MAX_PLAYERS = 2;
+export const MAX_PLAYERS = 4;
+export const MIN_PLAYERS = 2;
 export const MAX_NAME = 20;
 /** The 3-2-1 before the bank opens. */
 export const COUNTDOWN_MS = 4000;
@@ -49,9 +50,9 @@ export function cleanName(raw) {
 
 const cleanBalance = (n) => (Number.isFinite(n) && n > 0 ? Math.floor(n) : 0);
 
-/** The largest stake both players can cover. */
+/** The largest stake every player can cover. */
 export function maxStake(room) {
-  if (room.players.length < 2) return cleanBalance(room.players[0]?.balance);
+  if (!room.players.length) return 0;
   return Math.min(...room.players.map((p) => cleanBalance(p.balance)));
 }
 
@@ -130,7 +131,7 @@ function advance(r, now, content) {
       changed = true;
     }
   }
-  if (m.result == null && r.players.every((p) => m.runs[p.id]?.endedAt != null)) {
+  if (m.result == null && Object.values(m.runs).every((run) => run.endedAt != null)) {
     decide(r, now);
     changed = true;
   }
@@ -152,56 +153,81 @@ export function runTotal(run) {
   return dayTotal({ words, tilesBanked: run.tiles.length });
 }
 
-/** Both players are done: total up, pick the winner and settle the pot. */
+/**
+ * Everyone is done: total up and settle the pot. Every player put the same stake in;
+ * the highest total among those who didn't forfeit takes all of it. Players tied for
+ * the top split it. If everyone forfeited, everyone gets their stake back.
+ */
 function decide(r, now) {
   const m = r.match;
+  const ids = Object.keys(m.runs);
   const totals = {};
-  for (const p of r.players) totals[p.id] = runTotal(m.runs[p.id]).total;
-  const [a, b] = r.players;
-  const fa = m.runs[a.id].forfeit, fb = m.runs[b.id].forfeit;
-  let winner = null;
-  if (fa !== fb) winner = fa ? b.id : a.id;
-  else if (!fa && totals[a.id] !== totals[b.id]) winner = totals[a.id] > totals[b.id] ? a.id : b.id;
+  for (const id of ids) totals[id] = runTotal(m.runs[id]).total;
+  const standing = ids.filter((id) => !m.runs[id].forfeit);
+  const best = Math.max(...standing.map((id) => totals[id]));
+  const winners = standing.filter((id) => totals[id] === best);
+  const pot = m.stake * ids.length;
+  const payouts = {};
+  for (const id of ids) {
+    if (!winners.length) payouts[id] = m.stake;
+    else payouts[id] = winners.includes(id) ? Math.floor(pot / winners.length) : 0;
+  }
   const result = {
     matchId: m.id,
     stake: m.stake,
-    pot: m.stake * 2,
-    winner,
+    pot,
+    winners,
+    payouts,
+    // The one winner, or null for a shared pot or a refund.
+    winner: winners.length === 1 ? winners[0] : null,
     totals,
     forfeits: r.players.filter((p) => m.runs[p.id].forfeit).map((p) => p.id),
-    names: Object.fromEntries(r.players.map((p) => [p.id, p.name])),
+    names: Object.fromEntries(ids.map((id) => [id, r.players.find((p) => p.id === id)?.name ?? m.names?.[id] ?? 'Player'])),
     at: now,
   };
   m.result = result;
   r.status = 'done';
   r.results[m.id] = result;
-  const ids = Object.keys(r.results);
-  if (ids.length > KEEP_RESULTS) {
-    ids.sort((x, y) => r.results[x].at - r.results[y].at);
-    for (const id of ids.slice(0, ids.length - KEEP_RESULTS)) delete r.results[id];
+  const kept = Object.keys(r.results);
+  if (kept.length > KEEP_RESULTS) {
+    kept.sort((x, y) => r.results[x].at - r.results[y].at);
+    for (const id of kept.slice(0, kept.length - KEEP_RESULTS)) delete r.results[id];
   }
   for (const p of r.players) p.ready = false;
 }
 
-/** What a player owes or is owed once a match is decided: the amount to add back to their bankroll. */
+/** What a player is owed once a match is decided: the amount to add back to their bankroll. */
 export function payout(result, playerId) {
   if (!result) return 0;
+  if (result.payouts) return result.payouts[playerId] ?? 0;
   if (result.winner == null) return result.stake;
   return result.winner === playerId ? result.pot : 0;
 }
 
+/** 'won' (took the pot alone), 'split' (shared it), 'refund' (everyone forfeited) or 'lost'. */
+export function outcomeFor(result, playerId) {
+  const winners = result.winners ?? (result.winner ? [result.winner] : []);
+  if (!winners.length) return 'refund';
+  if (!winners.includes(playerId)) return 'lost';
+  return winners.length === 1 ? 'won' : 'split';
+}
+
 /* ---------------------------------------------------------------- messages */
 
-function tryStart(r, now, content, random) {
-  if (r.status !== 'lobby' || r.players.length !== MAX_PLAYERS) return;
-  if (!r.players.every((p) => p.ready && p.connected)) return;
-  if (r.stake > maxStake(r)) {
-    for (const p of r.players) p.ready = false;
-    return;
-  }
+/** Whether the host can start: 2–4 players, all connected, and everyone but the host ready. */
+export function canStart(room) {
+  return room.status === 'lobby' && room.players.length >= MIN_PLAYERS
+    && room.players.every((p) => p.connected && (p.ready || p.id === room.host))
+    && room.stake <= maxStake(room);
+}
+
+function start(r, now, content, random) {
   const runs = {};
   for (const p of r.players) runs[p.id] = newRun();
-  r.match = { id: randomId(random), promptIds: content.pickPrompts(now, random), startAt: now + COUNTDOWN_MS, stake: r.stake, runs, result: null };
+  r.match = {
+    id: randomId(random), promptIds: content.pickPrompts(now, random), startAt: now + COUNTDOWN_MS, stake: r.stake, runs, result: null,
+    names: Object.fromEntries(r.players.map((p) => [p.id, p.name])),
+  };
   r.status = 'playing';
 }
 
@@ -242,7 +268,16 @@ export function message(room, id, msg, now, content, random = Math.random) {
         return done(true, [{ t: 'notice', code: 'funds' }]);
       }
       me.ready = !!msg.ready;
-      tryStart(r, now, content, random);
+      return done(true);
+    }
+
+    case 'start': {
+      if (r.status !== 'lobby' || r.host !== id) return done(false);
+      me.balance = cleanBalance(msg.balance);
+      if (r.stake > me.balance) return done(true, [{ t: 'notice', code: 'funds' }]);
+      me.ready = true;
+      if (!canStart(r)) return done(true, [{ t: 'notice', code: 'notready' }]);
+      start(r, now, content, random);
       return done(true);
     }
 
@@ -419,6 +454,7 @@ export function view(room, forId) {
       promptIds: m.promptIds,
       startAt: m.startAt,
       stake: m.stake,
+      names: m.names,
       progress: Object.fromEntries(Object.entries(m.runs).map(([pid, run]) => [pid, progress(run)])),
       you: m.runs[forId] ?? null,
       result: m.result,
