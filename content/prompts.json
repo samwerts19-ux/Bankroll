@@ -3,6 +3,7 @@
   {
    "id": "landlocked",
    "text": "A landlocked country",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Afghanistan"
@@ -159,6 +160,7 @@
   {
    "id": "africa",
    "text": "A country in Africa",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Algeria"
@@ -355,6 +357,7 @@
   {
    "id": "europe",
    "text": "A country in Europe",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Albania"
@@ -523,6 +526,7 @@
   {
    "id": "asia",
    "text": "A country in Asia",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Afghanistan"
@@ -688,6 +692,7 @@
   {
    "id": "samerica",
    "text": "A country in South America",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Argentina"
@@ -730,6 +735,7 @@
   {
    "id": "oceania",
    "text": "A country in Oceania",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Australia"
@@ -781,6 +787,7 @@
   {
    "id": "caribbean",
    "text": "An island country in the Caribbean",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Antigua and Barbuda",
@@ -845,6 +852,7 @@
   {
    "id": "stan",
    "text": "A country ending in \"-stan\"",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Afghanistan"
@@ -872,6 +880,7 @@
   {
    "id": "borders-china",
    "text": "A country that borders China",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Afghanistan"
@@ -923,6 +932,7 @@
   {
    "id": "borders-russia",
    "text": "A country that borders Russia",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Azerbaijan"
@@ -971,6 +981,7 @@
   {
    "id": "borders-germany",
    "text": "A country that borders Germany",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Austria"
@@ -1010,6 +1021,7 @@
   {
    "id": "borders-brazil",
    "text": "A country that borders Brazil",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Argentina"
@@ -1049,6 +1061,7 @@
   {
    "id": "equator",
    "text": "A country the equator passes through",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Brazil"
@@ -1104,6 +1117,7 @@
   {
    "id": "danube",
    "text": "A country the Danube flows through",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Austria"
@@ -1140,6 +1154,7 @@
   {
    "id": "four-letter",
    "text": "A country with a four-letter name",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Chad"
@@ -1176,6 +1191,7 @@
   {
    "id": "soviet",
    "text": "A former Soviet republic",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Armenia"
@@ -1227,6 +1243,7 @@
   {
    "id": "yugoslavia",
    "text": "A country that was part of Yugoslavia",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Bosnia and Herzegovina",
@@ -1260,6 +1277,7 @@
   {
    "id": "middle-east",
    "text": "A country in the Middle East",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Bahrain"
@@ -1323,6 +1341,7 @@
   {
    "id": "euro",
    "text": "A country that uses the euro",
+   "topic": "Money",
    "answers": [
     {
      "a": "Andorra"
@@ -1416,6 +1435,7 @@
   {
    "id": "eu",
    "text": "A member of the European Union",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Austria"
@@ -1509,6 +1529,7 @@
   {
    "id": "nato",
    "text": "A NATO member country",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Albania"
@@ -1632,6 +1653,7 @@
   {
    "id": "g20",
    "text": "A country in the G20",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Argentina"
@@ -1710,6 +1732,7 @@
   {
    "id": "monarchy",
    "text": "A country with a reigning monarch",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Andorra"
@@ -1879,6 +1902,7 @@
   {
    "id": "cap-europe",
    "text": "A capital city in Europe",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Amsterdam"
@@ -2029,6 +2053,7 @@
   {
    "id": "cap-africa",
    "text": "A capital city in Africa",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Abuja"
@@ -2219,6 +2244,7 @@
   {
    "id": "cap-asia",
    "text": "A capital city in Asia",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Abu Dhabi"
@@ -2384,6 +2410,7 @@
   {
    "id": "cap-americas",
    "text": "A capital city in the Americas",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Asunción",
@@ -2520,6 +2547,7 @@
   {
    "id": "canada",
    "text": "A Canadian province or territory",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Alberta"
@@ -2578,6 +2606,7 @@
   {
    "id": "australia",
    "text": "An Australian state or territory",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Australian Capital Territory",
@@ -2614,6 +2643,7 @@
   {
    "id": "mexico",
    "text": "A Mexican state",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Aguascalientes"
@@ -2739,6 +2769,7 @@
   {
    "id": "great-lakes",
    "text": "A US state that touches a Great Lake",
+   "topic": "United States",
    "answers": [
     {
      "a": "Illinois"
@@ -2769,6 +2800,7 @@
   {
    "id": "summer-olympics",
    "text": "A city that has hosted the Summer Olympics",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Athens"
@@ -2853,6 +2885,7 @@
   {
    "id": "winter-olympics",
    "text": "A city that has hosted the Winter Olympics",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Chamonix"
@@ -2943,6 +2976,7 @@
   {
    "id": "wonders",
    "text": "One of the Seven Wonders of the Ancient World",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Great Pyramid of Giza",
@@ -2996,6 +3030,7 @@
   {
    "id": "st-canada",
    "text": "A US state that borders Canada",
+   "topic": "United States",
    "answers": [
     {
      "a": "Alaska"
@@ -3041,6 +3076,7 @@
   {
    "id": "st-mississippi",
    "text": "A US state on the Mississippi River",
+   "topic": "United States",
    "answers": [
     {
      "a": "Arkansas"
@@ -3077,6 +3113,7 @@
   {
    "id": "st-colonies",
    "text": "One of the original 13 colonies",
+   "topic": "United States",
    "answers": [
     {
      "a": "Connecticut"
@@ -3122,6 +3159,7 @@
   {
    "id": "st-twoword",
    "text": "A US state with a two-word name",
+   "topic": "United States",
    "answers": [
     {
      "a": "New Hampshire"
@@ -3158,6 +3196,7 @@
   {
    "id": "st-tennessee",
    "text": "A US state that borders Tennessee",
+   "topic": "United States",
    "answers": [
     {
      "a": "Alabama"
@@ -3188,6 +3227,7 @@
   {
    "id": "st-missouri",
    "text": "A US state that borders Missouri",
+   "topic": "United States",
    "answers": [
     {
      "a": "Arkansas"
@@ -3218,6 +3258,7 @@
   {
    "id": "st-midwest",
    "text": "A Midwestern US state",
+   "topic": "United States",
    "answers": [
     {
      "a": "Illinois"
@@ -3260,6 +3301,7 @@
   {
    "id": "st-confederate",
    "text": "A state that joined the Confederacy",
+   "topic": "United States",
    "answers": [
     {
      "a": "Alabama"
@@ -3299,6 +3341,7 @@
   {
    "id": "st-notax",
    "text": "A US state with no tax on wages",
+   "topic": "United States",
    "answers": [
     {
      "a": "Alaska"
@@ -3332,6 +3375,7 @@
   {
    "id": "st-nfl",
    "text": "A US state that's home to an NFL team",
+   "topic": "United States",
    "answers": [
     {
      "a": "Arizona"
@@ -3407,6 +3451,7 @@
   {
    "id": "st-capital",
    "text": "A US state capital",
+   "topic": "United States",
    "answers": [
     {
      "a": "Montgomery"
@@ -3567,6 +3612,7 @@
   {
    "id": "st-newengland",
    "text": "A New England state, or its capital",
+   "topic": "United States",
    "answers": [
     {
      "a": "Maine"
@@ -3609,6 +3655,7 @@
   {
    "id": "national-parks",
    "text": "A US national park",
+   "topic": "United States",
    "answers": [
     {
      "a": "Acadia"
@@ -3845,6 +3892,7 @@
   {
    "id": "presidents",
    "text": "A US president (last name is fine)",
+   "topic": "History & people",
    "answers": [
     {
      "a": "George Washington",
@@ -4134,6 +4182,7 @@
   {
    "id": "money-faces",
    "text": "A person pictured on US paper money or coins",
+   "topic": "Money",
    "answers": [
     {
      "a": "George Washington",
@@ -4248,6 +4297,7 @@
   {
    "id": "fed-chairs",
    "text": "A chair of the Federal Reserve",
+   "topic": "Money",
    "answers": [
     {
      "a": "Charles Hamlin",
@@ -4353,6 +4403,7 @@
   {
    "id": "moonwalkers",
    "text": "An astronaut who walked on the Moon",
+   "topic": "United States",
    "answers": [
     {
      "a": "Neil Armstrong",
@@ -4438,6 +4489,7 @@
   {
    "id": "shuttles",
    "text": "A NASA Space Shuttle orbiter",
+   "topic": "United States",
    "answers": [
     {
      "a": "Columbia"
@@ -4465,6 +4517,7 @@
   {
    "id": "nfl",
    "text": "An NFL team nickname",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Cardinals"
@@ -4581,6 +4634,7 @@
   {
    "id": "nba",
    "text": "An NBA team nickname",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Hawks"
@@ -4693,6 +4747,7 @@
   {
    "id": "mlb",
    "text": "An MLB team nickname",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Diamondbacks",
@@ -4801,6 +4856,7 @@
   {
    "id": "nhl",
    "text": "An NHL team nickname",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Ducks"
@@ -4930,6 +4986,7 @@
   {
    "id": "noble-gas",
    "text": "A noble gas",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Helium"
@@ -4957,6 +5014,7 @@
   {
    "id": "odd-symbol",
    "text": "An element whose symbol doesn't start with its first letter",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Sodium"
@@ -4993,6 +5051,7 @@
   {
    "id": "alkali",
    "text": "An alkali or alkaline earth metal",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Lithium"
@@ -5038,6 +5097,7 @@
   {
    "id": "halogen-gas",
    "text": "An element that's a gas at room temperature",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Hydrogen"
@@ -5077,6 +5137,7 @@
   {
    "id": "precious",
    "text": "A precious metal",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Gold"
@@ -5107,6 +5168,7 @@
   {
    "id": "place-element",
    "text": "An element named after a place",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Americium"
@@ -5203,6 +5265,7 @@
   {
    "id": "person-units",
    "text": "A unit of measurement named after a person",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Newton"
@@ -5314,6 +5377,7 @@
   {
    "id": "si-units",
    "text": "An SI base or derived unit",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Meter",
@@ -5410,6 +5474,7 @@
   {
    "id": "moons",
    "text": "A moon in our solar system (besides ours)",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Io"
@@ -5545,6 +5610,7 @@
   {
    "id": "dwarf",
    "text": "A dwarf planet or large asteroid",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Pluto"
@@ -5605,6 +5671,7 @@
   {
    "id": "constellations",
    "text": "A constellation",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Andromeda"
@@ -5895,6 +5962,7 @@
   {
    "id": "clouds",
    "text": "A type of cloud",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Cumulus"
@@ -5970,6 +6038,7 @@
   {
    "id": "bones",
    "text": "A bone in the human body",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Femur"
@@ -6205,6 +6274,7 @@
   {
    "id": "organs",
    "text": "An organ in the human body",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Heart"
@@ -6335,6 +6405,7 @@
   {
    "id": "muscles",
    "text": "A muscle in the human body",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Biceps"
@@ -6504,6 +6575,7 @@
   {
    "id": "marsupials",
    "text": "A marsupial",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Kangaroo"
@@ -6603,6 +6675,7 @@
   {
    "id": "flightless",
    "text": "A bird that can't fly",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Penguin"
@@ -6660,6 +6733,7 @@
   {
    "id": "sharks",
    "text": "A type of shark",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Great white"
@@ -6804,6 +6878,7 @@
   {
    "id": "citrus",
    "text": "A citrus fruit",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Orange"
@@ -6879,6 +6954,7 @@
   {
    "id": "pasta",
    "text": "A pasta shape",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Spaghetti"
@@ -7048,6 +7124,7 @@
   {
    "id": "gems",
    "text": "A gemstone",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Diamond"
@@ -7186,6 +7263,7 @@
   {
    "id": "olympians",
    "text": "A Greek god or goddess",
+   "topic": "Myth & faith",
    "answers": [
     {
      "a": "Zeus"
@@ -7333,6 +7411,7 @@
   {
    "id": "roman-gods",
    "text": "A Roman god or goddess",
+   "topic": "Myth & faith",
    "answers": [
     {
      "a": "Jupiter",
@@ -7477,6 +7556,7 @@
   {
    "id": "norse",
    "text": "A Norse god, goddess or giant",
+   "topic": "Myth & faith",
    "answers": [
     {
      "a": "Odin"
@@ -7614,6 +7694,7 @@
   {
    "id": "muses",
    "text": "One of the nine Muses or three Graces",
+   "topic": "Myth & faith",
    "answers": [
     {
      "a": "Calliope"
@@ -7653,6 +7734,7 @@
   {
    "id": "henry8",
    "text": "A wife of Henry VIII",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Catherine of Aragon",
@@ -7695,6 +7777,7 @@
   {
    "id": "emperors",
    "text": "A Roman emperor",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Augustus",
@@ -7869,6 +7952,7 @@
   {
    "id": "dwarfs",
    "text": "One of Snow White's seven dwarfs",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Doc"
@@ -7896,6 +7980,7 @@
   {
    "id": "reindeer",
    "text": "One of Santa's reindeer",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Dasher"
@@ -7932,6 +8017,7 @@
   {
    "id": "princesses",
    "text": "A Disney princess",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Snow White"
@@ -7986,6 +8072,7 @@
   {
    "id": "shakespeare",
    "text": "A Shakespeare play",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "All's Well That Ends Well"
@@ -8154,6 +8241,7 @@
   {
    "id": "austen-dickens",
    "text": "A novel by Jane Austen or Charles Dickens",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Sense and Sensibility"
@@ -8247,6 +8335,7 @@
   {
    "id": "beatles",
    "text": "A Beatles studio album",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Please Please Me"
@@ -8306,6 +8395,7 @@
   {
    "id": "swift",
    "text": "A Taylor Swift studio album",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Taylor Swift"
@@ -8358,6 +8448,7 @@
   {
    "id": "oscars-00s",
    "text": "A Best Picture winner released 2000–2019",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Gladiator"
@@ -8449,6 +8540,7 @@
   {
    "id": "pixar",
    "text": "A Pixar feature film",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Toy Story"
@@ -8557,6 +8649,7 @@
   {
    "id": "greek-letters",
    "text": "A Greek letter",
+   "topic": "Words & language",
    "answers": [
     {
      "a": "Alpha"
@@ -8635,6 +8728,7 @@
   {
    "id": "nato-alphabet",
    "text": "A word in the NATO phonetic alphabet",
+   "topic": "Words & language",
    "answers": [
     {
      "a": "Alfa",
@@ -8731,6 +8825,7 @@
   {
    "id": "romance",
    "text": "A Romance language",
+   "topic": "Words & language",
    "answers": [
     {
      "a": "Spanish",
@@ -8813,6 +8908,7 @@
   {
    "id": "un-languages",
    "text": "An official language of the UN or EU",
+   "topic": "Words & language",
    "answers": [
     {
      "a": "Arabic"
@@ -8909,6 +9005,7 @@
   {
    "id": "months31",
    "text": "A month with 31 days, or a day in French",
+   "topic": "Words & language",
    "answers": [
     {
      "a": "January"
@@ -8957,6 +9054,7 @@
   {
    "id": "spanish-nums",
    "text": "A number from 1 to 20 in Spanish",
+   "topic": "Words & language",
    "answers": [
     {
      "a": "Uno"
@@ -9026,6 +9124,7 @@
   {
    "id": "chess-poker",
    "text": "A chess piece or a poker hand",
+   "topic": "Games",
    "answers": [
     {
      "a": "King"
@@ -9093,6 +9192,7 @@
   {
    "id": "casino",
    "text": "A casino game",
+   "topic": "Games",
    "answers": [
     {
      "a": "Blackjack",
@@ -9180,6 +9280,7 @@
   {
    "id": "currencies",
    "text": "A national currency",
+   "topic": "Money",
    "answers": [
     {
      "a": "Dollar"
@@ -9427,6 +9528,7 @@
   {
    "id": "money-slang",
    "text": "A slang word for money",
+   "topic": "Money",
    "answers": [
     {
      "a": "Bucks"
@@ -9574,6 +9676,7 @@
   {
    "id": "indexes",
    "text": "A stock market index",
+   "topic": "Money",
    "answers": [
     {
      "a": "Dow Jones",
@@ -9702,6 +9805,7 @@
   {
    "id": "bigtech",
    "text": "A Magnificent Seven or FAANG company",
+   "topic": "Money",
    "answers": [
     {
      "a": "Apple"
@@ -9738,6 +9842,7 @@
   {
    "id": "cards",
    "text": "A credit card network or big US bank",
+   "topic": "Money",
    "answers": [
     {
      "a": "Visa"
@@ -9815,6 +9920,7 @@
   {
    "id": "monopoly",
    "text": "A property on the classic Monopoly board",
+   "topic": "Games",
    "answers": [
     {
      "a": "Mediterranean Avenue",
@@ -9974,6 +10080,7 @@
   {
    "id": "colors",
    "text": "A color of the rainbow, or a shade of blue",
+   "topic": "Words & language",
    "answers": [
     {
      "a": "Red"
@@ -10064,6 +10171,7 @@
   {
    "id": "st-coast",
    "text": "A US state on the Pacific or the Gulf of Mexico",
+   "topic": "United States",
    "answers": [
     {
      "a": "Washington"
@@ -10100,6 +10208,7 @@
   {
    "id": "st-colorado",
    "text": "A US state that borders Colorado",
+   "topic": "United States",
    "answers": [
     {
      "a": "Wyoming"
@@ -10127,6 +10236,7 @@
   {
    "id": "nordic",
    "text": "A Nordic country or its capital",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Denmark"
@@ -10163,6 +10273,7 @@
   {
    "id": "central-america",
    "text": "A country in Central America",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Belize"
@@ -10190,6 +10301,7 @@
   {
    "id": "ivy",
    "text": "An Ivy League school",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Brown"
@@ -10224,6 +10336,7 @@
   {
    "id": "slams",
    "text": "A tennis Grand Slam, or the city it's in",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Australian Open"
@@ -10264,6 +10377,7 @@
   {
    "id": "orchestra",
    "text": "An instrument in a symphony orchestra",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Violin"
@@ -10420,6 +10534,7 @@
   {
    "id": "one-letter",
    "text": "An element with a one-letter symbol",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Hydrogen"
@@ -10471,6 +10586,7 @@
   {
    "id": "planets",
    "text": "A planet or dwarf planet",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Mercury"
@@ -10516,6 +10632,7 @@
   {
    "id": "zodiac",
    "text": "A zodiac sign or Chinese zodiac animal",
+   "topic": "Myth & faith",
    "answers": [
     {
      "a": "Aries"
@@ -10620,6 +10737,7 @@
   {
    "id": "bond",
    "text": "An actor who played James Bond",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Sean Connery",
@@ -10674,6 +10792,7 @@
   {
    "id": "hogwarts",
    "text": "A Hogwarts house or one of its founders",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Gryffindor"
@@ -10716,6 +10835,7 @@
   {
    "id": "new-wonders",
    "text": "One of the New Seven Wonders, or a Pyramid",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Great Wall of China",
@@ -10763,6 +10883,7 @@
   {
    "id": "investments",
    "text": "A type of investment",
+   "topic": "Money",
    "answers": [
     {
      "a": "Stocks",
@@ -10905,6 +11026,7 @@
   {
    "id": "dinosaurs",
    "text": "A dinosaur (or a prehistoric reptile)",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Tyrannosaurus",
@@ -11061,6 +11183,7 @@
   {
    "id": "languages-code",
    "text": "A programming language",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Python"
@@ -11242,6 +11365,7 @@
   {
    "id": "painters",
    "text": "A famous painter (last name is fine)",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Leonardo da Vinci",
@@ -11534,6 +11658,7 @@
   {
    "id": "composers",
    "text": "A classical composer (last name is fine)",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Bach"
@@ -11799,6 +11924,7 @@
   {
    "id": "cats",
    "text": "A breed of cat",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Siamese"
@@ -11964,6 +12090,7 @@
   {
    "id": "military",
    "text": "A US military branch or rank",
+   "topic": "United States",
    "answers": [
     {
      "a": "Army"
@@ -12051,6 +12178,7 @@
   {
    "id": "alloys",
    "text": "A metal alloy",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Brass"
@@ -12165,6 +12293,7 @@
   {
    "id": "nobel",
    "text": "A Nobel Prize category, or a famous winner",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Physics"
@@ -12275,6 +12404,7 @@
   {
    "id": "borders-france",
    "text": "A country that borders France (overseas counts)",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Belgium"
@@ -12317,6 +12447,7 @@
   {
    "id": "borders-india",
    "text": "A country that borders India",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Pakistan"
@@ -12347,6 +12478,7 @@
   {
    "id": "borders-austria",
    "text": "A country that borders Austria",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Germany"
@@ -12380,6 +12512,7 @@
   {
    "id": "borders-turkey",
    "text": "A country that borders Turkey",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Greece"
@@ -12410,6 +12543,7 @@
   {
    "id": "borders-saudi",
    "text": "A country that borders Saudi Arabia",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Jordan"
@@ -12441,6 +12575,7 @@
   {
    "id": "borders-drc",
    "text": "A country that borders the DR Congo",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Republic of the Congo",
@@ -12481,6 +12616,7 @@
   {
    "id": "borders-peru-arg",
    "text": "A country that borders Peru or Argentina",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Ecuador"
@@ -12508,6 +12644,7 @@
   {
    "id": "borders-spain-italy",
    "text": "A country that borders Spain or Italy",
+   "topic": "Geography",
    "answers": [
     {
      "a": "France"
@@ -12554,6 +12691,7 @@
   {
    "id": "med-coast",
    "text": "A country on the Mediterranean Sea",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Spain"
@@ -12635,6 +12773,7 @@
   {
    "id": "black-sea",
    "text": "A country on the Black Sea",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Turkey",
@@ -12662,6 +12801,7 @@
   {
    "id": "baltic-sea",
    "text": "A country on the Baltic Sea",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Sweden"
@@ -12695,6 +12835,7 @@
   {
    "id": "gulf-red-sea",
    "text": "A country on the Persian Gulf or the Red Sea",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Iran"
@@ -12750,6 +12891,7 @@
   {
    "id": "nile-basin",
    "text": "A country in the Nile River basin",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Egypt"
@@ -12794,6 +12936,7 @@
   {
    "id": "rhine",
    "text": "A country the Rhine flows through or along",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Switzerland"
@@ -12821,6 +12964,7 @@
   {
    "id": "amazon",
    "text": "A country with part of the Amazon rainforest",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Brazil"
@@ -12857,6 +13001,7 @@
   {
    "id": "andes",
    "text": "A country the Andes mountains run through",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Venezuela"
@@ -12884,6 +13029,7 @@
   {
    "id": "alps",
    "text": "A country with part of the Alps",
+   "topic": "Geography",
    "answers": [
     {
      "a": "France"
@@ -12914,6 +13060,7 @@
   {
    "id": "himalaya",
    "text": "A country with part of the Himalayas",
+   "topic": "Geography",
    "answers": [
     {
      "a": "India"
@@ -12947,6 +13094,7 @@
   {
    "id": "nato-founders",
    "text": "A founding member of NATO (1949)",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Belgium"
@@ -13004,6 +13152,7 @@
   {
    "id": "g7",
    "text": "A G7 country or its capital",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Canada"
@@ -13068,6 +13217,7 @@
   {
    "id": "opec",
    "text": "A current or former OPEC member",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Algeria"
@@ -13128,6 +13278,7 @@
   {
    "id": "brics",
    "text": "A BRICS member country",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Brazil"
@@ -13171,6 +13322,7 @@
   {
    "id": "realms",
    "text": "A country with King Charles III as head of state",
+   "topic": "Geography",
    "answers": [
     {
      "a": "United Kingdom",
@@ -13247,6 +13399,7 @@
   {
    "id": "old-country-names",
    "text": "An old name for a country (e.g. Siam)",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Siam"
@@ -13547,6 +13700,7 @@
   {
    "id": "cap-mideast",
    "text": "A capital city in the Middle East",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Ankara"
@@ -13610,6 +13764,7 @@
   {
    "id": "cap-oceania",
    "text": "A capital city in Oceania",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Canberra"
@@ -13667,6 +13822,7 @@
   {
    "id": "us-territories",
    "text": "A US territory or its capital",
+   "topic": "United States",
    "answers": [
     {
      "a": "Puerto Rico"
@@ -13755,6 +13911,7 @@
   {
    "id": "rivers-europe",
    "text": "A major river in Europe",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Volga"
@@ -14059,6 +14216,7 @@
   {
    "id": "rivers-asia",
    "text": "A major river in Asia",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Yangtze",
@@ -14304,6 +14462,7 @@
   {
    "id": "rivers-americas",
    "text": "A major river in the Americas",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Amazon"
@@ -14633,6 +14792,7 @@
   {
    "id": "africa-waters",
    "text": "A river or lake in Africa",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Nile"
@@ -14896,6 +15056,7 @@
   {
    "id": "deserts",
    "text": "A named desert anywhere in the world",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Sahara"
@@ -15168,6 +15329,7 @@
   {
    "id": "high-peaks",
    "text": "A Seven Summit or 8,000-meter peak",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Everest",
@@ -15275,6 +15437,7 @@
   {
    "id": "volcanoes",
    "text": "A famous volcano",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Vesuvius",
@@ -15656,6 +15819,7 @@
   {
    "id": "big-islands",
    "text": "One of the world's 25 largest islands",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Greenland"
@@ -15764,6 +15928,7 @@
   {
    "id": "hawaii-islands",
    "text": "One of the main Hawaiian islands",
+   "topic": "United States",
    "answers": [
     {
      "a": "Hawaii",
@@ -15816,6 +15981,7 @@
   {
    "id": "greek-islands",
    "text": "A Greek island",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Crete"
@@ -16011,6 +16177,7 @@
   {
    "id": "caribbean-territories",
    "text": "A Caribbean island territory (not independent)",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Puerto Rico"
@@ -16105,6 +16272,7 @@
   {
    "id": "old-city-names",
    "text": "A former name of a city (e.g. Bombay)",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Bombay"
@@ -16512,6 +16680,7 @@
   {
    "id": "st-kentucky",
    "text": "A US state that borders Kentucky",
+   "topic": "United States",
    "answers": [
     {
      "a": "Illinois"
@@ -16539,6 +16708,7 @@
   {
    "id": "st-idaho-nevada",
    "text": "A US state that borders Idaho or Nevada",
+   "topic": "United States",
    "answers": [
     {
      "a": "Washington"
@@ -16572,6 +16742,7 @@
   {
    "id": "st-penn",
    "text": "A US state that borders Pennsylvania",
+   "topic": "United States",
    "answers": [
     {
      "a": "New York"
@@ -16596,6 +16767,7 @@
   {
    "id": "st-georgia-texas",
    "text": "A US state that borders Georgia or Texas",
+   "topic": "United States",
    "answers": [
     {
      "a": "Florida"
@@ -16629,6 +16801,7 @@
   {
    "id": "st-mountain-time",
    "text": "A US state with land in Mountain Time",
+   "topic": "United States",
    "answers": [
     {
      "a": "Montana"
@@ -16677,6 +16850,7 @@
   {
    "id": "st-person",
    "text": "A US state named after a person",
+   "topic": "United States",
    "answers": [
     {
      "a": "Washington"
@@ -16716,6 +16890,7 @@
   {
    "id": "st-nicknames",
    "text": "A US state's nickname (e.g. Lone Star State)",
+   "topic": "United States",
    "answers": [
     {
      "a": "Heart of Dixie",
@@ -17033,6 +17208,7 @@
   {
    "id": "big-us-cities",
    "text": "One of the 25 biggest US cities",
+   "topic": "United States",
    "answers": [
     {
      "a": "New York",
@@ -17152,6 +17328,7 @@
   {
    "id": "big-ten",
    "text": "A Big Ten school (now or before)",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Illinois"
@@ -17221,6 +17398,7 @@
   {
    "id": "sec",
    "text": "An SEC school",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Alabama"
@@ -17291,6 +17469,7 @@
   {
    "id": "bowls",
    "text": "A college football bowl game",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Rose Bowl",
@@ -17633,6 +17812,7 @@
   {
    "id": "world-cup-hosts",
    "text": "A country that has hosted or will host the World Cup",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Uruguay"
@@ -17722,6 +17902,7 @@
   {
    "id": "world-cup-finals",
    "text": "A country that reached a men's World Cup final",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Brazil"
@@ -17773,6 +17954,7 @@
   {
    "id": "premier-league",
    "text": "A Premier League club, past or present",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Arsenal"
@@ -18031,6 +18213,7 @@
   {
    "id": "super-bowl-qbs",
    "text": "A Super Bowl-winning quarterback",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Bart Starr",
@@ -18261,6 +18444,7 @@
   {
    "id": "nba-mvps",
    "text": "An NBA MVP (last name is fine)",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Bob Pettit",
@@ -18508,6 +18692,7 @@
   {
    "id": "f1-champions",
    "text": "A Formula 1 world champion (last name)",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Giuseppe Farina",
@@ -18719,6 +18904,7 @@
   {
    "id": "f1-teams",
    "text": "A Formula 1 team, past or present",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Ferrari",
@@ -18933,6 +19119,7 @@
   {
    "id": "summer-sports",
    "text": "A sport in the Summer Olympics (past or LA28)",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Archery"
@@ -19150,6 +19337,7 @@
   {
    "id": "winter-sports",
    "text": "A sport or event in the Winter Olympics",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Alpine skiing",
@@ -19292,6 +19480,7 @@
   {
    "id": "golfers",
    "text": "A famous golfer (last name is fine)",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Tiger Woods",
@@ -19887,6 +20076,7 @@
   {
    "id": "tennis",
    "text": "A famous tennis player (last name is fine)",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Roger Federer",
@@ -20637,6 +20827,7 @@
   {
    "id": "fighters",
    "text": "A famous boxer or UFC fighter",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Muhammad Ali",
@@ -21209,6 +21400,7 @@
   {
    "id": "racers",
    "text": "A NASCAR or IndyCar driver (last name)",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Richard Petty",
@@ -21643,6 +21835,7 @@
   {
    "id": "martial-arts",
    "text": "A martial art or combat sport",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Karate"
@@ -21867,6 +22060,7 @@
   {
    "id": "chess-terms",
    "text": "A chess term (e.g. gambit)",
+   "topic": "Games",
    "answers": [
     {
      "a": "Check"
@@ -22237,6 +22431,7 @@
   {
    "id": "baseball-pitches-hits",
    "text": "A baseball pitch or type of hit",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Single"
@@ -22460,6 +22655,7 @@
   {
    "id": "big-ten-sec-mascot",
    "text": "A college football team nickname",
+   "topic": "Sports",
    "answers": [
     {
      "a": "Crimson Tide",
@@ -22845,6 +23041,7 @@
   {
    "id": "greek-myth",
    "text": "A hero or monster from Greek myth",
+   "topic": "Myth & faith",
    "answers": [
     {
      "a": "Heracles",
@@ -23215,6 +23412,7 @@
   {
    "id": "egyptian-gods",
    "text": "An ancient Egyptian god or goddess",
+   "topic": "Myth & faith",
    "answers": [
     {
      "a": "Ra",
@@ -23416,6 +23614,7 @@
   {
    "id": "arthurian",
    "text": "A figure or place from King Arthur legends",
+   "topic": "Myth & faith",
    "answers": [
     {
      "a": "Arthur",
@@ -23600,6 +23799,7 @@
   {
    "id": "lotr",
    "text": "A character in The Lord of the Rings",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Frodo",
@@ -23962,6 +24162,7 @@
   {
    "id": "marvel",
    "text": "A Marvel superhero",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Spider-Man",
@@ -24394,6 +24595,7 @@
   {
    "id": "dc",
    "text": "A DC Comics hero or villain",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Superman",
@@ -24843,6 +25045,7 @@
   {
    "id": "star-wars",
    "text": "A Star Wars character",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Luke Skywalker",
@@ -25431,6 +25634,7 @@
   {
    "id": "harry-potter",
    "text": "A Harry Potter character",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Harry Potter",
@@ -26257,6 +26461,7 @@
   {
    "id": "simpsons",
    "text": "A character on The Simpsons",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Homer",
@@ -26748,6 +26953,7 @@
   {
    "id": "sitcom-friends-seinfeld",
    "text": "A main character on Friends or Seinfeld",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Rachel",
@@ -26815,6 +27021,7 @@
   {
    "id": "the-office",
    "text": "A character on The Office (US)",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Michael Scott",
@@ -27083,6 +27290,7 @@
   {
    "id": "muppets",
    "text": "A Muppet (including Sesame Street)",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Kermit",
@@ -27332,6 +27540,7 @@
   {
    "id": "cartoon-classics",
    "text": "A Looney Tunes or Hanna-Barbera character",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Bugs Bunny",
@@ -27667,6 +27876,7 @@
   {
    "id": "disney-animated",
    "text": "A Disney animated feature (not Pixar)",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Snow White and the Seven Dwarfs",
@@ -27963,6 +28173,7 @@
   {
    "id": "ghibli",
    "text": "A Studio Ghibli film",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Spirited Away"
@@ -28085,6 +28296,7 @@
   {
    "id": "best-picture-old",
    "text": "A Best Picture winner from before 2000",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Wings"
@@ -28380,6 +28592,7 @@
   {
    "id": "hitchcock",
    "text": "An Alfred Hitchcock film",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Psycho"
@@ -28573,6 +28786,7 @@
   {
    "id": "spielberg",
    "text": "A film directed by Steven Spielberg",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Jaws"
@@ -28734,6 +28948,7 @@
   {
    "id": "nolan-tarantino",
    "text": "A film by Christopher Nolan or Quentin Tarantino",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Following"
@@ -28852,6 +29067,7 @@
   {
    "id": "hbo",
    "text": "An HBO series",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "The Sopranos",
@@ -29197,6 +29413,7 @@
   {
    "id": "stones-queen-zep",
    "text": "A member of the Rolling Stones, Queen or Led Zeppelin",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Mick Jagger",
@@ -29299,6 +29516,7 @@
   {
    "id": "pop-groups",
    "text": "A Spice Girl, or a member of NSYNC or One Direction",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Scary Spice",
@@ -29412,6 +29630,7 @@
   {
    "id": "beatles-songs",
    "text": "A Beatles song",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Hey Jude"
@@ -30071,6 +30290,7 @@
   {
    "id": "rappers",
    "text": "A rapper (stage name is fine)",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Eminem",
@@ -30851,6 +31071,7 @@
   {
    "id": "operas",
    "text": "A famous opera",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Carmen"
@@ -31318,6 +31539,7 @@
   {
    "id": "musicals",
    "text": "A Broadway musical",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Hamilton"
@@ -31842,6 +32064,7 @@
   {
    "id": "famous-paintings",
    "text": "A famous painting",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Mona Lisa",
@@ -32281,6 +32504,7 @@
   {
    "id": "stephen-king",
    "text": "A Stephen King book",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Carrie"
@@ -32636,6 +32860,7 @@
   {
    "id": "dystopias",
    "text": "A dystopian novel",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Nineteen Eighty-Four",
@@ -32959,6 +33184,7 @@
   {
    "id": "shakespeare-chars",
    "text": "A Shakespeare character",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Hamlet"
@@ -33509,6 +33735,7 @@
   {
    "id": "poets",
    "text": "A famous poet (last name is fine)",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "William Shakespeare",
@@ -34389,6 +34616,7 @@
   {
    "id": "monarchs",
    "text": "A name used by an English or British monarch",
+   "topic": "History & people",
    "answers": [
     {
      "a": "William",
@@ -34633,6 +34861,7 @@
   {
    "id": "cocktails",
    "text": "A classic cocktail",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Martini"
@@ -35087,6 +35316,7 @@
   {
    "id": "cheeses",
    "text": "A type of cheese",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Cheddar"
@@ -35540,6 +35770,7 @@
   {
    "id": "breads",
    "text": "A type of bread",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Baguette"
@@ -35962,6 +36193,7 @@
   {
    "id": "french-pastry",
    "text": "A French pastry or dessert",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Croissant"
@@ -36316,6 +36548,7 @@
   {
    "id": "japanese-food",
    "text": "A Japanese dish or food",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Sushi"
@@ -36782,6 +37015,7 @@
   {
    "id": "spices",
    "text": "A spice or dried herb",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Cinnamon"
@@ -37242,6 +37476,7 @@
   {
    "id": "consoles",
    "text": "A video game console",
+   "topic": "Games",
    "answers": [
     {
      "a": "PlayStation",
@@ -37640,6 +37875,7 @@
   {
    "id": "nintendo",
    "text": "A Nintendo franchise or character",
+   "topic": "Games",
    "answers": [
     {
      "a": "Mario",
@@ -38339,6 +38575,7 @@
   {
    "id": "pokemon151",
    "text": "One of the original 151 Pokemon",
+   "topic": "Games",
    "answers": [
     {
      "a": "Bulbasaur"
@@ -38801,6 +39038,7 @@
   {
    "id": "board-games",
    "text": "A board game",
+   "topic": "Games",
    "answers": [
     {
      "a": "Monopoly"
@@ -39292,6 +39530,7 @@
   {
    "id": "card-games",
    "text": "A card game",
+   "topic": "Games",
    "answers": [
     {
      "a": "Poker"
@@ -39742,6 +39981,7 @@
   {
    "id": "scientist-elements",
    "text": "An element named after a scientist",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Curium"
@@ -39799,6 +40039,7 @@
   {
    "id": "transition-metals",
    "text": "A transition metal",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Scandium"
@@ -39928,6 +40169,7 @@
   {
    "id": "ine-on-elements",
    "text": "An element whose name ends in -ine or -on",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Fluorine"
@@ -39979,6 +40221,7 @@
   {
    "id": "particles",
    "text": "A subatomic particle",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Proton"
@@ -40192,6 +40435,7 @@
   {
    "id": "physicists",
    "text": "A famous physicist (last name is fine)",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Isaac Newton",
@@ -40897,6 +41141,7 @@
   {
    "id": "bio-chem-scientists",
    "text": "A famous biologist or chemist (last name)",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Charles Darwin",
@@ -41608,6 +41853,7 @@
   {
    "id": "inventors",
    "text": "A famous inventor (last name is fine)",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Thomas Edison",
@@ -42461,6 +42707,7 @@
   {
    "id": "bio-branches",
    "text": "A branch of biology",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Botany"
@@ -42725,6 +42972,7 @@
   {
    "id": "phobias",
    "text": "A phobia (e.g. arachnophobia)",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Arachnophobia"
@@ -43216,6 +43464,7 @@
   {
    "id": "raptors",
    "text": "A bird of prey",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Eagle"
@@ -43537,6 +43786,7 @@
   {
    "id": "snakes",
    "text": "A type of snake",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Python"
@@ -43934,6 +44184,7 @@
   {
    "id": "cetaceans",
    "text": "A type of whale, dolphin or porpoise",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Blue whale"
@@ -44195,6 +44446,7 @@
   {
    "id": "horses",
    "text": "A breed of horse or pony",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Arabian",
@@ -44622,6 +44874,7 @@
   {
    "id": "terriers-hounds",
    "text": "A breed of terrier or hound",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Airedale",
@@ -45040,6 +45293,7 @@
   {
    "id": "conifers",
    "text": "A coniferous tree (incl. kinds of pine)",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Pine"
@@ -45363,6 +45617,7 @@
   {
    "id": "hormones",
    "text": "A hormone, or a gland that makes one",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Insulin"
@@ -45652,6 +45907,7 @@
   {
    "id": "viruses",
    "text": "A disease caused by a virus",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Influenza",
@@ -45973,6 +46229,7 @@
   {
    "id": "vitamins",
    "text": "A vitamin or dietary mineral",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Vitamin A",
@@ -46149,6 +46406,7 @@
   {
    "id": "constellation-stars",
    "text": "A named star",
+   "topic": "Science & nature",
    "answers": [
     {
      "a": "Sirius",
@@ -46511,6 +46769,7 @@
   {
    "id": "first-ladies",
    "text": "A US First Lady (last name is fine)",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Martha Washington",
@@ -46797,6 +47056,7 @@
   {
    "id": "vice-presidents",
    "text": "A US vice president (last name is fine)",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Adams",
@@ -47104,6 +47364,7 @@
   {
    "id": "uk-pms",
    "text": "A British prime minister (last name is fine)",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Walpole",
@@ -47410,6 +47671,7 @@
   {
    "id": "justices",
    "text": "A US Supreme Court justice (last name is fine)",
+   "topic": "History & people",
    "answers": [
     {
      "a": "John Roberts",
@@ -48051,6 +48313,7 @@
   {
    "id": "generals",
    "text": "A famous US general or admiral (last name)",
+   "topic": "History & people",
    "answers": [
     {
      "a": "George Washington",
@@ -48619,6 +48882,7 @@
   {
    "id": "civil-war-battles",
    "text": "A battle of the American Civil War",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Fort Sumter",
@@ -49025,6 +49289,7 @@
   {
    "id": "ww2-battles",
    "text": "A WWII battle or military operation",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Pearl Harbor"
@@ -49662,6 +49927,7 @@
   {
    "id": "famous-ships",
    "text": "A famous ship (real or fictional)",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Titanic",
@@ -50257,6 +50523,7 @@
   {
    "id": "philosophers-ancient",
    "text": "An ancient Greek or Roman philosopher",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Socrates"
@@ -50484,6 +50751,7 @@
   {
    "id": "philosophers-modern",
    "text": "A philosopher from 1500 onward (last name)",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Descartes",
@@ -51053,6 +51321,7 @@
   {
    "id": "wall-street-firms",
    "text": "A Wall Street bank, fund or money manager",
+   "topic": "Money",
    "answers": [
     {
      "a": "Goldman Sachs",
@@ -51523,6 +51792,7 @@
   {
    "id": "investors",
    "text": "A famous investor or financier (last name)",
+   "topic": "Money",
    "answers": [
     {
      "a": "Warren Buffett",
@@ -52113,6 +52383,7 @@
   {
    "id": "economists",
    "text": "A famous economist (last name is fine)",
+   "topic": "Money",
    "answers": [
     {
      "a": "Adam Smith",
@@ -52962,6 +53233,7 @@
   {
    "id": "market-crashes",
    "text": "A famous market crash, bubble or panic",
+   "topic": "Money",
    "answers": [
     {
      "a": "Tulip mania",
@@ -53311,6 +53583,7 @@
   {
    "id": "statement-lines",
    "text": "A line on a balance sheet or income statement",
+   "topic": "Money",
    "answers": [
     {
      "a": "Assets",
@@ -53656,6 +53929,7 @@
   {
    "id": "ratios",
    "text": "A financial ratio or metric",
+   "topic": "Money",
    "answers": [
     {
      "a": "P/E ratio",
@@ -54055,6 +54329,7 @@
   {
    "id": "crypto",
    "text": "A cryptocurrency or token",
+   "topic": "Money",
    "answers": [
     {
      "a": "Bitcoin",
@@ -54677,6 +54952,7 @@
   {
    "id": "money-agencies",
    "text": "A US agency or office that deals with money",
+   "topic": "Money",
    "answers": [
     {
      "a": "IRS",
@@ -54959,6 +55235,7 @@
   {
    "id": "taxes",
    "text": "A tax or type of tax",
+   "topic": "Money",
    "answers": [
     {
      "a": "Income tax"
@@ -55371,6 +55648,7 @@
   {
    "id": "euro-legacy",
    "text": "A national currency the euro replaced",
+   "topic": "Money",
    "answers": [
     {
      "a": "Franc",
@@ -55520,6 +55798,7 @@
   {
    "id": "dollar-countries",
    "text": "A country whose currency is called a dollar",
+   "topic": "Money",
    "answers": [
     {
      "a": "United States",
@@ -55694,6 +55973,7 @@
   {
    "id": "peso-franc-krona",
    "text": "A country whose currency is a peso, franc or krona",
+   "topic": "Money",
    "answers": [
     {
      "a": "Mexico"
@@ -55831,6 +56111,7 @@
   {
    "id": "dow-companies",
    "text": "A company in the Dow Jones (now or recently)",
+   "topic": "Money",
    "answers": [
     {
      "a": "3M",
@@ -56078,6 +56359,7 @@
   {
    "id": "finance-jobs",
    "text": "A job in banking or finance",
+   "topic": "Money",
    "answers": [
     {
      "a": "Bank teller",
@@ -56416,6 +56698,7 @@
   {
    "id": "poker-terms",
    "text": "A poker term",
+   "topic": "Games",
    "answers": [
     {
      "a": "Flop"
@@ -56884,6 +57167,7 @@
   {
    "id": "insurance-terms",
    "text": "An insurance term (e.g. premium)",
+   "topic": "Money",
    "answers": [
     {
      "a": "Premium"
@@ -57260,6 +57544,7 @@
   {
    "id": "real-estate-terms",
    "text": "A real estate or mortgage term",
+   "topic": "Money",
    "answers": [
     {
      "a": "Down payment"
@@ -57770,6 +58055,7 @@
   {
    "id": "commonwealth",
    "text": "A member of the Commonwealth of Nations",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Antigua and Barbuda",
@@ -57980,6 +58266,7 @@
   {
    "id": "se-asia",
    "text": "A country in Southeast Asia",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Brunei"
@@ -58025,6 +58312,7 @@
   {
    "id": "west-africa",
    "text": "A country in West Africa",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Benin"
@@ -58089,6 +58377,7 @@
   {
    "id": "east-africa",
    "text": "A country in East Africa",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Kenya"
@@ -58152,6 +58441,7 @@
   {
    "id": "balkans",
    "text": "A country in the Balkans",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Albania"
@@ -58206,6 +58496,7 @@
   {
    "id": "land-countries",
    "text": "A country or nation with 'land' in its name",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Finland"
@@ -58299,6 +58590,7 @@
   {
    "id": "ia-countries",
    "text": "A country whose name ends in -ia",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Albania"
@@ -58431,6 +58723,7 @@
   {
    "id": "vowel-capitals",
    "text": "A national capital that starts with a vowel",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Abu Dhabi"
@@ -58512,6 +58805,7 @@
   {
    "id": "st-end-a",
    "text": "A US state whose name ends in A",
+   "topic": "United States",
    "answers": [
     {
      "a": "Alabama"
@@ -58581,6 +58875,7 @@
   {
    "id": "st-after-1860",
    "text": "A US state admitted after 1860",
+   "topic": "United States",
    "answers": [
     {
      "a": "Kansas"
@@ -58638,6 +58933,7 @@
   {
    "id": "st-atlantic",
    "text": "A US state on the Atlantic coast",
+   "topic": "United States",
    "answers": [
     {
      "a": "Maine"
@@ -58686,6 +58982,7 @@
   {
    "id": "capital-not-biggest",
    "text": "A US state capital that isn't its biggest city",
+   "topic": "United States",
    "answers": [
     {
      "a": "Juneau"
@@ -58795,6 +59092,7 @@
   {
    "id": "canada-cities",
    "text": "A Canadian city",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Toronto"
@@ -59144,6 +59442,7 @@
   {
    "id": "aus-cities",
    "text": "An Australian city or town",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Sydney"
@@ -59450,6 +59749,7 @@
   {
    "id": "bridges",
    "text": "A famous bridge",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Golden Gate Bridge",
@@ -60086,6 +60386,7 @@
   {
    "id": "towers",
    "text": "A famous skyscraper or tower",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Empire State Building",
@@ -60525,6 +60826,7 @@
   {
    "id": "tube-lines",
    "text": "A London Underground or Overground line",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Bakerloo"
@@ -60613,6 +60915,7 @@
   {
    "id": "nyc-places",
    "text": "A New York City borough or neighborhood",
+   "topic": "United States",
    "answers": [
     {
      "a": "Manhattan"
@@ -61052,6 +61355,7 @@
   {
    "id": "paris",
    "text": "A Paris landmark or neighborhood",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Eiffel Tower",
@@ -61493,6 +61797,7 @@
   {
    "id": "rome",
    "text": "A landmark in Rome",
+   "topic": "Geography",
    "answers": [
     {
      "a": "Colosseum",
@@ -61850,6 +62155,7 @@
   {
    "id": "old-testament",
    "text": "A book of the Old Testament",
+   "topic": "Myth & faith",
    "answers": [
     {
      "a": "Genesis"
@@ -62020,6 +62326,7 @@
   {
    "id": "new-testament",
    "text": "A book of the New Testament",
+   "topic": "Myth & faith",
    "answers": [
     {
      "a": "Matthew"
@@ -62125,6 +62432,7 @@
   {
    "id": "apostles",
    "text": "One of Jesus's apostles",
+   "topic": "Myth & faith",
    "answers": [
     {
      "a": "Peter",
@@ -62215,6 +62523,7 @@
   {
    "id": "hindu-gods",
    "text": "A Hindu god or goddess",
+   "topic": "Myth & faith",
    "answers": [
     {
      "a": "Brahma"
@@ -62469,6 +62778,7 @@
   {
    "id": "chess-champs",
    "text": "A world chess champion (incl. women's)",
+   "topic": "Games",
    "answers": [
     {
      "a": "Wilhelm Steinitz",
@@ -62713,6 +63023,7 @@
   {
    "id": "ancient-empires",
    "text": "An ancient civilization or empire",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Ancient Egypt",
@@ -63254,6 +63565,7 @@
   {
    "id": "explorers",
    "text": "A famous explorer (last name is fine)",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Christopher Columbus",
@@ -63877,6 +64189,7 @@
   {
    "id": "wild-west",
    "text": "A famous figure of the Wild West",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Billy the Kid"
@@ -64248,6 +64561,7 @@
   {
    "id": "pirates",
    "text": "A pirate, real or fictional",
+   "topic": "History & people",
    "answers": [
     {
      "a": "Blackbeard",
@@ -64602,6 +64916,7 @@
   {
    "id": "fictional-pets",
    "text": "A famous fictional dog or cat",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Snoopy"
@@ -65117,6 +65432,7 @@
   {
    "id": "christie",
    "text": "An Agatha Christie novel or detective",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Hercule Poirot",
@@ -65457,6 +65773,7 @@
   {
    "id": "sherlock",
    "text": "A Sherlock Holmes story or character",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Sherlock Holmes",
@@ -65798,6 +66115,7 @@
   {
    "id": "austen-bronte",
    "text": "A character from Jane Austen or the Brontes",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Elizabeth Bennet",
@@ -66131,6 +66449,7 @@
   {
    "id": "dickens-chars",
    "text": "A Charles Dickens character",
+   "topic": "Books, film & TV",
    "answers": [
     {
      "a": "Ebenezer Scrooge",
@@ -66665,6 +66984,7 @@
   {
    "id": "dances",
    "text": "A style of dance",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Ballet"
@@ -67198,6 +67518,7 @@
   {
    "id": "ballets",
    "text": "A famous ballet",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Swan Lake"
@@ -67539,6 +67860,7 @@
   {
    "id": "mj-madonna",
    "text": "A Michael Jackson or Madonna song",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Thriller"
@@ -67981,6 +68303,7 @@
   {
    "id": "motown",
    "text": "A Motown act",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "The Supremes",
@@ -68233,6 +68556,7 @@
   {
    "id": "rat-brat-pack",
    "text": "A member of the Rat Pack or the Brat Pack",
+   "topic": "Music & arts",
    "answers": [
     {
      "a": "Frank Sinatra",
@@ -68454,6 +68778,7 @@
   {
    "id": "italian-dishes",
    "text": "An Italian dish",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Lasagna",
@@ -68986,6 +69311,7 @@
   {
    "id": "mexican-dishes",
    "text": "A Mexican or Tex-Mex dish",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Tacos",
@@ -69461,6 +69787,7 @@
   {
    "id": "indian-dishes",
    "text": "An Indian dish",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Chicken tikka masala",
@@ -70011,6 +70338,7 @@
   {
    "id": "chinese-dishes",
    "text": "A Chinese or Chinese-American dish",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Dumplings",
@@ -70500,6 +70828,7 @@
   {
    "id": "se-asian-dishes",
    "text": "A Thai or Vietnamese dish",
+   "topic": "Food & drink",
    "answers": [
     {
      "a": "Pad thai"

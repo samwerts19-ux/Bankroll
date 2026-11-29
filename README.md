@@ -31,6 +31,8 @@ node scripts/shots.mjs   # plays a scripted round in Chrome and saves screenshot
 ## Content
 
 - **Prompt library:** edit `scripts/prompts_*.py`, then run `python3 scripts/build_prompts.py` and `npm test`. The content tests check that every prompt has at least 6 answers, starts with at least 3 different letters and has no duplicate names.
+- **Removing prompts:** use the admin page at `/admin/` (not linked from the game). It lists every prompt with its answers, searches and filters by topic, and publishes removals by committing `content/removed.json` to `main` with a GitHub token you paste in (kept only in your browser). Removals start the next day unless you tick "also pull from today's puzzle"; earlier days keep their prompts, so saved rounds aren't affected. Never edit `content/prompts.json` by hand; `build_prompts.py` doesn't touch `removed.json`, so removals survive rebuilds.
+- **Topics:** each prompt's topic (shown in the admin filter) comes from `scripts/topics.py`. Add new prompt ids there.
 - **Hand-written days:** see `content/days/README.md`.
 - **Dictionary:** `content/words.txt` is built from the hunspell en_US dictionary by `python3 scripts/build_dict.py`.
 - **Launch date:** puzzle #1 is `LAUNCH_DATE` in `src/core/config.js`.

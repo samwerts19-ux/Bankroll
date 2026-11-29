@@ -37,3 +37,15 @@ test('most prompts offer a vowel', () => {
     p.answers.some((e) => [e.a, ...(e.alt ?? [])].some((f) => VOWELS.has(matchAnswer(f, p)?.letter))));
   assert.ok(withVowel.length / prompts.length >= 0.7, `${withVowel.length}/${prompts.length}`);
 });
+
+test('content/removed.json is well-formed and names library prompts', () => {
+  const { removed } = JSON.parse(readFileSync(new URL('../content/removed.json', import.meta.url), 'utf8'));
+  assert.ok(Array.isArray(removed));
+  const ids = new Set(prompts.map((p) => p.id));
+  const day = /^\d{4}-\d{2}-\d{2}$/;
+  for (const r of removed) {
+    assert.ok(ids.has(r.id), `removed.json names unknown prompt ${r.id}`);
+    assert.match(r.from, day);
+    if (r.back) assert.ok(day.test(r.back) && r.back > r.from, `bad back date for ${r.id}`);
+  }
+});

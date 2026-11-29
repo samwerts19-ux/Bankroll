@@ -46,27 +46,49 @@ export function repeatWindow(libSize) {
   return Math.max(1, Math.min(NO_REPEAT_DAYS, Math.floor(libSize / PROMPTS_PER_DAY) - 1));
 }
 
+/**
+ * Removed prompts come from content/removed.json: [{ id, from, back? }]. A prompt is
+ * out of the rotation on every day with from <= day < back (no back = for good).
+ * The schedule is still simulated over the whole library, so days before a removal
+ * keep exactly the prompts they always had and saved rounds stay valid.
+ */
+export function removalCheck(removed = []) {
+  const spans = new Map();
+  for (const r of removed ?? []) {
+    if (!r || typeof r.id !== 'string' || typeof r.from !== 'string') continue;
+    const span = [keyToDayIndex(r.from), r.back ? keyToDayIndex(r.back) : Infinity];
+    spans.set(r.id, [...(spans.get(r.id) ?? []), span]);
+  }
+  return (id, day) => (spans.get(id) ?? []).some(([a, b]) => day >= a && day < b);
+}
+
+export function isRemoved(id, key, removed) {
+  return removalCheck(removed)(id, keyToDayIndex(key));
+}
+
 const cache = new Map();
 
-export function pickPromptIds(key, allIds) {
+export function pickPromptIds(key, allIds, removed = []) {
   const ids = [...allIds].sort();
-  const cacheKey = ids.join('|');
+  const cacheKey = ids.join('|') + '#' + JSON.stringify(removed ?? []);
   let entry = cache.get(cacheKey);
   if (!entry) {
     entry = { day: keyToDayIndex(LAUNCH_DATE) - 1, lastUsed: new Map(), picks: new Map() };
     cache.set(cacheKey, entry);
   }
+  const out = removalCheck(removed);
   const target = keyToDayIndex(key);
   if (target < keyToDayIndex(LAUNCH_DATE)) {
-    return shuffled(ids, hashString(key)).slice(0, PROMPTS_PER_DAY);
+    return shuffled(ids, hashString(key)).filter((id) => !out(id, target)).slice(0, PROMPTS_PER_DAY);
   }
-  const window = repeatWindow(ids.length);
   while (entry.day < target) {
     entry.day += 1;
-    const order = shuffled(ids, hashString(`bankroll:${entry.day}`));
+    const day = entry.day;
+    const order = shuffled(ids, hashString(`bankroll:${day}`)).filter((id) => !out(id, day));
+    const window = repeatWindow(order.length);
     const fresh = order.filter((id) => {
       const last = entry.lastUsed.get(id);
-      return last === undefined || entry.day - last > window;
+      return last === undefined || day - last > window;
     });
     let pick = fresh.slice(0, PROMPTS_PER_DAY);
     if (pick.length < PROMPTS_PER_DAY) {
@@ -76,11 +98,13 @@ export function pickPromptIds(key, allIds) {
         .sort((a, b) => (entry.lastUsed.get(a) ?? -1e9) - (entry.lastUsed.get(b) ?? -1e9));
       pick = pick.concat(lru.slice(0, PROMPTS_PER_DAY - pick.length));
     }
-    for (const id of pick) entry.lastUsed.set(id, entry.day);
-    entry.picks.set(entry.day, pick);
+    for (const id of pick) entry.lastUsed.set(id, day);
+    entry.picks.set(day, pick);
   }
   return entry.picks.get(target);
 }
+
+const removedList = (json) => (Array.isArray(json?.removed) ? json.removed : []);
 
 function requireLibrary(lib) {
   if (!Array.isArray(lib?.prompts) || !lib.prompts.length) throw new Error('Could not load the prompt library');
@@ -97,9 +121,10 @@ export async function loadDailyPuzzle(key, fetchJson) {
   if (override && Array.isArray(override.prompts) && override.prompts.length) {
     return { key, number, prompts: override.prompts };
   }
-  const lib = requireLibrary(await fetchJson('content/prompts.json'));
+  const [rawLib, removed] = await Promise.all([fetchJson('content/prompts.json'), fetchJson('content/removed.json')]);
+  const lib = requireLibrary(rawLib);
   const byId = new Map(lib.prompts.map((p) => [p.id, p]));
-  const prompts = pickPromptIds(key, [...byId.keys()]).map((id) => byId.get(id));
+  const prompts = pickPromptIds(key, [...byId.keys()], removedList(removed)).map((id) => byId.get(id));
   return { key, number, prompts };
 }
 
@@ -108,10 +133,15 @@ export async function loadDailyPuzzle(key, fetchJson) {
  * unlimited round can't preview the daily game. Resolves to null if the library won't load.
  */
 export async function loadRandomPuzzle(key, fetchJson, rand = Math.random) {
-  const lib = requireLibrary(await fetchJson('content/prompts.json'));
-  const todays = new Set(pickPromptIds(key, lib.prompts.map((p) => p.id)));
-  const rest = lib.prompts.filter((p) => !todays.has(p.id));
-  const out = rest.length >= PROMPTS_PER_DAY ? rest : [...lib.prompts];
+  const [rawLib, removedJson] = await Promise.all([fetchJson('content/prompts.json'), fetchJson('content/removed.json')]);
+  const lib = requireLibrary(rawLib);
+  const removed = removedList(removedJson);
+  const gone = removalCheck(removed);
+  const day = keyToDayIndex(key);
+  const live = lib.prompts.filter((p) => !gone(p.id, day));
+  const todays = new Set(pickPromptIds(key, lib.prompts.map((p) => p.id), removed));
+  const rest = live.filter((p) => !todays.has(p.id));
+  const out = rest.length >= PROMPTS_PER_DAY ? rest : [...live];
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     [out[i], out[j]] = [out[j], out[i]];
