@@ -1,7 +1,7 @@
 import { h, tile } from './dom.js';
 import { money } from '../core/share.js';
 import { wordValue } from '../core/score.js';
-import { BONUS_WORD_VALUE, scramble } from '../core/bonus.js';
+import { BONUS_WORD_VALUE } from '../core/bonus.js';
 import { SHOP_ITEMS, portfolioBonus } from '../core/shop.js';
 import { sortTiles, bankedIndex } from '../core/tiles.js';
 
@@ -86,8 +86,8 @@ export function howToScreen({ onBack, onPlay }) {
     h('ol',
       h('li', h('strong', 'Bank letters (2 min). '), 'Answer trivia. Each answer banks its first letter as a tile, so pick answers for the letters you want. Skipping (or Tab) costs 2s, then 4s, then 8s, doubling each time.'),
       h('li', h('strong', 'Cash in (1 min, plus 2s per tile). '), 'Spell words of 3+ letters. Each tile works once, and every tile you bank buys you more time.'),
-      h('li', h('strong', 'Get paid. '), 'Longer words pay more, plus $25 per tile banked.'),
-      h('li', h('strong', 'Word of the day. '), `Each day has one 8-letter word, shown scrambled. Bank its letters and spell it for an extra ${money(BONUS_WORD_VALUE)}.`),
+      h('li', h('strong', 'Get paid. '), 'Longer words pay more, plus $25 per tile banked.',
+        h('span.howto-extra', `Word of the day: +${money(BONUS_WORD_VALUE)}`)),
     ),
     h('div.pay-table', rows),
     h('p.muted', 'One game a day, the same for everyone.'),
@@ -117,25 +117,14 @@ const phaseLabel = (name, onMenu, menuLabel = '‹ Menu') => (onMenu
   ? h('div.topbar-left', h('button.link.menu-btn', { type: 'button', onclick: onMenu }, menuLabel), h('span.phase-name', name))
   : h('span.phase-name', name));
 
-/**
- * The word of the day: its letters, scrambled, so players know what to bank and still
- * have to work out the word. Once cashed it shows the word itself.
- */
+/** The word of the day, spelled out. The border turns solid once it's cashed. */
 export function bonusStrip(word) {
-  const letters = h('div.bonus-tiles');
-  const note = h('span.bonus-note');
-  const root = h('section.bonus-strip', { 'aria-live': 'polite' },
-    h('div.bonus-head', h('span', 'Word of the day'), note),
-    letters,
+  const shown = word.toUpperCase();
+  const root = h('section.bonus-strip', { 'aria-label': `Word of the day, ${shown}, pays ${money(BONUS_WORD_VALUE)} more` },
+    h('div.bonus-head', h('span', `Word of the day (+${money(BONUS_WORD_VALUE)})`)),
+    h('div.bonus-tiles', [...shown].map((c) => tile(c, { small: true, label: '' }))),
   );
-  const update = (found) => {
-    root.classList.toggle('found', found);
-    const shown = found ? word.toUpperCase() : scramble(word);
-    letters.replaceChildren(...[...shown].map((c) => tile(c, { small: true, label: '' })));
-    letters.setAttribute('aria-label', found ? `Found: ${word.toUpperCase()}` : `Scrambled letters ${[...shown].join(' ')}`);
-    note.textContent = found ? `Found, +${money(BONUS_WORD_VALUE)}` : `Spell it for +${money(BONUS_WORD_VALUE)}`;
-  };
-  update(false);
+  const update = (found) => root.classList.toggle('found', found);
   return { root, update };
 }
 

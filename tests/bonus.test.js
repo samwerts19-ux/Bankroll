@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { BONUS_WORDS } from '../src/core/bonuswords.js';
-import { BONUS_WORD_VALUE, BONUS_REACH, BONUS_REST_DAYS, promptLetters, spellable, scramble, pickBonusWord } from '../src/core/bonus.js';
+import { BONUS_WORD_VALUE, BONUS_REACH, BONUS_REST_DAYS, promptLetters, spellable, pickBonusWord } from '../src/core/bonus.js';
 import { dateKey, loadDailyPuzzle, loadRandomPuzzle } from '../src/core/daily.js';
 import { dayTotal } from '../src/core/score.js';
 import { createCashIn, tryCash, refund, cashedTotal } from '../src/core/cashin.js';
@@ -35,14 +35,6 @@ test('spellable needs a different prompt for every letter, with one to spare', (
   // Prompts past the reach don't count.
   const late = [...Array(BONUS_REACH).fill(p('z')), ...eight, ...eight];
   assert.equal(spellable('abcdefgh', late), false);
-});
-
-test('scramble keeps the letters and never shows the word', () => {
-  for (const w of BONUS_WORDS) {
-    const s = scramble(w);
-    assert.notEqual(s, w.toUpperCase());
-    assert.equal([...s].sort().join(''), [...w.toUpperCase()].sort().join(''));
-  }
 });
 
 test('daily word: same for everyone, spellable, and rests before returning', async () => {
