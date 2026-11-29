@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "server:dev": "npx --yes wrangler@4 dev -c server/wrangler.jsonc --port 8787 --ip 0.0.0.0",
+    "server:deploy": "npx --yes wrangler@4 deploy -c server/wrangler.jsonc"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1"
