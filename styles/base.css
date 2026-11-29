@@ -255,6 +255,15 @@ button { font: inherit; color: inherit; }
   padding: 12px 18px; border-radius: 999px; font-weight: 700; z-index: 50;
 }
 
+/* Longest-word line on the receipt */
+.r-best .r-note { color: #4d6455; font-size: 0.85rem; margin-top: 4px; }
+.r-best.found .r-note { color: var(--accent); font-weight: 700; }
+
+/* Load failure (offline) */
+.load-error { justify-content: center; text-align: center; }
+.load-error-card { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.load-error-icon { font-size: 2.6rem; }
+
 /* Phase interstitial */
 .interstitial {
   position: fixed; inset: 0; display: grid; place-items: center; z-index: 40;
