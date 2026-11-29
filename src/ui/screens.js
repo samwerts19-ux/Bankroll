@@ -1,7 +1,7 @@
 import { h, tile } from './dom.js';
 import { money } from '../core/share.js';
 import { wordValue } from '../core/score.js';
-import { SHOP_ITEMS } from '../core/shop.js';
+import { SHOP_ITEMS, portfolioBonus } from '../core/shop.js';
 import { sortTiles, bankedIndex } from '../core/tiles.js';
 
 const longDate = (key) => {
@@ -151,7 +151,7 @@ export function ledgerRow({ word, value }, onRefund) {
   );
 }
 
-export function receiptScreen({ number, unlimited = null, dateKey, detail, total, balance, longest, playerLongest, onShare, onPlayAgain, onHome }) {
+export function receiptScreen({ number, unlimited = null, dateKey, detail, total, balance, payout = null, longest, playerLongest, onShare, onPlayAgain, onHome }) {
   const words = detail?.wordValues ?? [];
   const totalEl = h('span.money', { 'data-value': 0 }, money(0));
   const receipt = h('section.receipt', { 'aria-label': 'Receipt', 'data-tiles': 'ivory' },
@@ -170,7 +170,13 @@ export function receiptScreen({ number, unlimited = null, dateKey, detail, total
         h('div.r-row', h('span', unlimited.newBest ? 'New best round' : 'Best round'), h('span', money(unlimited.best))),
         h('p.r-note', 'Practice only. Unlimited rounds don\u2019t change your bankroll or streak.'),
       ]
-      : h('div.r-row', h('span', 'New bankroll'), h('span', money(balance))),
+      : [
+        payout?.bonusPct ? [
+          h('div.r-row', h('span', `Portfolio bonus +${payout.bonusPct}%`), h('span', `+${money(payout.bonus)}`)),
+          h('div.r-row', h('span', 'Deposited'), h('span', money(payout.deposit))),
+        ] : null,
+        h('div.r-row', h('span', 'New bankroll'), h('span', money(balance))),
+      ],
     longest ? [h('hr'), longestLine(longest, playerLongest)] : null,
     detail?.banked?.length ? [
       h('hr'),
@@ -197,7 +203,11 @@ export function shopScreen({ data, onBack, onBuy, onEquip, onPreview }) {
   return h('main.screen.shop',
     h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span.money', money(data.balance))),
     h('h2', 'Shop'),
-    h('p.muted', 'Cosmetics only. Nothing here changes your score.'),
+    h('div.portfolio',
+      h('span.muted.small', 'Portfolio bonus'),
+      h('strong', `+${portfolioBonus(data.owned)}%`),
+      h('span.muted.small', 'Every item you own adds to each day\u2019s bankroll deposit, equipped or not. Your score and share stay the same.'),
+    ),
     kinds.map((kind) => h('section.shop-section',
       h('h3', SECTION_NAMES[kind]),
       h('div.shop-grid', SHOP_ITEMS.filter((i) => i.kind === kind).map((item) => {
@@ -213,7 +223,7 @@ export function shopScreen({ data, onBack, onBuy, onEquip, onPreview }) {
           : owned
             ? h('button.btn.ghost.small', { onclick: stop(() => onEquip(item.id)) }, 'Equip')
             : h('button.btn.small', { onclick: stop(() => onBuy(item.id)), disabled: data.balance < item.price, 'aria-label': `Buy ${item.name} for ${money(item.price)}` }, money(item.price));
-        const card = h(`div.shop-item${equipped ? '.equipped' : ''}`, preview, h('span.name', item.name), btn);
+        const card = h(`div.shop-item${equipped ? '.equipped' : ''}`, preview, h('span.name', item.name), item.bonus ? h('span.bonus', `+${item.bonus}% bankroll`) : null, btn);
         // Tapping anywhere on a sound card plays a preview of it.
         if (kind === 'sound') {
           card.classList.add('listen');

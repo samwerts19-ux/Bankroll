@@ -234,6 +234,9 @@ button { font: inherit; color: inherit; }
 }
 .shop-item.equipped { border-color: var(--accent); }
 .shop-item .name { font-weight: 700; }
+.shop-item .bonus { color: var(--accent); font-size: 0.8rem; font-weight: 700; }
+.portfolio { display: flex; flex-direction: column; gap: 2px; }
+.portfolio strong { font-size: 1.6rem; color: var(--accent); }
 .shop-item.listen { cursor: pointer; }
 .play-btn {
   width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;

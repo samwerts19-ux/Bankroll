@@ -433,6 +433,7 @@ function receipt(key, fresh = false, unlimitedDay = null) {
     playerLongest: day.longest,
     total: day.total,
     balance: data.balance,
+    payout: unlimitedDay ? null : { bonusPct: day.bonusPct ?? 0, bonus: day.bonus ?? 0, deposit: day.deposit ?? day.total },
     onShare: () => share(number, day),
     onPlayAgain: unlimitedDay ? startUnlimited : null,
     onHome: home,
