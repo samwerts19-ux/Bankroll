@@ -18,7 +18,7 @@ import * as D from './ui/duel-screens.js';
 import { DuelClient, duelServer, fetchResult } from './duel/client.js';
 import { randomCode, isRoomCode, payout, outcomeFor, CARD_MS, MAX_PLAYERS } from './duel/rules.js';
 import { friendsScreen } from './ui/friends-screens.js';
-import { friendsCall, friendLink, FRIEND_ERRORS } from './friends/client.js';
+import { friendsCall, friendLink, friendError } from './friends/client.js';
 import { friendProfile } from './friends/profile.js';
 import { normalizeCode, isFriendCode } from './friends/book.js';
 
@@ -599,11 +599,11 @@ function friends(pendingCode = null) {
       rememberName(name);
       const r = takeFriends(await friendsCall('list', { profile: friendProfileNow() }));
       if (!ui.isConnected) return;
-      if (!r || r.error) { toast(FRIEND_ERRORS[r?.error] ?? OFFLINE); return; }
+      if (!r || r.error) { toast(friendError(r)); return; }
       if (pendingCode) {
         const a = takeFriends(await friendsCall('add', { profile: friendProfileNow(), code: pendingCode }));
         if (!ui.isConnected) return;
-        toast(a?.added ? `Added ${a.added.name}` : FRIEND_ERRORS[a?.error] ?? OFFLINE);
+        toast(a?.added ? `Added ${a.added.name}` : friendError(a));
       }
       friends();
     },
@@ -611,7 +611,7 @@ function friends(pendingCode = null) {
       const r = takeFriends(await friendsCall('add', { profile: friendProfileNow(), code }));
       if (!ui.isConnected) return false;
       if (!r) { toast(OFFLINE); return false; }
-      if (r.error) { toast(FRIEND_ERRORS[r.error] ?? OFFLINE); return false; }
+      if (r.error) { toast(friendError(r)); return false; }
       ui.update({ me: r.me, friends: r.friends, state: 'ok' });
       toast(r.already ? `${r.added.name} is already a friend` : `Added ${r.added.name}`);
       return true;
@@ -619,7 +619,7 @@ function friends(pendingCode = null) {
     onRemove: async (code) => {
       const r = takeFriends(await friendsCall('remove', { profile: friendProfileNow(), code }));
       if (!ui.isConnected) return;
-      if (!r || r.error) { toast(OFFLINE); return; }
+      if (!r || r.error) { toast(friendError(r)); return; }
       ui.update({ me: r.me, friends: r.friends, state: 'ok' });
     },
   });
@@ -670,7 +670,7 @@ function resumeFriendLink() {
   friendsCall('add', { profile: friendProfileNow(), code }).then((r) => {
     takeFriends(r);
     if (!r) toast(OFFLINE);
-    else if (r.error) toast(FRIEND_ERRORS[r.error] ?? OFFLINE);
+    else if (r.error) toast(friendError(r));
     else { toast(r.already ? `${r.added.name} is already a friend` : `Added ${r.added.name}`); friends(); }
   });
   return true;
