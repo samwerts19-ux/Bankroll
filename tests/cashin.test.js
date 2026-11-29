@@ -41,13 +41,13 @@ test('spent tiles cannot be reused; refund returns them', () => {
   assert.equal(tryCash(s, ids(s, 'act')).ok, true);
 });
 
-test('timer is 60 seconds plus 10 per banked tile', () => {
+test('timer is 60 seconds plus 2 per banked tile', () => {
   assert.equal(cashSeconds(0), 60);
-  assert.equal(cashSeconds(12), 180);
+  assert.equal(cashSeconds(12), 84);
   const s = createCashIn(['A'], isWord, 1000);
-  assert.equal(cashTimeLeftMs(s, 1000), 70000);
-  assert.equal(cashTimeLeftMs(s, 71000), 0);
+  assert.equal(cashTimeLeftMs(s, 1000), 62000);
+  assert.equal(cashTimeLeftMs(s, 63000), 0);
   const s5 = createCashIn([...'ABCDE'], isWord, 0);
-  assert.equal(cashTimeLeftMs(s5, 0), 110000);
-  assert.equal(cashTimeLeftMs(s5, 109000), 1000);
+  assert.equal(cashTimeLeftMs(s5, 0), 70000);
+  assert.equal(cashTimeLeftMs(s5, 69000), 1000);
 });

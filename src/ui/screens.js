@@ -59,7 +59,7 @@ export function howToScreen({ onBack, onPlay }) {
     h('h2', 'How to play'),
     h('ol',
       h('li', h('strong', 'Bank letters (2 min). '), 'Answer trivia. Each answer banks its first letter as a tile, so pick answers for the letters you want. Skipping (or Tab) costs 2s, then 4s, 8s…'),
-      h('li', h('strong', 'Cash in (1 min, plus 10s per tile). '), 'Spell words of 3+ letters. Each tile works once, and every tile you bank buys you more time.'),
+      h('li', h('strong', 'Cash in (1 min, plus 2s per tile). '), 'Spell words of 3+ letters. Each tile works once, and every tile you bank buys you more time.'),
       h('li', h('strong', 'Get paid. '), 'Longer words pay more, plus $25 per tile banked.'),
     ),
     h('div.pay-table', rows),
