@@ -1,4 +1,4 @@
-import { CASH_SECONDS } from './config.js';
+import { CASH_SECONDS, CASH_SECONDS_PER_TILE } from './config.js';
 import { wordValue } from './score.js';
 
 /** Re-attach the dictionary after restoring a saved state (functions don't serialize). */
@@ -21,8 +21,17 @@ export function available(s) {
   return s.tiles.filter((t) => !t.spent);
 }
 
+/** Cash-in length: 60s base plus 10s for each banked tile. */
+export function cashSeconds(tileCount) {
+  return CASH_SECONDS + CASH_SECONDS_PER_TILE * tileCount;
+}
+
+export function cashTotalMs(s) {
+  return cashSeconds(s.tiles.length) * 1000;
+}
+
 export function cashTimeLeftMs(s, nowMs) {
-  return Math.max(0, CASH_SECONDS * 1000 - (nowMs - s.startMs));
+  return Math.max(0, cashTotalMs(s) - (nowMs - s.startMs));
 }
 
 export function tryCash(s, tileIds) {

@@ -1,7 +1,8 @@
-import { BANK_SECONDS, CASH_SECONDS } from './core/config.js';
+import { BANK_SECONDS } from './core/config.js';
 import { dateKey, loadDailyPuzzle, loadRandomPuzzle, puzzleNumber } from './core/daily.js';
 import { createBank, submit, skip, timeLeftMs, isOver, currentPrompt, nextSkipCost } from './core/bank.js';
-import { createCashIn, attachDictionary, tryCash, refund, available, cashTimeLeftMs } from './core/cashin.js';
+import { createCashIn, attachDictionary, tryCash, refund, available, cashTimeLeftMs, cashTotalMs, cashSeconds } from './core/cashin.js';
+import { longestPossible, longestSummary } from './core/longest.js';
 import { wordValue, dayTotal } from './core/score.js';
 import { loadDictionary, makeIsWord } from './core/dict.js';
 import { createStore, recordDay, stats } from './core/store.js';
@@ -29,9 +30,24 @@ const fetchJson = async (path) => {
     return r.ok ? await r.json() : null;
   } catch { return null; }
 };
-const fetchText = async (path) => (await fetch(path)).text();
+const fetchText = async (path) => {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error(`Could not load ${path}`);
+  return r.text();
+};
+// The word list, loaded once. A failed load is forgotten so "Try again" really retries.
 let dictPromise = null;
-const getDict = () => (dictPromise ??= loadDictionary(fetchText).then(makeIsWord));
+let dictWords = null;
+const getWords = () => (dictPromise ??= loadDictionary(fetchText).then(
+  (set) => (dictWords = set),
+  (e) => { dictPromise = null; throw e; },
+));
+const getDict = async () => makeIsWord(await getWords());
+
+/** Shown when today's prompts or the dictionary can't load (usually offline). */
+function loadError(onRetry, { canGoHome = true } = {}) {
+  show(S.errorScreen({ offline: navigator.onLine === false, onRetry, onHome: canGoHome ? home : null }));
+}
 
 const today = () => dateKey(new Date());
 const save = () => store.save(data);
@@ -114,23 +130,42 @@ function howTo(thenPlay) {
 
 /* ---------- Bank phase ---------- */
 
+// Set while a round is loading, so a double tap on Play can't start it twice.
+let starting = false;
+
 async function startGame() {
+  if (starting) return;
   const key = today();
   if (data.days[key]) return home();
-  devRound = false;
-  getDict();
-  const puzzle = await loadDailyPuzzle(key, fetchJson);
-  const bank = createBank(puzzle, Date.now());
-  data.inProgress = { dateKey: key, phase: 'bank', bank, cash: null };
-  save();
-  bankPhase(bank);
+  starting = true;
+  try {
+    // Load the dictionary up front too, so a round never starts that can't be cashed in.
+    const [puzzle] = await Promise.all([loadDailyPuzzle(key, fetchJson), getWords()]);
+    if (data.days[key]) return home();
+    devRound = false;
+    const bank = createBank(puzzle, Date.now());
+    data.inProgress = { dateKey: key, phase: 'bank', bank, cash: null };
+    save();
+    bankPhase(bank);
+  } catch {
+    loadError(startGame);
+  } finally {
+    starting = false;
+  }
 }
 
 async function startDevGame() {
-  devRound = true;
-  getDict();
-  const puzzle = await loadRandomPuzzle(today(), fetchJson);
-  bankPhase(createBank(puzzle, Date.now()));
+  if (starting) return;
+  starting = true;
+  try {
+    const [puzzle] = await Promise.all([loadRandomPuzzle(today(), fetchJson), getWords()]);
+    devRound = true;
+    bankPhase(createBank(puzzle, Date.now()));
+  } catch {
+    loadError(startDevGame);
+  } finally {
+    starting = false;
+  }
 }
 
 function bankPhase(bank) {
@@ -206,8 +241,16 @@ async function endBank(bank) {
     ending = false;
     return finish(bank, null);
   }
-  const reveal = await phaseCard('Market open', `${bank.tiles.length} tiles banked. You have 60 seconds to spell words.`);
-  const isWord = await getDict();
+  let isWord;
+  try {
+    isWord = await getDict();
+  } catch {
+    // The round is saved, so retrying (or reloading) picks up from here.
+    ending = false;
+    return loadError(() => endBank(bank), { canGoHome: false });
+  }
+  const n = bank.tiles.length;
+  const reveal = await phaseCard('Market open', `${n} ${n === 1 ? 'tile' : 'tiles'} banked. You have ${cashSeconds(n)} seconds to spell words.`);
   const cash = createCashIn(bank.tiles, isWord, Date.now());
   if (!devRound) {
     data.inProgress = { ...data.inProgress, phase: 'cash', bank, cash };
@@ -310,7 +353,7 @@ function cashPhase(bank, cash, entering) {
   render();
   renderLedger();
   if (entering) trayRise(ui.tray);
-  runTimer(timer, CASH_SECONDS * 1000, () => cashTimeLeftMs(cash, Date.now()), () => endCash());
+  runTimer(timer, cashTotalMs(cash), () => cashTimeLeftMs(cash, Date.now()), () => endCash());
 
   let closed = false;
   function endCash() {
@@ -334,6 +377,8 @@ function finish(bank, cash) {
     interest,
     wordValues: cash ? cash.words.map(({ word, value }) => ({ word, value })) : [],
     banked: bank.banked,
+    // The longest word the banked tiles could spell, for the receipt.
+    longestPossible: bank.tiles.length && dictWords ? longestPossible(bank.tiles, dictWords) : null,
   };
   if (devRound) {
     devRound = false;
@@ -353,6 +398,8 @@ function receipt(key, fresh = false, devDay = null) {
     dev: !!devDay,
     dateKey: key,
     detail: { ...day.detail, tilesBanked: day.tilesBanked },
+    longest: longestSummary(day.longest, day.detail?.longestPossible),
+    playerLongest: day.longest,
     total: day.total,
     balance: data.balance,
     onShare: devDay ? () => toast('Sharing is off for dev rounds') : () => share(number, day),
@@ -430,7 +477,7 @@ function resume() {
       attachDictionary(ip.cash, isWord);
       if (cashTimeLeftMs(ip.cash, Date.now()) <= 0) finish(ip.bank, ip.cash);
       else cashPhase(ip.bank, ip.cash, false);
-    });
+    }, () => loadError(() => { if (!resume()) home(); }, { canGoHome: false }));
     return true;
   }
   return false;

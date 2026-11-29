@@ -77,3 +77,9 @@ test('loadRandomPuzzle draws 30 distinct library prompts and changes between dra
   assert.equal(a.dev, true);
   assert.notDeepEqual(a.prompts.map((p) => p.id), b.prompts.map((p) => p.id));
 });
+
+test('loading throws a clear error when the prompt library is unreachable', async () => {
+  const offline = async () => null;
+  await assert.rejects(loadDailyPuzzle('2026-12-01', offline), /prompt library/);
+  await assert.rejects(loadRandomPuzzle('2026-12-01', offline), /prompt library/);
+});

@@ -58,7 +58,7 @@ export function howToScreen({ onBack, onPlay }) {
     h('h2', 'How to play'),
     h('ol',
       h('li', h('strong', 'Bank letters (2 min). '), 'Answer trivia. Each answer banks its first letter as a tile, so pick answers for the letters you want. Skipping (or Tab) costs 2s, then 4s, 8s…'),
-      h('li', h('strong', 'Cash in (1 min). '), 'Spell words of 3+ letters. Each tile works once.'),
+      h('li', h('strong', 'Cash in (1 min, plus 10s per tile). '), 'Spell words of 3+ letters. Each tile works once, and every tile you bank buys you more time.'),
       h('li', h('strong', 'Get paid. '), 'Longer words pay more, plus $25 per tile banked.'),
     ),
     h('div.pay-table', rows),
@@ -134,7 +134,7 @@ export function ledgerRow({ word, value }, onRefund) {
   );
 }
 
-export function receiptScreen({ number, dev = false, dateKey, detail, total, balance, onShare, onPlayAgain, onHome }) {
+export function receiptScreen({ number, dev = false, dateKey, detail, total, balance, longest, playerLongest, onShare, onPlayAgain, onHome }) {
   const words = detail?.wordValues ?? [];
   const totalEl = h('span.money', { 'data-value': 0 }, money(0));
   const receipt = h('section.receipt', { 'aria-label': 'Receipt', 'data-tiles': 'ivory' },
@@ -148,6 +148,7 @@ export function receiptScreen({ number, dev = false, dateKey, detail, total, bal
     h('hr'),
     h('div.r-row.r-total', h('strong', 'Total'), totalEl),
     dev ? h('div.r-row', h('span', 'Not saved'), h('span', '—')) : h('div.r-row', h('span', 'New bankroll'), h('span', money(balance))),
+    longest ? [h('hr'), longestLine(longest, playerLongest)] : null,
     detail?.banked?.length ? [
       h('hr'),
       h('p.r-head', 'Your answers'),
@@ -210,5 +211,34 @@ export function statsScreen({ data, stats, onBack }) {
       stat('Best streak', `${stats.bestStreak}`),
     ),
     h('div.stat', h('strong', { style: 'font-size:1.4rem;font-variation-settings:var(--wide);letter-spacing:.04em' }, stats.longestWord ? stats.longestWord.toUpperCase() : 'None yet'), h('span.muted.small', 'Longest word')),
+  );
+}
+
+const letters = (n) => `${n} letters`;
+
+/** Receipt line: the longest word the banked tiles could spell, and whether the player found it. */
+function longestLine({ word, length, found }, playerLongest) {
+  return h(`div.r-best${found ? '.found' : ''}`,
+    h('div.r-row', h('span', 'Longest word possible'), h('span.w', word.toUpperCase())),
+    found
+      ? h('p.r-note', `You found it! ${letters(length)}, the longest your tiles could spell.`)
+      : h('p.r-note', playerLongest
+        ? `Your longest was ${playerLongest.toUpperCase()} (${letters(playerLongest.length)}). ${word.toUpperCase()} would have paid ${money(wordValue(length))}.`
+        : `${word.toUpperCase()} would have paid ${money(wordValue(length))}. Spot it next time.`),
+  );
+}
+
+export function errorScreen({ offline, onRetry, onHome }) {
+  return h('main.screen.load-error',
+    h('div.load-error-card',
+      h('p.load-error-icon', { 'aria-hidden': 'true' }, offline ? '📡' : '🏦'),
+      h('h2', offline ? "You're offline" : "The market didn't open"),
+      h('p.muted', offline
+        ? "Bankroll needs a connection to load today's prompts and dictionary. Check your connection and try again."
+        : "We couldn't load today's prompts or the dictionary. It's usually a blip, so try again in a moment."),
+      h('p.muted.small', 'Your bankroll and streak are safe on this device.'),
+    ),
+    h('button.btn.big', { onclick: onRetry }, 'Try again'),
+    onHome && h('button.link', { onclick: onHome, style: 'align-self:center' }, 'Back to home'),
   );
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createCashIn, tryCash, refund, available, cashTimeLeftMs } from '../src/core/cashin.js';
+import { createCashIn, tryCash, refund, available, cashTimeLeftMs, cashSeconds } from '../src/core/cashin.js';
 
 const words = new Set(['tee', 'tea', 'eat', 'ate', 'cat', 'act', 'strange']);
 const isWord = (w) => words.has(w);
@@ -41,8 +41,13 @@ test('spent tiles cannot be reused; refund returns them', () => {
   assert.equal(tryCash(s, ids(s, 'act')).ok, true);
 });
 
-test('timer is 60 seconds', () => {
+test('timer is 60 seconds plus 10 per banked tile', () => {
+  assert.equal(cashSeconds(0), 60);
+  assert.equal(cashSeconds(12), 180);
   const s = createCashIn(['A'], isWord, 1000);
-  assert.equal(cashTimeLeftMs(s, 1000), 60000);
-  assert.equal(cashTimeLeftMs(s, 70000), 0);
+  assert.equal(cashTimeLeftMs(s, 1000), 70000);
+  assert.equal(cashTimeLeftMs(s, 71000), 0);
+  const s5 = createCashIn([...'ABCDE'], isWord, 0);
+  assert.equal(cashTimeLeftMs(s5, 0), 110000);
+  assert.equal(cashTimeLeftMs(s5, 109000), 1000);
 });
