@@ -1,3 +1,5 @@
+import { isVowel } from '../core/tiles.js';
+
 /** Tiny element builder: h('div.cls', {attrs}, ...children) */
 export function h(tag, attrs = {}, ...children) {
   const [name, ...classes] = tag.split('.');
@@ -25,6 +27,7 @@ export function tile(ch, opts = {}) {
   const el = h(opts.button ? 'button.tile' : 'div.tile', { 'aria-label': opts.label ?? ch, type: opts.button ? 'button' : null, onclick: opts.onclick });
   el.textContent = ch;
   if (opts.small) el.classList.add('small');
+  if (isVowel(ch)) el.classList.add('vowel');
   return el;
 }
 
