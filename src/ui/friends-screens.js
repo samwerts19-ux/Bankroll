@@ -1,0 +1,126 @@
+import { h, tile } from './dom.js';
+import { money } from '../core/share.js';
+import { normalizeCode, CODE_LEN } from '../friends/book.js';
+
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const shortDate = (key) => {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+};
+
+/** "Played today · $1,200 · 3-day streak", from the viewer's own date. */
+function activity(p, todayKey) {
+  const parts = [];
+  if (p.day === todayKey) parts.push(`Played today · ${money(p.dayTotal ?? 0)}`);
+  else if (p.day) parts.push(`Last played ${shortDate(p.day)}`);
+  else parts.push("Hasn't played yet");
+  if (p.streak > 1) parts.push(`${p.streak}-day streak`);
+  return parts.join(' · ');
+}
+
+/**
+ * Friends: your code to send, a box for theirs, and everyone's bankroll and
+ * lifetime earnings, richest first. With no friend code yet, it asks for a name.
+ * The returned root has update({ me, friends, state }) so a refresh doesn't wipe
+ * what's being typed.
+ */
+export function friendsScreen({ name, me, friends, state, todayKey, pendingCode, onBack, onJoin, onAdd, onRemove, onShare }) {
+  const top = h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span'));
+
+  if (!me) {
+    const nameInput = h('input.answer.plain', { type: 'text', maxlength: 20, autocomplete: 'nickname', placeholder: 'Your name', value: name, 'aria-label': 'Your name' });
+    const go = h('button.btn.big', { type: 'submit' }, pendingCode ? 'Add friend' : 'Get my friend code');
+    const root = h('main.screen.friends',
+      top,
+      h('h2', 'Friends'),
+      h('p.muted', pendingCode
+        ? `Add ${pendingCode} and see each other's bankrolls as you play. Pick the name they'll see.`
+        : "See your friends' bankrolls and lifetime earnings as they play. Pick the name they'll see."),
+      h('form.friends-join', {
+        onsubmit: (e) => {
+          e.preventDefault();
+          const n = nameInput.value.trim();
+          if (!n) { nameInput.focus(); nameInput.classList.add('need'); return; }
+          go.disabled = true;
+          Promise.resolve(onJoin(n)).finally(() => { go.disabled = false; });
+        },
+      },
+      h('label.field', h('span.small.muted', 'Your name'), nameInput),
+      go),
+      state === 'offline' && h('p.small.muted', "Can't reach the server. Check your connection and try again."),
+    );
+    root.update = () => {};
+    return root;
+  }
+
+  const codeInput = h('input.answer.plain.code-input', {
+    type: 'text', maxlength: CODE_LEN + 2, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false',
+    placeholder: 'CODE', 'aria-label': 'Friend code',
+  });
+  codeInput.addEventListener('input', () => { codeInput.value = normalizeCode(codeInput.value); });
+  const addBtn = h('button.btn', { type: 'submit' }, 'Add');
+  const list = h('section.friend-list', { 'aria-label': 'Bankrolls', 'aria-live': 'polite' });
+  const note = h('p.small.muted.friends-note');
+
+  const row = (p, you) => {
+    const remove = !you && h('button.link.small.f-remove', {
+      type: 'button',
+      'aria-label': `Remove ${p.name}`,
+      onclick: () => {
+        if (remove.dataset.armed) { onRemove(p.code); return; }
+        remove.dataset.armed = '1';
+        remove.textContent = 'Tap again to remove';
+        setTimeout(() => { if (remove.isConnected) { delete remove.dataset.armed; remove.textContent = 'Remove'; } }, 3000);
+      },
+    }, 'Remove');
+    return h(`div.f-row${you ? '.you' : ''}`,
+      h('div.f-who',
+        h('strong', p.name, you ? h('span.muted.small', ' (you)') : null),
+        h('span.small.muted', activity(p, todayKey)),
+        remove,
+      ),
+      h('div.f-money',
+        h('span.money', money(p.balance)),
+        h('span.small.muted', `${money(p.earned)} earned`),
+      ),
+    );
+  };
+
+  function fill({ me: m, friends: fs, state: st }) {
+    const everyone = [...fs.map((f) => ({ f, you: false })), { f: m, you: true }]
+      .sort((a, b) => b.f.balance - a.f.balance || (a.you ? -1 : 1));
+    list.replaceChildren(...everyone.map(({ f, you }) => row(f, you)));
+    if (!fs.length) list.append(h('p.muted.small.f-empty', 'No friends yet. Send your code to someone, or add theirs above.'));
+    note.textContent = st === 'offline'
+      ? "Can't reach the server right now. These are the last numbers seen."
+      : st === 'loading' ? 'Updating…' : `${plural(fs.length, 'friend')} · updates every 20 seconds`;
+  }
+
+  const root = h('main.screen.friends',
+    top,
+    h('h2', 'Friends'),
+    h('section.invite',
+      h('p.small.muted', 'Your friend code'),
+      h('div.code-tiles.six', { 'aria-label': `Your friend code ${me.code}` }, [...me.code].map((c) => tile(c, { label: '' }))),
+      h('button.btn.ghost.small', { onclick: onShare }, 'Send invite link'),
+    ),
+    h('form.answer-row', {
+      onsubmit: async (e) => {
+        e.preventDefault();
+        if (codeInput.value.length !== CODE_LEN) { codeInput.focus(); return; }
+        addBtn.disabled = true;
+        const ok = await onAdd(codeInput.value);
+        addBtn.disabled = false;
+        if (ok) codeInput.value = '';
+      },
+    },
+    h('div.answer-field', codeInput),
+    addBtn),
+    list,
+    note,
+  );
+  let current = { me, friends, state };
+  fill(current);
+  root.update = (next) => { current = { ...current, ...next }; fill(current); };
+  return root;
+}
