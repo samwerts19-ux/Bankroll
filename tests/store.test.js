@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createStore, defaultData, recordDay, stats } from '../src/core/store.js';
-import { SHOP_ITEMS, buy, equip } from '../src/core/shop.js';
+import { SHOP_ITEMS, buy, equip, retireItems } from '../src/core/shop.js';
 
 function memoryStorage(initial = {}) {
   const m = new Map(Object.entries(initial));
@@ -74,4 +74,22 @@ test('recordDay keeps receipt detail for the day', () => {
   const detail = { number: 4, wordValues: [{ word: 'cat', value: 100 }], banked: [{ prompt: 'p', answer: 'Ohio', letter: 'O' }], interest: 100 };
   const d = recordDay(defaultData(), '2026-12-01', { ...result(200), detail });
   assert.deepEqual(d.days['2026-12-01'].detail, detail);
+});
+
+test('shop: six options per cosmetic, no badges', () => {
+  for (const kind of ['tiles', 'accent', 'sound']) {
+    assert.equal(SHOP_ITEMS.filter((i) => i.kind === kind).length, 6, kind);
+  }
+  assert.deepEqual([...new Set(SHOP_ITEMS.map((i) => i.kind))].sort(), ['accent', 'sound', 'tiles']);
+  assert.equal(new Set(SHOP_ITEMS.map((i) => i.id)).size, SHOP_ITEMS.length, 'ids are unique');
+});
+
+test('retired badges are refunded and unequipped', () => {
+  const d = { ...defaultData(), balance: 100, owned: ['ivory', 'mint', 'chaching', 'penny', 'whale'], equipped: { tiles: 'ivory', accent: 'mint', sound: 'chaching', badge: 'whale' } };
+  assert.equal(retireItems(d), 45000);
+  assert.equal(d.balance, 45100);
+  assert.deepEqual(d.owned, ['ivory', 'mint', 'chaching']);
+  assert.deepEqual(d.equipped, { tiles: 'ivory', accent: 'mint', sound: 'chaching' });
+  assert.equal(retireItems(d), 0, 'a second pass refunds nothing');
+  assert.equal(d.balance, 45100);
 });
