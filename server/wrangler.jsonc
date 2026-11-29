@@ -1,0 +1,21 @@
+// Bankroll's match server (Cloudflare Workers + Durable Objects, free plan).
+//   npm run server:dev     → local server on :8787 (no Cloudflare account needed)
+//   npm run server:deploy  → deploy (after `npx wrangler login`)
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "bankroll-duel",
+  "main": "index.js",
+  "compatibility_date": "2026-10-01",
+  // The worker bundles content/prompts.json, removed.json and words.txt as they are.
+  "rules": [{ "type": "Text", "globs": ["**/*.txt"], "fallthrough": true }],
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "DuelRoom" }]
+  },
+  // SQLite-backed Durable Objects are the ones on the free plan.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DuelRoom"] }],
+  "vars": {
+    // The live site and its Vercel previews. Local dev allows any origin (see .dev.vars.example).
+    "ALLOWED_ORIGINS": "https://bankroll-ecru.vercel.app,https://bankroll-*-sam-werts-projects.vercel.app"
+  },
+  "observability": { "enabled": true }
+}

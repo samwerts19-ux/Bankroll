@@ -12,6 +12,7 @@ export function defaultData() {
     days: {},
     inProgress: null,
     settings: { muted: false },
+    duels: {},
   };
 }
 
@@ -88,4 +89,47 @@ export function stats(data, todayKey) {
 export function recordUnlimited(data, total) {
   const prev = data.unlimited ?? { played: 0, best: 0 };
   return { ...data, unlimited: { played: prev.played + 1, best: Math.max(prev.best, total) } };
+}
+
+/* ---------- Multiplayer wagers ---------- */
+
+/**
+ * A match has started: take its stake out of the bankroll, once per match.
+ * Every match is recorded (stake or not) so the statement can count wins.
+ */
+export function escrowDuel(data, { matchId, code, stake, opponent, you = null }, now = Date.now()) {
+  const duels = data.duels ?? {};
+  if (duels[matchId]) return data;
+  return {
+    ...data,
+    balance: data.balance - stake,
+    duels: { ...duels, [matchId]: { code, stake, opponent, you, at: now, settled: false } },
+  };
+}
+
+/**
+ * A match is decided (or gone): pay back what the server says this player is owed,
+ * once. outcome is 'won' | 'lost' | 'tie' | 'void'.
+ */
+export function settleDuel(data, matchId, { paid, outcome, total = null, opponentTotal = null }) {
+  const d = data.duels?.[matchId];
+  if (!d || d.settled) return data;
+  return {
+    ...data,
+    balance: data.balance + paid,
+    duels: { ...data.duels, [matchId]: { ...d, settled: true, paid, outcome, total, opponentTotal } },
+  };
+}
+
+/** Matches whose wager hasn't been settled yet (the device was away when they ended). */
+export const unsettledDuels = (data) => Object.entries(data.duels ?? {}).filter(([, d]) => !d.settled).map(([id, d]) => ({ matchId: id, ...d }));
+
+export function duelRecord(data) {
+  const all = Object.values(data.duels ?? {}).filter((d) => d.settled && d.outcome !== 'void');
+  return {
+    played: all.length,
+    won: all.filter((d) => d.outcome === 'won').length,
+    lost: all.filter((d) => d.outcome === 'lost').length,
+    net: all.reduce((s, d) => s + (d.paid ?? 0) - d.stake, 0),
+  };
 }
