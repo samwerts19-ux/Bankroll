@@ -8,6 +8,6 @@ test('word values', () => {
 });
 
 test('day total adds interest per banked tile, no all-tiles bonus', () => {
-  assert.deepEqual(dayTotal({ words: ['cat', 'strange'], tilesBanked: 12 }), { wordsTotal: 900, interest: 300, total: 1200 });
-  assert.deepEqual(dayTotal({ words: [], tilesBanked: 0 }), { wordsTotal: 0, interest: 0, total: 0 });
+  assert.deepEqual(dayTotal({ words: ['cat', 'strange'], tilesBanked: 12 }), { wordsTotal: 900, interest: 300, bonus: 0, bonusFound: false, total: 1200 });
+  assert.deepEqual(dayTotal({ words: [], tilesBanked: 0 }), { wordsTotal: 0, interest: 0, bonus: 0, bonusFound: false, total: 0 });
 });

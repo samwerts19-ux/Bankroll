@@ -1,7 +1,8 @@
 import { BANK_SECONDS } from './core/config.js';
 import { dateKey, loadDailyPuzzle, loadRandomPuzzle, puzzleNumber } from './core/daily.js';
 import { createBank, submit, skip, timeLeftMs, isOver, currentPrompt, nextSkipCost } from './core/bank.js';
-import { createCashIn, attachDictionary, tryCash, refund, available, cashTimeLeftMs, cashTotalMs, cashSeconds } from './core/cashin.js';
+import { createCashIn, attachDictionary, tryCash, refund, available, cashTimeLeftMs, cashTotalMs, cashSeconds, cashedTotal } from './core/cashin.js';
+import { BONUS_WORD_VALUE } from './core/bonus.js';
 import { longestPossible, longestSummary } from './core/longest.js';
 import { wordValue, dayTotal } from './core/score.js';
 import { loadDictionary, makeIsWord } from './core/dict.js';
@@ -195,6 +196,7 @@ function bankPhase(bank) {
     tiles: bank.tiles,
     skipLabel: skipLabel(),
     onMenu: unlimitedRound ? quitUnlimited : null,
+    bonusWord: bank.bonusWord,
     onSubmit: (value) => {
       if (!value.trim()) return;
       const res = submit(bank, value, Date.now());
@@ -276,7 +278,7 @@ async function endBank(bank) {
   if (id !== roundId) return;
   const reveal = await phaseCard('Market open', `${n} ${n === 1 ? 'tile' : 'tiles'} banked. You have ${cashSeconds(n)} seconds to spell words.`);
   if (id !== roundId) { await reveal(); return; }
-  const cash = createCashIn(bank.tiles, isWord, Date.now());
+  const cash = createCashIn(bank.tiles, isWord, Date.now(), bank.bonusWord ?? null);
   if (!unlimitedRound) {
     data.inProgress = { ...data.inProgress, phase: 'cash', bank, cash };
     save();
@@ -297,6 +299,7 @@ function cashPhase(bank, cash, entering) {
     onClear: () => { picked = []; render(); },
     onClose: () => endCash(),
     onMenu: unlimitedRound ? quitUnlimited : null,
+    bonusWord: cash.bonusWord ?? null,
   });
   const tileEls = new Map();
   for (const t of cash.tiles) {
@@ -335,7 +338,8 @@ function cashPhase(bank, cash, entering) {
       if (i === newIndex) stamp(row);
       return row;
     }).reverse());
-    countUp(ui.total, cash.words.reduce((s, w) => s + w.value, 0), money, 400);
+    ui.bonus?.update(cash.words.some((w) => w.bonus));
+    countUp(ui.total, cashedTotal(cash), money, 400);
   }
 
   function doCash() {
@@ -346,6 +350,7 @@ function cashPhase(bank, cash, entering) {
       picked = [];
       render();
       renderLedger(cash.words.length - 1);
+      if (res.bonus) toast(`Word of the day! +${money(BONUS_WORD_VALUE)}`, 2400);
       save();
     } else {
       wobble(ui.slot);
@@ -394,9 +399,21 @@ function cashPhase(bank, cash, entering) {
 
 /* ---------- Finish & receipt ---------- */
 
+/** Could these tiles spell the word? (each tile once) */
+function canSpell(word, tiles) {
+  const left = tiles.map((t) => t.toUpperCase());
+  return [...word.toUpperCase()].every((ch) => {
+    const i = left.indexOf(ch);
+    if (i < 0) return false;
+    left.splice(i, 1);
+    return true;
+  });
+}
+
 function finish(bank, cash) {
   const words = cash ? cash.words.map((w) => w.word) : [];
-  const { interest, total } = dayTotal({ words, tilesBanked: bank.tiles.length });
+  const bonusWord = bank.bonusWord ?? null;
+  const { interest, total, bonusFound } = dayTotal({ words, tilesBanked: bank.tiles.length, bonusWord });
   const longest = [...words].sort((a, b) => b.length - a.length)[0] ?? null;
   const detail = {
     number: bank.number,
@@ -406,6 +423,10 @@ function finish(bank, cash) {
     banked: bank.banked,
     // The longest word the banked tiles could spell, for the receipt.
     longestPossible: bank.tiles.length && dictWords ? longestPossible(bank.tiles, dictWords) : null,
+    // The word of the day, shown on the receipt whether it was found or not.
+    bonusWord,
+    bonusFound,
+    bonusPossible: !!bonusWord && canSpell(bonusWord, bank.tiles),
   };
   if (unlimitedRound) {
     unlimitedRound = false;
@@ -448,7 +469,8 @@ function receipt(key, fresh = false, unlimitedDay = null) {
 
 async function share(number, day) {
   const url = `${location.host}${location.pathname}`.replace(/\/$/, '');
-  const text = shareText({ number, total: day.total, tilesBanked: day.tilesBanked, words: day.words, longest: day.longest, url });
+  const bonusFound = day.detail?.bonusWord ? !!day.detail.bonusFound : null;
+  const text = shareText({ number, total: day.total, tilesBanked: day.tilesBanked, words: day.words, longest: day.longest, bonusFound, url });
   try {
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
       await navigator.share({ text });
