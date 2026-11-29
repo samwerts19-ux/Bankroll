@@ -1,3 +1,5 @@
+import { deposit, portfolioBonus } from './shop.js';
+
 const KEY = 'bankroll';
 const VERSION = 1;
 
@@ -36,13 +38,17 @@ export function createStore(storage = globalThis.localStorage) {
   };
 }
 
-/** Record a finished day. A day can only pay out once. */
+/**
+ * Record a finished day. A day can only pay out once.
+ * The day's total (its score) stays as is; the bankroll gets the total plus the portfolio bonus.
+ */
 export function recordDay(data, key, result) {
   if (data.days[key]) return { ...data, inProgress: null };
+  const paid = deposit(result.total, portfolioBonus(data.owned));
   return {
     ...data,
-    balance: data.balance + result.total,
-    days: { ...data.days, [key]: { total: result.total, words: result.words, tilesBanked: result.tilesBanked, longest: result.longest ?? null, detail: result.detail ?? null } },
+    balance: data.balance + paid.deposit,
+    days: { ...data.days, [key]: { total: result.total, bonusPct: paid.bonusPct, bonus: paid.bonus, deposit: paid.deposit, words: result.words, tilesBanked: result.tilesBanked, longest: result.longest ?? null, detail: result.detail ?? null } },
     inProgress: null,
   };
 }
@@ -72,7 +78,7 @@ export function stats(data, todayKey) {
     streak,
     bestStreak: best,
     played: keys.length,
-    totalEarned: days.reduce((s, d) => s + d.total, 0),
+    totalEarned: days.reduce((s, d) => s + (d.deposit ?? d.total), 0),
     bestDay: days.reduce((m, d) => Math.max(m, d.total), 0),
     longestWord,
   };

@@ -93,3 +93,33 @@ test('retired badges are refunded and unequipped', () => {
   assert.equal(retireItems(d), 0, 'a second pass refunds nothing');
   assert.equal(d.balance, 45100);
 });
+
+test('owning every paid item adds +300% to bankroll deposits', async () => {
+  const { portfolioBonus } = await import('../src/core/shop.js');
+  assert.equal(portfolioBonus(SHOP_ITEMS.map((i) => i.id)), 300);
+  assert.equal(portfolioBonus(defaultData().owned), 0);
+  for (const i of SHOP_ITEMS) assert.equal(i.bonus > 0, i.price > 0, `${i.id} bonus`);
+});
+
+test('portfolio bonus boosts the bankroll, not the day score', () => {
+  let d = defaultData();
+  d.owned.push('gold', 'cobalt'); // +68% +5%
+  d = recordDay(d, '2026-12-01', result(1000));
+  const day = d.days['2026-12-01'];
+  assert.equal(day.total, 1000);
+  assert.equal(day.bonusPct, 73);
+  assert.equal(day.bonus, 730);
+  assert.equal(day.deposit, 1730);
+  assert.equal(d.balance, 1730);
+  const s = stats(d, '2026-12-01');
+  assert.equal(s.bestDay, 1000);
+  assert.equal(s.totalEarned, 1730);
+});
+
+test('bonus counts owned items whether or not they are equipped', () => {
+  let d = defaultData();
+  d.owned.push('bell');
+  assert.equal(d.equipped.sound, 'chaching');
+  d = recordDay(d, '2026-12-01', result(500));
+  assert.equal(d.balance, 720);
+});
