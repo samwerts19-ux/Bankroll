@@ -1,20 +1,25 @@
-import { BANK_SECONDS, CASH_SECONDS } from './core/config.js';
+import { BANK_SECONDS } from './core/config.js';
 import { dateKey, loadDailyPuzzle, loadRandomPuzzle, puzzleNumber } from './core/daily.js';
 import { createBank, submit, skip, timeLeftMs, isOver, currentPrompt, nextSkipCost } from './core/bank.js';
-import { createCashIn, attachDictionary, tryCash, refund, available, cashTimeLeftMs } from './core/cashin.js';
+import { createCashIn, attachDictionary, tryCash, refund, available, cashTimeLeftMs, cashTotalMs, cashSeconds } from './core/cashin.js';
+import { longestPossible, longestSummary } from './core/longest.js';
 import { wordValue, dayTotal } from './core/score.js';
 import { loadDictionary, makeIsWord } from './core/dict.js';
 import { createStore, recordDay, recordUnlimited, stats } from './core/store.js';
-import { buy, equip, itemById } from './core/shop.js';
+import { buy, equip, itemById, retireItems } from './core/shop.js';
+import { compareTiles } from './core/tiles.js';
 import { shareText, money } from './core/share.js';
 import { h, tile, toast } from './ui/dom.js';
 import { shake, wobble, flyTile, flip, stamp, countUp, printReceipt, phaseCard, trayRise } from './ui/fx.js';
-import { sfx, setMuted, setPack } from './ui/audio.js';
+import { sfx, setMuted, setPack, previewPack } from './ui/audio.js';
 import * as S from './ui/screens.js';
 
 const app = document.getElementById('app');
 const store = createStore();
 let data = store.load();
+// Badges left the shop; anyone who bought one gets their cash back.
+const badgeRefund = retireItems(data);
+if (badgeRefund) store.save(data);
 let loop = null;
 let keyHandler = null;
 
@@ -29,9 +34,24 @@ const fetchJson = async (path) => {
     return r.ok ? await r.json() : null;
   } catch { return null; }
 };
-const fetchText = async (path) => (await fetch(path)).text();
+const fetchText = async (path) => {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error(`Could not load ${path}`);
+  return r.text();
+};
+// The word list, loaded once. A failed load is forgotten so "Try again" really retries.
 let dictPromise = null;
-const getDict = () => (dictPromise ??= loadDictionary(fetchText).then(makeIsWord));
+let dictWords = null;
+const getWords = () => (dictPromise ??= loadDictionary(fetchText).then(
+  (set) => (dictWords = set),
+  (e) => { dictPromise = null; throw e; },
+));
+const getDict = async () => makeIsWord(await getWords());
+
+/** Shown when today's prompts or the dictionary can't load (usually offline). */
+function loadError(onRetry, { canGoHome = true } = {}) {
+  show(S.errorScreen({ offline: navigator.onLine === false, onRetry, onHome: canGoHome ? home : null }));
+}
 
 const today = () => dateKey(new Date());
 const save = () => store.save(data);
@@ -114,30 +134,41 @@ function howTo(thenPlay) {
 
 /* ---------- Bank phase ---------- */
 
+// Set while a round is loading, so a double tap on Play can't start it twice.
+let starting = false;
+
 async function startGame() {
+  if (starting) return;
   const key = today();
   if (data.days[key]) return home();
-  unlimitedRound = false;
-  getDict();
-  const puzzle = await loadDailyPuzzle(key, fetchJson);
-  const bank = createBank(puzzle, Date.now());
-  data.inProgress = { dateKey: key, phase: 'bank', bank, cash: null };
-  save();
-  bankPhase(bank);
+  starting = true;
+  try {
+    // Load the dictionary up front too, so a round never starts that can't be cashed in.
+    const [puzzle] = await Promise.all([loadDailyPuzzle(key, fetchJson), getWords()]);
+    if (data.days[key]) return home();
+    unlimitedRound = false;
+    const bank = createBank(puzzle, Date.now());
+    data.inProgress = { dateKey: key, phase: 'bank', bank, cash: null };
+    save();
+    bankPhase(bank);
+  } catch {
+    loadError(startGame);
+  } finally {
+    starting = false;
+  }
 }
 
-let startingUnlimited = false;
 async function startUnlimited() {
-  if (startingUnlimited) return; // ignore a double tap while the prompts load
-  startingUnlimited = true;
+  if (starting) return; // ignore a double tap while the prompts load
+  starting = true;
   try {
-    getDict();
-    const puzzle = await loadRandomPuzzle(today(), fetchJson);
-    if (!puzzle) return toast('Could not load prompts. Check your connection');
+    const [puzzle] = await Promise.all([loadRandomPuzzle(today(), fetchJson), getWords()]);
     unlimitedRound = true;
     bankPhase(createBank(puzzle, Date.now()));
+  } catch {
+    loadError(startUnlimited);
   } finally {
-    startingUnlimited = false;
+    starting = false;
   }
 }
 
@@ -155,7 +186,9 @@ function bankPhase(bank) {
       const res = submit(bank, value, Date.now());
       if (res.ok) {
         const t = tile(res.letter);
-        ui.tray.append(t);
+        // Keep the tray sorted: vowels first, then consonants, A to Z.
+        const after = [...ui.tray.children].find((el) => compareTiles(el.textContent, res.letter) > 0);
+        ui.tray.insertBefore(t, after ?? null);
         flyTile(ui.input, t);
         sfx.bank(bank.tiles.length);
         ui.count.textContent = bank.tiles.length;
@@ -164,6 +197,7 @@ function bankPhase(bank) {
           ? `Did you mean ${res.spelled}? Banked ${res.letter}`
           : `Banked ${res.letter} for ${res.answer}`;
         ui.input.value = '';
+        ui.paint();
         nextPrompt();
       } else if (res.reason !== 'over') {
         shake(ui.input);
@@ -182,6 +216,7 @@ function bankPhase(bank) {
       ui.hint.textContent = `Skipped, −${r.costSec}s`;
       ui.skipBtn.textContent = skipLabel();
       ui.input.value = '';
+      ui.paint();
       nextPrompt();
     },
   });
@@ -214,8 +249,16 @@ async function endBank(bank) {
     ending = false;
     return finish(bank, null);
   }
-  const reveal = await phaseCard('Market open', `${bank.tiles.length} tiles banked. You have 60 seconds to spell words.`);
-  const isWord = await getDict();
+  let isWord;
+  try {
+    isWord = await getDict();
+  } catch {
+    // The round is saved, so retrying (or reloading) picks up from here.
+    ending = false;
+    return loadError(() => endBank(bank), { canGoHome: false });
+  }
+  const n = bank.tiles.length;
+  const reveal = await phaseCard('Market open', `${n} ${n === 1 ? 'tile' : 'tiles'} banked. You have ${cashSeconds(n)} seconds to spell words.`);
   const cash = createCashIn(bank.tiles, isWord, Date.now());
   if (!unlimitedRound) {
     data.inProgress = { ...data.inProgress, phase: 'cash', bank, cash };
@@ -253,7 +296,8 @@ function cashPhase(bank, cash, entering) {
   }
 
   function render() {
-    const free = available(cash).filter((t) => !picked.includes(t.id));
+    const free = available(cash).filter((t) => !picked.includes(t.id))
+      .sort((a, b) => compareTiles(a.ch, b.ch) || a.id - b.id);
     ui.slot.replaceChildren(...picked.map((id) => tileEls.get(id)));
     ui.tray.replaceChildren(...free.map((t) => tileEls.get(t.id)));
     const len = picked.length;
@@ -318,7 +362,7 @@ function cashPhase(bank, cash, entering) {
   render();
   renderLedger();
   if (entering) trayRise(ui.tray);
-  runTimer(timer, CASH_SECONDS * 1000, () => cashTimeLeftMs(cash, Date.now()), () => endCash());
+  runTimer(timer, cashTotalMs(cash), () => cashTimeLeftMs(cash, Date.now()), () => endCash());
 
   let closed = false;
   function endCash() {
@@ -342,6 +386,8 @@ function finish(bank, cash) {
     interest,
     wordValues: cash ? cash.words.map(({ word, value }) => ({ word, value })) : [],
     banked: bank.banked,
+    // The longest word the banked tiles could spell, for the receipt.
+    longestPossible: bank.tiles.length && dictWords ? longestPossible(bank.tiles, dictWords) : null,
   };
   if (unlimitedRound) {
     unlimitedRound = false;
@@ -365,6 +411,8 @@ function receipt(key, fresh = false, unlimitedDay = null) {
     unlimited: unlimitedDay?.record ?? null,
     dateKey: key,
     detail: { ...day.detail, tilesBanked: day.tilesBanked },
+    longest: longestSummary(day.longest, day.detail?.longestPossible),
+    playerLongest: day.longest,
     total: day.total,
     balance: data.balance,
     onShare: () => share(number, day),
@@ -418,6 +466,10 @@ function shop() {
       if (itemById(id).kind === 'sound') sfx.cash();
       shop();
     },
+    onPreview: (id, btn) => {
+      previewPack(id);
+      btn?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
+    },
   }));
 }
 
@@ -442,7 +494,7 @@ function resume() {
       attachDictionary(ip.cash, isWord);
       if (cashTimeLeftMs(ip.cash, Date.now()) <= 0) finish(ip.bank, ip.cash);
       else cashPhase(ip.bank, ip.cash, false);
-    });
+    }, () => loadError(() => { if (!resume()) home(); }, { canGoHome: false }));
     return true;
   }
   return false;
@@ -458,3 +510,4 @@ document.addEventListener('visibilitychange', () => {
 
 applyCosmetics();
 if (!resume()) home();
+if (badgeRefund) toast(`Badges are gone from the shop. ${money(badgeRefund)} refunded`, 3200);

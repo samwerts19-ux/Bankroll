@@ -29,6 +29,7 @@
 :root[data-accent='cobalt'] { --accent: #2f5da8; }
 :root[data-accent='ruby'] { --accent: #b23a48; }
 :root[data-accent='saffron'] { --accent: #b87c0c; }
+:root[data-accent='pinstripe'] { --accent: #3d4a5c; }
 :root[data-accent='violet'] { --accent: #6b4fa0; }
 
 * { box-sizing: border-box; }
@@ -136,14 +137,26 @@ button { font: inherit; color: inherit; }
 .prompt-card { display: flex; flex-direction: column; gap: 16px; padding-top: 2vh; }
 .prompt-text { font-size: clamp(1.5rem, 6.5vw, 2rem); font-weight: 800; line-height: 1.15; min-height: 2.3em; }
 .answer-row { display: flex; gap: 10px; }
+.answer-field { position: relative; flex: 1; min-width: 0; display: flex; border-radius: var(--radius); background: var(--paper-2); }
+.answer, .answer-mirror {
+  font: inherit; font-size: 1.25rem; font-weight: 600; letter-spacing: normal;
+  padding: 14px 18px; border-radius: var(--radius); border: 2px solid var(--line);
+}
 .answer {
-  flex: 1; min-width: 0;
-  font: inherit; font-size: 1.25rem; font-weight: 600;
-  padding: 14px 18px; border-radius: var(--radius);
-  border: 2px solid var(--line); background: var(--paper-2); color: var(--ink);
+  position: relative; flex: 1; width: 100%; min-width: 0;
+  background: transparent; color: transparent; caret-color: var(--ink);
   outline: none;
 }
+.answer::placeholder { color: var(--ink-2); opacity: 1; }
+.answer::selection { color: transparent; background: color-mix(in srgb, var(--accent) 25%, transparent); }
 .answer:focus { border-color: var(--accent); }
+/* Draws the typed text under the transparent input so the banked letter can be gold. */
+.answer-mirror {
+  position: absolute; inset: 0; overflow: hidden; white-space: pre;
+  border-color: transparent; color: var(--ink); pointer-events: none;
+}
+.answer-mirror > span { display: inline-block; }
+.bank-letter { color: var(--gold); }
 .hint { min-height: 1.4em; font-weight: 600; color: var(--ink-2); }
 .hint.bad { color: var(--miss); }
 .hint.good { color: var(--accent); }
@@ -158,6 +171,8 @@ button { font: inherit; color: inherit; }
   background: var(--paper-2);
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
 }
+/* A little space between the vowels and the consonants. */
+.tray .tile.vowel + .tile:not(.vowel) { margin-left: 10px; }
 .tray:empty::before { content: 'Banked letters land here'; color: var(--ink-2); font-weight: 600; align-self: center; padding-left: 4px; }
 
 /* Cash-in */
@@ -218,6 +233,11 @@ button { font: inherit; color: inherit; }
 }
 .shop-item.equipped { border-color: var(--accent); }
 .shop-item .name { font-weight: 700; }
+.shop-item.listen { cursor: pointer; }
+.play-btn {
+  width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); font-size: 0.95rem; padding-left: 3px;
+}
 .swatch { width: 36px; height: 36px; border-radius: 50%; }
 .shop-item .btn { width: 100%; }
 
@@ -238,6 +258,15 @@ button { font: inherit; color: inherit; }
   transform: translateX(-50%); background: var(--ink); color: var(--paper);
   padding: 12px 18px; border-radius: 999px; font-weight: 700; z-index: 50;
 }
+
+/* Longest-word line on the receipt */
+.r-best .r-note { color: #4d6455; font-size: 0.85rem; margin-top: 4px; }
+.r-best.found .r-note { color: var(--accent); font-weight: 700; }
+
+/* Load failure (offline) */
+.load-error { justify-content: center; text-align: center; }
+.load-error-card { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.load-error-icon { font-size: 2.6rem; }
 
 /* Phase interstitial */
 .interstitial {

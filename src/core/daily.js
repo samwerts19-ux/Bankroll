@@ -82,7 +82,13 @@ export function pickPromptIds(key, allIds) {
   return entry.picks.get(target);
 }
 
-/** fetchJson(path) resolves to parsed JSON, or null when the file is missing. */
+function requireLibrary(lib) {
+  if (!Array.isArray(lib?.prompts) || !lib.prompts.length) throw new Error('Could not load the prompt library');
+  return lib;
+}
+
+/** fetchJson(path) resolves to parsed JSON, or null when the file is missing or unreachable.
+ *  Throws when the prompt library can't be loaded (e.g. offline). */
 export async function loadDailyPuzzle(key, fetchJson) {
   const number = puzzleNumber(key);
   const index = await fetchJson('content/days/index.json');
@@ -91,7 +97,7 @@ export async function loadDailyPuzzle(key, fetchJson) {
   if (override && Array.isArray(override.prompts) && override.prompts.length) {
     return { key, number, prompts: override.prompts };
   }
-  const lib = await fetchJson('content/prompts.json');
+  const lib = requireLibrary(await fetchJson('content/prompts.json'));
   const byId = new Map(lib.prompts.map((p) => [p.id, p]));
   const prompts = pickPromptIds(key, [...byId.keys()]).map((id) => byId.get(id));
   return { key, number, prompts };
@@ -102,8 +108,7 @@ export async function loadDailyPuzzle(key, fetchJson) {
  * unlimited round can't preview the daily game. Resolves to null if the library won't load.
  */
 export async function loadRandomPuzzle(key, fetchJson, rand = Math.random) {
-  const lib = await fetchJson('content/prompts.json');
-  if (!lib || !Array.isArray(lib.prompts)) return null;
+  const lib = requireLibrary(await fetchJson('content/prompts.json'));
   const todays = new Set(pickPromptIds(key, lib.prompts.map((p) => p.id)));
   const rest = lib.prompts.filter((p) => !todays.has(p.id));
   const out = rest.length >= PROMPTS_PER_DAY ? rest : [...lib.prompts];

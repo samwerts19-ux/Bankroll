@@ -1,7 +1,8 @@
 import { h, tile } from './dom.js';
 import { money } from '../core/share.js';
 import { wordValue } from '../core/score.js';
-import { SHOP_ITEMS, itemById } from '../core/shop.js';
+import { SHOP_ITEMS } from '../core/shop.js';
+import { sortTiles, bankedIndex } from '../core/tiles.js';
 
 const longDate = (key) => {
   const [y, m, d] = key.split('-').map(Number);
@@ -13,7 +14,6 @@ export function logo() {
 }
 
 export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, onUnlimited, countdown }) {
-  const badge = data.equipped.badge ? itemById(data.equipped.badge)?.name : null;
   return h('main.screen.home',
     h('div.topbar',
       h('span.muted', { style: 'font-weight:700' }, `#${number}`),
@@ -25,7 +25,6 @@ export function homeScreen({ data, number, todayKey, played, stats, onPlay, onRe
       h('div.balance',
         h('span.money', { 'data-value': data.balance }, money(data.balance)),
         h('span.muted', 'in your bankroll'),
-        badge && h('span', { style: 'margin-top:6px;font-weight:700' }, badge),
       ),
       h('div.home-meta',
         h('span', `🔥 ${stats.streak}-day streak`),
@@ -60,7 +59,7 @@ export function howToScreen({ onBack, onPlay }) {
     h('h2', 'How to play'),
     h('ol',
       h('li', h('strong', 'Bank letters (2 min). '), 'Answer trivia. Each answer banks its first letter as a tile, so pick answers for the letters you want. Skipping (or Tab) costs 2s, then 4s, 8s…'),
-      h('li', h('strong', 'Cash in (1 min). '), 'Spell words of 3+ letters. Each tile works once.'),
+      h('li', h('strong', 'Cash in (1 min, plus 10s per tile). '), 'Spell words of 3+ letters. Each tile works once, and every tile you bank buys you more time.'),
       h('li', h('strong', 'Get paid. '), 'Longer words pay more, plus $25 per tile banked.'),
     ),
     h('div.pay-table', rows),
@@ -90,21 +89,32 @@ export function bankScreen({ number, timer, prompt, tiles, skipLabel, onSubmit, 
     type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
     enterkeyhint: 'go', 'aria-label': 'Your answer', placeholder: 'Type an answer',
   });
+  // The input's own text is transparent; this mirror draws it, with the banked letter in gold.
+  const mirrorText = h('span');
+  const mirror = h('div.answer-mirror', { 'aria-hidden': 'true' }, mirrorText);
+  const paint = () => {
+    const v = input.value;
+    const i = bankedIndex(v);
+    mirrorText.replaceChildren(...(i < 0 ? [v] : [v.slice(0, i), h('span.bank-letter', v[i]), v.slice(i + 1)]));
+    mirrorText.style.transform = `translateX(${-input.scrollLeft}px)`;
+  };
+  for (const ev of ['input', 'scroll', 'keyup', 'select', 'focus']) input.addEventListener(ev, paint);
+  const field = h('div.answer-field', mirror, input);
   const promptText = h('p.prompt-text', { 'aria-live': 'polite' }, prompt);
   const hint = h('p.hint', { 'aria-live': 'polite' });
-  const tray = h('div.tray', { 'aria-label': 'Banked letters' }, tiles.map((c) => tile(c)));
+  const tray = h('div.tray', { 'aria-label': 'Banked letters' }, sortTiles(tiles).map((c) => tile(c)));
   const skipBtn = h('button.btn.ghost.small', { type: 'button', onclick: onSkip }, skipLabel);
   const count = h('span', `${tiles.length}`);
   const form = h('form.answer-row', {
     onsubmit: (e) => { e.preventDefault(); onSubmit(input.value); },
-  }, input, h('button.btn', { type: 'submit' }, 'Bank'));
+  }, field, h('button.btn', { type: 'submit' }, 'Bank'));
   const root = h('main.screen.bank',
     h('div.topbar', h('span.phase-name', number ? `Bank #${number}` : 'Unlimited'), skipBtn),
     timer.root,
     h('section.prompt-card', promptText, form, hint),
     h('section.tray-wrap', h('div.tray-head', h('span', 'Your bank'), h('span', count, ' tiles')), tray),
   );
-  return { root, input, promptText, hint, tray, skipBtn, count };
+  return { root, input, paint, promptText, hint, tray, skipBtn, count };
 }
 
 export function cashScreen({ timer, onCash, onClear, onClose }) {
@@ -136,7 +146,7 @@ export function ledgerRow({ word, value }, onRefund) {
   );
 }
 
-export function receiptScreen({ number, unlimited = null, dateKey, detail, total, balance, onShare, onPlayAgain, onHome }) {
+export function receiptScreen({ number, unlimited = null, dateKey, detail, total, balance, longest, playerLongest, onShare, onPlayAgain, onHome }) {
   const words = detail?.wordValues ?? [];
   const totalEl = h('span.money', { 'data-value': 0 }, money(0));
   const receipt = h('section.receipt', { 'aria-label': 'Receipt', 'data-tiles': 'ivory' },
@@ -156,6 +166,7 @@ export function receiptScreen({ number, unlimited = null, dateKey, detail, total
         h('p.r-note', 'Practice only. Unlimited rounds don\u2019t change your bankroll or streak.'),
       ]
       : h('div.r-row', h('span', 'New bankroll'), h('span', money(balance))),
+    longest ? [h('hr'), longestLine(longest, playerLongest)] : null,
     detail?.banked?.length ? [
       h('hr'),
       h('p.r-head', 'Your answers'),
@@ -173,11 +184,11 @@ export function receiptScreen({ number, unlimited = null, dateKey, detail, total
   return { root, receipt, totalEl, total };
 }
 
-const SECTION_NAMES = { tiles: 'Tile skins', accent: 'Accent colors', sound: 'Sounds', badge: 'Badges' };
-const ACCENT_HEX = { mint: '#2e6b4a', cobalt: '#2f5da8', ruby: '#b23a48', saffron: '#b87c0c', violet: '#6b4fa0' };
+const SECTION_NAMES = { tiles: 'Tile skins', accent: 'Accent colors', sound: 'Sounds' };
+const ACCENT_HEX = { mint: '#2e6b4a', cobalt: '#2f5da8', ruby: '#b23a48', saffron: '#b87c0c', pinstripe: '#3d4a5c', violet: '#6b4fa0' };
 
-export function shopScreen({ data, onBack, onBuy, onEquip }) {
-  const kinds = ['tiles', 'accent', 'sound', 'badge'];
+export function shopScreen({ data, onBack, onBuy, onEquip, onPreview }) {
+  const kinds = ['tiles', 'accent', 'sound'];
   return h('main.screen.shop',
     h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span.money', money(data.balance))),
     h('h2', 'Shop'),
@@ -190,15 +201,20 @@ export function shopScreen({ data, onBack, onBuy, onEquip }) {
         let preview = null;
         if (kind === 'tiles') preview = h('div', { 'data-tiles': item.id, style: 'display:flex;gap:4px' }, tile('B', { small: true }), tile('$', { small: true }));
         if (kind === 'accent') preview = h('div.swatch', { style: `background:${ACCENT_HEX[item.id]}` });
-        if (kind === 'sound') preview = h('span', { style: 'font-size:1.6rem' }, '🔔');
-        if (kind === 'badge') preview = h('span', { style: 'font-size:1.6rem' }, item.name.split(' ')[0]);
-        const label = kind === 'badge' ? item.name.split(' ').slice(1).join(' ') : item.name;
+        if (kind === 'sound') preview = h('button.play-btn', { type: 'button', 'aria-label': `Hear ${item.name}`, onclick: (e) => { e.stopPropagation(); onPreview(item.id, e.currentTarget); } }, '▶');
+        const stop = (fn) => (e) => { e.stopPropagation(); fn(); };
         const btn = equipped
           ? h('button.btn.small', { disabled: true }, 'Equipped')
           : owned
-            ? h('button.btn.ghost.small', { onclick: () => onEquip(item.id) }, 'Equip')
-            : h('button.btn.small', { onclick: () => onBuy(item.id), disabled: data.balance < item.price, 'aria-label': `Buy ${item.name} for ${money(item.price)}` }, money(item.price));
-        return h(`div.shop-item${equipped ? '.equipped' : ''}`, preview, h('span.name', label), btn);
+            ? h('button.btn.ghost.small', { onclick: stop(() => onEquip(item.id)) }, 'Equip')
+            : h('button.btn.small', { onclick: stop(() => onBuy(item.id)), disabled: data.balance < item.price, 'aria-label': `Buy ${item.name} for ${money(item.price)}` }, money(item.price));
+        const card = h(`div.shop-item${equipped ? '.equipped' : ''}`, preview, h('span.name', item.name), btn);
+        // Tapping anywhere on a sound card plays a preview of it.
+        if (kind === 'sound') {
+          card.classList.add('listen');
+          card.addEventListener('click', () => onPreview(item.id, preview));
+        }
+        return card;
       })),
     )),
   );
@@ -218,5 +234,34 @@ export function statsScreen({ data, stats, onBack }) {
       stat('Best streak', `${stats.bestStreak}`),
     ),
     h('div.stat', h('strong', { style: 'font-size:1.4rem;font-variation-settings:var(--wide);letter-spacing:.04em' }, stats.longestWord ? stats.longestWord.toUpperCase() : 'None yet'), h('span.muted.small', 'Longest word')),
+  );
+}
+
+const letters = (n) => `${n} letters`;
+
+/** Receipt line: the longest word the banked tiles could spell, and whether the player found it. */
+function longestLine({ word, length, found }, playerLongest) {
+  return h(`div.r-best${found ? '.found' : ''}`,
+    h('div.r-row', h('span', 'Longest word possible'), h('span.w', word.toUpperCase())),
+    found
+      ? h('p.r-note', `You found it! ${letters(length)}, the longest your tiles could spell.`)
+      : h('p.r-note', playerLongest
+        ? `Your longest was ${playerLongest.toUpperCase()} (${letters(playerLongest.length)}). ${word.toUpperCase()} would have paid ${money(wordValue(length))}.`
+        : `${word.toUpperCase()} would have paid ${money(wordValue(length))}. Spot it next time.`),
+  );
+}
+
+export function errorScreen({ offline, onRetry, onHome }) {
+  return h('main.screen.load-error',
+    h('div.load-error-card',
+      h('p.load-error-icon', { 'aria-hidden': 'true' }, offline ? '📡' : '🏦'),
+      h('h2', offline ? "You're offline" : "The market didn't open"),
+      h('p.muted', offline
+        ? "Bankroll needs a connection to load today's prompts and dictionary. Check your connection and try again."
+        : "We couldn't load today's prompts or the dictionary. It's usually a blip, so try again in a moment."),
+      h('p.muted.small', 'Your bankroll and streak are safe on this device.'),
+    ),
+    h('button.btn.big', { onclick: onRetry }, 'Try again'),
+    onHome && h('button.link', { onclick: onHome, style: 'align-self:center' }, 'Back to home'),
   );
 }

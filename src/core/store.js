@@ -6,7 +6,7 @@ export function defaultData() {
     v: VERSION,
     balance: 0,
     owned: ['ivory', 'mint', 'chaching'],
-    equipped: { tiles: 'ivory', accent: 'mint', sound: 'chaching', badge: null },
+    equipped: { tiles: 'ivory', accent: 'mint', sound: 'chaching' },
     days: {},
     inProgress: null,
     settings: { muted: false },

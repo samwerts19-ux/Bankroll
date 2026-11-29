@@ -88,6 +88,8 @@ test('loadRandomPuzzle leaves out today\'s daily prompts', async () => {
   }
 });
 
-test('loadRandomPuzzle resolves to null when the library fails to load', async () => {
-  assert.equal(await loadRandomPuzzle('2026-12-01', async () => null), null);
+test('loading throws a clear error when the prompt library is unreachable', async () => {
+  const offline = async () => null;
+  await assert.rejects(loadDailyPuzzle('2026-12-01', offline), /prompt library/);
+  await assert.rejects(loadRandomPuzzle('2026-12-01', offline), /prompt library/);
 });
