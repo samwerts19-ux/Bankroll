@@ -4,7 +4,7 @@ A free daily trivia and word game with a finance theme.
 
 1. **Bank (2 minutes):** answer trivia prompts that have many right answers. Each correct answer banks its first letter as a tile, so pick answers that give you letters you want. Skips cost 2 seconds, then 4, 8, 16 and so on.
 2. **Cash in (1 minute):** spell words with your tiles. Each tile can be used once. Longer words pay more: 3 letters $150, 4 $250, 5 $400, 6 $550, 7 $750, and +$200 for every letter after that. Every banked tile also earns $25 interest.
-3. **Get paid:** your cash builds up day after day in your bankroll. Spend it on tile skins, colors and sounds. Every item you own boosts each day's bankroll deposit (up to +300% with the full set); your score and share stay the same.
+3. **Get paid:** your cash builds up day after day in your bankroll. Spend it on tile skins, colors and sounds. Every item you own boosts each day's bankroll deposit (up to +180% with the full set); your score and share stay the same.
 
 Everyone gets the same game each day, and each player gets one scored play.
 

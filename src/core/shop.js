@@ -1,24 +1,26 @@
 // bonus: the percent each owned item adds to every day's bankroll deposit.
-// Owning all of them adds +300%. Items count when owned, equipped or not.
+// Owning all of them adds +180%. Items count when owned, equipped or not.
 export const SHOP_ITEMS = [
   { id: 'ivory', kind: 'tiles', name: 'Ivory', price: 0, bonus: 0 },
-  { id: 'mintnote', kind: 'tiles', name: 'Mint Note', price: 4000, bonus: 5 },
-  { id: 'marble', kind: 'tiles', name: 'Marble', price: 10000, bonus: 13 },
-  { id: 'neon', kind: 'tiles', name: 'Neon Ticker', price: 16500, bonus: 22 },
-  { id: 'obsidian', kind: 'tiles', name: 'Obsidian', price: 25000, bonus: 33 },
-  { id: 'gold', kind: 'tiles', name: 'Gold Bullion', price: 50000, bonus: 68 },
+  { id: 'mintnote', kind: 'tiles', name: 'Mint Note', price: 4000, bonus: 3 },
+  { id: 'copper', kind: 'tiles', name: 'Copper Penny', price: 7000, bonus: 5 },
+  { id: 'marble', kind: 'tiles', name: 'Marble', price: 10000, bonus: 6 },
+  { id: 'neon', kind: 'tiles', name: 'Neon Ticker', price: 16500, bonus: 11 },
+  { id: 'obsidian', kind: 'tiles', name: 'Obsidian', price: 25000, bonus: 17 },
+  { id: 'platinum', kind: 'tiles', name: 'Platinum', price: 36000, bonus: 25 },
+  { id: 'gold', kind: 'tiles', name: 'Gold Bullion', price: 50000, bonus: 34 },
   { id: 'mint', kind: 'accent', name: 'Mint', price: 0, bonus: 0 },
-  { id: 'cobalt', kind: 'accent', name: 'Cobalt', price: 4000, bonus: 5 },
-  { id: 'ruby', kind: 'accent', name: 'Ruby', price: 6500, bonus: 9 },
-  { id: 'saffron', kind: 'accent', name: 'Saffron', price: 6500, bonus: 9 },
-  { id: 'pinstripe', kind: 'accent', name: 'Pinstripe', price: 10000, bonus: 13 },
-  { id: 'violet', kind: 'accent', name: 'Royal Violet', price: 12500, bonus: 16 },
+  { id: 'cobalt', kind: 'accent', name: 'Cobalt', price: 4000, bonus: 2 },
+  { id: 'ruby', kind: 'accent', name: 'Ruby', price: 6500, bonus: 5 },
+  { id: 'saffron', kind: 'accent', name: 'Saffron', price: 6500, bonus: 5 },
+  { id: 'pinstripe', kind: 'accent', name: 'Pinstripe', price: 10000, bonus: 6 },
+  { id: 'violet', kind: 'accent', name: 'Royal Violet', price: 12500, bonus: 8 },
   { id: 'chaching', kind: 'sound', name: 'Cha-ching', price: 0, bonus: 0 },
-  { id: 'typewriter', kind: 'sound', name: 'Typewriter', price: 6500, bonus: 9 },
-  { id: 'arcade', kind: 'sound', name: 'Arcade', price: 8000, bonus: 11 },
-  { id: 'coins', kind: 'sound', name: 'Coin Drop', price: 12500, bonus: 16 },
-  { id: 'ticker', kind: 'sound', name: 'Ticker Tape', price: 20000, bonus: 27 },
-  { id: 'bell', kind: 'sound', name: 'Opening Bell', price: 33000, bonus: 44 },
+  { id: 'typewriter', kind: 'sound', name: 'Typewriter', price: 6500, bonus: 4 },
+  { id: 'arcade', kind: 'sound', name: 'Arcade', price: 8000, bonus: 6 },
+  { id: 'coins', kind: 'sound', name: 'Coin Drop', price: 12500, bonus: 8 },
+  { id: 'ticker', kind: 'sound', name: 'Ticker Tape', price: 20000, bonus: 13 },
+  { id: 'bell', kind: 'sound', name: 'Opening Bell', price: 33000, bonus: 22 },
 ];
 
 // Items taken out of the shop, with what they cost. Anyone who bought one gets the cash back.

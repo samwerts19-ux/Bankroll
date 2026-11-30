@@ -309,7 +309,7 @@ function shopSections({ data, onBuy, onEquip, onPreview }) {
         const owned = data.owned.includes(item.id);
         const equipped = data.equipped[kind] === item.id;
         let preview = null;
-        if (kind === 'tiles') preview = h('div', { 'data-tiles': item.id, style: 'display:flex;gap:4px' }, tile('B', { small: true }), tile('$', { small: true }));
+        if (kind === 'tiles') preview = h('div', { 'data-tiles': item.id, style: 'display:flex;gap:4px' }, tile('Q', { small: true }), tile('$', { small: true }));
         if (kind === 'accent') preview = h('div.swatch', { style: `background:${ACCENT_HEX[item.id]}` });
         if (kind === 'sound') preview = h('button.play-btn', { type: 'button', 'aria-label': `Hear ${item.name}`, onclick: (e) => { e.stopPropagation(); onPreview(item.id, e.currentTarget); } }, playIcon());
         const stop = (fn) => (e) => { e.stopPropagation(); fn(); };

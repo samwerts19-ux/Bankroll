@@ -15,6 +15,13 @@
 [data-tiles='neon'] { --t-face: #18222b; --t-face-2: #0e151b; --t-edge: #050a0e; --t-letter: #7ff5e1; --t-glow: 0 0 6px rgba(127, 245, 225, 0.9), 0 0 14px rgba(127, 245, 225, 0.5); }
 [data-tiles='obsidian'] { --t-face: #2a2a2e; --t-face-2: #121214; --t-edge: #000; --t-letter: #e0bf6a; }
 [data-tiles='gold'] { --t-edge: #8a6414; --t-letter: #4a3407; --t-bg: linear-gradient(160deg, #fbe7a6 0%, #e1b74c 45%, #c08c23 100%); }
+[data-tiles='copper'] { --t-edge: #6b3518; --t-letter: #fff1e4; --t-bg: linear-gradient(160deg, #e0a174 0%, #b86b3e 50%, #8f4a25 100%); }
+[data-tiles='platinum'] {
+  --t-edge: #4f5862; --t-letter: #1d242c;
+  --t-bg:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 3px),
+    linear-gradient(160deg, #eef2f6 0%, #bcc5cf 45%, #8a95a1 100%);
+}
 [data-tiles='ivory'] { --t-face: #fbfbf7; }
 
 .tile {
