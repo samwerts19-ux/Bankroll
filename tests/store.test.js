@@ -76,9 +76,10 @@ test('recordDay keeps receipt detail for the day', () => {
   assert.deepEqual(d.days['2026-12-01'].detail, detail);
 });
 
-test('shop: six options per cosmetic, no badges', () => {
-  for (const kind of ['tiles', 'accent', 'sound']) {
-    assert.equal(SHOP_ITEMS.filter((i) => i.kind === kind).length, 6, kind);
+test('shop: eight tile skins, six accents and six sounds, no badges', () => {
+  const counts = { tiles: 8, accent: 6, sound: 6 };
+  for (const kind of Object.keys(counts)) {
+    assert.equal(SHOP_ITEMS.filter((i) => i.kind === kind).length, counts[kind], kind);
   }
   assert.deepEqual([...new Set(SHOP_ITEMS.map((i) => i.kind))].sort(), ['accent', 'sound', 'tiles']);
   assert.equal(new Set(SHOP_ITEMS.map((i) => i.id)).size, SHOP_ITEMS.length, 'ids are unique');
@@ -94,26 +95,26 @@ test('retired badges are refunded and unequipped', () => {
   assert.equal(d.balance, 45100);
 });
 
-test('owning every paid item adds +300% to bankroll deposits', async () => {
+test('owning every paid item adds +180% to bankroll deposits', async () => {
   const { portfolioBonus } = await import('../src/core/shop.js');
-  assert.equal(portfolioBonus(SHOP_ITEMS.map((i) => i.id)), 300);
+  assert.equal(portfolioBonus(SHOP_ITEMS.map((i) => i.id)), 180);
   assert.equal(portfolioBonus(defaultData().owned), 0);
   for (const i of SHOP_ITEMS) assert.equal(i.bonus > 0, i.price > 0, `${i.id} bonus`);
 });
 
 test('portfolio bonus boosts the bankroll, not the day score', () => {
   let d = defaultData();
-  d.owned.push('gold', 'cobalt'); // +68% +5%
+  d.owned.push('gold', 'cobalt'); // +34% +2%
   d = recordDay(d, '2026-12-01', result(1000));
   const day = d.days['2026-12-01'];
   assert.equal(day.total, 1000);
-  assert.equal(day.bonusPct, 73);
-  assert.equal(day.bonus, 730);
-  assert.equal(day.deposit, 1730);
-  assert.equal(d.balance, 1730);
+  assert.equal(day.bonusPct, 36);
+  assert.equal(day.bonus, 360);
+  assert.equal(day.deposit, 1360);
+  assert.equal(d.balance, 1360);
   const s = stats(d, '2026-12-01');
   assert.equal(s.bestDay, 1000);
-  assert.equal(s.totalEarned, 1730);
+  assert.equal(s.totalEarned, 1360);
 });
 
 test('bonus counts owned items whether or not they are equipped', () => {
@@ -121,5 +122,5 @@ test('bonus counts owned items whether or not they are equipped', () => {
   d.owned.push('bell');
   assert.equal(d.equipped.sound, 'chaching');
   d = recordDay(d, '2026-12-01', result(500));
-  assert.equal(d.balance, 720);
+  assert.equal(d.balance, 610);
 });
