@@ -25,7 +25,7 @@ import { normalizeCode, isFriendCode } from './friends/book.js';
 const app = document.getElementById('app');
 const store = createStore();
 let data = store.load();
-// Badges left the shop; anyone who bought one gets their cash back.
+// Items that left the shop (badges, Marble) are refunded and unequipped.
 const badgeRefund = retireItems(data);
 if (badgeRefund) store.save(data);
 let loop = null;
@@ -1235,4 +1235,4 @@ document.addEventListener('visibilitychange', () => {
 applyCosmetics();
 if (!resumeDuel() && !resume() && !resumeFriendLink()) home();
 queueFriendSync();
-if (badgeRefund) toast(`Badges are gone from the shop. ${money(badgeRefund)} refunded`, 3200);
+if (badgeRefund) toast(`Retired shop items refunded: ${money(badgeRefund)}`, 3200);

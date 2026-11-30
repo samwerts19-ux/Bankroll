@@ -111,7 +111,7 @@ async function run(viewport, tag, colorScheme = 'light') {
   await page.reload();
   await page.click('text=Shop');
   await page.waitForSelector('.shop');
-  await page.click('.shop-item:has-text("Marble") button');
+  await page.click('.shop-item:has-text("Copper Penny") button');
   await page.waitForTimeout(300);
   await shot('10-shop');
   await page.click('text=Back');
