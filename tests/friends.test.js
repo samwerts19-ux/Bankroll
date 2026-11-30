@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { makeBook, memoryDb, cleanProfile, cleanName, normalizeCode, isFriendCode, randomFriendCode, MAX_FRIENDS, CODE_ALPHABET } from '../src/friends/book.js';
+import { makeBook, memoryDb, cleanProfile, cleanName, normalizeCode, isFriendCode, randomFriendCode, MAX_FRIENDS, CODE_ALPHABET, ONLINE_MS, INVITE_MS } from '../src/friends/book.js';
 import { friendProfile } from '../src/friends/profile.js';
 import { defaultData, recordDay } from '../src/core/store.js';
 
@@ -43,9 +43,9 @@ test('profiles keep only sane numbers', () => {
 test('a new player needs a name and gets a code', () => {
   const book = setup();
   assert.deepEqual(book.sync(KEY_A, { profile: { balance: 5 } }), { error: 'name' });
-  assert.deepEqual(book.sync(KEY_A, { profile: { name: 'Sam', balance: 5 } }), { code: 'AAAAAA' });
+  assert.deepEqual(book.sync(KEY_A, { profile: { name: 'Sam', balance: 5 } }), { code: 'AAAAAA', invites: [] });
   // Same key, same player: the code never changes, and the name can be left out.
-  assert.deepEqual(book.sync(KEY_A, { profile: { balance: 9 } }), { code: 'AAAAAA' });
+  assert.deepEqual(book.sync(KEY_A, { profile: { balance: 9 } }), { code: 'AAAAAA', invites: [] });
   assert.equal(book.list(KEY_A).me.balance, 9);
   assert.equal(book.list(KEY_A).me.name, 'Sam');
 });
@@ -162,4 +162,52 @@ test('friend calls tell a network failure, a refusal and a server crash apart', 
   } finally {
     console.warn = quiet;
   }
+});
+
+test('a friend is online while their page checks in', () => {
+  let t = 1_000_000;
+  let n = 0;
+  const book = makeBook(memoryDb(), { now: () => t, newCode: () => ['AAAAAA', 'BBBBBB'][n++] });
+  book.sync(KEY_A, { profile: { name: 'Sam' } });
+  book.sync(KEY_B, { profile: { name: 'Jo' } });
+  book.add(KEY_A, { code: 'BBBBBB' });
+  assert.equal(book.list(KEY_A).friends[0].online, true);
+  t += ONLINE_MS + 1;
+  book.sync(KEY_A, {}); // only Sam checks in
+  assert.equal(book.list(KEY_A).friends[0].online, false);
+  assert.equal(book.list(KEY_B).friends[0].online, true);
+});
+
+test('friends can invite each other into a match room', () => {
+  let t = 5_000_000;
+  let n = 0;
+  const book = makeBook(memoryDb(), { now: () => t, newCode: () => ['AAAAAA', 'BBBBBB', 'CCCCCC'][n++] });
+  book.sync(KEY_A, { profile: { name: 'Sam' } });
+  book.sync(KEY_B, { profile: { name: 'Jo' } });
+  book.sync(KEY_C, { profile: { name: 'Al' } });
+  book.add(KEY_A, { code: 'BBBBBB' });
+  assert.deepEqual(book.invite(KEY_A, { code: 'CCCCCC', room: 'WXYZ' }), { error: 'notfriend' });
+  assert.deepEqual(book.invite(KEY_A, { code: 'BBBBBB', room: 'no' }), { error: 'room' });
+  assert.deepEqual(book.invite(KEY_A, { code: 'BBBBBB', room: 'WXYZ' }), { ok: true });
+  assert.deepEqual(book.sync(KEY_B, {}).invites, [{ from: 'AAAAAA', name: 'Sam', room: 'WXYZ', at: t }]);
+  assert.equal(book.list(KEY_B).invites.length, 1);
+  assert.deepEqual(book.list(KEY_A).invites, [], 'the sender has none');
+  // A newer invite from the same friend replaces the old one.
+  t += 1000;
+  book.invite(KEY_A, { code: 'BBBBBB', room: 'QRST' });
+  assert.deepEqual(book.sync(KEY_B, {}).invites.map((i) => i.room), ['QRST']);
+  // Dismissing clears it; so does time.
+  book.dismiss(KEY_B, { code: 'AAAAAA' });
+  assert.deepEqual(book.sync(KEY_B, {}).invites, []);
+  book.invite(KEY_A, { code: 'BBBBBB', room: 'QRST' });
+  t += INVITE_MS + 1;
+  assert.deepEqual(book.sync(KEY_B, {}).invites, []);
+});
+
+test('the statement is titled with the player name', async () => {
+  const { statementTitle } = await import('../src/ui/screens.js');
+  assert.equal(statementTitle('Steph'), "Steph's Statement");
+  assert.equal(statementTitle('James'), "James' Statement");
+  assert.equal(statementTitle('  '), 'Statement');
+  assert.equal(statementTitle(undefined), 'Statement');
 });

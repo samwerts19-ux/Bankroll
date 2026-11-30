@@ -47,4 +47,6 @@ export const FRIEND_ERRORS = {
   unknown: 'No player has that code',
   full: 'That friend list is full',
   name: 'Pick a name first',
+  notfriend: 'You can only invite friends',
+  room: "That match code isn't right",
 };

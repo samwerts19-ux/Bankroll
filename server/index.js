@@ -5,7 +5,7 @@
  *   GET /room/<CODE>                (WebSocket upgrade) → that room's DuelRoom
  *   GET /result/<CODE>/<MATCH_ID>   a finished match's result, so a device that was
  *                                   away can settle its wager later
- *   POST /friends/<sync|list|add|remove>
+ *   POST /friends/<sync|list|add|remove|invite|dismiss>
  *                                   Friends: { secret, profile, code? } → the Players object
  *
  * The room's logic is pure and lives in src/duel/rules.js (shared with the tests);
@@ -58,7 +58,7 @@ async function friendsRoute(req, env, route) {
   // Every player lives in one Players object: small rows, and friend lookups need them all in one place.
   try {
     const stub = env.PLAYERS.get(env.PLAYERS.idFromName('all'));
-    const out = await stub.handle(route, await keyOf(body.secret), { profile: body.profile, code: body.code });
+    const out = await stub.handle(route, await keyOf(body.secret), { profile: body.profile, code: body.code, room: body.room });
     return json(out, out.error ? 400 : 200);
   } catch (e) {
     // Shows up in the worker's logs (observability is on), and the page can read it.
@@ -76,7 +76,7 @@ export default {
       if (!isRoomCode(res[1])) return json({ error: 'bad code' }, 400);
       return env.ROOMS.get(env.ROOMS.idFromName(res[1])).result(res[2]).then((r) => json(r));
     }
-    const fr = /^\/friends\/(sync|list|add|remove)$/.exec(url.pathname);
+    const fr = /^\/friends\/(sync|list|add|remove|invite|dismiss)$/.exec(url.pathname);
     if (fr) return friendsRoute(req, env, fr[1]);
     const m = /^\/room\/([A-Z]+)$/.exec(url.pathname);
     if (!m) return new Response('Bankroll match server', { status: url.pathname === '/' ? 200 : 404 });
@@ -228,6 +228,7 @@ export class Players extends DurableObject {
       balance INTEGER NOT NULL DEFAULT 0, earned INTEGER NOT NULL DEFAULT 0, streak INTEGER NOT NULL DEFAULT 0,
       day TEXT, day_total INTEGER, seen INTEGER)`);
     this.sql.exec('CREATE TABLE IF NOT EXISTS friends (a TEXT NOT NULL, b TEXT NOT NULL, PRIMARY KEY (a, b))');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS invites (to_code TEXT NOT NULL, from_code TEXT NOT NULL, room TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (to_code, from_code))');
     const COLS = { name: 'name', balance: 'balance', earned: 'earned', streak: 'streak', day: 'day', dayTotal: 'day_total', seen: 'seen' };
     const row = (r) => (r ? { key: r.key, code: r.code, name: r.name, balance: r.balance, earned: r.earned, streak: r.streak, day: r.day, dayTotal: r.day_total, seen: r.seen } : null);
     const one = (q, ...args) => row(this.sql.exec(q, ...args).toArray()[0]);
@@ -247,6 +248,12 @@ export class Players extends DurableObject {
       unlink: (a, b) => this.sql.exec('DELETE FROM friends WHERE (a = ? AND b = ?) OR (a = ? AND b = ?)', a, b, b, a),
       friendsOf: (code) => this.sql.exec('SELECT p.* FROM friends f JOIN players p ON p.code = f.b WHERE f.a = ?', code).toArray().map(row),
       countFriends: (code) => this.sql.exec('SELECT COUNT(*) AS n FROM friends WHERE a = ?', code).one().n,
+      putInvite: (to, from, room, at) => this.sql.exec('INSERT OR REPLACE INTO invites (to_code, from_code, room, at) VALUES (?, ?, ?, ?)', to, from, room, at),
+      dropInvite: (to, from) => this.sql.exec('DELETE FROM invites WHERE to_code = ? AND from_code = ?', to, from),
+      invitesFor: (to) => {
+        this.sql.exec('DELETE FROM invites WHERE at < ?', Date.now() - 24 * 3600_000); // tidy up old ones
+        return this.sql.exec('SELECT from_code, room, at FROM invites WHERE to_code = ?', to).toArray().map((r) => ({ from: r.from_code, room: r.room, at: r.at }));
+      },
     });
   }
 
