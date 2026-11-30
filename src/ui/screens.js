@@ -1,4 +1,5 @@
 import { h, tile } from './dom.js';
+import { cashStack } from './cash.js';
 import { money } from '../core/share.js';
 import { wordValue } from '../core/score.js';
 import { BONUS_WORD_VALUE } from '../core/bonus.js';
@@ -60,6 +61,7 @@ export function homeScreen({ data, number, todayKey, played, stats, onPlay, onRe
         h('span.muted', 'in your bankroll'),
       ),
     ),
+    h('div.home-cash', cashStack(data.balance)),
     h('div.home-actions',
       played
         ? [
