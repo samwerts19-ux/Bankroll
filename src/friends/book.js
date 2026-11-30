@@ -11,8 +11,11 @@
  *   link(a, b), unlink(a, b)              → friendship both ways, by code
  *   friendsOf(code)                       → player rows
  *   countFriends(code)                    → number
+ *   putInvite(to, from, room, at), dropInvite(to, from)
+ *   invitesFor(to)                        → [{ from, room, at }]
  * }
  */
+import { isRoomCode } from '../duel/rules.js';
 
 // No I, O, 0 or 1, so a code read aloud or off a screen can't be misread.
 export const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -20,6 +23,10 @@ export const CODE_LEN = 6;
 export const MAX_FRIENDS = 100;
 export const MAX_NAME = 20;
 const MAX_MONEY = 1e12;
+/** A device that checked in this recently counts as online (pages check in every 20s while open). */
+export const ONLINE_MS = 90_000;
+/** A match invite is shown for this long. */
+export const INVITE_MS = 10 * 60_000;
 
 const CODE_RE = new RegExp(`^[${CODE_ALPHABET}]{${CODE_LEN}}$`);
 export const isFriendCode = (c) => typeof c === 'string' && CODE_RE.test(c);
@@ -67,7 +74,7 @@ export function cleanProfile(p) {
 }
 
 /** What a friend sees of a player. Never the key. */
-export const publicView = (r) => ({
+export const publicView = (r, now = Date.now()) => ({
   code: r.code,
   name: r.name,
   balance: r.balance ?? 0,
@@ -76,6 +83,7 @@ export const publicView = (r) => ({
   day: r.day ?? null,
   dayTotal: r.dayTotal ?? null,
   seen: r.seen ?? null,
+  online: r.seen != null && now - r.seen < ONLINE_MS,
 });
 
 const byBalance = (a, b) => b.balance - a.balance || a.name.localeCompare(b.name);
@@ -103,16 +111,29 @@ export function makeBook(db, { now = Date.now, newCode = randomFriendCode } = {}
     return { me: { ...me, ...fields } };
   }
 
-  const listFor = (me) => ({
-    me: publicView(me),
-    friends: db.friendsOf(me.code).map(publicView).sort(byBalance),
-  });
+  /** Live match invites to this player, newest first, with who sent them. */
+  function invites(me) {
+    const t = now();
+    return db.invitesFor(me.code)
+      .filter((i) => t - i.at < INVITE_MS)
+      .map((i) => ({ from: i.from, name: db.byCode(i.from)?.name ?? 'A friend', room: i.room, at: i.at }))
+      .sort((a, b) => b.at - a.at);
+  }
+
+  const listFor = (me) => {
+    const t = now();
+    return {
+      me: publicView(me, t),
+      friends: db.friendsOf(me.code).map((f) => publicView(f, t)).sort(byBalance),
+      invites: invites(me),
+    };
+  };
 
   return {
     /** Store this device's numbers. → { code } */
     sync(key, { profile } = {}) {
       const e = ensure(key, profile);
-      return e.error ? e : { code: e.me.code };
+      return e.error ? e : { code: e.me.code, invites: invites(e.me) };
     },
 
     /** → { me, friends } */
@@ -135,7 +156,26 @@ export function makeBook(db, { now = Date.now, newCode = randomFriendCode } = {}
         if (db.countFriends(e.me.code) >= MAX_FRIENDS || db.countFriends(c) >= MAX_FRIENDS) return { error: 'full' };
         db.link(e.me.code, c);
       }
-      return { ...listFor(e.me), added: publicView(other), already };
+      return { ...listFor(e.me), added: publicView(other, now()), already };
+    },
+
+    /** Invite a friend into a match room. Only friends can invite each other. → { ok } */
+    invite(key, { profile, code, room } = {}) {
+      const e = ensure(key, profile);
+      if (e.error) return e;
+      const c = normalizeCode(code);
+      if (!isRoomCode(room)) return { error: 'room' };
+      if (!db.friendsOf(e.me.code).some((f) => f.code === c)) return { error: 'notfriend' };
+      db.putInvite(c, e.me.code, room, now());
+      return { ok: true };
+    },
+
+    /** Clear an invite this player was sent (joined or dismissed). → { ok } */
+    dismiss(key, { profile, code } = {}) {
+      const e = ensure(key, profile);
+      if (e.error) return e;
+      db.dropInvite(e.me.code, normalizeCode(code));
+      return { ok: true };
     },
 
     /** Remove a friend, for both players. → { me, friends } */
@@ -143,7 +183,7 @@ export function makeBook(db, { now = Date.now, newCode = randomFriendCode } = {}
       const e = ensure(key, profile);
       if (e.error) return e;
       const c = normalizeCode(code);
-      if (isFriendCode(c)) db.unlink(e.me.code, c);
+      if (isFriendCode(c)) { db.unlink(e.me.code, c); db.dropInvite(e.me.code, c); db.dropInvite(c, e.me.code); }
       return listFor(e.me);
     },
   };
@@ -153,6 +193,7 @@ export function makeBook(db, { now = Date.now, newCode = randomFriendCode } = {}
 export function memoryDb() {
   const players = new Map();
   const links = new Set();
+  const invites = new Map();
   const pair = (a, b) => `${a}>${b}`;
   const byCode = (code) => [...players.values()].find((p) => p.code === code) ?? null;
   return {
@@ -164,5 +205,8 @@ export function memoryDb() {
     unlink: (a, b) => { links.delete(pair(a, b)); links.delete(pair(b, a)); },
     friendsOf: (code) => [...links].filter((l) => l.startsWith(`${code}>`)).map((l) => ({ ...byCode(l.slice(code.length + 1)) })),
     countFriends: (code) => [...links].filter((l) => l.startsWith(`${code}>`)).length,
+    putInvite: (to, from, room, at) => { invites.set(pair(to, from), { to, from, room, at }); },
+    dropInvite: (to, from) => { invites.delete(pair(to, from)); },
+    invitesFor: (to) => [...invites.values()].filter((i) => i.to === to).map(({ from, room, at }) => ({ from, room, at })),
   };
 }

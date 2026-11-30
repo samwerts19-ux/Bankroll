@@ -27,6 +27,7 @@ const soundIcon = (muted) => icon(muted
   ? [SPEAKER, 'M16 9.5l5 5M21 9.5l-5 5']
   : [SPEAKER, 'M15.5 9a4 4 0 0 1 0 6', 'M18 6.5a7.5 7.5 0 0 1 0 11']);
 const playIcon = () => icon(['M8 5.5v13l10.5-6.5z']);
+const settingsIcon = () => icon(['M4 21v-7', 'M4 10V3', 'M12 21v-9', 'M12 8V3', 'M20 21v-5', 'M20 12V3', 'M1 14h6', 'M9 8h6', 'M17 16h6']);
 
 const longDate = (key) => {
   const [y, m, d] = key.split('-').map(Number);
@@ -37,11 +38,19 @@ export function logo() {
   return h('h1.logo', { 'aria-label': 'Bankroll' }, [...'BANKROLL'].map((c) => tile(c, { label: '' })));
 }
 
-export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, onUnlimited, onMultiplayer, onFriends, countdown }) {
-  return h('main.screen.home',
+/**
+ * Home. On wide screens (see .home-wide in base.css) `side.left` and `side.right`
+ * (the Friends and Shop panels) sit beside it; on phones they're hidden and the
+ * links below do the same job.
+ */
+export function homeScreen({ data, number, todayKey, played, stats, onPlay, onReceipt, onShop, onStats, onHowTo, onMute, onSettings, onUnlimited, onMultiplayer, onFriends, countdown, side = null }) {
+  const main = h('main.screen.home',
     h('div.topbar',
       h('div.topbar-left', h('span.muted', { style: 'font-weight:700' }, `#${number}`), h('span.beta-tag', 'Open beta')),
-      h('button.icon-btn', { onclick: onMute, 'aria-label': data.settings.muted ? 'Turn sound on' : 'Turn sound off' }, soundIcon(data.settings.muted)),
+      h('div.topbar-right',
+        h('button.icon-btn', { onclick: onMute, 'aria-label': data.settings.muted ? 'Turn sound on' : 'Turn sound off' }, soundIcon(data.settings.muted)),
+        h('button.icon-btn', { onclick: onSettings, 'aria-label': 'Settings' }, settingsIcon()),
+      ),
     ),
     h('section.home-hero',
       logo(),
@@ -70,10 +79,45 @@ export function homeScreen({ data, number, todayKey, played, stats, onPlay, onRe
       ),
       h('div.home-links',
         h('button.link', { onclick: onHowTo }, 'How to play'),
-        h('button.link', { onclick: onShop }, 'Shop'),
+        h('button.link', { onclick: onShop, class: side ? 'wide-dup' : null }, 'Shop'),
         h('button.link', { onclick: onStats }, 'Statement'),
-        h('button.link', { onclick: onFriends }, 'Friends'),
+        h('button.link', { onclick: onFriends, class: side ? 'wide-dup' : null }, 'Friends'),
       ),
+    ),
+  );
+  if (!side) return main;
+  return h('div.home-wide', side.left, main, side.right);
+}
+
+/** Settings: your name (what friends and opponents see), sound, and your friend code. */
+export function settingsScreen({ data, friendCode, onBack, onName, onMute, onShareCode }) {
+  const nameInput = h('input.answer.plain', { type: 'text', maxlength: 20, autocomplete: 'nickname', placeholder: 'Your name', value: data.settings.name ?? '', 'aria-label': 'Your name' });
+  const saveBtn = h('button.btn', { type: 'submit' }, 'Save');
+  return h('main.screen.settings',
+    h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span')),
+    h('h2', 'Settings'),
+    h('section.set-group',
+      h('h3', 'Your name'),
+      h('p.small.muted', 'Friends and other players in a match see this name.'),
+      h('form.answer-row', {
+        onsubmit: (e) => {
+          e.preventDefault();
+          const n = nameInput.value.trim();
+          if (!n) { nameInput.focus(); nameInput.classList.add('need'); return; }
+          onName(n);
+        },
+      }, h('div.answer-field', nameInput), saveBtn),
+    ),
+    h('section.set-group',
+      h('h3', 'Sound'),
+      h('label.set-toggle',
+        h('span', 'Sound effects'),
+        h('input', { type: 'checkbox', role: 'switch', checked: !data.settings.muted, onchange: (e) => onMute(!e.currentTarget.checked) }),
+      ),
+    ),
+    friendCode && h('section.set-group',
+      h('h3', 'Friend code'),
+      h('div.set-row', h('strong.code-text', friendCode), h('button.btn.ghost.small', { onclick: onShareCode }, 'Copy invite link')),
     ),
   );
 }
@@ -244,7 +288,6 @@ const SECTION_NAMES = { tiles: 'Tile skins', accent: 'Accent colors', sound: 'So
 const ACCENT_HEX = { mint: '#2e6b4a', cobalt: '#2f5da8', ruby: '#b23a48', saffron: '#b87c0c', pinstripe: '#3d4a5c', violet: '#6b4fa0' };
 
 export function shopScreen({ data, onBack, onBuy, onEquip, onPreview }) {
-  const kinds = ['tiles', 'accent', 'sound'];
   return h('main.screen.shop',
     h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span.money', money(data.balance))),
     h('h2', 'Shop'),
@@ -253,7 +296,14 @@ export function shopScreen({ data, onBack, onBuy, onEquip, onPreview }) {
       h('strong', `+${portfolioBonus(data.owned)}%`),
       h('span.muted.small', "Every item you own adds to each day's bankroll deposit, equipped or not. Your score and share stay the same."),
     ),
-    kinds.map((kind) => h('section.shop-section',
+    shopSections({ data, onBuy, onEquip, onPreview }),
+  );
+}
+
+/** The shop's three sections of item cards, shared by the Shop screen and the home panel. */
+function shopSections({ data, onBuy, onEquip, onPreview }) {
+  const kinds = ['tiles', 'accent', 'sound'];
+  return kinds.map((kind) => h('section.shop-section',
       h('h3', SECTION_NAMES[kind]),
       h('div.shop-grid', SHOP_ITEMS.filter((i) => i.kind === kind).map((item) => {
         const owned = data.owned.includes(item.id);
@@ -276,8 +326,23 @@ export function shopScreen({ data, onBack, onBuy, onEquip, onPreview }) {
         }
         return card;
       })),
-    )),
+    ));
+}
+
+/** The Shop panel beside the home screen on wide screens. */
+export function shopPanel({ data, onOpen, onBuy, onEquip, onPreview }) {
+  return h('aside.side-panel.side-shop', { 'aria-label': 'Shop' },
+    h('div.panel-head', h('h3', 'Shop'), h('span.money', money(data.balance))),
+    h('p.small.muted.panel-sub', `Portfolio bonus +${portfolioBonus(data.owned)}% on each day's deposit`),
+    h('div.panel-body', shopSections({ data, onBuy, onEquip, onPreview })),
   );
+}
+
+/** "Steph's Statement", "James' Statement", or just "Statement" with no name set. */
+export function statementTitle(name) {
+  const n = (name ?? '').trim();
+  if (!n) return 'Statement';
+  return `${n}${/s$/i.test(n) ? "'" : "'s"} Statement`;
 }
 
 export function statsScreen({ data, stats, duels, onBack }) {
@@ -285,7 +350,7 @@ export function statsScreen({ data, stats, duels, onBack }) {
   const line = (label, value, cls = '') => h(`div.st-row${cls}`, h('span', label), h('span.money', value));
   return h('main.screen.stats',
     h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span')),
-    h('h2', 'Statement'),
+    h('h2', statementTitle(data.settings.name)),
     h('section.statement', { 'aria-label': 'Your statement' },
       h('div.st-balance', h('span.muted.small', 'Bankroll'), h('span.money', money(data.balance))),
       h('hr'),

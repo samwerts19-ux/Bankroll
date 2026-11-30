@@ -11,6 +11,7 @@ const shortDate = (key) => {
 /** "Played today · $1,200 · 3-day streak", from the viewer's own date. */
 function activity(p, todayKey) {
   const parts = [];
+  if (p.online) parts.push('Online');
   if (p.day === todayKey) parts.push(`Played today · ${money(p.dayTotal ?? 0)}`);
   else if (p.day) parts.push(`Last played ${shortDate(p.day)}`);
   else parts.push("Hasn't played yet");
@@ -24,7 +25,18 @@ function activity(p, todayKey) {
  * The returned root has update({ me, friends, state }) so a refresh doesn't wipe
  * what's being typed.
  */
-export function friendsScreen({ name, me, friends, state, todayKey, pendingCode, onBack, onJoin, onAdd, onRemove, onShare }) {
+/** The green "online now" dot, or a hollow one. Its meaning is also in the text beside it. */
+const presenceDot = (p) => h(`span.dot${p.online ? '.on' : ''}`, { 'aria-hidden': 'true' });
+
+/** "Invite" for an online friend: starts a match room and sends them its code. */
+const inviteBtn = (p, onInvite) => (p.online && onInvite
+  ? h('button.btn.small.f-invite', { type: 'button', 'aria-label': `Invite ${p.name} to a match`, onclick: (e) => { e.currentTarget.disabled = true; onInvite(p); } }, 'Invite')
+  : null);
+
+/** Online friends first, then richest first. */
+const byPresence = (a, b) => Number(b.online) - Number(a.online) || b.balance - a.balance;
+
+export function friendsScreen({ name, me, friends, state, todayKey, pendingCode, onBack, onJoin, onAdd, onRemove, onShare, onInvite }) {
   const top = h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span'));
 
   if (!me) {
@@ -75,13 +87,14 @@ export function friendsScreen({ name, me, friends, state, todayKey, pendingCode,
     }, 'Remove');
     return h(`div.f-row${you ? '.you' : ''}`,
       h('div.f-who',
-        h('strong', p.name, you ? h('span.muted.small', ' (you)') : null),
-        h('span.small.muted', activity(p, todayKey)),
+        h('strong', you ? null : presenceDot(p), p.name, you ? h('span.muted.small', ' (you)') : null),
+        h('span.small.muted', activity(you ? { ...p, online: false } : p, todayKey)),
         remove,
       ),
       h('div.f-money',
         h('span.money', money(p.balance)),
         h('span.small.muted', `${money(p.earned)} earned`),
+        you ? null : inviteBtn(p, onInvite),
       ),
     );
   };
@@ -93,7 +106,7 @@ export function friendsScreen({ name, me, friends, state, todayKey, pendingCode,
     if (!fs.length) list.append(h('p.muted.small.f-empty', 'No friends yet. Send your code to someone, or add theirs above.'));
     note.textContent = st === 'offline'
       ? "Can't reach the server right now. These are the last numbers seen."
-      : st === 'loading' ? 'Updating…' : `${plural(fs.length, 'friend')} · updates every 20 seconds`;
+      : st === 'loading' ? 'Updating…' : `${plural(fs.length, 'friend')} · ${fs.filter((f) => f.online).length} online · updates every 20 seconds`;
   }
 
   const root = h('main.screen.friends',
@@ -119,6 +132,45 @@ export function friendsScreen({ name, me, friends, state, todayKey, pendingCode,
     list,
     note,
   );
+  let current = { me, friends, state };
+  fill(current);
+  root.update = (next) => { current = { ...current, ...next }; fill(current); };
+  return root;
+}
+
+/**
+ * The Friends panel beside the home screen on wide screens: who's online (with
+ * Invite), everyone's bankroll, and a way in for a player with no friend code yet.
+ * update({ me, friends, state }) refreshes it in place.
+ */
+export function friendsPanel({ me, friends, state, todayKey, onOpen, onInvite, onShare }) {
+  const body = h('div.panel-body');
+  const root = h('aside.side-panel.side-friends', { 'aria-label': 'Friends' },
+    h('div.panel-head', h('h3', 'Friends'), h('button.link.small', { onclick: onOpen }, me ? 'Manage' : 'Open')),
+    body,
+  );
+  const fill = ({ me: m, friends: fs, state: st }) => {
+    if (!m) {
+      body.replaceChildren(
+        h('p.small.muted', "See your friends' bankrolls, who's online, and invite them to a match."),
+        h('button.btn.small', { onclick: onOpen }, 'Get my friend code'),
+      );
+      return;
+    }
+    const sorted = [...fs].sort(byPresence);
+    const online = fs.filter((f) => f.online).length;
+    body.replaceChildren(...[
+      h('p.small.muted.panel-sub', fs.length ? `${online} of ${plural(fs.length, 'friend')} online` : 'No friends yet'),
+      sorted.length
+        ? h('ul.p-list', sorted.map((f) => h('li.p-row',
+          h('div.p-who', h('strong', presenceDot(f), f.name), h('span.small.muted', activity(f, todayKey))),
+          h('div.p-right', h('span.money', money(f.balance)), inviteBtn(f, onInvite)),
+        )))
+        : h('p.small.muted', 'Send your code to a friend, or add theirs.'),
+      h('div.p-code', h('span.small.muted', 'Your code'), h('strong.code-text', m.code), h('button.link.small', { onclick: onShare }, 'Copy link')),
+      st === 'offline' ? h('p.small.muted', "Can't reach the server right now.") : null,
+    ].filter(Boolean));
+  };
   let current = { me, friends, state };
   fill(current);
   root.update = (next) => { current = { ...current, ...next }; fill(current); };
