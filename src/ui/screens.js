@@ -289,7 +289,7 @@ export function shopScreen({ data, onBack, onBuy, onEquip, onPreview }) {
     h('div.portfolio',
       h('span.muted.small', 'Portfolio bonus'),
       h('strong', `+${portfolioBonus(data.owned)}%`),
-      h('span.muted.small', "Every item you own adds to each day's bankroll deposit, equipped or not. Your score and share stay the same."),
+      h('span.muted.small', "Tile skins you own add to each day's bankroll deposit, equipped or not. Diamond, accent colors and sounds are cosmetic only. Your score and share stay the same."),
     ),
     shopSections({ data, onBuy, onEquip, onPreview }),
   );
@@ -313,7 +313,7 @@ function shopSections({ data, onBuy, onEquip, onPreview }) {
           : owned
             ? h('button.btn.ghost.small', { onclick: stop(() => onEquip(item.id)) }, 'Equip')
             : h('button.btn.small', { onclick: stop(() => onBuy(item.id)), disabled: data.balance < item.price, 'aria-label': `Buy ${item.name} for ${money(item.price)}` }, money(item.price));
-        const card = h(`div.shop-item${equipped ? '.equipped' : ''}`, preview, h('span.name', item.name), item.bonus ? h('span.bonus', `+${item.bonus}% bankroll`) : null, btn);
+        const card = h(`div.shop-item${equipped ? '.equipped' : ''}`, preview, h('span.name', item.name), item.bonus ? h('span.bonus', `+${item.bonus}% bankroll`) : item.price ? h('span.bonus.cosmetic', 'Cosmetic only') : null, btn);
         // Tapping anywhere on a sound card plays a preview of it.
         if (kind === 'sound') {
           card.classList.add('listen');

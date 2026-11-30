@@ -56,7 +56,7 @@ test('streak counts consecutive days ending today or yesterday', () => {
 });
 
 test('shop: prices in range, free defaults owned, buy and equip', () => {
-  for (const it of SHOP_ITEMS) if (it.price) assert.ok(it.price >= 4000 && it.price <= 50000, it.id);
+  for (const it of SHOP_ITEMS) if (it.price) assert.ok(it.price >= 4000 && (it.price <= 50000 || it.id === 'diamond'), it.id);
   const d = defaultData();
   for (const id of ['ivory', 'mint', 'chaching']) assert.ok(d.owned.includes(id));
   const gold = SHOP_ITEMS.find((i) => i.id === 'gold');
@@ -95,32 +95,55 @@ test('retired badges are refunded and unequipped', () => {
   assert.equal(d.balance, 45100);
 });
 
-test('owning every paid item adds +180% to bankroll deposits', async () => {
+test('owning every item adds +95% to bankroll deposits, all from tile skins', async () => {
   const { portfolioBonus } = await import('../src/core/shop.js');
-  assert.equal(portfolioBonus(SHOP_ITEMS.map((i) => i.id)), 180);
+  assert.equal(portfolioBonus(SHOP_ITEMS.map((i) => i.id)), 95);
   assert.equal(portfolioBonus(defaultData().owned), 0);
-  for (const i of SHOP_ITEMS) assert.equal(i.bonus > 0, i.price > 0, `${i.id} bonus`);
+  const cosmetic = new Set(['diamond']);
+  for (const i of SHOP_ITEMS) {
+    const boosts = i.kind === 'tiles' && i.price > 0 && !cosmetic.has(i.id);
+    assert.equal(i.bonus > 0, boosts, `${i.id} bonus`);
+  }
+});
+
+test('shop tiers: Platinum above Gold, Diamond at $100,000 and purely cosmetic', () => {
+  const tiles = SHOP_ITEMS.filter((i) => i.kind === 'tiles').map((i) => i.id);
+  assert.deepEqual(tiles.slice(-3), ['gold', 'platinum', 'diamond']);
+  const get = (id) => SHOP_ITEMS.find((i) => i.id === id);
+  assert.deepEqual([get('gold').price, get('gold').bonus], [36000, 25]);
+  assert.deepEqual([get('platinum').price, get('platinum').bonus], [50000, 34]);
+  assert.deepEqual([get('diamond').price, get('diamond').bonus], [100000, 0]);
+  assert.equal(get('marble'), undefined);
+});
+
+test('Marble is refunded and an equipped Marble falls back to Ivory', () => {
+  const d = { ...defaultData(), balance: 0, owned: ['ivory', 'mint', 'chaching', 'marble', 'neon'], equipped: { tiles: 'marble', accent: 'mint', sound: 'chaching' } };
+  assert.equal(retireItems(d), 10000);
+  assert.equal(d.balance, 10000);
+  assert.deepEqual(d.owned, ['ivory', 'mint', 'chaching', 'neon']);
+  assert.equal(d.equipped.tiles, 'ivory');
+  assert.equal(retireItems(d), 0);
 });
 
 test('portfolio bonus boosts the bankroll, not the day score', () => {
   let d = defaultData();
-  d.owned.push('gold', 'cobalt'); // +34% +2%
+  d.owned.push('platinum', 'cobalt'); // +34%, accents add nothing
   d = recordDay(d, '2026-12-01', result(1000));
   const day = d.days['2026-12-01'];
   assert.equal(day.total, 1000);
-  assert.equal(day.bonusPct, 36);
-  assert.equal(day.bonus, 360);
-  assert.equal(day.deposit, 1360);
-  assert.equal(d.balance, 1360);
+  assert.equal(day.bonusPct, 34);
+  assert.equal(day.bonus, 340);
+  assert.equal(day.deposit, 1340);
+  assert.equal(d.balance, 1340);
   const s = stats(d, '2026-12-01');
   assert.equal(s.bestDay, 1000);
-  assert.equal(s.totalEarned, 1360);
+  assert.equal(s.totalEarned, 1340);
 });
 
 test('bonus counts owned items whether or not they are equipped', () => {
   let d = defaultData();
-  d.owned.push('bell');
-  assert.equal(d.equipped.sound, 'chaching');
+  d.owned.push('obsidian');
+  assert.equal(d.equipped.tiles, 'ivory');
   d = recordDay(d, '2026-12-01', result(500));
-  assert.equal(d.balance, 610);
+  assert.equal(d.balance, 585);
 });

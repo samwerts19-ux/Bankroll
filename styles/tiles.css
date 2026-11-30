@@ -5,13 +5,6 @@
 }
 /* Skins are inherited from the nearest [data-tiles] ancestor, so previews can differ from the equipped skin. */
 [data-tiles='mintnote'] { --t-face: #5a9a74; --t-face-2: #3f7d59; --t-edge: #275a3d; --t-letter: #f3f8f1; }
-[data-tiles='marble'] {
-  --t-face: #fafafa; --t-face-2: #e6e6e3; --t-edge: #a9aaa6; --t-letter: #2b2b2b;
-  --t-bg:
-    linear-gradient(115deg, transparent 38%, rgba(120, 120, 120, 0.18) 40%, transparent 43%),
-    linear-gradient(60deg, transparent 60%, rgba(120, 120, 120, 0.14) 62%, transparent 65%),
-    linear-gradient(180deg, #fafafa, #e6e6e3);
-}
 [data-tiles='neon'] { --t-face: #18222b; --t-face-2: #0e151b; --t-edge: #050a0e; --t-letter: #7ff5e1; --t-glow: 0 0 6px rgba(127, 245, 225, 0.9), 0 0 14px rgba(127, 245, 225, 0.5); }
 [data-tiles='obsidian'] { --t-face: #2a2a2e; --t-face-2: #121214; --t-edge: #000; --t-letter: #e0bf6a; }
 [data-tiles='gold'] { --t-edge: #8a6414; --t-letter: #4a3407; --t-bg: linear-gradient(160deg, #fbe7a6 0%, #e1b74c 45%, #c08c23 100%); }
@@ -21,6 +14,14 @@
   --t-bg:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 3px),
     linear-gradient(160deg, #eef2f6 0%, #bcc5cf 45%, #8a95a1 100%);
+}
+[data-tiles='diamond'] {
+  --t-edge: #7f9db4; --t-letter: #23394a;
+  --t-glow: 0 0 5px rgba(255, 255, 255, 0.9);
+  --t-bg:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.75) 0 18%, transparent 19% 46%, rgba(255, 255, 255, 0.45) 47% 52%, transparent 53%),
+    linear-gradient(55deg, transparent 0 62%, rgba(173, 216, 240, 0.55) 63% 78%, transparent 79%),
+    linear-gradient(160deg, #f7fbff 0%, #d6e9f6 40%, #eaf4fb 60%, #b9d3e6 100%);
 }
 [data-tiles='ivory'] { --t-face: #fbfbf7; }
 
