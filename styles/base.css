@@ -477,8 +477,8 @@ button { font: inherit; color: inherit; }
 /* Wide screens: Friends and Shop beside home. Phones keep the single column. */
 .home-wide > .side-panel { display: none; }
 @media (min-width: 1100px) {
-  #app:has(.home-wide) { max-width: 1320px; padding-top: 20px; }
-  .home-wide { display: grid; grid-template-columns: minmax(260px, 320px) minmax(0, 520px) minmax(280px, 360px); justify-content: center; gap: 40px; flex: 1; align-items: start; }
+  #app:has(.home-wide) { max-width: 1360px; padding-top: 20px; }
+  .home-wide { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 520px) minmax(280px, 380px); justify-content: center; gap: 40px; flex: 1; align-items: start; }
   /* Fill the window exactly (minus #app's 20px top and 24px bottom padding) so the page never scrolls. */
   .home-wide > .screen.home { height: calc(100dvh - 44px); min-height: 560px; }
   .home-wide > .side-panel {
@@ -509,3 +509,4 @@ button { font: inherit; color: inherit; }
 .p-right .f-fig .money, .p-right .f-alltime { font-size: 1rem; }
 /* Line the two figures up with the name and the activity line. */
 .f-row:has(.f-fig), .p-row:has(.f-fig) { align-items: flex-start; }
+.p-streak { font-weight: 500; }
