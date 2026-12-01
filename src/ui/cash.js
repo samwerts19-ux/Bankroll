@@ -80,7 +80,7 @@ function stack(x, base, bills, index) {
 /** The pile as an inline SVG. Decorative: the balance is already written beside it. */
 export function cashStack(balance) {
   const { bricks, loose } = cashPile(balance);
-  const svg = el('svg', { class: 'cash', viewBox: `0 0 ${VIEW_W} ${VIEW_H}`, 'aria-hidden': 'true', focusable: 'false' });
+  const svg = el('svg', { class: 'cash-pile', viewBox: `0 0 ${VIEW_W} ${VIEW_H}`, 'aria-hidden': 'true', focusable: 'false' });
   svg.append(el('defs', {},
     el('pattern', { id: 'bill-edges', width: 4, height: 2, patternUnits: 'userSpaceOnUse' },
       el('rect', { width: 4, height: 1, class: 'edge-line' }),

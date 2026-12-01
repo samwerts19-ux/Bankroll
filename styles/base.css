@@ -126,22 +126,22 @@ button { font: inherit; color: inherit; }
 /* The bankroll as $100 bills (src/ui/cash.js), between the balance and the buttons. */
 /* Takes whatever height is left and scales the pile into it, so the page doesn't scroll. */
 .home-cash { flex: 1 1 0; min-height: 64px; position: relative; }
-.cash { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; max-height: 170px; overflow: visible; }
-.cash { --bill: #d5e2cc; --bill-ink: #4f7a5a; --edge: #ecf1e6; --edge-line: #b7c6ad; --strap: #c99a2e; }
-.cash .bill-paper { fill: var(--bill); stroke: color-mix(in srgb, var(--bill-ink) 45%, transparent); stroke-width: 0.8; }
-.cash .bill-frame { fill: none; stroke: var(--bill-ink); stroke-width: 0.8; opacity: 0.55; }
-.cash .bill-oval { fill: color-mix(in srgb, var(--bill) 70%, #fff); stroke: var(--bill-ink); stroke-width: 0.8; opacity: 0.8; }
-.cash .bill-num { fill: var(--bill-ink); font: 800 7px var(--font); opacity: 0.8; }
-.cash .bill-strap { fill: var(--strap); }
-.cash .stack-edge { fill: var(--edge); stroke: color-mix(in srgb, var(--bill-ink) 40%, transparent); stroke-width: 0.8; }
-.cash .edge-line { fill: var(--edge-line); }
-.cash .cash-shadow { fill: var(--ink); opacity: 0.12; }
-.cash .cash-empty { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 6 5; }
-.cash .stack { animation: cash-drop 0.45s cubic-bezier(.2,.8,.3,1.2) both; animation-delay: calc(var(--i) * 45ms); }
+.cash-pile { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; max-height: 170px; overflow: visible; }
+.cash-pile { --bill: #d5e2cc; --bill-ink: #4f7a5a; --edge: #ecf1e6; --edge-line: #b7c6ad; --strap: #c99a2e; }
+.cash-pile .bill-paper { fill: var(--bill); stroke: color-mix(in srgb, var(--bill-ink) 45%, transparent); stroke-width: 0.8; }
+.cash-pile .bill-frame { fill: none; stroke: var(--bill-ink); stroke-width: 0.8; opacity: 0.55; }
+.cash-pile .bill-oval { fill: color-mix(in srgb, var(--bill) 70%, #fff); stroke: var(--bill-ink); stroke-width: 0.8; opacity: 0.8; }
+.cash-pile .bill-num { fill: var(--bill-ink); font: 800 7px var(--font); opacity: 0.8; }
+.cash-pile .bill-strap { fill: var(--strap); }
+.cash-pile .stack-edge { fill: var(--edge); stroke: color-mix(in srgb, var(--bill-ink) 40%, transparent); stroke-width: 0.8; }
+.cash-pile .edge-line { fill: var(--edge-line); }
+.cash-pile .cash-shadow { fill: var(--ink); opacity: 0.12; }
+.cash-pile .cash-empty { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 6 5; }
+.cash-pile .stack { animation: cash-drop 0.45s cubic-bezier(.2,.8,.3,1.2) both; animation-delay: calc(var(--i) * 45ms); }
 @keyframes cash-drop { from { opacity: 0; transform: translateY(-14px); } }
 @media (prefers-color-scheme: dark) {
-  .cash { --bill: #b9cbb0; --bill-ink: #3c6046; --edge: #d3ddca; --edge-line: #9fb196; --strap: #c4962c; }
-  .cash .cash-shadow { fill: #000; opacity: 0.35; }
+  .cash-pile { --bill: #b9cbb0; --bill-ink: #3c6046; --edge: #d3ddca; --edge-line: #9fb196; --strap: #c4962c; }
+  .cash-pile .cash-shadow { fill: #000; opacity: 0.35; }
 }
 .home-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(12px, 4vw, 22px); }
 .home-links .link { white-space: nowrap; }
