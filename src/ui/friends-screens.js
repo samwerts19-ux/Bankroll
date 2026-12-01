@@ -47,7 +47,7 @@ export function friendsScreen({ name, me, friends, state, todayKey, pendingCode,
       h('h2', 'Friends'),
       h('p.muted', pendingCode
         ? `Add ${pendingCode} and see each other's bankrolls as you play. Pick the name they'll see.`
-        : "See your friends' bankrolls and lifetime earnings as they play. Pick the name they'll see."),
+        : "See your friends' bankrolls and all-time earnings as they play. Pick the name they'll see."),
       h('form.friends-join', {
         onsubmit: (e) => {
           e.preventDefault();
@@ -93,7 +93,7 @@ export function friendsScreen({ name, me, friends, state, todayKey, pendingCode,
       ),
       h('div.f-money',
         h('span.money', money(p.balance)),
-        h('span.small.muted', `${money(p.earned)} earned`),
+        h('span.small.muted', `${money(p.earned)} all-time`),
         you ? null : inviteBtn(p, onInvite),
       ),
     );
@@ -164,7 +164,7 @@ export function friendsPanel({ me, friends, state, todayKey, onOpen, onInvite, o
       sorted.length
         ? h('ul.p-list', sorted.map((f) => h('li.p-row',
           h('div.p-who', h('strong', presenceDot(f), f.name), h('span.small.muted', activity(f, todayKey))),
-          h('div.p-right', h('span.money', money(f.balance)), inviteBtn(f, onInvite)),
+          h('div.p-right', h('span.money', money(f.balance)), h('span.small.muted', `${money(f.earned ?? 0)} all-time`), inviteBtn(f, onInvite)),
         )))
         : h('p.small.muted', 'Send your code to a friend, or add theirs.'),
       h('div.p-code', h('span.small.muted', 'Your code'), h('strong.code-text', m.code), h('button.link.small', { onclick: onShare }, 'Copy link')),

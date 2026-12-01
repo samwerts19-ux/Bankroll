@@ -131,6 +131,8 @@ test('the device shares its bankroll, daily earnings, streak and latest day', ()
   const p = friendProfile(data, '2026-11-29');
   assert.equal(p.balance, 1300);
   assert.equal(p.earned, 1500);
+  data = recordDay(data, '2026-11-30', { total: 1200, words: 3, tilesBanked: 8, detail: { bonusWord: 'landlord', bonusFound: true } });
+  assert.equal(friendProfile(data, '2026-11-30').earned, 2100); // the +$600 word bonus isn't counted
   assert.equal(p.streak, 2);
   assert.equal(p.day, '2026-11-29');
   assert.equal(p.dayTotal, 500);
