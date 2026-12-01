@@ -33,6 +33,12 @@ const inviteBtn = (p, onInvite) => (p.online && onInvite
   ? h('button.btn.small.f-invite', { type: 'button', 'aria-label': `Invite ${p.name} to a match`, onclick: (e) => { e.currentTarget.disabled = true; onInvite(p); } }, 'Invite')
   : null);
 
+/** Two lines: "Bankroll $X" and "All-time, no bonuses $Y", each label beside its figure. */
+const figures = (p) => [
+  h('span.f-fig', h('span.small.muted', 'Bankroll'), h('span.money', money(p.balance))),
+  h('span.f-fig', h('span.small.muted', 'All-time, no bonuses'), h('span.f-alltime', money(p.earned ?? 0))),
+];
+
 /** Online friends first, then richest first. */
 const byPresence = (a, b) => Number(b.online) - Number(a.online) || b.balance - a.balance;
 
@@ -92,10 +98,7 @@ export function friendsScreen({ name, me, friends, state, todayKey, pendingCode,
         remove,
       ),
       h('div.f-money',
-        h('span.small.muted', 'Bankroll'),
-        h('span.money', money(p.balance)),
-        h('span.small.muted.f-label', 'All-time, no bonuses'),
-        h('span.f-alltime', money(p.earned)),
+        figures(p),
         you ? null : inviteBtn(p, onInvite),
       ),
     );
@@ -166,7 +169,7 @@ export function friendsPanel({ me, friends, state, todayKey, onOpen, onInvite, o
       sorted.length
         ? h('ul.p-list', sorted.map((f) => h('li.p-row',
           h('div.p-who', h('strong', presenceDot(f), f.name), h('span.small.muted', activity(f, todayKey))),
-          h('div.p-right', h('span.small.muted', 'Bankroll'), h('span.money', money(f.balance)), h('span.small.muted.f-label', 'All-time, no bonuses'), h('span.f-alltime', money(f.earned ?? 0)), inviteBtn(f, onInvite)),
+          h('div.p-right', figures(f), inviteBtn(f, onInvite)),
         )))
         : h('p.small.muted', 'Send your code to a friend, or add theirs.'),
       h('div.p-code', h('span.small.muted', 'Your code'), h('strong.code-text', m.code), h('button.link.small', { onclick: onShare }, 'Copy link')),

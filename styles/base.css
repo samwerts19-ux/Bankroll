@@ -502,6 +502,10 @@ button { font: inherit; color: inherit; }
 .side-shop .shop-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 .side-shop .shop-item { padding: 12px; }
 
-/* Friends: "Bankroll" over the big figure, then "All-time, no bonuses" over its figure. */
-.f-label { margin-top: 2px; }
+/* Friends: "Bankroll $X" then "All-time, no bonuses $Y", label and figure on one line. */
+.f-fig { display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; white-space: nowrap; }
 .f-alltime { font-weight: 700; font-variant-numeric: tabular-nums; }
+.f-fig .small { font-size: 0.78rem; }
+.p-right .f-fig .money, .p-right .f-alltime { font-size: 1rem; }
+/* Line the two figures up with the name and the activity line. */
+.f-row:has(.f-fig), .p-row:has(.f-fig) { align-items: flex-start; }
