@@ -438,13 +438,13 @@ button { font: inherit; color: inherit; }
 /* Wide screens: Friends and Shop beside home. Phones keep the single column. */
 .home-wide > .side-panel { display: none; }
 @media (min-width: 1100px) {
-  #app:has(.home-wide) { max-width: 1320px; }
+  #app:has(.home-wide) { max-width: 1320px; padding-top: 20px; }
   .home-wide { display: grid; grid-template-columns: minmax(260px, 320px) minmax(0, 520px) minmax(280px, 360px); justify-content: center; gap: 40px; flex: 1; align-items: start; }
-  /* Fill the window exactly (minus #app's 48px top and 24px bottom padding) so the page never scrolls. */
-  .home-wide > .screen.home { height: calc(100dvh - 72px); min-height: 560px; }
+  /* Fill the window exactly (minus #app's 20px top and 24px bottom padding) so the page never scrolls. */
+  .home-wide > .screen.home { height: calc(100dvh - 44px); min-height: 560px; }
   .home-wide > .side-panel {
-    display: flex; flex-direction: column; gap: 12px; position: sticky; top: 24px;
-    max-height: calc(100dvh - 72px); overflow: auto; padding: 18px; border-radius: 20px; background: var(--paper-2);
+    display: flex; flex-direction: column; gap: 12px; position: sticky; top: 20px;
+    max-height: calc(100dvh - 44px); overflow: auto; padding: 18px; border-radius: 20px; background: var(--paper-2);
   }
   /* The panels do the links' job here. */
   .home-wide .home-links .link.wide-dup { display: none; }
