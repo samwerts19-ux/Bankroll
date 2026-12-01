@@ -20,8 +20,8 @@
     { "tag": "v2", "new_sqlite_classes": ["Players"] }
   ],
   "vars": {
-    // The live site and its Vercel previews (match sockets and friends requests). Local dev allows any origin (see .dev.vars.example).
-    "ALLOWED_ORIGINS": "https://bankroll-ecru.vercel.app,https://bankroll-*-sam-werts-projects.vercel.app"
+    // The live site (bankrolldaily.com), its Vercel address and previews (match sockets and friends requests). Local dev allows any origin (see .dev.vars.example).
+    "ALLOWED_ORIGINS": "https://bankrolldaily.com,https://www.bankrolldaily.com,https://bankroll-ecru.vercel.app,https://bankroll-*-sam-werts-projects.vercel.app"
   },
   "observability": { "enabled": true }
 }

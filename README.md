@@ -67,7 +67,7 @@ python3 -m http.server 8080   # in a second terminal; open localhost:8080 in two
 2. The page connects to `LIVE_SERVER` in `src/duel/client.js` (`wss://bankroll-duel.toppletop.workers.dev`). If the printed address differs, change it there.
 3. **Keep it up to date on its own (recommended).** The server keeps its own copy of the prompts, so it must be redeployed when content changes. `.github/workflows/match-server.yml` does that on every push to `main` (admin removals included) once the repo has two secrets (GitHub → Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → **Edit Cloudflare Workers** template; Topple's token works) and `CLOUDFLARE_ACCOUNT_ID`.
 
-Which sites may connect is set by `ALLOWED_ORIGINS` in `server/wrangler.jsonc` (bankroll-ecru.vercel.app and the Vercel previews). Add a custom domain there when there is one.
+Which sites may connect is set by `ALLOWED_ORIGINS` in `server/wrangler.jsonc` (bankrolldaily.com, www.bankrolldaily.com, bankroll-ecru.vercel.app and the Vercel previews). Add any new domain there, or Multiplayer and Friends can't reach the server from it.
 
 ## Friends
 
