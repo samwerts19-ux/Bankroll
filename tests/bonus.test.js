@@ -67,16 +67,16 @@ test('unlimited rounds have no word of the day', async () => {
   assert.equal((await loadRandomPuzzle('2026-12-01', fetchJson)).bonusWord, undefined);
 });
 
-test('cashing the word of the day pays $600 on top of the word', () => {
-  assert.equal(BONUS_WORD_VALUE, 600);
+test('cashing the word of the day pays $800 on top of the word', () => {
+  assert.equal(BONUS_WORD_VALUE, 800);
   const s = createCashIn([...'SANDWICH'], () => true, 0, 'sandwich');
   const r = tryCash(s, [0, 1, 2, 3, 4, 5, 6, 7]);
-  assert.equal(r.bonus, 600);
-  assert.equal(cashedTotal(s), 950 + 600);
+  assert.equal(r.bonus, 800);
+  assert.equal(cashedTotal(s), 950 + 800);
   refund(s, 0);
   assert.equal(cashedTotal(s), 0);
   const t = dayTotal({ words: ['sandwich'], tilesBanked: 8, bonusWord: 'sandwich' });
-  assert.deepEqual([t.bonus, t.total], [600, 950 + 200 + 600]);
+  assert.deepEqual([t.bonus, t.total], [800, 950 + 200 + 800]);
   assert.equal(dayTotal({ words: ['sand'], tilesBanked: 8, bonusWord: 'sandwich' }).bonus, 0);
   assert.equal(dayTotal({ words: ['sandwich'], tilesBanked: 8 }).bonus, 0);
 });

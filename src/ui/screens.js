@@ -2,7 +2,7 @@ import { h, tile } from './dom.js';
 import { cashStack } from './cash.js';
 import { money } from '../core/share.js';
 import { wordValue } from '../core/score.js';
-import { BONUS_WORD_VALUE } from '../core/bonus.js';
+import { BONUS_WORD_VALUE, bonusPaid } from '../core/bonus.js';
 import { SHOP_ITEMS, portfolioBonus } from '../core/shop.js';
 import { sortTiles, bankedIndex } from '../core/tiles.js';
 
@@ -276,7 +276,7 @@ export function receiptScreen({ number, unlimited = null, dateKey, detail, total
       ? words.map((w) => h('div.r-row', h('span.w', w.word.toUpperCase()), h('span', money(w.value))))
       : h('p.r-empty', 'No words cashed'),
     h('div.r-row', h('span', `Interest, ${tileCount(detail?.tilesBanked ?? 0)} × $25`), h('span', money(detail?.interest ?? 0))),
-    detail?.bonusFound ? h('div.r-row', h('span', 'Word of the day bonus'), h('span', money(BONUS_WORD_VALUE))) : null,
+    detail?.bonusFound ? h('div.r-row', h('span', 'Word of the day bonus'), h('span', money(bonusPaid(detail)))) : null,
     h('hr'),
     h('div.r-row.r-total', h('strong', 'Total'), totalEl),
     unlimited

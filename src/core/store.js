@@ -1,5 +1,5 @@
 import { deposit, portfolioBonus } from './shop.js';
-import { BONUS_WORD_VALUE } from './bonus.js';
+import { bonusPaid } from './bonus.js';
 
 const KEY = 'bankroll';
 const VERSION = 1;
@@ -59,7 +59,7 @@ export function recordDay(data, key, result) {
  * What a day's game itself earned: its score without the word-of-the-day bonus
  * and without the portfolio bonus. Shop spending and wagers never touch it.
  */
-export const rawEarned = (d) => Math.max(0, d.total - (d.detail?.bonusFound ? BONUS_WORD_VALUE : 0));
+export const rawEarned = (d) => Math.max(0, d.total - bonusPaid(d.detail));
 
 const dayIndex = (key) => {
   const [y, m, d] = key.split('-').map(Number);
