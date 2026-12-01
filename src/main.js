@@ -486,6 +486,7 @@ function finish(bank, cash) {
     // The word of the day, shown on the receipt whether it was found or not.
     bonusWord,
     bonusFound,
+    bonusValue: bonusFound ? BONUS_WORD_VALUE : 0,
     bonusPossible: !!bonusWord && canSpell(bonusWord, bank.tiles),
   };
   if (unlimitedRound) {

@@ -159,3 +159,10 @@ test('all-time earnings leave out the word-of-the-day and portfolio bonuses', ()
   assert.equal(s.allTime, 1000 + 900 + 500);
   assert.ok(s.totalEarned > s.allTime);
 });
+
+test('all-time earnings take out what the word paid that day ($600 before 2026-12-01, $800 after)', () => {
+  let d = defaultData();
+  d = recordDay(d, '2026-11-30', { total: 1600, words: [], tilesBanked: 8, detail: { bonusWord: 'landlord', bonusFound: true } });
+  d = recordDay(d, '2026-12-01', { total: 1800, words: [], tilesBanked: 8, detail: { bonusWord: 'latitude', bonusFound: true, bonusValue: 800 } });
+  assert.equal(stats(d, '2026-12-01').allTime, 1000 + 1000);
+});

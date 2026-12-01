@@ -3,7 +3,11 @@ import { bankLetter } from './match.js';
 import { mulberry32 } from './daily.js';
 
 /** Extra pay for cashing the word of the day. */
-export const BONUS_WORD_VALUE = 600;
+export const BONUS_WORD_VALUE = 800;
+// What the word paid before 2026-12-01. Days saved then have no bonusValue in their detail.
+export const LEGACY_BONUS_WORD_VALUE = 600;
+/** What the word of the day paid on a saved day (0 if not found). */
+export const bonusPaid = (detail) => (detail?.bonusFound ? detail.bonusValue ?? LEGACY_BONUS_WORD_VALUE : 0);
 /**
  * The word must be spellable from the prompts a player typically reaches: most players
  * get through 10 to 20 prompts in two minutes, so only the first BONUS_REACH prompts
