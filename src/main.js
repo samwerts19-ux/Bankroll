@@ -409,16 +409,10 @@ function cashPhase(bank, cash, entering) {
       if (res.bonus) toast(`Word of the day! +${money(BONUS_WORD_VALUE)}`, 2400);
       save();
     } else {
-      wobble(ui.slot);
+      // Leave the letters in the slot so the player can fix the word; tapping a tile sends it back.
+      shake(ui.slot);
       sfx.miss();
-      ui.slotValue.textContent = res.reason === 'dupe' ? 'You already cashed that word' : res.reason === 'notword' ? 'Not in the dictionary' : 'Words need at least 3 letters';
-      picked = [];
-      setTimeout(() => {
-        const rects = new Map(ids.map((id) => [id, tileEls.get(id).getBoundingClientRect()]));
-        render();
-        ui.slotValue.textContent = res.reason === 'notword' ? 'Not in the dictionary' : ui.slotValue.textContent;
-        ids.forEach((id) => flip(tileEls.get(id), rects.get(id)));
-      }, 380);
+      ui.slotValue.textContent = res.reason === 'dupe' ? 'You already cashed that word' : res.reason === 'notword' ? 'Not a valid word' : 'Words need at least 3 letters';
     }
   }
 
