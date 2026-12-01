@@ -7,6 +7,10 @@
  *                                   away can settle its wager later
  *   POST /friends/<sync|list|add|remove|invite|dismiss>
  *                                   Friends: { secret, profile, code? } → the Players object
+ *   POST /scores                    a device's finished daily games: { secret, name, scores }
+ *   POST /admin/scores              everyone's scores for a day, for the admin page:
+ *                                   { token, day } where token is a GitHub token that can
+ *                                   write to the game's repo (the one the admin page uses)
  *
  * The room's logic is pure and lives in src/duel/rules.js (shared with the tests);
  * this file only moves messages between sockets, storage and alarms. Sockets use
@@ -17,6 +21,7 @@ import { parseClientMsg } from '../src/duel/protocol.js';
 import { alarm, closed, hello, isRoomCode, message, view, wakeAt } from '../src/duel/rules.js';
 import { makeContent } from '../src/duel/content.js';
 import { makeBook } from '../src/friends/book.js';
+import { makeBoard } from '../src/scores/board.js';
 import prompts from '../content/prompts.json';
 import removed from '../content/removed.json';
 import words from '../content/words.txt';
@@ -67,6 +72,63 @@ async function friendsRoute(req, env, route) {
   }
 }
 
+const players = (env) => env.PLAYERS.get(env.PLAYERS.idFromName('all'));
+
+async function readJson(req, max) {
+  const text = await req.text();
+  if (text.length > max) return { error: json({ error: 'size' }, 413) };
+  try { return { body: JSON.parse(text) }; } catch { return { error: json({ error: 'json' }, 400) }; }
+}
+
+/** A device reports its finished daily games (any device, named or not). */
+async function scoresRoute(req, env) {
+  if (req.method !== 'POST') return json({ error: 'method' }, 405);
+  const { body, error } = await readJson(req, 16384);
+  if (error) return error;
+  if (typeof body?.secret !== 'string' || body.secret.length < 16 || body.secret.length > 200) return json({ error: 'auth' }, 401);
+  try {
+    const out = await players(env).report(await keyOf(body.secret), { name: body.name, scores: body.scores });
+    return json(out, out.error ? 400 : 200);
+  } catch (e) {
+    console.error('scores', e?.stack ?? e);
+    return json({ error: 'server' }, 500);
+  }
+}
+
+// GitHub tokens that were checked recently (by hash), so each admin page load doesn't ask GitHub again.
+const adminOk = new Map();
+const ADMIN_CACHE_MS = 10 * 60_000;
+
+/** True when this GitHub token can push to the game's repo: the same test the admin page's Publish uses. */
+async function isAdmin(token, env) {
+  if (typeof token !== 'string' || token.length < 20 || token.length > 300) return false;
+  if (env.ADMIN_DEV_TOKEN && token === env.ADMIN_DEV_TOKEN) return true; // local `server:dev` only (server/.dev.vars)
+  const h = await keyOf(token);
+  if ((adminOk.get(h) ?? 0) > Date.now()) return true;
+  const r = await fetch(`https://api.github.com/repos/${env.ADMIN_REPO ?? 'samwerts19-ux/bankroll'}`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'bankroll-match-server', 'X-GitHub-Api-Version': '2022-11-28' },
+  });
+  if (!r.ok) return false;
+  const repo = await r.json().catch(() => null);
+  if (!repo?.permissions?.push) return false;
+  adminOk.set(h, Date.now() + ADMIN_CACHE_MS);
+  return true;
+}
+
+async function adminScoresRoute(req, env) {
+  if (req.method !== 'POST') return json({ error: 'method' }, 405);
+  const { body, error } = await readJson(req, 1024);
+  if (error) return error;
+  try {
+    if (!(await isAdmin(body?.token, env))) return json({ error: 'auth' }, 401);
+    const out = await players(env).scoresFor(body.day);
+    return json(out, out.error ? 400 : 200);
+  } catch (e) {
+    console.error('admin scores', e?.stack ?? e);
+    return json({ error: 'server', detail: String(e?.message ?? e).slice(0, 200) }, 500);
+  }
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -78,6 +140,8 @@ export default {
     }
     const fr = /^\/friends\/(sync|list|add|remove|invite|dismiss)$/.exec(url.pathname);
     if (fr) return friendsRoute(req, env, fr[1]);
+    if (url.pathname === '/scores') return scoresRoute(req, env);
+    if (url.pathname === '/admin/scores') return adminScoresRoute(req, env);
     const m = /^\/room\/([A-Z]+)$/.exec(url.pathname);
     if (!m) return new Response('Bankroll match server', { status: url.pathname === '/' ? 200 : 404 });
     if (!isRoomCode(m[1])) return new Response('Bad room code', { status: 400 });
@@ -255,6 +319,43 @@ export class Players extends DurableObject {
         return this.sql.exec('SELECT from_code, room, at FROM invites WHERE to_code = ?', to).toArray().map((r) => ({ from: r.from_code, room: r.room, at: r.at }));
       },
     });
+    // Daily scores, one row per device per day. A device with a friend code shows it.
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS scores (
+      key TEXT NOT NULL, day TEXT NOT NULL, name TEXT, total INTEGER NOT NULL,
+      words INTEGER NOT NULL DEFAULT 0, tiles INTEGER NOT NULL DEFAULT 0, longest TEXT, bonus INTEGER, at INTEGER NOT NULL,
+      PRIMARY KEY (key, day))`);
+    this.sql.exec('CREATE INDEX IF NOT EXISTS scores_day ON scores (day)');
+    this.board = makeBoard({
+      put: (key, r) => this.sql.exec(
+        `INSERT INTO scores (key, day, name, total, words, tiles, longest, bonus, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (key, day) DO UPDATE SET name = excluded.name, total = excluded.total, words = excluded.words,
+           tiles = excluded.tiles, longest = excluded.longest, bonus = excluded.bonus`,
+        key, r.day, r.name, r.total, r.words, r.tiles, r.longest, r.bonus === null ? null : (r.bonus ? 1 : 0), r.at,
+      ),
+      forDay: (day) => this.sql.exec(
+        'SELECT s.*, p.code AS code, p.name AS pname FROM scores s LEFT JOIN players p ON p.key = s.key WHERE s.day = ?', day,
+      ).toArray().map((r) => ({
+        key: r.key, name: r.name ?? r.pname ?? null, code: r.code ?? null, total: r.total, words: r.words, tiles: r.tiles,
+        longest: r.longest, bonus: r.bonus === null ? null : !!r.bonus, at: r.at,
+      })).concat(
+        // Friends players already share their latest day's total; that covers days before scores were reported.
+        this.sql.exec(
+          'SELECT p.* FROM players p WHERE p.day = ? AND p.day_total IS NOT NULL AND NOT EXISTS (SELECT 1 FROM scores s WHERE s.key = p.key AND s.day = ?)', day, day,
+        ).toArray().map((r) => ({ key: r.key, name: r.name, code: r.code, total: r.day_total, words: null, tiles: null, longest: null, bonus: null, at: r.seen ?? 0 })),
+      ),
+      days: (limit) => this.sql.exec('SELECT day, COUNT(*) AS players FROM scores GROUP BY day ORDER BY day DESC LIMIT ?', limit)
+        .toArray().map((r) => ({ day: r.day, players: r.players })),
+    });
+  }
+
+  /** A device's daily scores. */
+  report(key, body) {
+    return this.board.report(key, body);
+  }
+
+  /** Everyone's scores for one day (the admin page). */
+  scoresFor(day) {
+    return this.board.day(day);
   }
 
   /** One friends request. Runs inside the object, so requests never interleave. */
