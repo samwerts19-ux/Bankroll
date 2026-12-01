@@ -124,15 +124,19 @@ export function howToScreen({ onBack, onPlay }) {
   return h('main.screen.howto',
     h('div.topbar', h('button.link', { onclick: onBack }, 'Back'), h('span')),
     h('h2', 'How to play'),
+    h('div.howto-body',
     h('ol',
       h('li', h('strong', 'Bank letters (2 min). '), 'Answer trivia. Each answer banks its first letter as a tile, so pick answers for the letters you want. Skipping (or Tab) costs 2s, then 4s, then 8s, doubling each time.'),
       h('li', h('strong', 'Cash in (1 min, plus 2s per tile). '), 'Spell words of 3+ letters. Each tile works once, and every tile you bank buys you more time.'),
       h('li', h('strong', 'Get paid. '), 'Longer words pay more, plus $25 per tile banked.',
         h('span.howto-extra', `Word of the day: +${money(BONUS_WORD_VALUE)}`)),
     ),
-    h('div.pay-table', rows),
-    h('p.muted', 'One game a day, the same for everyone.'),
-    onPlay && h('button.btn.big', { onclick: onPlay, style: 'margin-top:auto' }, 'Start the game'),
+    // On wide screens the pay table and Start sit beside the steps so the page fits without scrolling.
+    h('div.howto-side',
+      h('div.pay-table', rows),
+      h('p.muted', 'One game a day, the same for everyone.'),
+      onPlay && h('button.btn.big.howto-start', { onclick: onPlay }, 'Start the game'),
+    )),
   );
 }
 
