@@ -254,6 +254,7 @@ function bankPhase(bank) {
         flyTile(ui.input, t);
         sfx.bank(bank.tiles.length);
         ui.count.textContent = S.tileCount(bank.tiles.length);
+        ui.bonus?.mark(bank.tiles);
         ui.hint.className = 'hint good';
         ui.hint.textContent = res.corrected
           ? `Did you mean ${res.spelled}? Banked ${res.letter}`
@@ -351,6 +352,7 @@ function cashPhase(bank, cash, entering) {
     onMenu: duelRound ? forfeitTap : unlimitedRound ? quitUnlimited : null,
     menuLabel: duelRound ? 'Forfeit' : undefined,
     bonusWord: cash.bonusWord ?? null,
+    banked: bank.tiles,
   });
   const tileEls = new Map();
   for (const t of cash.tiles) {

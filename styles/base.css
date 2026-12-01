@@ -233,6 +233,8 @@ button { font: inherit; color: inherit; }
 .bonus-head { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-2); font-weight: 700; }
 .bonus-tiles { display: flex; gap: 5px; justify-content: center; }
 .bonus-tiles .tile.small { --size: 30px; }
+/* A banked letter of the word turns yellow, whatever tile skin is equipped */
+.bonus-tiles .tile.got { --t-bg: linear-gradient(180deg, #ffe27a 0%, #f6c632 100%); --t-edge: #b98a12; --t-letter: #3b2a02; --t-glow: none; }
 .bonus-tag { margin-left: 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: normal; color: var(--accent-text); font-variation-settings: normal; }
 .ledger-total { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 14px 0; }
 .ledger-total .money { font-size: 1.6rem; }
