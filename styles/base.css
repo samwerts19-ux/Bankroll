@@ -308,6 +308,16 @@ button { font: inherit; color: inherit; }
 .howto ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 14px; }
 .howto li::marker { font-weight: 800; }
 .pay-table { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; }
+.howto-body, .howto-side { display: flex; flex-direction: column; gap: 18px; flex: 1; }
+.howto-side .pay-table + .muted { margin: 0; }
+.howto-start { margin-top: auto; }
+/* Laptops: steps on the left, pay table and Start on the right, so it fits one screen. */
+@media (min-width: 900px) {
+  #app:has(.howto) { max-width: 940px; }
+  .howto-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 40px; align-items: start; flex: none; }
+  .howto-side { padding: 22px; border-radius: 20px; background: var(--paper-2); flex: none; }
+  .howto-start { margin-top: 4px; }
+}
 
 /* Toast */
 .toast {
