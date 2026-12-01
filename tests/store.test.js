@@ -147,3 +147,15 @@ test('bonus counts owned items whether or not they are equipped', () => {
   d = recordDay(d, '2026-12-01', result(500));
   assert.equal(d.balance, 585);
 });
+
+test('all-time earnings leave out the word-of-the-day and portfolio bonuses', () => {
+  let d = defaultData();
+  d.owned.push('platinum'); // +34% on deposits
+  d = recordDay(d, '2026-12-01', { total: 1600, words: [], tilesBanked: 8, detail: { bonusWord: 'landlord', bonusFound: true } });
+  d = recordDay(d, '2026-12-02', { total: 900, words: [], tilesBanked: 6, detail: { bonusWord: 'latitude', bonusFound: false } });
+  d = recordDay(d, '2026-12-03', { total: 500, words: [], tilesBanked: 4 }); // a day from before the word of the day
+  d.balance -= 1000; // shop spending doesn't touch it
+  const s = stats(d, '2026-12-03');
+  assert.equal(s.allTime, 1000 + 900 + 500);
+  assert.ok(s.totalEarned > s.allTime);
+});

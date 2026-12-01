@@ -1,4 +1,5 @@
 import { deposit, portfolioBonus } from './shop.js';
+import { BONUS_WORD_VALUE } from './bonus.js';
 
 const KEY = 'bankroll';
 const VERSION = 1;
@@ -54,6 +55,12 @@ export function recordDay(data, key, result) {
   };
 }
 
+/**
+ * What a day's game itself earned: its score without the word-of-the-day bonus
+ * and without the portfolio bonus. Shop spending and wagers never touch it.
+ */
+export const rawEarned = (d) => Math.max(0, d.total - (d.detail?.bonusFound ? BONUS_WORD_VALUE : 0));
+
 const dayIndex = (key) => {
   const [y, m, d] = key.split('-').map(Number);
   return Math.round(Date.UTC(y, m - 1, d) / 86400000);
@@ -80,6 +87,7 @@ export function stats(data, todayKey) {
     bestStreak: best,
     played: keys.length,
     totalEarned: days.reduce((s, d) => s + (d.deposit ?? d.total), 0),
+    allTime: days.reduce((s, d) => s + rawEarned(d), 0),
     bestDay: days.reduce((m, d) => Math.max(m, d.total), 0),
     longestWord,
   };
