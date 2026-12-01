@@ -166,7 +166,21 @@ export function bonusStrip(word) {
     h('div.bonus-tiles', [...shown].map((c) => tile(c, { small: true, label: '' }))),
   );
   const update = (found) => root.classList.toggle('found', found);
-  return { root, update };
+  // Light up each letter of the word the player has banked, counting repeats (two E's need two E tiles).
+  const letters = [...root.querySelector('.bonus-tiles').children];
+  const mark = (banked) => {
+    const left = banked.map((c) => c.toUpperCase());
+    for (const el of letters) {
+      const i = left.indexOf(el.textContent);
+      const got = i >= 0;
+      if (got) left.splice(i, 1);
+      if (got && !el.classList.contains('got') && root.isConnected) {
+        el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
+      }
+      el.classList.toggle('got', got);
+    }
+  };
+  return { root, update, mark };
 }
 
 export function bankScreen({ number, label, menuLabel, timer, prompt, tiles, skipLabel, onSubmit, onSkip, onMenu, bonusWord = null }) {
@@ -185,6 +199,7 @@ export function bankScreen({ number, label, menuLabel, timer, prompt, tiles, ski
   };
   for (const ev of ['input', 'scroll', 'keyup', 'select', 'focus']) input.addEventListener(ev, paint);
   const field = h('div.answer-field', mirror, input);
+  const bonus = bonusWord ? bonusStrip(bonusWord) : null;
   const promptText = h('p.prompt-text', { 'aria-live': 'polite' }, prompt);
   const hint = h('p.hint', { 'aria-live': 'polite' });
   const tray = h('div.tray', { 'aria-label': 'Banked letters' }, sortTiles(tiles).map((c) => tile(c)));
@@ -198,12 +213,13 @@ export function bankScreen({ number, label, menuLabel, timer, prompt, tiles, ski
     timer.root,
     h('section.prompt-card', promptText, form, hint),
     h('section.tray-wrap', h('div.tray-head', h('span', 'Your bank'), count), tray),
-    bonusWord && bonusStrip(bonusWord).root,
+    bonus?.root,
   );
-  return { root, input, paint, promptText, hint, tray, skipBtn, count };
+  bonus?.mark(tiles);
+  return { root, input, paint, promptText, hint, tray, skipBtn, count, bonus };
 }
 
-export function cashScreen({ timer, onCash, onClear, onClose, onMenu, menuLabel, bonusWord = null }) {
+export function cashScreen({ timer, onCash, onClear, onClose, onMenu, menuLabel, bonusWord = null, banked = [] }) {
   const slot = h('div.slot', { 'aria-label': 'Word you are spelling' });
   const slotValue = h('p.slot-value');
   const tray = h('div.tray', { 'aria-label': 'Your tiles' });
@@ -211,6 +227,7 @@ export function cashScreen({ timer, onCash, onClear, onClose, onMenu, menuLabel,
   const total = h('span.money', '$0');
   const cashBtn = h('button.btn', { onclick: onCash }, 'Cash in');
   const bonus = bonusWord ? bonusStrip(bonusWord) : null;
+  bonus?.mark(banked);
   const root = h('main.screen.cash',
     h('div.topbar', phaseLabel('Cash in', onMenu, menuLabel), h('button.btn.ghost.small', { onclick: onClose }, 'Close market')),
     timer.root,
