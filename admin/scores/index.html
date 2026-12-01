@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bankroll daily scores</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='4' width='52' height='50' rx='11' fill='%2315301f'/><text x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23fbfbf7'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <nav class="tabs" aria-label="Admin pages"><a href="/admin/">Prompts</a><a href="/admin/scores/" aria-current="page">Daily scores</a></nav>
+      <h1>Bankroll <span>admin</span></h1>
+      <p class="sub" id="summary">Loading scores…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" id="connect" hidden>
+      <div class="panel-body first">
+        <p>Scores need the GitHub token from the <a href="/admin/">Prompts</a> page: the one that can write to <code>samwerts19-ux/bankroll</code>. The match server checks it with GitHub and never stores it.</p>
+        <form id="token-form" class="row">
+          <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub token">
+          <button type="submit" class="btn">Save</button>
+        </form>
+        <p class="note" id="conn-status"></p>
+      </div>
+    </section>
+
+    <section class="day-pick">
+      <button class="btn ghost small" id="prev" aria-label="Previous day">‹</button>
+      <input id="day" type="date" aria-label="Day">
+      <button class="btn ghost small" id="next" aria-label="Next day">›</button>
+      <button class="btn ghost small" id="today">Today</button>
+      <button class="btn ghost small" id="refresh">Refresh</button>
+    </section>
+    <div class="recent" id="recent"></div>
+
+    <div class="stats" id="stats"></div>
+    <div class="table-wrap">
+      <table class="scores" id="table" hidden>
+        <thead><tr><th class="num">#</th><th>Player</th><th class="num">Score</th><th class="num">Words</th><th class="num">Tiles</th><th>Longest word</th><th>Word of the day</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="empty" hidden></p>
+    <p class="note foot">Scores come from each player’s device after they finish the daily game, starting with this update. Older days appear when a player next opens the game on that device (their last 30 days). Players with no name show as “Player” and a short id; a friend code means they use Friends. Days are each player’s own local date.</p>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="/admin/scores.js"></script>
+</body>
+</html>

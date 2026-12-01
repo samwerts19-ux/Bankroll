@@ -1,2 +1,4 @@
 # Copy to server/.dev.vars for `npm run server:dev`: lets any page (localhost) connect.
 ALLOWED_ORIGINS=*
+# Lets the admin Daily scores page work locally without a GitHub check (never set this in production).
+ADMIN_DEV_TOKEN=local-admin-token-for-dev-only

@@ -20,6 +20,7 @@ import { randomCode, isRoomCode, payout, outcomeFor, CARD_MS, MAX_PLAYERS } from
 import { friendsScreen, friendsPanel } from './ui/friends-screens.js';
 import { friendsCall, friendLink, friendError } from './friends/client.js';
 import { friendProfile } from './friends/profile.js';
+import { reportScores } from './scores/client.js';
 import { normalizeCode, isFriendCode } from './friends/book.js';
 
 const app = document.getElementById('app');
@@ -493,6 +494,7 @@ function finish(bank, cash) {
   }
   data = recordDay(data, bank.dateKey, { total, words, tilesBanked: bank.tiles.length, longest, detail });
   save();
+  reportScores(data);
   receipt(bank.dateKey, true);
 }
 
@@ -1232,4 +1234,5 @@ document.addEventListener('visibilitychange', () => {
 applyCosmetics();
 if (!resumeDuel() && !resume() && !resumeFriendLink()) home();
 queueFriendSync();
+reportScores(data); // anything played before this device first reported, or while offline
 if (badgeRefund) toast(`Retired shop items refunded: ${money(badgeRefund)}`, 3200);
