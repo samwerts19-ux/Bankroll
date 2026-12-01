@@ -501,3 +501,7 @@ button { font: inherit; color: inherit; }
 .p-code { display: flex; align-items: baseline; gap: 8px; padding-top: 10px; border-top: 2px dashed var(--line); }
 .side-shop .shop-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 .side-shop .shop-item { padding: 12px; }
+
+/* Friends: "Bankroll" over the big figure, then "All-time, no bonuses" over its figure. */
+.f-label { margin-top: 2px; }
+.f-alltime { font-weight: 700; font-variant-numeric: tabular-nums; }
