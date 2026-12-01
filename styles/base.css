@@ -238,6 +238,18 @@ button { font: inherit; color: inherit; }
 .bonus-tag { margin-left: 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: normal; color: var(--accent-text); font-variation-settings: normal; }
 .ledger-total { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 14px 0; }
 .ledger-total .money { font-size: 1.6rem; }
+/* Phones: one column, same order as before. */
+.cash-body, .cash-main, .cash-side { display: flex; flex-direction: column; gap: 20px; }
+/* Laptops: fit one screen. Spelling on the left; word of the day and the ledger on the right, the ledger scrolling inside itself. */
+@media (min-width: 900px) {
+  #app:has(> .screen.cash) { max-width: 1040px; padding-top: 24px; height: 100dvh; }
+  .screen.cash { min-height: 0; gap: 16px; }
+  .cash-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 32px; flex: 1; min-height: 0; }
+  .cash-main { gap: 16px; }
+  .cash-side { gap: 16px; min-height: 0; }
+  .cash-side .ledger-wrap { display: flex; flex-direction: column; min-height: 0; }
+  .cash-side .ledger { overflow-y: auto; min-height: 0; }
+}
 
 /* Receipt */
 .receipt {
