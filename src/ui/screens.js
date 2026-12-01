@@ -320,11 +320,29 @@ export function shopScreen({ data, onBack, onBuy, onEquip, onPreview }) {
 }
 
 /** The shop's three sections of item cards, shared by the Shop screen and the home panel. */
+// Which shop categories are expanded. Kept across re-renders (buying, equipping) for this visit.
+const openShopKinds = new Set();
+
+/** The small picture of the equipped item shown on a collapsed category row. */
+function equippedPeek(kind, id) {
+  if (kind === 'tiles') return h('div.peek', { 'data-tiles': id }, tile('Q', { small: true }), tile('$', { small: true }));
+  if (kind === 'accent') return h('div.peek', h('div.swatch', { style: `background:${ACCENT_HEX[id]}` }));
+  return h('div.peek', h('span.play-btn', { 'aria-hidden': 'true' }, playIcon()));
+}
+
 function shopSections({ data, onBuy, onEquip, onPreview }) {
   const kinds = ['tiles', 'accent', 'sound'];
-  return kinds.map((kind) => h('section.shop-section',
-      h('h3', SECTION_NAMES[kind]),
-      h('div.shop-grid', SHOP_ITEMS.filter((i) => i.kind === kind).map((item) => {
+  return kinds.map((kind) => {
+    const items = SHOP_ITEMS.filter((i) => i.kind === kind);
+    const ownedCount = items.filter((i) => !i.price || data.owned.includes(i.id)).length;
+    const equippedItem = items.find((i) => i.id === data.equipped[kind]) ?? items[0];
+    const sec = h('details.shop-section', { open: openShopKinds.has(kind) },
+      h('summary.shop-sum',
+        equippedPeek(kind, equippedItem.id),
+        h('span.sum-text', h('strong', SECTION_NAMES[kind]), h('span.small.muted', `${equippedItem.name} · ${ownedCount} of ${items.length} owned`)),
+        h('span.chev', { 'aria-hidden': 'true' }),
+      ),
+      h('div.shop-grid', items.map((item) => {
         const owned = data.owned.includes(item.id);
         const equipped = data.equipped[kind] === item.id;
         let preview = null;
@@ -345,7 +363,10 @@ function shopSections({ data, onBuy, onEquip, onPreview }) {
         }
         return card;
       })),
-    ));
+    );
+    sec.addEventListener('toggle', () => { if (sec.open) openShopKinds.add(kind); else openShopKinds.delete(kind); });
+    return sec;
+  });
 }
 
 /** The Shop panel beside the home screen on wide screens. */
