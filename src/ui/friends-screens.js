@@ -9,13 +9,13 @@ const shortDate = (key) => {
 };
 
 /** "Played today · $1,200 · 3-day streak", from the viewer's own date. */
-function activity(p, todayKey) {
+function activity(p, todayKey, { compact = false } = {}) {
   const parts = [];
-  if (p.online) parts.push('Online');
+  if (p.online && !compact) parts.push('Online');
   if (p.day === todayKey) parts.push(`Played today · ${money(p.dayTotal ?? 0)}`);
   else if (p.day) parts.push(`Last played ${shortDate(p.day)}`);
   else parts.push("Hasn't played yet");
-  if (p.streak > 1) parts.push(`${p.streak}-day streak`);
+  if (p.streak > 1 && !compact) parts.push(`${p.streak}-day streak`);
   return parts.join(' · ');
 }
 
@@ -34,9 +34,9 @@ const inviteBtn = (p, onInvite) => (p.online && onInvite
   : null);
 
 /** Two lines: "Bankroll $X" and "All-time, no bonuses $Y", each label beside its figure. */
-const figures = (p) => [
+const figures = (p, allTimeLabel = 'All-time, no bonuses') => [
   h('span.f-fig', h('span.small.muted', 'Bankroll'), h('span.money', money(p.balance))),
-  h('span.f-fig', h('span.small.muted', 'All-time, no bonuses'), h('span.f-alltime', money(p.earned ?? 0))),
+  h('span.f-fig', h('span.small.muted', allTimeLabel), h('span.f-alltime', money(p.earned ?? 0))),
 ];
 
 /** Online friends first, then richest first. */
@@ -165,11 +165,14 @@ export function friendsPanel({ me, friends, state, todayKey, onOpen, onInvite, o
     const sorted = [...fs].sort(byPresence);
     const online = fs.filter((f) => f.online).length;
     body.replaceChildren(...[
-      h('p.small.muted.panel-sub', fs.length ? `${online} of ${plural(fs.length, 'friend')} online` : 'No friends yet'),
+      h('p.small.muted.panel-sub', fs.length ? `${online} of ${plural(fs.length, 'friend')} online · All-time is without bonuses` : 'No friends yet'),
       sorted.length
         ? h('ul.p-list', sorted.map((f) => h('li.p-row',
-          h('div.p-who', h('strong', presenceDot(f), f.name), h('span.small.muted', activity(f, todayKey))),
-          h('div.p-right', figures(f), inviteBtn(f, onInvite)),
+          h('div.p-who',
+            // Compact for the narrow panel: the dot says online, the streak sits by the name.
+            h('strong', { 'aria-label': `${f.name}${f.online ? ', online' : ''}` }, presenceDot(f), f.name, f.streak > 1 ? h('span.small.muted.p-streak', ` · ${f.streak}-day streak`) : null),
+            h('span.small.muted', activity(f, todayKey, { compact: true }))),
+          h('div.p-right', figures(f, 'All-time'), inviteBtn(f, onInvite)),
         )))
         : h('p.small.muted', 'Send your code to a friend, or add theirs.'),
       h('div.p-code', h('span.small.muted', 'Your code'), h('strong.code-text', m.code), h('button.link.small', { onclick: onShare }, 'Copy link')),
