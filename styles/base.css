@@ -279,8 +279,24 @@ button { font: inherit; color: inherit; }
 .a-row .small { color: #4d6455; }
 
 /* Shop */
-.shop-section { display: flex; flex-direction: column; gap: 10px; }
-.shop-section h3 { font-size: 1.05rem; }
+/* Each category is a row that expands to its item cards. */
+.shop-section { border-radius: 16px; background: var(--paper-2); }
+.shop-section[open] { padding-bottom: 12px; }
+.shop-section > .shop-grid { padding: 0 12px; }
+.shop-sum {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer;
+  list-style: none; border-radius: 16px;
+}
+.shop-sum::-webkit-details-marker { display: none; }
+.shop-sum:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shop-sum .peek { display: flex; gap: 3px; flex: none; min-width: 52px; }
+.shop-sum .peek .tile.small { --size: 24px; }
+.shop-sum .peek .swatch, .shop-sum .peek .play-btn { width: 26px; height: 26px; }
+.shop-sum .peek .play-btn .icon { width: 12px; height: 12px; }
+.sum-text { display: flex; flex-direction: column; line-height: 1.3; flex: 1; min-width: 0; }
+.chev { width: 10px; height: 10px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.15s; flex: none; }
+.shop-section[open] .chev { transform: rotate(-135deg) translate(-2px, -2px); }
+.shop-section .shop-item { background: var(--paper); }
 .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
 .shop-item {
   display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
@@ -485,5 +501,4 @@ button { font: inherit; color: inherit; }
 .p-right { align-items: flex-end; flex: none; gap: 4px; }
 .p-code { display: flex; align-items: baseline; gap: 8px; padding-top: 10px; border-top: 2px dashed var(--line); }
 .side-shop .shop-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
-.side-shop .shop-item { background: var(--paper); padding: 12px; }
-.side-shop h3 { font-size: 1rem; }
+.side-shop .shop-item { padding: 12px; }
