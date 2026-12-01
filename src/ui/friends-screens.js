@@ -92,8 +92,10 @@ export function friendsScreen({ name, me, friends, state, todayKey, pendingCode,
         remove,
       ),
       h('div.f-money',
+        h('span.small.muted', 'Bankroll'),
         h('span.money', money(p.balance)),
-        h('span.small.muted', `${money(p.earned)} all-time`),
+        h('span.small.muted.f-label', 'All-time, no bonuses'),
+        h('span.f-alltime', money(p.earned)),
         you ? null : inviteBtn(p, onInvite),
       ),
     );
@@ -164,7 +166,7 @@ export function friendsPanel({ me, friends, state, todayKey, onOpen, onInvite, o
       sorted.length
         ? h('ul.p-list', sorted.map((f) => h('li.p-row',
           h('div.p-who', h('strong', presenceDot(f), f.name), h('span.small.muted', activity(f, todayKey))),
-          h('div.p-right', h('span.money', money(f.balance)), h('span.small.muted', `${money(f.earned ?? 0)} all-time`), inviteBtn(f, onInvite)),
+          h('div.p-right', h('span.small.muted', 'Bankroll'), h('span.money', money(f.balance)), h('span.small.muted.f-label', 'All-time, no bonuses'), h('span.f-alltime', money(f.earned ?? 0)), inviteBtn(f, onInvite)),
         )))
         : h('p.small.muted', 'Send your code to a friend, or add theirs.'),
       h('div.p-code', h('span.small.muted', 'Your code'), h('strong.code-text', m.code), h('button.link.small', { onclick: onShare }, 'Copy link')),
