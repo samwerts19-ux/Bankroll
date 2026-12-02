@@ -9,8 +9,8 @@
  *                                   Friends: { secret, profile, code? } → the Players object
  *   POST /scores                    a device's finished daily games: { secret, name, scores }
  *   POST /admin/scores              everyone's scores for a day, for the admin page:
- *                                   { token, day } where token is a GitHub token that can
- *                                   write to the game's repo (the one the admin page uses)
+ *                                   { token, day } where token is the repo owner's GitHub
+ *                                   token with push access (see src/admin/auth.js)
  *
  * The room's logic is pure and lives in src/duel/rules.js (shared with the tests);
  * this file only moves messages between sockets, storage and alarms. Sockets use
@@ -22,6 +22,7 @@ import { alarm, closed, hello, isRoomCode, message, view, wakeAt } from '../src/
 import { makeContent } from '../src/duel/content.js';
 import { makeBook } from '../src/friends/book.js';
 import { makeBoard } from '../src/scores/board.js';
+import { makeAdminCheck } from '../src/admin/auth.js';
 import prompts from '../content/prompts.json';
 import removed from '../content/removed.json';
 import words from '../content/words.txt';
@@ -95,24 +96,13 @@ async function scoresRoute(req, env) {
   }
 }
 
-// GitHub tokens that were checked recently (by hash), so each admin page load doesn't ask GitHub again.
-const adminOk = new Map();
-const ADMIN_CACHE_MS = 10 * 60_000;
-
-/** True when this GitHub token can push to the game's repo: the same test the admin page's Publish uses. */
+// Same rule as the site's /admin gate (src/admin/auth.js): the token must belong
+// to the repo's owner and be able to push to it. Good answers are cached 10 minutes.
+let adminCheck = null;
 async function isAdmin(token, env) {
-  if (typeof token !== 'string' || token.length < 20 || token.length > 300) return false;
   if (env.ADMIN_DEV_TOKEN && token === env.ADMIN_DEV_TOKEN) return true; // local `server:dev` only (server/.dev.vars)
-  const h = await keyOf(token);
-  if ((adminOk.get(h) ?? 0) > Date.now()) return true;
-  const r = await fetch(`https://api.github.com/repos/${env.ADMIN_REPO ?? 'samwerts19-ux/bankroll'}`, {
-    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'bankroll-match-server', 'X-GitHub-Api-Version': '2022-11-28' },
-  });
-  if (!r.ok) return false;
-  const repo = await r.json().catch(() => null);
-  if (!repo?.permissions?.push) return false;
-  adminOk.set(h, Date.now() + ADMIN_CACHE_MS);
-  return true;
+  adminCheck ??= makeAdminCheck(env.ADMIN_REPO ? { repo: env.ADMIN_REPO, login: env.ADMIN_REPO.split('/')[0] } : {});
+  return adminCheck(token);
 }
 
 async function adminScoresRoute(req, env) {

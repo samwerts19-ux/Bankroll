@@ -321,8 +321,7 @@ $('token-form').addEventListener('submit', async (e) => {
 });
 $('forget').addEventListener('click', () => {
   storage.clear();
-  $('connect').classList.remove('ok');
-  checkConnection();
+  location.href = '/admin/logout'; // also signs this browser out of the admin pages
 });
 $('token').addEventListener('focus', () => { if ($('token').value.startsWith('••')) $('token').value = ''; });
 for (const id of ['q', 'topic', 'status', 'show-answers']) $(id).addEventListener('input', render);
