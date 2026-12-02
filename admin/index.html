@@ -24,8 +24,8 @@
     <details class="panel" id="connect">
       <summary><span id="conn-label">Connect GitHub to publish changes</span></summary>
       <div class="panel-body">
-        <p>Browsing works without this. To remove prompts from the game, paste a GitHub token that can write to
-          <code>samwerts19-ux/bankroll</code>. It is kept only in this browser and sent only to api.github.com.</p>
+        <p>To remove prompts from the game, this page needs a GitHub token that can write to
+          <code>samwerts19-ux/bankroll</code>. The one you signed in with is used. It is kept in this browser and sent only to this site's sign-in check and api.github.com.</p>
         <ol class="steps">
           <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
           <li>Repository access: <b>Only select repositories</b> → <b>bankroll</b>.</li>
@@ -35,7 +35,7 @@
         <form id="token-form" class="row">
           <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub token">
           <button type="submit" class="btn">Save</button>
-          <button type="button" class="btn ghost" id="forget">Forget</button>
+          <button type="button" class="btn ghost" id="forget">Forget and sign out</button>
         </form>
         <p class="note" id="conn-status"></p>
       </div>
