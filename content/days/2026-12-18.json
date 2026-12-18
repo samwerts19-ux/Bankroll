@@ -1,0 +1,8415 @@
+{
+ "prompts": [
+  {
+   "id": "rome",
+   "text": "A landmark in Rome",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Colosseum",
+     "alt": [
+      "Coliseum",
+      "Colosseo"
+     ]
+    },
+    {
+     "a": "Pantheon"
+    },
+    {
+     "a": "Trevi Fountain",
+     "alt": [
+      "Fontana di Trevi",
+      "Trevi"
+     ]
+    },
+    {
+     "a": "Roman Forum",
+     "alt": [
+      "Forum",
+      "Foro Romano"
+     ]
+    },
+    {
+     "a": "St. Peter's Basilica",
+     "alt": [
+      "Saint Peter's Basilica",
+      "St Peter's",
+      "Saint Peter's"
+     ]
+    },
+    {
+     "a": "Vatican",
+     "alt": [
+      "Vatican City"
+     ]
+    },
+    {
+     "a": "Sistine Chapel"
+    },
+    {
+     "a": "Spanish Steps"
+    },
+    {
+     "a": "Piazza Navona"
+    },
+    {
+     "a": "Palatine Hill",
+     "alt": [
+      "Palatine"
+     ]
+    },
+    {
+     "a": "Circus Maximus",
+     "alt": [
+      "Circo Massimo"
+     ]
+    },
+    {
+     "a": "Castel Sant'Angelo",
+     "alt": [
+      "Castel Sant Angelo"
+     ]
+    },
+    {
+     "a": "Baths of Caracalla"
+    },
+    {
+     "a": "Trastevere"
+    },
+    {
+     "a": "Villa Borghese",
+     "alt": [
+      "Borghese Gallery",
+      "Galleria Borghese"
+     ]
+    },
+    {
+     "a": "Capitoline Hill",
+     "alt": [
+      "Capitoline",
+      "Campidoglio"
+     ]
+    },
+    {
+     "a": "Altare della Patria",
+     "alt": [
+      "Vittoriano",
+      "Victor Emmanuel II Monument",
+      "Altar of the Fatherland"
+     ]
+    },
+    {
+     "a": "Appian Way",
+     "alt": [
+      "Via Appia"
+     ]
+    },
+    {
+     "a": "Mouth of Truth",
+     "alt": [
+      "Bocca della Verita",
+      "Bocca della Verità"
+     ]
+    },
+    {
+     "a": "Campo de' Fiori",
+     "alt": [
+      "Campo dei Fiori"
+     ]
+    },
+    {
+     "a": "Piazza del Popolo"
+    },
+    {
+     "a": "Arch of Constantine"
+    },
+    {
+     "a": "Tiber",
+     "alt": [
+      "River Tiber"
+     ]
+    },
+    {
+     "a": "Aventine Hill",
+     "alt": [
+      "Aventine"
+     ]
+    },
+    {
+     "a": "Ara Pacis"
+    },
+    {
+     "a": "Trajan's Column"
+    },
+    {
+     "a": "Trajan's Market"
+    },
+    {
+     "a": "Catacombs",
+     "alt": [
+      "Catacombs of Rome"
+     ]
+    },
+    {
+     "a": "Santa Maria Maggiore"
+    },
+    {
+     "a": "St. John Lateran",
+     "alt": [
+      "Archbasilica of St. John Lateran",
+      "Lateran"
+     ]
+    },
+    {
+     "a": "Quirinal",
+     "alt": [
+      "Quirinal Palace"
+     ]
+    },
+    {
+     "a": "Pyramid of Cestius"
+    },
+    {
+     "a": "Largo di Torre Argentina"
+    },
+    {
+     "a": "Seven Hills"
+    },
+    {
+     "a": "Janiculum",
+     "alt": [
+      "Gianicolo"
+     ]
+    },
+    {
+     "a": "Testaccio"
+    },
+    {
+     "a": "Vatican Museums"
+    },
+    {
+     "a": "Piazza Venezia"
+    },
+    {
+     "a": "Via del Corso"
+    },
+    {
+     "a": "Domus Aurea",
+     "alt": [
+      "Golden House"
+     ]
+    },
+    {
+     "a": "Theatre of Marcellus"
+    },
+    {
+     "a": "Baths of Diocletian"
+    },
+    {
+     "a": "Ponte Sisto"
+    },
+    {
+     "a": "Piazza di Spagna"
+    },
+    {
+     "a": "St. Peter's Square",
+     "alt": [
+      "Saint Peter's Square",
+      "Piazza San Pietro"
+     ]
+    },
+    {
+     "a": "Esquiline"
+    },
+    {
+     "a": "Caelian"
+    },
+    {
+     "a": "Viminal"
+    },
+    {
+     "a": "Pincian Hill",
+     "alt": [
+      "Pincio"
+     ]
+    },
+    {
+     "a": "Monti"
+    },
+    {
+     "a": "Termini",
+     "alt": [
+      "Roma Termini"
+     ]
+    },
+    {
+     "a": "Fontana dei Quattro Fiumi",
+     "alt": [
+      "Four Rivers Fountain"
+     ]
+    },
+    {
+     "a": "Arch of Titus"
+    },
+    {
+     "a": "Arch of Septimius Severus"
+    },
+    {
+     "a": "Temple of Vesta"
+    },
+    {
+     "a": "Curia"
+    },
+    {
+     "a": "Mamertine Prison"
+    },
+    {
+     "a": "Capuchin Crypt"
+    },
+    {
+     "a": "Basilica of San Clemente",
+     "alt": [
+      "San Clemente"
+     ]
+    },
+    {
+     "a": "San Paolo Fuori le Mura",
+     "alt": [
+      "St. Paul Outside the Walls"
+     ]
+    },
+    {
+     "a": "Santa Maria in Trastevere"
+    },
+    {
+     "a": "Protestant Cemetery"
+    },
+    {
+     "a": "Mausoleum of Augustus"
+    },
+    {
+     "a": "Stadio Olimpico"
+    },
+    {
+     "a": "EUR"
+    },
+    {
+     "a": "Cinecittà",
+     "alt": [
+      "Cinecitta"
+     ]
+    },
+    {
+     "a": "Via Veneto"
+    },
+    {
+     "a": "Piazza Barberini"
+    },
+    {
+     "a": "Triton Fountain"
+    },
+    {
+     "a": "Keats-Shelley House"
+    },
+    {
+     "a": "Ostia Antica"
+    },
+    {
+     "a": "Tivoli"
+    },
+    {
+     "a": "Hadrian's Villa",
+     "alt": [
+      "Villa Adriana"
+     ]
+    },
+    {
+     "a": "Villa d'Este"
+    },
+    {
+     "a": "Gesù",
+     "alt": [
+      "Il Gesu"
+     ]
+    },
+    {
+     "a": "Sant'Ignazio"
+    },
+    {
+     "a": "Santa Maria sopra Minerva"
+    },
+    {
+     "a": "Elephant and Obelisk"
+    },
+    {
+     "a": "Bernini's Ecstasy of Saint Teresa"
+    },
+    {
+     "a": "Moses",
+     "alt": [
+      "Michelangelo's Moses"
+     ]
+    },
+    {
+     "a": "Pietà",
+     "alt": [
+      "Pieta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sec",
+   "text": "An SEC school",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Alabama"
+    },
+    {
+     "a": "Arkansas"
+    },
+    {
+     "a": "Auburn"
+    },
+    {
+     "a": "Florida"
+    },
+    {
+     "a": "Georgia"
+    },
+    {
+     "a": "Kentucky"
+    },
+    {
+     "a": "LSU",
+     "alt": [
+      "Louisiana State"
+     ]
+    },
+    {
+     "a": "Ole Miss",
+     "alt": [
+      "Mississippi"
+     ]
+    },
+    {
+     "a": "Mississippi State"
+    },
+    {
+     "a": "Missouri",
+     "alt": [
+      "Mizzou"
+     ]
+    },
+    {
+     "a": "South Carolina"
+    },
+    {
+     "a": "Tennessee"
+    },
+    {
+     "a": "Texas A&M",
+     "alt": [
+      "Texas A and M",
+      "A&M"
+     ]
+    },
+    {
+     "a": "Vanderbilt",
+     "alt": [
+      "Vandy"
+     ]
+    },
+    {
+     "a": "Oklahoma"
+    },
+    {
+     "a": "Texas"
+    }
+   ]
+  },
+  {
+   "id": "caribbean-territories",
+   "text": "A Caribbean island territory (not independent)",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Puerto Rico"
+    },
+    {
+     "a": "Aruba"
+    },
+    {
+     "a": "Curacao",
+     "alt": [
+      "Curaçao"
+     ]
+    },
+    {
+     "a": "Bonaire"
+    },
+    {
+     "a": "Sint Maarten"
+    },
+    {
+     "a": "Saint Martin",
+     "alt": [
+      "St Martin",
+      "St. Martin"
+     ]
+    },
+    {
+     "a": "Saint Barthelemy",
+     "alt": [
+      "Saint Barthélemy",
+      "St Barts",
+      "St Barths",
+      "Saint Barts"
+     ]
+    },
+    {
+     "a": "Guadeloupe"
+    },
+    {
+     "a": "Martinique"
+    },
+    {
+     "a": "Cayman Islands",
+     "alt": [
+      "Caymans",
+      "Grand Cayman"
+     ]
+    },
+    {
+     "a": "Turks and Caicos"
+    },
+    {
+     "a": "British Virgin Islands",
+     "alt": [
+      "BVI",
+      "Tortola"
+     ]
+    },
+    {
+     "a": "US Virgin Islands",
+     "alt": [
+      "U.S. Virgin Islands",
+      "Virgin Islands",
+      "St Thomas",
+      "St Croix",
+      "St John"
+     ]
+    },
+    {
+     "a": "Anguilla"
+    },
+    {
+     "a": "Montserrat"
+    },
+    {
+     "a": "Saba"
+    },
+    {
+     "a": "Sint Eustatius",
+     "alt": [
+      "Statia"
+     ]
+    },
+    {
+     "a": "Navassa Island",
+     "alt": [
+      "Navassa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "person-units",
+   "text": "A unit of measurement named after a person",
+   "topic": "Science & nature",
+   "answers": [
+    {
+     "a": "Newton"
+    },
+    {
+     "a": "Joule"
+    },
+    {
+     "a": "Watt"
+    },
+    {
+     "a": "Volt"
+    },
+    {
+     "a": "Ampere",
+     "alt": [
+      "Amp"
+     ]
+    },
+    {
+     "a": "Ohm"
+    },
+    {
+     "a": "Kelvin"
+    },
+    {
+     "a": "Pascal"
+    },
+    {
+     "a": "Hertz"
+    },
+    {
+     "a": "Coulomb"
+    },
+    {
+     "a": "Farad"
+    },
+    {
+     "a": "Henry"
+    },
+    {
+     "a": "Tesla"
+    },
+    {
+     "a": "Weber"
+    },
+    {
+     "a": "Siemens"
+    },
+    {
+     "a": "Gray"
+    },
+    {
+     "a": "Sievert"
+    },
+    {
+     "a": "Becquerel"
+    },
+    {
+     "a": "Celsius"
+    },
+    {
+     "a": "Fahrenheit"
+    },
+    {
+     "a": "Curie"
+    },
+    {
+     "a": "Gauss"
+    },
+    {
+     "a": "Roentgen",
+     "alt": [
+      "Röntgen"
+     ]
+    },
+    {
+     "a": "Rankine"
+    },
+    {
+     "a": "Maxwell"
+    },
+    {
+     "a": "Angstrom",
+     "alt": [
+      "Ångström"
+     ]
+    },
+    {
+     "a": "Oersted"
+    },
+    {
+     "a": "Debye"
+    },
+    {
+     "a": "Dalton"
+    },
+    {
+     "a": "Poise"
+    },
+    {
+     "a": "Darcy"
+    },
+    {
+     "a": "Gilbert"
+    }
+   ]
+  },
+  {
+   "id": "italian-dishes",
+   "text": "An Italian dish",
+   "topic": "Food & drink",
+   "answers": [
+    {
+     "a": "Lasagna",
+     "alt": [
+      "Lasagne"
+     ]
+    },
+    {
+     "a": "Risotto"
+    },
+    {
+     "a": "Spaghetti carbonara",
+     "alt": [
+      "Carbonara"
+     ]
+    },
+    {
+     "a": "Bolognese",
+     "alt": [
+      "Spaghetti Bolognese",
+      "Ragu",
+      "Ragù"
+     ]
+    },
+    {
+     "a": "Marinara"
+    },
+    {
+     "a": "Fettuccine Alfredo",
+     "alt": [
+      "Alfredo"
+     ]
+    },
+    {
+     "a": "Pesto",
+     "alt": [
+      "Pesto Genovese"
+     ]
+    },
+    {
+     "a": "Penne all'arrabbiata",
+     "alt": [
+      "Arrabbiata"
+     ]
+    },
+    {
+     "a": "Amatriciana",
+     "alt": [
+      "Bucatini all'Amatriciana"
+     ]
+    },
+    {
+     "a": "Cacio e pepe"
+    },
+    {
+     "a": "Puttanesca"
+    },
+    {
+     "a": "Osso buco",
+     "alt": [
+      "Ossobuco"
+     ]
+    },
+    {
+     "a": "Tiramisu"
+    },
+    {
+     "a": "Panna cotta"
+    },
+    {
+     "a": "Gelato"
+    },
+    {
+     "a": "Bruschetta"
+    },
+    {
+     "a": "Caprese",
+     "alt": [
+      "Insalata Caprese"
+     ]
+    },
+    {
+     "a": "Minestrone"
+    },
+    {
+     "a": "Gnocchi"
+    },
+    {
+     "a": "Ravioli"
+    },
+    {
+     "a": "Tortellini"
+    },
+    {
+     "a": "Pizza",
+     "alt": [
+      "Margherita",
+      "Pizza Margherita"
+     ]
+    },
+    {
+     "a": "Calzone"
+    },
+    {
+     "a": "Polenta"
+    },
+    {
+     "a": "Arancini"
+    },
+    {
+     "a": "Saltimbocca"
+    },
+    {
+     "a": "Vitello tonnato"
+    },
+    {
+     "a": "Carpaccio"
+    },
+    {
+     "a": "Focaccia"
+    },
+    {
+     "a": "Cannoli"
+    },
+    {
+     "a": "Panettone"
+    },
+    {
+     "a": "Affogato"
+    },
+    {
+     "a": "Ribollita"
+    },
+    {
+     "a": "Pasta e fagioli",
+     "alt": [
+      "Pasta fazool"
+     ]
+    },
+    {
+     "a": "Parmigiana",
+     "alt": [
+      "Eggplant parmesan",
+      "Chicken parmesan",
+      "Chicken parm",
+      "Melanzane alla parmigiana"
+     ]
+    },
+    {
+     "a": "Piccata",
+     "alt": [
+      "Chicken piccata"
+     ]
+    },
+    {
+     "a": "Marsala",
+     "alt": [
+      "Chicken Marsala"
+     ]
+    },
+    {
+     "a": "Scampi",
+     "alt": [
+      "Shrimp scampi"
+     ]
+    },
+    {
+     "a": "Cioppino"
+    },
+    {
+     "a": "Frittata"
+    },
+    {
+     "a": "Prosciutto"
+    },
+    {
+     "a": "Salami"
+    },
+    {
+     "a": "Mortadella"
+    },
+    {
+     "a": "Antipasto"
+    },
+    {
+     "a": "Zabaglione"
+    },
+    {
+     "a": "Biscotti"
+    },
+    {
+     "a": "Semifreddo"
+    },
+    {
+     "a": "Cassata"
+    },
+    {
+     "a": "Sfogliatella"
+    },
+    {
+     "a": "Zeppole"
+    },
+    {
+     "a": "Porchetta"
+    },
+    {
+     "a": "Bistecca alla fiorentina",
+     "alt": [
+      "Florentine steak"
+     ]
+    },
+    {
+     "a": "Fritto misto"
+    },
+    {
+     "a": "Caponata"
+    },
+    {
+     "a": "Panzanella"
+    },
+    {
+     "a": "Pappa al pomodoro"
+    },
+    {
+     "a": "Agnolotti"
+    },
+    {
+     "a": "Cotoletta",
+     "alt": [
+      "Cotoletta alla milanese"
+     ]
+    },
+    {
+     "a": "Suppli",
+     "alt": [
+      "Supplì"
+     ]
+    },
+    {
+     "a": "Pici"
+    },
+    {
+     "a": "Orecchiette"
+    },
+    {
+     "a": "Aglio e olio",
+     "alt": [
+      "Spaghetti aglio e olio"
+     ]
+    },
+    {
+     "a": "Spaghetti alle vongole",
+     "alt": [
+      "Vongole"
+     ]
+    },
+    {
+     "a": "Bagna cauda"
+    },
+    {
+     "a": "Carciofi alla romana",
+     "alt": [
+      "Carciofi"
+     ]
+    },
+    {
+     "a": "Spaghetti"
+    },
+    {
+     "a": "Linguine"
+    },
+    {
+     "a": "Fettuccine"
+    },
+    {
+     "a": "Pappardelle"
+    },
+    {
+     "a": "Tagliatelle"
+    },
+    {
+     "a": "Cannelloni"
+    },
+    {
+     "a": "Manicotti"
+    },
+    {
+     "a": "Stromboli"
+    },
+    {
+     "a": "Panini",
+     "alt": [
+      "Panino"
+     ]
+    },
+    {
+     "a": "Piadina"
+    },
+    {
+     "a": "Crostini"
+    },
+    {
+     "a": "Insalata"
+    },
+    {
+     "a": "Pasta primavera",
+     "alt": [
+      "Primavera"
+     ]
+    },
+    {
+     "a": "Baked ziti",
+     "alt": [
+      "Ziti"
+     ]
+    },
+    {
+     "a": "Meatballs",
+     "alt": [
+      "Polpette",
+      "Spaghetti and meatballs"
+     ]
+    },
+    {
+     "a": "Italian wedding soup",
+     "alt": [
+      "Wedding soup"
+     ]
+    },
+    {
+     "a": "Stracciatella"
+    },
+    {
+     "a": "Tortellini en brodo"
+    },
+    {
+     "a": "Pasta alla Norma",
+     "alt": [
+      "Norma"
+     ]
+    },
+    {
+     "a": "Pasta al forno"
+    },
+    {
+     "a": "Timballo"
+    },
+    {
+     "a": "Vincisgrassi"
+    },
+    {
+     "a": "Cotechino"
+    },
+    {
+     "a": "Zampone"
+    },
+    {
+     "a": "Bollito misto"
+    },
+    {
+     "a": "Brasato"
+    },
+    {
+     "a": "Peposo"
+    },
+    {
+     "a": "Cacciucco"
+    },
+    {
+     "a": "Brodetto"
+    },
+    {
+     "a": "Baccalà"
+    },
+    {
+     "a": "Sarde a beccafico"
+    },
+    {
+     "a": "Pasta con le sarde"
+    },
+    {
+     "a": "Panelle"
+    },
+    {
+     "a": "Sfincione"
+    },
+    {
+     "a": "Granita"
+    },
+    {
+     "a": "Cassata siciliana"
+    },
+    {
+     "a": "Pandoro"
+    },
+    {
+     "a": "Torrone"
+    },
+    {
+     "a": "Amaretti"
+    },
+    {
+     "a": "Panforte"
+    },
+    {
+     "a": "Ricciarelli"
+    },
+    {
+     "a": "Crostata"
+    },
+    {
+     "a": "Torta della nonna"
+    },
+    {
+     "a": "Babà",
+     "alt": [
+      "Baba"
+     ]
+    },
+    {
+     "a": "Pastiera"
+    },
+    {
+     "a": "Struffoli"
+    },
+    {
+     "a": "Maritozzi"
+    },
+    {
+     "a": "Bomboloni"
+    },
+    {
+     "a": "Gnudi"
+    },
+    {
+     "a": "Malfatti"
+    },
+    {
+     "a": "Trofie"
+    },
+    {
+     "a": "Testaroli"
+    },
+    {
+     "a": "Culurgiones"
+    },
+    {
+     "a": "Fregola"
+    },
+    {
+     "a": "Porceddu"
+    },
+    {
+     "a": "Pane carasau"
+    },
+    {
+     "a": "Lampredotto"
+    },
+    {
+     "a": "Trippa",
+     "alt": [
+      "Tripe"
+     ]
+    },
+    {
+     "a": "Coda alla vaccinara"
+    },
+    {
+     "a": "Abbacchio"
+    },
+    {
+     "a": "Gricia"
+    },
+    {
+     "a": "Pizza bianca"
+    },
+    {
+     "a": "Pizza al taglio"
+    },
+    {
+     "a": "Farinata"
+    },
+    {
+     "a": "Focaccia di Recco"
+    },
+    {
+     "a": "Torta pasqualina"
+    },
+    {
+     "a": "Vitel tonné"
+    },
+    {
+     "a": "Fonduta"
+    },
+    {
+     "a": "Risotto alla milanese"
+    },
+    {
+     "a": "Cassoeula"
+    },
+    {
+     "a": "Pizzoccheri"
+    },
+    {
+     "a": "Canederli"
+    },
+    {
+     "a": "Speck"
+    },
+    {
+     "a": "Bresaola"
+    },
+    {
+     "a": "Lardo"
+    },
+    {
+     "a": "Culatello"
+    },
+    {
+     "a": "Nduja",
+     "alt": [
+      "'Nduja"
+     ]
+    },
+    {
+     "a": "Burrata"
+    }
+   ]
+  },
+  {
+   "id": "mexican-dishes",
+   "text": "A Mexican or Tex-Mex dish",
+   "topic": "Food & drink",
+   "answers": [
+    {
+     "a": "Tacos",
+     "alt": [
+      "Taco"
+     ]
+    },
+    {
+     "a": "Burrito"
+    },
+    {
+     "a": "Enchiladas",
+     "alt": [
+      "Enchilada"
+     ]
+    },
+    {
+     "a": "Quesadilla"
+    },
+    {
+     "a": "Tamales",
+     "alt": [
+      "Tamale"
+     ]
+    },
+    {
+     "a": "Mole",
+     "alt": [
+      "Mole poblano"
+     ]
+    },
+    {
+     "a": "Pozole",
+     "alt": [
+      "Posole"
+     ]
+    },
+    {
+     "a": "Chiles rellenos",
+     "alt": [
+      "Chile relleno"
+     ]
+    },
+    {
+     "a": "Tostadas",
+     "alt": [
+      "Tostada"
+     ]
+    },
+    {
+     "a": "Guacamole"
+    },
+    {
+     "a": "Salsa"
+    },
+    {
+     "a": "Nachos"
+    },
+    {
+     "a": "Fajitas"
+    },
+    {
+     "a": "Chimichanga"
+    },
+    {
+     "a": "Sopes"
+    },
+    {
+     "a": "Gorditas"
+    },
+    {
+     "a": "Huaraches"
+    },
+    {
+     "a": "Elote"
+    },
+    {
+     "a": "Esquites"
+    },
+    {
+     "a": "Churros"
+    },
+    {
+     "a": "Flan"
+    },
+    {
+     "a": "Tres leches",
+     "alt": [
+      "Tres leches cake"
+     ]
+    },
+    {
+     "a": "Carnitas"
+    },
+    {
+     "a": "Barbacoa"
+    },
+    {
+     "a": "Birria"
+    },
+    {
+     "a": "Al pastor",
+     "alt": [
+      "Tacos al pastor"
+     ]
+    },
+    {
+     "a": "Carne asada"
+    },
+    {
+     "a": "Cochinita pibil"
+    },
+    {
+     "a": "Menudo"
+    },
+    {
+     "a": "Chilaquiles"
+    },
+    {
+     "a": "Huevos rancheros"
+    },
+    {
+     "a": "Tlayudas",
+     "alt": [
+      "Tlayuda"
+     ]
+    },
+    {
+     "a": "Pambazo"
+    },
+    {
+     "a": "Torta",
+     "alt": [
+      "Tortas"
+     ]
+    },
+    {
+     "a": "Taquitos",
+     "alt": [
+      "Flautas"
+     ]
+    },
+    {
+     "a": "Ceviche"
+    },
+    {
+     "a": "Aguachile"
+    },
+    {
+     "a": "Pico de gallo"
+    },
+    {
+     "a": "Queso fundido"
+    },
+    {
+     "a": "Chile con queso",
+     "alt": [
+      "Queso"
+     ]
+    },
+    {
+     "a": "Sopa de lima"
+    },
+    {
+     "a": "Tortilla soup",
+     "alt": [
+      "Sopa de tortilla"
+     ]
+    },
+    {
+     "a": "Chiles en nogada"
+    },
+    {
+     "a": "Tinga",
+     "alt": [
+      "Chicken tinga"
+     ]
+    },
+    {
+     "a": "Picadillo"
+    },
+    {
+     "a": "Arroz con leche"
+    },
+    {
+     "a": "Horchata"
+    },
+    {
+     "a": "Agua fresca"
+    },
+    {
+     "a": "Champurrado"
+    },
+    {
+     "a": "Atole"
+    },
+    {
+     "a": "Concha",
+     "alt": [
+      "Pan dulce"
+     ]
+    },
+    {
+     "a": "Empanadas"
+    },
+    {
+     "a": "Tacos de canasta"
+    },
+    {
+     "a": "Gringas"
+    },
+    {
+     "a": "Molletes"
+    },
+    {
+     "a": "Machaca"
+    },
+    {
+     "a": "Refried beans",
+     "alt": [
+      "Frijoles refritos",
+      "Frijoles"
+     ]
+    },
+    {
+     "a": "Mexican rice",
+     "alt": [
+      "Spanish rice"
+     ]
+    },
+    {
+     "a": "Nopales"
+    },
+    {
+     "a": "Chapulines"
+    },
+    {
+     "a": "Escamoles"
+    },
+    {
+     "a": "Sopa de fideo",
+     "alt": [
+      "Fideo"
+     ]
+    },
+    {
+     "a": "Caldo de res"
+    },
+    {
+     "a": "Entomatadas"
+    },
+    {
+     "a": "Enfrijoladas"
+    },
+    {
+     "a": "Papadzules"
+    },
+    {
+     "a": "Panuchos"
+    },
+    {
+     "a": "Salbutes"
+    },
+    {
+     "a": "Tortas ahogadas"
+    },
+    {
+     "a": "Carne en su jugo"
+    },
+    {
+     "a": "Cabrito"
+    },
+    {
+     "a": "Discada"
+    },
+    {
+     "a": "Chili",
+     "alt": [
+      "Chili con carne"
+     ]
+    },
+    {
+     "a": "Taco salad"
+    },
+    {
+     "a": "Breakfast burrito"
+    },
+    {
+     "a": "Queso dip"
+    },
+    {
+     "a": "Mole negro"
+    },
+    {
+     "a": "Mole verde"
+    },
+    {
+     "a": "Pipián"
+    },
+    {
+     "a": "Chalupas"
+    },
+    {
+     "a": "Memelas"
+    },
+    {
+     "a": "Tetelas"
+    },
+    {
+     "a": "Tlacoyos"
+    },
+    {
+     "a": "Huitlacoche"
+    },
+    {
+     "a": "Quesabirria"
+    },
+    {
+     "a": "Burrito bowl"
+    },
+    {
+     "a": "Crunchwrap"
+    },
+    {
+     "a": "Sopapillas",
+     "alt": [
+      "Sopaipillas"
+     ]
+    },
+    {
+     "a": "Bunuelos",
+     "alt": [
+      "Buñuelos"
+     ]
+    },
+    {
+     "a": "Polvorones",
+     "alt": [
+      "Mexican wedding cookies"
+     ]
+    },
+    {
+     "a": "Capirotada"
+    },
+    {
+     "a": "Cajeta"
+    },
+    {
+     "a": "Paletas"
+    },
+    {
+     "a": "Raspados",
+     "alt": [
+      "Raspado"
+     ]
+    },
+    {
+     "a": "Mangonada"
+    },
+    {
+     "a": "Michelada"
+    },
+    {
+     "a": "Margarita"
+    },
+    {
+     "a": "Tepache"
+    },
+    {
+     "a": "Pulque"
+    },
+    {
+     "a": "Mezcal"
+    },
+    {
+     "a": "Tequila"
+    },
+    {
+     "a": "Caldo de pollo"
+    },
+    {
+     "a": "Caldo de camarón"
+    },
+    {
+     "a": "Albondigas",
+     "alt": [
+      "Albóndigas"
+     ]
+    },
+    {
+     "a": "Chicharrón",
+     "alt": [
+      "Chicharron"
+     ]
+    },
+    {
+     "a": "Lengua"
+    },
+    {
+     "a": "Tripas"
+    },
+    {
+     "a": "Cabeza"
+    },
+    {
+     "a": "Suadero"
+    },
+    {
+     "a": "Campechano"
+    },
+    {
+     "a": "Chorizo"
+    },
+    {
+     "a": "Huevos divorciados"
+    },
+    {
+     "a": "Huevos a la mexicana"
+    },
+    {
+     "a": "Migas"
+    },
+    {
+     "a": "Chile colorado"
+    },
+    {
+     "a": "Chile verde"
+    },
+    {
+     "a": "Puerco en salsa verde"
+    },
+    {
+     "a": "Pescado a la veracruzana",
+     "alt": [
+      "Veracruz-style fish"
+     ]
+    },
+    {
+     "a": "Pescado zarandeado"
+    },
+    {
+     "a": "Camarones a la diabla"
+    },
+    {
+     "a": "Coctel de camarones",
+     "alt": [
+      "Shrimp cocktail"
+     ]
+    },
+    {
+     "a": "Tostilocos"
+    },
+    {
+     "a": "Dorilocos"
+    },
+    {
+     "a": "Elote en vaso"
+    },
+    {
+     "a": "Pan de muerto"
+    },
+    {
+     "a": "Rosca de reyes"
+    },
+    {
+     "a": "Tamales oaxaqueños"
+    },
+    {
+     "a": "Zacahuil"
+    }
+   ]
+  },
+  {
+   "id": "land-countries",
+   "text": "A country or nation with 'land' in its name",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Finland"
+    },
+    {
+     "a": "Iceland"
+    },
+    {
+     "a": "Ireland"
+    },
+    {
+     "a": "Netherlands",
+     "alt": [
+      "The Netherlands"
+     ]
+    },
+    {
+     "a": "New Zealand"
+    },
+    {
+     "a": "Poland"
+    },
+    {
+     "a": "Switzerland"
+    },
+    {
+     "a": "Thailand"
+    },
+    {
+     "a": "Marshall Islands"
+    },
+    {
+     "a": "Solomon Islands"
+    },
+    {
+     "a": "England"
+    },
+    {
+     "a": "Scotland"
+    },
+    {
+     "a": "Northern Ireland"
+    },
+    {
+     "a": "Greenland"
+    },
+    {
+     "a": "Somaliland"
+    },
+    {
+     "a": "Swaziland"
+    },
+    {
+     "a": "Holland"
+    },
+    {
+     "a": "Basutoland"
+    },
+    {
+     "a": "Bechuanaland"
+    },
+    {
+     "a": "Nyasaland"
+    },
+    {
+     "a": "Cook Islands"
+    },
+    {
+     "a": "Faroe Islands"
+    },
+    {
+     "a": "Falkland Islands",
+     "alt": [
+      "Falklands"
+     ]
+    },
+    {
+     "a": "Aland Islands",
+     "alt": [
+      "Åland"
+     ]
+    },
+    {
+     "a": "Virgin Islands"
+    },
+    {
+     "a": "Cayman Islands"
+    }
+   ]
+  },
+  {
+   "id": "poets",
+   "text": "A famous poet (last name is fine)",
+   "topic": "Books, film & TV",
+   "answers": [
+    {
+     "a": "William Shakespeare",
+     "alt": [
+      "Shakespeare"
+     ]
+    },
+    {
+     "a": "Homer"
+    },
+    {
+     "a": "Virgil"
+    },
+    {
+     "a": "Ovid"
+    },
+    {
+     "a": "Dante"
+    },
+    {
+     "a": "Chaucer"
+    },
+    {
+     "a": "John Milton",
+     "alt": [
+      "Milton"
+     ]
+    },
+    {
+     "a": "John Donne",
+     "alt": [
+      "Donne"
+     ]
+    },
+    {
+     "a": "William Blake",
+     "alt": [
+      "Blake"
+     ]
+    },
+    {
+     "a": "William Wordsworth",
+     "alt": [
+      "Wordsworth"
+     ]
+    },
+    {
+     "a": "Samuel Taylor Coleridge",
+     "alt": [
+      "Coleridge"
+     ]
+    },
+    {
+     "a": "Lord Byron",
+     "alt": [
+      "Byron"
+     ]
+    },
+    {
+     "a": "Percy Bysshe Shelley",
+     "alt": [
+      "Shelley"
+     ]
+    },
+    {
+     "a": "John Keats",
+     "alt": [
+      "Keats"
+     ]
+    },
+    {
+     "a": "Alfred Tennyson",
+     "alt": [
+      "Tennyson",
+      "Lord Tennyson"
+     ]
+    },
+    {
+     "a": "Robert Browning",
+     "alt": [
+      "Browning",
+      "Elizabeth Barrett Browning"
+     ]
+    },
+    {
+     "a": "Edgar Allan Poe",
+     "alt": [
+      "Poe"
+     ]
+    },
+    {
+     "a": "Walt Whitman",
+     "alt": [
+      "Whitman"
+     ]
+    },
+    {
+     "a": "Emily Dickinson",
+     "alt": [
+      "Dickinson"
+     ]
+    },
+    {
+     "a": "Robert Frost",
+     "alt": [
+      "Frost"
+     ]
+    },
+    {
+     "a": "T.S. Eliot",
+     "alt": [
+      "TS Eliot",
+      "Eliot"
+     ]
+    },
+    {
+     "a": "W.B. Yeats",
+     "alt": [
+      "WB Yeats",
+      "Yeats"
+     ]
+    },
+    {
+     "a": "Ezra Pound",
+     "alt": [
+      "Pound"
+     ]
+    },
+    {
+     "a": "E.E. Cummings",
+     "alt": [
+      "e.e. cummings",
+      "Cummings"
+     ]
+    },
+    {
+     "a": "Sylvia Plath",
+     "alt": [
+      "Plath"
+     ]
+    },
+    {
+     "a": "Langston Hughes",
+     "alt": [
+      "Hughes"
+     ]
+    },
+    {
+     "a": "Ted Hughes"
+    },
+    {
+     "a": "Maya Angelou",
+     "alt": [
+      "Angelou"
+     ]
+    },
+    {
+     "a": "Pablo Neruda",
+     "alt": [
+      "Neruda"
+     ]
+    },
+    {
+     "a": "Rumi"
+    },
+    {
+     "a": "Hafiz",
+     "alt": [
+      "Hafez"
+     ]
+    },
+    {
+     "a": "Basho",
+     "alt": [
+      "Matsuo Basho"
+     ]
+    },
+    {
+     "a": "Li Bai",
+     "alt": [
+      "Li Po"
+     ]
+    },
+    {
+     "a": "Du Fu"
+    },
+    {
+     "a": "Alexander Pushkin",
+     "alt": [
+      "Pushkin"
+     ]
+    },
+    {
+     "a": "Goethe"
+    },
+    {
+     "a": "Rainer Maria Rilke",
+     "alt": [
+      "Rilke"
+     ]
+    },
+    {
+     "a": "Charles Baudelaire",
+     "alt": [
+      "Baudelaire"
+     ]
+    },
+    {
+     "a": "Arthur Rimbaud",
+     "alt": [
+      "Rimbaud"
+     ]
+    },
+    {
+     "a": "Paul Verlaine",
+     "alt": [
+      "Verlaine"
+     ]
+    },
+    {
+     "a": "Federico Garcia Lorca",
+     "alt": [
+      "Lorca",
+      "García Lorca"
+     ]
+    },
+    {
+     "a": "Seamus Heaney",
+     "alt": [
+      "Heaney"
+     ]
+    },
+    {
+     "a": "W.H. Auden",
+     "alt": [
+      "WH Auden",
+      "Auden"
+     ]
+    },
+    {
+     "a": "Dylan Thomas",
+     "alt": [
+      "Thomas"
+     ]
+    },
+    {
+     "a": "Wilfred Owen",
+     "alt": [
+      "Owen"
+     ]
+    },
+    {
+     "a": "Siegfried Sassoon",
+     "alt": [
+      "Sassoon"
+     ]
+    },
+    {
+     "a": "Rudyard Kipling",
+     "alt": [
+      "Kipling"
+     ]
+    },
+    {
+     "a": "Robert Burns",
+     "alt": [
+      "Burns"
+     ]
+    },
+    {
+     "a": "Gerard Manley Hopkins",
+     "alt": [
+      "Hopkins"
+     ]
+    },
+    {
+     "a": "Christina Rossetti",
+     "alt": [
+      "Rossetti"
+     ]
+    },
+    {
+     "a": "Philip Larkin",
+     "alt": [
+      "Larkin"
+     ]
+    },
+    {
+     "a": "Allen Ginsberg",
+     "alt": [
+      "Ginsberg"
+     ]
+    },
+    {
+     "a": "Charles Bukowski",
+     "alt": [
+      "Bukowski"
+     ]
+    },
+    {
+     "a": "Anne Sexton",
+     "alt": [
+      "Sexton"
+     ]
+    },
+    {
+     "a": "Robert Lowell",
+     "alt": [
+      "Lowell"
+     ]
+    },
+    {
+     "a": "Elizabeth Bishop",
+     "alt": [
+      "Bishop"
+     ]
+    },
+    {
+     "a": "Wallace Stevens",
+     "alt": [
+      "Stevens"
+     ]
+    },
+    {
+     "a": "William Carlos Williams",
+     "alt": [
+      "Williams"
+     ]
+    },
+    {
+     "a": "Carl Sandburg",
+     "alt": [
+      "Sandburg"
+     ]
+    },
+    {
+     "a": "Henry Wadsworth Longfellow",
+     "alt": [
+      "Longfellow"
+     ]
+    },
+    {
+     "a": "Ralph Waldo Emerson",
+     "alt": [
+      "Emerson"
+     ]
+    },
+    {
+     "a": "Gwendolyn Brooks",
+     "alt": [
+      "Brooks"
+     ]
+    },
+    {
+     "a": "Mary Oliver",
+     "alt": [
+      "Oliver"
+     ]
+    },
+    {
+     "a": "Billy Collins",
+     "alt": [
+      "Collins"
+     ]
+    },
+    {
+     "a": "Amanda Gorman",
+     "alt": [
+      "Gorman"
+     ]
+    },
+    {
+     "a": "Rupi Kaur",
+     "alt": [
+      "Kaur"
+     ]
+    },
+    {
+     "a": "Shel Silverstein",
+     "alt": [
+      "Silverstein"
+     ]
+    },
+    {
+     "a": "Petrarch"
+    },
+    {
+     "a": "Sappho"
+    },
+    {
+     "a": "Horace"
+    },
+    {
+     "a": "Catullus"
+    },
+    {
+     "a": "Rabindranath Tagore",
+     "alt": [
+      "Tagore"
+     ]
+    },
+    {
+     "a": "Khalil Gibran",
+     "alt": [
+      "Gibran",
+      "Kahlil Gibran"
+     ]
+    },
+    {
+     "a": "Wislawa Szymborska",
+     "alt": [
+      "Szymborska"
+     ]
+    },
+    {
+     "a": "Czeslaw Milosz",
+     "alt": [
+      "Milosz"
+     ]
+    },
+    {
+     "a": "Anna Akhmatova",
+     "alt": [
+      "Akhmatova"
+     ]
+    },
+    {
+     "a": "Vladimir Mayakovsky",
+     "alt": [
+      "Mayakovsky"
+     ]
+    },
+    {
+     "a": "Joseph Brodsky",
+     "alt": [
+      "Brodsky"
+     ]
+    },
+    {
+     "a": "Octavio Paz",
+     "alt": [
+      "Paz"
+     ]
+    },
+    {
+     "a": "Jorge Luis Borges",
+     "alt": [
+      "Borges"
+     ]
+    },
+    {
+     "a": "Gabriela Mistral",
+     "alt": [
+      "Mistral"
+     ]
+    },
+    {
+     "a": "Derek Walcott",
+     "alt": [
+      "Walcott"
+     ]
+    },
+    {
+     "a": "Constantine Cavafy",
+     "alt": [
+      "Cavafy"
+     ]
+    },
+    {
+     "a": "Alexander Pope",
+     "alt": [
+      "Pope"
+     ]
+    },
+    {
+     "a": "John Dryden",
+     "alt": [
+      "Dryden"
+     ]
+    },
+    {
+     "a": "Andrew Marvell",
+     "alt": [
+      "Marvell"
+     ]
+    },
+    {
+     "a": "George Herbert",
+     "alt": [
+      "Herbert"
+     ]
+    },
+    {
+     "a": "Edmund Spenser",
+     "alt": [
+      "Spenser"
+     ]
+    },
+    {
+     "a": "Philip Sidney",
+     "alt": [
+      "Sidney"
+     ]
+    },
+    {
+     "a": "Algernon Swinburne",
+     "alt": [
+      "Swinburne"
+     ]
+    },
+    {
+     "a": "Thomas Hardy",
+     "alt": [
+      "Hardy"
+     ]
+    },
+    {
+     "a": "A.E. Housman",
+     "alt": [
+      "Housman"
+     ]
+    },
+    {
+     "a": "John Masefield",
+     "alt": [
+      "Masefield"
+     ]
+    },
+    {
+     "a": "John Betjeman",
+     "alt": [
+      "Betjeman"
+     ]
+    },
+    {
+     "a": "James Whitcomb Riley",
+     "alt": [
+      "Riley"
+     ]
+    },
+    {
+     "a": "Joyce Kilmer",
+     "alt": [
+      "Kilmer"
+     ]
+    },
+    {
+     "a": "Emma Lazarus",
+     "alt": [
+      "Lazarus"
+     ]
+    },
+    {
+     "a": "Nikki Giovanni",
+     "alt": [
+      "Giovanni"
+     ]
+    },
+    {
+     "a": "Audre Lorde",
+     "alt": [
+      "Lorde"
+     ]
+    },
+    {
+     "a": "Adrienne Rich",
+     "alt": [
+      "Rich"
+     ]
+    },
+    {
+     "a": "John Ashbery",
+     "alt": [
+      "Ashbery"
+     ]
+    },
+    {
+     "a": "W.S. Merwin",
+     "alt": [
+      "Merwin"
+     ]
+    },
+    {
+     "a": "Louise Gluck",
+     "alt": [
+      "Glück",
+      "Gluck"
+     ]
+    },
+    {
+     "a": "Rita Dove",
+     "alt": [
+      "Dove"
+     ]
+    },
+    {
+     "a": "Joy Harjo",
+     "alt": [
+      "Harjo"
+     ]
+    },
+    {
+     "a": "Lawrence Ferlinghetti",
+     "alt": [
+      "Ferlinghetti"
+     ]
+    },
+    {
+     "a": "Ocean Vuong",
+     "alt": [
+      "Vuong"
+     ]
+    },
+    {
+     "a": "Tracy K. Smith"
+    },
+    {
+     "a": "Robert Pinsky",
+     "alt": [
+      "Pinsky"
+     ]
+    },
+    {
+     "a": "Dorothy Parker",
+     "alt": [
+      "Parker"
+     ]
+    },
+    {
+     "a": "Edna St. Vincent Millay",
+     "alt": [
+      "Millay"
+     ]
+    },
+    {
+     "a": "Countee Cullen",
+     "alt": [
+      "Cullen"
+     ]
+    },
+    {
+     "a": "Paul Laurence Dunbar",
+     "alt": [
+      "Dunbar"
+     ]
+    },
+    {
+     "a": "Phillis Wheatley",
+     "alt": [
+      "Wheatley"
+     ]
+    },
+    {
+     "a": "Anne Bradstreet",
+     "alt": [
+      "Bradstreet"
+     ]
+    },
+    {
+     "a": "Ogden Nash",
+     "alt": [
+      "Nash"
+     ]
+    },
+    {
+     "a": "Edward Lear",
+     "alt": [
+      "Lear"
+     ]
+    },
+    {
+     "a": "Lewis Carroll",
+     "alt": [
+      "Carroll"
+     ]
+    },
+    {
+     "a": "Hilda Doolittle",
+     "alt": [
+      "H.D."
+     ]
+    },
+    {
+     "a": "Marianne Moore",
+     "alt": [
+      "Moore"
+     ]
+    },
+    {
+     "a": "Hart Crane",
+     "alt": [
+      "Crane"
+     ]
+    },
+    {
+     "a": "Theodore Roethke",
+     "alt": [
+      "Roethke"
+     ]
+    },
+    {
+     "a": "John Berryman",
+     "alt": [
+      "Berryman"
+     ]
+    },
+    {
+     "a": "Frank O'Hara",
+     "alt": [
+      "O'Hara"
+     ]
+    },
+    {
+     "a": "Jack Kerouac",
+     "alt": [
+      "Kerouac"
+     ]
+    },
+    {
+     "a": "Gary Snyder",
+     "alt": [
+      "Snyder"
+     ]
+    },
+    {
+     "a": "Amiri Baraka",
+     "alt": [
+      "Baraka"
+     ]
+    },
+    {
+     "a": "Sharon Olds",
+     "alt": [
+      "Olds"
+     ]
+    },
+    {
+     "a": "Jorie Graham"
+    },
+    {
+     "a": "Simon Armitage",
+     "alt": [
+      "Armitage"
+     ]
+    },
+    {
+     "a": "Carol Ann Duffy",
+     "alt": [
+      "Duffy"
+     ]
+    },
+    {
+     "a": "Benjamin Zephaniah",
+     "alt": [
+      "Zephaniah"
+     ]
+    },
+    {
+     "a": "Kae Tempest"
+    },
+    {
+     "a": "Warsan Shire"
+    },
+    {
+     "a": "Hesiod"
+    },
+    {
+     "a": "Pindar"
+    },
+    {
+     "a": "Aeschylus"
+    },
+    {
+     "a": "Firdausi",
+     "alt": [
+      "Ferdowsi"
+     ]
+    },
+    {
+     "a": "Omar Khayyam",
+     "alt": [
+      "Khayyam"
+     ]
+    },
+    {
+     "a": "Kabir"
+    },
+    {
+     "a": "Mirabai"
+    },
+    {
+     "a": "Tulsidas"
+    },
+    {
+     "a": "Kalidasa"
+    },
+    {
+     "a": "Valmiki"
+    },
+    {
+     "a": "Victor Hugo",
+     "alt": [
+      "Hugo"
+     ]
+    },
+    {
+     "a": "Heinrich Heine",
+     "alt": [
+      "Heine"
+     ]
+    },
+    {
+     "a": "Friedrich Schiller",
+     "alt": [
+      "Schiller"
+     ]
+    },
+    {
+     "a": "Hölderlin",
+     "alt": [
+      "Holderlin"
+     ]
+    },
+    {
+     "a": "Leopardi"
+    },
+    {
+     "a": "Ariosto"
+    },
+    {
+     "a": "Tasso"
+    },
+    {
+     "a": "Camões",
+     "alt": [
+      "Camoes"
+     ]
+    },
+    {
+     "a": "Fernando Pessoa",
+     "alt": [
+      "Pessoa"
+     ]
+    },
+    {
+     "a": "Antonio Machado",
+     "alt": [
+      "Machado"
+     ]
+    },
+    {
+     "a": "Juan Ramón Jiménez",
+     "alt": [
+      "Jimenez"
+     ]
+    },
+    {
+     "a": "Rubén Darío",
+     "alt": [
+      "Ruben Dario",
+      "Dario"
+     ]
+    },
+    {
+     "a": "César Vallejo",
+     "alt": [
+      "Vallejo"
+     ]
+    },
+    {
+     "a": "José Martí",
+     "alt": [
+      "Marti"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "philosophers-ancient",
+   "text": "An ancient Greek or Roman philosopher",
+   "topic": "History & people",
+   "answers": [
+    {
+     "a": "Socrates"
+    },
+    {
+     "a": "Plato"
+    },
+    {
+     "a": "Aristotle"
+    },
+    {
+     "a": "Pythagoras"
+    },
+    {
+     "a": "Heraclitus"
+    },
+    {
+     "a": "Parmenides"
+    },
+    {
+     "a": "Zeno",
+     "alt": [
+      "Zeno of Elea",
+      "Zeno of Citium"
+     ]
+    },
+    {
+     "a": "Democritus"
+    },
+    {
+     "a": "Epicurus"
+    },
+    {
+     "a": "Diogenes",
+     "alt": [
+      "Diogenes the Cynic"
+     ]
+    },
+    {
+     "a": "Thales"
+    },
+    {
+     "a": "Anaximander"
+    },
+    {
+     "a": "Anaximenes"
+    },
+    {
+     "a": "Empedocles"
+    },
+    {
+     "a": "Anaxagoras"
+    },
+    {
+     "a": "Protagoras"
+    },
+    {
+     "a": "Gorgias"
+    },
+    {
+     "a": "Xenophanes"
+    },
+    {
+     "a": "Leucippus"
+    },
+    {
+     "a": "Plotinus"
+    },
+    {
+     "a": "Seneca"
+    },
+    {
+     "a": "Marcus Aurelius"
+    },
+    {
+     "a": "Epictetus"
+    },
+    {
+     "a": "Cicero"
+    },
+    {
+     "a": "Lucretius"
+    },
+    {
+     "a": "Hypatia"
+    },
+    {
+     "a": "Porphyry"
+    },
+    {
+     "a": "Proclus"
+    },
+    {
+     "a": "Antisthenes"
+    },
+    {
+     "a": "Aristippus"
+    },
+    {
+     "a": "Pyrrho"
+    },
+    {
+     "a": "Chrysippus"
+    },
+    {
+     "a": "Cleanthes"
+    },
+    {
+     "a": "Theophrastus"
+    },
+    {
+     "a": "Boethius"
+    },
+    {
+     "a": "Sextus Empiricus"
+    },
+    {
+     "a": "Xenophon"
+    },
+    {
+     "a": "Musonius Rufus"
+    },
+    {
+     "a": "Philo"
+    },
+    {
+     "a": "Augustine",
+     "alt": [
+      "Saint Augustine",
+      "St. Augustine"
+     ]
+    },
+    {
+     "a": "Iamblichus"
+    },
+    {
+     "a": "Crates"
+    },
+    {
+     "a": "Hipparchia"
+    },
+    {
+     "a": "Euclid"
+    },
+    {
+     "a": "Archimedes"
+    },
+    {
+     "a": "Hippocrates"
+    },
+    {
+     "a": "Galen"
+    },
+    {
+     "a": "Ptolemy"
+    },
+    {
+     "a": "Strabo"
+    },
+    {
+     "a": "Plutarch"
+    },
+    {
+     "a": "Diogenes Laertius"
+    },
+    {
+     "a": "Carneades"
+    },
+    {
+     "a": "Arcesilaus"
+    },
+    {
+     "a": "Speusippus"
+    },
+    {
+     "a": "Xenocrates"
+    },
+    {
+     "a": "Strato"
+    },
+    {
+     "a": "Posidonius"
+    },
+    {
+     "a": "Panaetius"
+    },
+    {
+     "a": "Prodicus"
+    },
+    {
+     "a": "Hippias"
+    },
+    {
+     "a": "Thrasymachus"
+    },
+    {
+     "a": "Critias"
+    },
+    {
+     "a": "Alcibiades"
+    },
+    {
+     "a": "Melissus"
+    },
+    {
+     "a": "Philolaus"
+    },
+    {
+     "a": "Archytas"
+    },
+    {
+     "a": "Alcmaeon"
+    },
+    {
+     "a": "Pherecydes"
+    },
+    {
+     "a": "Solon"
+    },
+    {
+     "a": "Aesop"
+    }
+   ]
+  },
+  {
+   "id": "st-canada",
+   "text": "A US state that borders Canada",
+   "topic": "United States",
+   "answers": [
+    {
+     "a": "Alaska"
+    },
+    {
+     "a": "Idaho"
+    },
+    {
+     "a": "Maine"
+    },
+    {
+     "a": "Michigan"
+    },
+    {
+     "a": "Minnesota"
+    },
+    {
+     "a": "Montana"
+    },
+    {
+     "a": "New Hampshire"
+    },
+    {
+     "a": "New York"
+    },
+    {
+     "a": "North Dakota"
+    },
+    {
+     "a": "Ohio"
+    },
+    {
+     "a": "Pennsylvania"
+    },
+    {
+     "a": "Vermont"
+    },
+    {
+     "a": "Washington"
+    }
+   ]
+  },
+  {
+   "id": "great-lakes",
+   "text": "A US state that touches a Great Lake",
+   "topic": "United States",
+   "answers": [
+    {
+     "a": "Illinois"
+    },
+    {
+     "a": "Indiana"
+    },
+    {
+     "a": "Michigan"
+    },
+    {
+     "a": "Minnesota"
+    },
+    {
+     "a": "New York"
+    },
+    {
+     "a": "Ohio"
+    },
+    {
+     "a": "Pennsylvania"
+    },
+    {
+     "a": "Wisconsin"
+    }
+   ]
+  },
+  {
+   "id": "alloys",
+   "text": "A metal alloy",
+   "topic": "Science & nature",
+   "answers": [
+    {
+     "a": "Brass"
+    },
+    {
+     "a": "Bronze"
+    },
+    {
+     "a": "Steel"
+    },
+    {
+     "a": "Stainless steel"
+    },
+    {
+     "a": "Pewter"
+    },
+    {
+     "a": "Solder"
+    },
+    {
+     "a": "Electrum"
+    },
+    {
+     "a": "Sterling silver"
+    },
+    {
+     "a": "White gold"
+    },
+    {
+     "a": "Rose gold"
+    },
+    {
+     "a": "Nichrome"
+    },
+    {
+     "a": "Invar"
+    },
+    {
+     "a": "Duralumin"
+    },
+    {
+     "a": "Alnico"
+    },
+    {
+     "a": "Bell metal"
+    },
+    {
+     "a": "Gunmetal"
+    },
+    {
+     "a": "Cupronickel"
+    },
+    {
+     "a": "Nitinol"
+    },
+    {
+     "a": "Babbitt"
+    },
+    {
+     "a": "Britannia metal"
+    },
+    {
+     "a": "Constantan"
+    },
+    {
+     "a": "Manganin"
+    },
+    {
+     "a": "Wrought iron"
+    },
+    {
+     "a": "Cast iron"
+    },
+    {
+     "a": "Amalgam"
+    },
+    {
+     "a": "Permalloy"
+    },
+    {
+     "a": "Mu-metal"
+    },
+    {
+     "a": "Zamak"
+    },
+    {
+     "a": "Galinstan"
+    },
+    {
+     "a": "Hastelloy"
+    },
+    {
+     "a": "Inconel"
+    },
+    {
+     "a": "Monel"
+    },
+    {
+     "a": "Stellite"
+    },
+    {
+     "a": "Damascus steel"
+    },
+    {
+     "a": "Carbon steel"
+    },
+    {
+     "a": "Tool steel"
+    }
+   ]
+  },
+  {
+   "id": "st-after-1860",
+   "text": "A US state admitted after 1860",
+   "topic": "United States",
+   "answers": [
+    {
+     "a": "Kansas"
+    },
+    {
+     "a": "West Virginia"
+    },
+    {
+     "a": "Nevada"
+    },
+    {
+     "a": "Nebraska"
+    },
+    {
+     "a": "Colorado"
+    },
+    {
+     "a": "North Dakota"
+    },
+    {
+     "a": "South Dakota"
+    },
+    {
+     "a": "Montana"
+    },
+    {
+     "a": "Washington"
+    },
+    {
+     "a": "Idaho"
+    },
+    {
+     "a": "Wyoming"
+    },
+    {
+     "a": "Utah"
+    },
+    {
+     "a": "Oklahoma"
+    },
+    {
+     "a": "New Mexico"
+    },
+    {
+     "a": "Arizona"
+    },
+    {
+     "a": "Alaska"
+    },
+    {
+     "a": "Hawaii"
+    }
+   ]
+  },
+  {
+   "id": "st-coast",
+   "text": "A US state on the Pacific or the Gulf of Mexico",
+   "topic": "United States",
+   "answers": [
+    {
+     "a": "Washington"
+    },
+    {
+     "a": "Oregon"
+    },
+    {
+     "a": "California"
+    },
+    {
+     "a": "Alaska"
+    },
+    {
+     "a": "Hawaii"
+    },
+    {
+     "a": "Texas"
+    },
+    {
+     "a": "Louisiana"
+    },
+    {
+     "a": "Mississippi"
+    },
+    {
+     "a": "Alabama"
+    },
+    {
+     "a": "Florida"
+    }
+   ]
+  },
+  {
+   "id": "investors",
+   "text": "A famous investor or financier (last name)",
+   "topic": "Money",
+   "answers": [
+    {
+     "a": "Warren Buffett",
+     "alt": [
+      "Buffett"
+     ]
+    },
+    {
+     "a": "Charlie Munger",
+     "alt": [
+      "Munger"
+     ]
+    },
+    {
+     "a": "Benjamin Graham",
+     "alt": [
+      "Graham"
+     ]
+    },
+    {
+     "a": "Peter Lynch",
+     "alt": [
+      "Lynch"
+     ]
+    },
+    {
+     "a": "George Soros",
+     "alt": [
+      "Soros"
+     ]
+    },
+    {
+     "a": "Carl Icahn",
+     "alt": [
+      "Icahn"
+     ]
+    },
+    {
+     "a": "Ray Dalio",
+     "alt": [
+      "Dalio"
+     ]
+    },
+    {
+     "a": "John Bogle",
+     "alt": [
+      "Jack Bogle",
+      "Bogle"
+     ]
+    },
+    {
+     "a": "Jim Simons",
+     "alt": [
+      "Simons"
+     ]
+    },
+    {
+     "a": "Bill Ackman",
+     "alt": [
+      "Ackman"
+     ]
+    },
+    {
+     "a": "Cathie Wood",
+     "alt": [
+      "Wood"
+     ]
+    },
+    {
+     "a": "Michael Burry",
+     "alt": [
+      "Burry"
+     ]
+    },
+    {
+     "a": "John Paulson",
+     "alt": [
+      "Paulson"
+     ]
+    },
+    {
+     "a": "David Tepper",
+     "alt": [
+      "Tepper"
+     ]
+    },
+    {
+     "a": "Stanley Druckenmiller",
+     "alt": [
+      "Druckenmiller"
+     ]
+    },
+    {
+     "a": "Ken Griffin",
+     "alt": [
+      "Griffin"
+     ]
+    },
+    {
+     "a": "Steve Cohen",
+     "alt": [
+      "Cohen"
+     ]
+    },
+    {
+     "a": "Paul Tudor Jones",
+     "alt": [
+      "Tudor Jones",
+      "Jones"
+     ]
+    },
+    {
+     "a": "Julian Robertson",
+     "alt": [
+      "Robertson"
+     ]
+    },
+    {
+     "a": "Seth Klarman",
+     "alt": [
+      "Klarman"
+     ]
+    },
+    {
+     "a": "Howard Marks",
+     "alt": [
+      "Marks"
+     ]
+    },
+    {
+     "a": "John Templeton",
+     "alt": [
+      "Templeton"
+     ]
+    },
+    {
+     "a": "Philip Fisher",
+     "alt": [
+      "Fisher"
+     ]
+    },
+    {
+     "a": "J.P. Morgan",
+     "alt": [
+      "JP Morgan",
+      "John Pierpont Morgan",
+      "Morgan"
+     ]
+    },
+    {
+     "a": "John D. Rockefeller",
+     "alt": [
+      "Rockefeller"
+     ]
+    },
+    {
+     "a": "Cornelius Vanderbilt",
+     "alt": [
+      "Vanderbilt"
+     ]
+    },
+    {
+     "a": "Andrew Carnegie",
+     "alt": [
+      "Carnegie"
+     ]
+    },
+    {
+     "a": "Jesse Livermore",
+     "alt": [
+      "Livermore"
+     ]
+    },
+    {
+     "a": "Bernard Baruch",
+     "alt": [
+      "Baruch"
+     ]
+    },
+    {
+     "a": "Jay Gould",
+     "alt": [
+      "Gould"
+     ]
+    },
+    {
+     "a": "Hetty Green",
+     "alt": [
+      "Green"
+     ]
+    },
+    {
+     "a": "Michael Milken",
+     "alt": [
+      "Milken"
+     ]
+    },
+    {
+     "a": "Ivan Boesky",
+     "alt": [
+      "Boesky"
+     ]
+    },
+    {
+     "a": "Bernie Madoff",
+     "alt": [
+      "Madoff"
+     ]
+    },
+    {
+     "a": "Jordan Belfort",
+     "alt": [
+      "Belfort"
+     ]
+    },
+    {
+     "a": "Gordon Gekko",
+     "alt": [
+      "Gekko"
+     ]
+    },
+    {
+     "a": "Mark Cuban",
+     "alt": [
+      "Cuban"
+     ]
+    },
+    {
+     "a": "Kevin O'Leary",
+     "alt": [
+      "O'Leary",
+      "Mr. Wonderful"
+     ]
+    },
+    {
+     "a": "Peter Thiel",
+     "alt": [
+      "Thiel"
+     ]
+    },
+    {
+     "a": "Marc Andreessen",
+     "alt": [
+      "Andreessen"
+     ]
+    },
+    {
+     "a": "Masayoshi Son",
+     "alt": [
+      "Son"
+     ]
+    },
+    {
+     "a": "Stephen Schwarzman",
+     "alt": [
+      "Schwarzman"
+     ]
+    },
+    {
+     "a": "Henry Kravis",
+     "alt": [
+      "Kravis"
+     ]
+    },
+    {
+     "a": "Mitt Romney",
+     "alt": [
+      "Romney"
+     ]
+    },
+    {
+     "a": "Chamath Palihapitiya",
+     "alt": [
+      "Chamath",
+      "Palihapitiya"
+     ]
+    },
+    {
+     "a": "Bill Gross",
+     "alt": [
+      "Gross"
+     ]
+    },
+    {
+     "a": "Mohamed El-Erian",
+     "alt": [
+      "El-Erian"
+     ]
+    },
+    {
+     "a": "Jamie Dimon",
+     "alt": [
+      "Dimon"
+     ]
+    },
+    {
+     "a": "Lloyd Blankfein",
+     "alt": [
+      "Blankfein"
+     ]
+    },
+    {
+     "a": "Sam Bankman-Fried",
+     "alt": [
+      "Bankman-Fried",
+      "SBF"
+     ]
+    },
+    {
+     "a": "Rothschild",
+     "alt": [
+      "Mayer Amschel Rothschild",
+      "Nathan Rothschild"
+     ]
+    },
+    {
+     "a": "Medici",
+     "alt": [
+      "Cosimo de' Medici",
+      "Lorenzo de' Medici"
+     ]
+    },
+    {
+     "a": "Jakob Fugger",
+     "alt": [
+      "Fugger"
+     ]
+    },
+    {
+     "a": "John Maynard Keynes",
+     "alt": [
+      "Keynes"
+     ]
+    },
+    {
+     "a": "Thomas Rowe Price",
+     "alt": [
+      "T. Rowe Price",
+      "Price"
+     ]
+    },
+    {
+     "a": "Larry Fink",
+     "alt": [
+      "Fink"
+     ]
+    },
+    {
+     "a": "Abigail Johnson",
+     "alt": [
+      "Ned Johnson",
+      "Johnson"
+     ]
+    },
+    {
+     "a": "Dan Loeb",
+     "alt": [
+      "Loeb"
+     ]
+    },
+    {
+     "a": "Paul Singer",
+     "alt": [
+      "Singer"
+     ]
+    },
+    {
+     "a": "Nelson Peltz",
+     "alt": [
+      "Peltz"
+     ]
+    },
+    {
+     "a": "Kirk Kerkorian",
+     "alt": [
+      "Kerkorian"
+     ]
+    },
+    {
+     "a": "Sam Zell",
+     "alt": [
+      "Zell"
+     ]
+    },
+    {
+     "a": "Joel Greenblatt",
+     "alt": [
+      "Greenblatt"
+     ]
+    },
+    {
+     "a": "Bill Miller",
+     "alt": [
+      "Miller"
+     ]
+    },
+    {
+     "a": "Mario Gabelli",
+     "alt": [
+      "Gabelli"
+     ]
+    },
+    {
+     "a": "Mohnish Pabrai",
+     "alt": [
+      "Pabrai"
+     ]
+    },
+    {
+     "a": "Li Lu"
+    },
+    {
+     "a": "Terry Smith",
+     "alt": [
+      "Smith"
+     ]
+    },
+    {
+     "a": "Nick Train",
+     "alt": [
+      "Train"
+     ]
+    },
+    {
+     "a": "Anthony Bolton",
+     "alt": [
+      "Bolton"
+     ]
+    },
+    {
+     "a": "Jim Rogers",
+     "alt": [
+      "Rogers"
+     ]
+    },
+    {
+     "a": "Marc Faber",
+     "alt": [
+      "Faber"
+     ]
+    },
+    {
+     "a": "Jeremy Grantham",
+     "alt": [
+      "Grantham"
+     ]
+    },
+    {
+     "a": "Ed Thorp",
+     "alt": [
+      "Thorp"
+     ]
+    },
+    {
+     "a": "John Henry",
+     "alt": [
+      "Henry"
+     ]
+    },
+    {
+     "a": "David Einhorn",
+     "alt": [
+      "Einhorn"
+     ]
+    },
+    {
+     "a": "Bill Hwang",
+     "alt": [
+      "Hwang"
+     ]
+    },
+    {
+     "a": "Keith Gill",
+     "alt": [
+      "Roaring Kitty"
+     ]
+    },
+    {
+     "a": "Michael Saylor",
+     "alt": [
+      "Saylor"
+     ]
+    },
+    {
+     "a": "Chris Hohn",
+     "alt": [
+      "Hohn"
+     ]
+    },
+    {
+     "a": "Israel Englander",
+     "alt": [
+      "Englander"
+     ]
+    },
+    {
+     "a": "Bruce Kovner",
+     "alt": [
+      "Kovner"
+     ]
+    },
+    {
+     "a": "Louis Bacon",
+     "alt": [
+      "Bacon"
+     ]
+    },
+    {
+     "a": "John Arnold",
+     "alt": [
+      "Arnold"
+     ]
+    },
+    {
+     "a": "Leon Black",
+     "alt": [
+      "Black"
+     ]
+    },
+    {
+     "a": "Marc Rowan",
+     "alt": [
+      "Rowan"
+     ]
+    },
+    {
+     "a": "David Rubenstein",
+     "alt": [
+      "Rubenstein"
+     ]
+    },
+    {
+     "a": "Robert Smith"
+    },
+    {
+     "a": "Reid Hoffman",
+     "alt": [
+      "Hoffman"
+     ]
+    },
+    {
+     "a": "Vinod Khosla",
+     "alt": [
+      "Khosla"
+     ]
+    },
+    {
+     "a": "John Doerr",
+     "alt": [
+      "Doerr"
+     ]
+    },
+    {
+     "a": "Michael Moritz",
+     "alt": [
+      "Moritz"
+     ]
+    },
+    {
+     "a": "Arthur Rock",
+     "alt": [
+      "Rock"
+     ]
+    },
+    {
+     "a": "Ron Conway",
+     "alt": [
+      "Conway"
+     ]
+    },
+    {
+     "a": "Naval Ravikant",
+     "alt": [
+      "Naval"
+     ]
+    },
+    {
+     "a": "Tim Draper",
+     "alt": [
+      "Draper"
+     ]
+    },
+    {
+     "a": "Paul Graham"
+    }
+   ]
+  },
+  {
+   "id": "dwarf",
+   "text": "A dwarf planet or large asteroid",
+   "topic": "Science & nature",
+   "answers": [
+    {
+     "a": "Pluto"
+    },
+    {
+     "a": "Ceres"
+    },
+    {
+     "a": "Eris"
+    },
+    {
+     "a": "Haumea"
+    },
+    {
+     "a": "Makemake"
+    },
+    {
+     "a": "Gonggong"
+    },
+    {
+     "a": "Quaoar"
+    },
+    {
+     "a": "Sedna"
+    },
+    {
+     "a": "Orcus"
+    },
+    {
+     "a": "Vesta"
+    },
+    {
+     "a": "Pallas"
+    },
+    {
+     "a": "Hygiea"
+    },
+    {
+     "a": "Juno"
+    },
+    {
+     "a": "Psyche"
+    },
+    {
+     "a": "Eros"
+    },
+    {
+     "a": "Ida"
+    },
+    {
+     "a": "Bennu"
+    },
+    {
+     "a": "Apophis"
+    }
+   ]
+  },
+  {
+   "id": "beatles-songs",
+   "text": "A Beatles song",
+   "topic": "Music & arts",
+   "answers": [
+    {
+     "a": "Hey Jude"
+    },
+    {
+     "a": "Let It Be"
+    },
+    {
+     "a": "Yesterday"
+    },
+    {
+     "a": "Help!",
+     "alt": [
+      "Help"
+     ]
+    },
+    {
+     "a": "Something"
+    },
+    {
+     "a": "Come Together"
+    },
+    {
+     "a": "Here Comes the Sun"
+    },
+    {
+     "a": "Twist and Shout"
+    },
+    {
+     "a": "I Want to Hold Your Hand"
+    },
+    {
+     "a": "She Loves You"
+    },
+    {
+     "a": "Love Me Do"
+    },
+    {
+     "a": "Penny Lane"
+    },
+    {
+     "a": "Strawberry Fields Forever",
+     "alt": [
+      "Strawberry Fields"
+     ]
+    },
+    {
+     "a": "Eleanor Rigby"
+    },
+    {
+     "a": "Yellow Submarine"
+    },
+    {
+     "a": "All You Need Is Love"
+    },
+    {
+     "a": "Hello, Goodbye",
+     "alt": [
+      "Hello Goodbye"
+     ]
+    },
+    {
+     "a": "Lucy in the Sky with Diamonds"
+    },
+    {
+     "a": "A Day in the Life"
+    },
+    {
+     "a": "With a Little Help from My Friends"
+    },
+    {
+     "a": "Blackbird"
+    },
+    {
+     "a": "Ob-La-Di, Ob-La-Da",
+     "alt": [
+      "Ob-La-Di Ob-La-Da",
+      "Obladi Oblada"
+     ]
+    },
+    {
+     "a": "While My Guitar Gently Weeps"
+    },
+    {
+     "a": "Revolution"
+    },
+    {
+     "a": "Get Back"
+    },
+    {
+     "a": "The Long and Winding Road",
+     "alt": [
+      "Long and Winding Road"
+     ]
+    },
+    {
+     "a": "Across the Universe"
+    },
+    {
+     "a": "Norwegian Wood"
+    },
+    {
+     "a": "In My Life"
+    },
+    {
+     "a": "Michelle"
+    },
+    {
+     "a": "Drive My Car"
+    },
+    {
+     "a": "Nowhere Man"
+    },
+    {
+     "a": "Paperback Writer"
+    },
+    {
+     "a": "Day Tripper"
+    },
+    {
+     "a": "We Can Work It Out"
+    },
+    {
+     "a": "Ticket to Ride"
+    },
+    {
+     "a": "Eight Days a Week"
+    },
+    {
+     "a": "A Hard Day's Night",
+     "alt": [
+      "Hard Day's Night"
+     ]
+    },
+    {
+     "a": "Can't Buy Me Love"
+    },
+    {
+     "a": "I Saw Her Standing There"
+    },
+    {
+     "a": "All My Loving"
+    },
+    {
+     "a": "Please Please Me"
+    },
+    {
+     "a": "From Me to You"
+    },
+    {
+     "a": "Taxman"
+    },
+    {
+     "a": "Got to Get You into My Life"
+    },
+    {
+     "a": "Here, There and Everywhere",
+     "alt": [
+      "Here There and Everywhere"
+     ]
+    },
+    {
+     "a": "Good Day Sunshine"
+    },
+    {
+     "a": "Tomorrow Never Knows"
+    },
+    {
+     "a": "Sgt. Pepper's Lonely Hearts Club Band",
+     "alt": [
+      "Sgt. Pepper",
+      "Sgt Pepper"
+     ]
+    },
+    {
+     "a": "When I'm Sixty-Four",
+     "alt": [
+      "When I'm 64"
+     ]
+    },
+    {
+     "a": "Getting Better"
+    },
+    {
+     "a": "Fixing a Hole"
+    },
+    {
+     "a": "She's Leaving Home"
+    },
+    {
+     "a": "Lovely Rita"
+    },
+    {
+     "a": "Being for the Benefit of Mr. Kite!",
+     "alt": [
+      "Mr. Kite"
+     ]
+    },
+    {
+     "a": "Magical Mystery Tour"
+    },
+    {
+     "a": "The Fool on the Hill",
+     "alt": [
+      "Fool on the Hill"
+     ]
+    },
+    {
+     "a": "I Am the Walrus"
+    },
+    {
+     "a": "Back in the U.S.S.R.",
+     "alt": [
+      "Back in the USSR"
+     ]
+    },
+    {
+     "a": "Dear Prudence"
+    },
+    {
+     "a": "Helter Skelter"
+    },
+    {
+     "a": "Happiness Is a Warm Gun"
+    },
+    {
+     "a": "Julia"
+    },
+    {
+     "a": "Rocky Raccoon"
+    },
+    {
+     "a": "Birthday"
+    },
+    {
+     "a": "Mother Nature's Son"
+    },
+    {
+     "a": "Octopus's Garden"
+    },
+    {
+     "a": "Maxwell's Silver Hammer"
+    },
+    {
+     "a": "Oh! Darling",
+     "alt": [
+      "Oh Darling"
+     ]
+    },
+    {
+     "a": "I Want You (She's So Heavy)",
+     "alt": [
+      "I Want You"
+     ]
+    },
+    {
+     "a": "Because"
+    },
+    {
+     "a": "You Never Give Me Your Money"
+    },
+    {
+     "a": "Golden Slumbers"
+    },
+    {
+     "a": "Carry That Weight"
+    },
+    {
+     "a": "The End"
+    },
+    {
+     "a": "Her Majesty"
+    },
+    {
+     "a": "Polythene Pam"
+    },
+    {
+     "a": "She Came In Through the Bathroom Window"
+    },
+    {
+     "a": "Sun King"
+    },
+    {
+     "a": "Mean Mr. Mustard"
+    },
+    {
+     "a": "Two of Us"
+    },
+    {
+     "a": "Dig a Pony"
+    },
+    {
+     "a": "I've Got a Feeling"
+    },
+    {
+     "a": "One After 909"
+    },
+    {
+     "a": "For No One"
+    },
+    {
+     "a": "And I Love Her"
+    },
+    {
+     "a": "If I Fell"
+    },
+    {
+     "a": "I Feel Fine"
+    },
+    {
+     "a": "Things We Said Today"
+    },
+    {
+     "a": "Rain"
+    },
+    {
+     "a": "I'm Only Sleeping"
+    },
+    {
+     "a": "Girl"
+    },
+    {
+     "a": "Run for Your Life"
+    },
+    {
+     "a": "I'm Looking Through You"
+    },
+    {
+     "a": "You've Got to Hide Your Love Away"
+    },
+    {
+     "a": "I've Just Seen a Face"
+    },
+    {
+     "a": "Act Naturally"
+    },
+    {
+     "a": "Don't Let Me Down"
+    },
+    {
+     "a": "The Ballad of John and Yoko",
+     "alt": [
+      "Ballad of John and Yoko"
+     ]
+    },
+    {
+     "a": "Lady Madonna"
+    },
+    {
+     "a": "Hey Bulldog"
+    },
+    {
+     "a": "Free as a Bird"
+    },
+    {
+     "a": "Real Love"
+    },
+    {
+     "a": "Now and Then"
+    },
+    {
+     "a": "Martha My Dear"
+    },
+    {
+     "a": "Glass Onion"
+    },
+    {
+     "a": "Piggies"
+    },
+    {
+     "a": "Savoy Truffle"
+    },
+    {
+     "a": "Honey Pie"
+    },
+    {
+     "a": "Cry Baby Cry"
+    },
+    {
+     "a": "Revolution 9"
+    },
+    {
+     "a": "Yer Blues"
+    },
+    {
+     "a": "Good Night"
+    },
+    {
+     "a": "Wild Honey Pie"
+    },
+    {
+     "a": "Long, Long, Long",
+     "alt": [
+      "Long Long Long"
+     ]
+    },
+    {
+     "a": "Why Don't We Do It in the Road?",
+     "alt": [
+      "Why Don't We Do It in the Road"
+     ]
+    },
+    {
+     "a": "I Will"
+    },
+    {
+     "a": "Sexy Sadie"
+    },
+    {
+     "a": "Within You Without You"
+    },
+    {
+     "a": "Love You To"
+    },
+    {
+     "a": "I'm Down"
+    },
+    {
+     "a": "Yes It Is"
+    },
+    {
+     "a": "This Boy"
+    },
+    {
+     "a": "Anna"
+    },
+    {
+     "a": "Chains"
+    },
+    {
+     "a": "Boys"
+    },
+    {
+     "a": "Misery"
+    },
+    {
+     "a": "Baby It's You"
+    },
+    {
+     "a": "Do You Want to Know a Secret"
+    },
+    {
+     "a": "P.S. I Love You",
+     "alt": [
+      "PS I Love You"
+     ]
+    },
+    {
+     "a": "There's a Place"
+    },
+    {
+     "a": "Roll Over Beethoven"
+    },
+    {
+     "a": "Money (That's What I Want)",
+     "alt": [
+      "Money"
+     ]
+    },
+    {
+     "a": "Till There Was You"
+    },
+    {
+     "a": "Please Mr. Postman"
+    },
+    {
+     "a": "It Won't Be Long"
+    },
+    {
+     "a": "All I've Got to Do"
+    },
+    {
+     "a": "Not a Second Time"
+    },
+    {
+     "a": "Hold Me Tight"
+    },
+    {
+     "a": "Little Child"
+    },
+    {
+     "a": "Devil in Her Heart"
+    },
+    {
+     "a": "I Wanna Be Your Man"
+    },
+    {
+     "a": "Tell Me Why"
+    },
+    {
+     "a": "Any Time at All"
+    },
+    {
+     "a": "I'll Be Back"
+    },
+    {
+     "a": "I'll Cry Instead"
+    },
+    {
+     "a": "I Should Have Known Better"
+    },
+    {
+     "a": "No Reply"
+    },
+    {
+     "a": "I'm a Loser"
+    },
+    {
+     "a": "Baby's in Black"
+    },
+    {
+     "a": "Rock and Roll Music"
+    },
+    {
+     "a": "I'll Follow the Sun"
+    },
+    {
+     "a": "Mr. Moonlight"
+    },
+    {
+     "a": "Kansas City"
+    },
+    {
+     "a": "Words of Love"
+    },
+    {
+     "a": "Honey Don't"
+    },
+    {
+     "a": "Every Little Thing"
+    },
+    {
+     "a": "I Don't Want to Spoil the Party"
+    },
+    {
+     "a": "What You're Doing"
+    },
+    {
+     "a": "Everybody's Trying to Be My Baby"
+    },
+    {
+     "a": "The Night Before"
+    },
+    {
+     "a": "You Like Me Too Much"
+    },
+    {
+     "a": "Tell Me What You See"
+    },
+    {
+     "a": "Another Girl"
+    },
+    {
+     "a": "Dizzy Miss Lizzy"
+    },
+    {
+     "a": "It's Only Love"
+    },
+    {
+     "a": "Think for Yourself"
+    },
+    {
+     "a": "The Word"
+    },
+    {
+     "a": "Wait"
+    },
+    {
+     "a": "If I Needed Someone"
+    },
+    {
+     "a": "What Goes On"
+    },
+    {
+     "a": "Doctor Robert"
+    },
+    {
+     "a": "She Said She Said"
+    },
+    {
+     "a": "And Your Bird Can Sing"
+    },
+    {
+     "a": "I Want to Tell You"
+    },
+    {
+     "a": "Baby, You're a Rich Man",
+     "alt": [
+      "Baby You're a Rich Man"
+     ]
+    },
+    {
+     "a": "Blue Jay Way"
+    },
+    {
+     "a": "Your Mother Should Know"
+    },
+    {
+     "a": "Flying"
+    },
+    {
+     "a": "Only a Northern Song"
+    },
+    {
+     "a": "It's All Too Much"
+    },
+    {
+     "a": "All Together Now"
+    },
+    {
+     "a": "Old Brown Shoe"
+    },
+    {
+     "a": "You Know My Name (Look Up the Number)",
+     "alt": [
+      "You Know My Name"
+     ]
+    },
+    {
+     "a": "Bad Boy"
+    },
+    {
+     "a": "Matchbox"
+    },
+    {
+     "a": "Slow Down"
+    },
+    {
+     "a": "Long Tall Sally"
+    },
+    {
+     "a": "I Call Your Name"
+    },
+    {
+     "a": "She's a Woman"
+    },
+    {
+     "a": "Thank You Girl"
+    },
+    {
+     "a": "The Inner Light",
+     "alt": [
+      "Inner Light"
+     ]
+    },
+    {
+     "a": "Everybody's Got Something to Hide Except Me and My Monkey"
+    },
+    {
+     "a": "Don't Pass Me By"
+    },
+    {
+     "a": "Good Morning Good Morning"
+    }
+   ]
+  },
+  {
+   "id": "big-ten-sec-mascot",
+   "text": "A college football team nickname",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Crimson Tide",
+     "alt": [
+      "Tide"
+     ]
+    },
+    {
+     "a": "Tigers"
+    },
+    {
+     "a": "Bulldogs"
+    },
+    {
+     "a": "Gators"
+    },
+    {
+     "a": "Volunteers",
+     "alt": [
+      "Vols"
+     ]
+    },
+    {
+     "a": "Razorbacks",
+     "alt": [
+      "Hogs"
+     ]
+    },
+    {
+     "a": "Wildcats"
+    },
+    {
+     "a": "Gamecocks"
+    },
+    {
+     "a": "Rebels"
+    },
+    {
+     "a": "Aggies"
+    },
+    {
+     "a": "Longhorns"
+    },
+    {
+     "a": "Sooners"
+    },
+    {
+     "a": "Commodores"
+    },
+    {
+     "a": "Buckeyes"
+    },
+    {
+     "a": "Wolverines"
+    },
+    {
+     "a": "Spartans"
+    },
+    {
+     "a": "Nittany Lions"
+    },
+    {
+     "a": "Hawkeyes"
+    },
+    {
+     "a": "Badgers"
+    },
+    {
+     "a": "Cornhuskers",
+     "alt": [
+      "Huskers"
+     ]
+    },
+    {
+     "a": "Golden Gophers",
+     "alt": [
+      "Gophers"
+     ]
+    },
+    {
+     "a": "Fighting Illini",
+     "alt": [
+      "Illini"
+     ]
+    },
+    {
+     "a": "Hoosiers"
+    },
+    {
+     "a": "Boilermakers"
+    },
+    {
+     "a": "Terrapins",
+     "alt": [
+      "Terps"
+     ]
+    },
+    {
+     "a": "Scarlet Knights"
+    },
+    {
+     "a": "Bruins"
+    },
+    {
+     "a": "Trojans"
+    },
+    {
+     "a": "Ducks"
+    },
+    {
+     "a": "Huskies"
+    },
+    {
+     "a": "Fighting Irish",
+     "alt": [
+      "Irish"
+     ]
+    },
+    {
+     "a": "Seminoles",
+     "alt": [
+      "Noles"
+     ]
+    },
+    {
+     "a": "Hurricanes",
+     "alt": [
+      "Canes"
+     ]
+    },
+    {
+     "a": "Yellow Jackets"
+    },
+    {
+     "a": "Cavaliers",
+     "alt": [
+      "Wahoos"
+     ]
+    },
+    {
+     "a": "Hokies"
+    },
+    {
+     "a": "Tar Heels"
+    },
+    {
+     "a": "Wolfpack",
+     "alt": [
+      "Wolf Pack"
+     ]
+    },
+    {
+     "a": "Blue Devils"
+    },
+    {
+     "a": "Demon Deacons",
+     "alt": [
+      "Deacons"
+     ]
+    },
+    {
+     "a": "Orange"
+    },
+    {
+     "a": "Cardinals"
+    },
+    {
+     "a": "Panthers"
+    },
+    {
+     "a": "Eagles"
+    },
+    {
+     "a": "Mustangs"
+    },
+    {
+     "a": "Cardinal"
+    },
+    {
+     "a": "Golden Bears",
+     "alt": [
+      "Bears"
+     ]
+    },
+    {
+     "a": "Utes"
+    },
+    {
+     "a": "Buffaloes",
+     "alt": [
+      "Buffs"
+     ]
+    },
+    {
+     "a": "Sun Devils"
+    },
+    {
+     "a": "Cougars"
+    },
+    {
+     "a": "Cyclones"
+    },
+    {
+     "a": "Jayhawks"
+    },
+    {
+     "a": "Mountaineers"
+    },
+    {
+     "a": "Horned Frogs"
+    },
+    {
+     "a": "Red Raiders"
+    },
+    {
+     "a": "Knights"
+    },
+    {
+     "a": "Bearcats"
+    },
+    {
+     "a": "Falcons"
+    },
+    {
+     "a": "Black Knights"
+    },
+    {
+     "a": "Midshipmen",
+     "alt": [
+      "Middies"
+     ]
+    },
+    {
+     "a": "Owls"
+    },
+    {
+     "a": "Green Wave"
+    },
+    {
+     "a": "Rams"
+    },
+    {
+     "a": "Broncos"
+    },
+    {
+     "a": "Aztecs"
+    },
+    {
+     "a": "Rainbow Warriors"
+    },
+    {
+     "a": "Lobos"
+    },
+    {
+     "a": "Rockets"
+    },
+    {
+     "a": "Bobcats"
+    },
+    {
+     "a": "Zips"
+    },
+    {
+     "a": "Chippewas"
+    },
+    {
+     "a": "Thundering Herd"
+    },
+    {
+     "a": "Hilltoppers"
+    },
+    {
+     "a": "Mean Green"
+    },
+    {
+     "a": "Roadrunners"
+    },
+    {
+     "a": "Miners"
+    },
+    {
+     "a": "Blazers"
+    },
+    {
+     "a": "Monarchs"
+    },
+    {
+     "a": "Chanticleers"
+    },
+    {
+     "a": "Jaguars"
+    },
+    {
+     "a": "Red Wolves"
+    },
+    {
+     "a": "Ragin' Cajuns",
+     "alt": [
+      "Ragin Cajuns",
+      "Cajuns"
+     ]
+    },
+    {
+     "a": "Warhawks"
+    },
+    {
+     "a": "Golden Eagles"
+    },
+    {
+     "a": "Bulls"
+    },
+    {
+     "a": "Blue Raiders"
+    },
+    {
+     "a": "49ers",
+     "alt": [
+      "Niners"
+     ]
+    },
+    {
+     "a": "Flames"
+    },
+    {
+     "a": "Dukes"
+    },
+    {
+     "a": "Mountain Hawks"
+    },
+    {
+     "a": "Vandals"
+    },
+    {
+     "a": "Bengals"
+    },
+    {
+     "a": "Cowboys"
+    },
+    {
+     "a": "Lumberjacks"
+    },
+    {
+     "a": "Salukis"
+    },
+    {
+     "a": "Sycamores"
+    },
+    {
+     "a": "Redbirds"
+    },
+    {
+     "a": "Leathernecks"
+    },
+    {
+     "a": "Penguins"
+    },
+    {
+     "a": "Golden Flashes",
+     "alt": [
+      "Flashes"
+     ]
+    },
+    {
+     "a": "Redhawks",
+     "alt": [
+      "RedHawks"
+     ]
+    },
+    {
+     "a": "Bison"
+    },
+    {
+     "a": "Jackrabbits"
+    },
+    {
+     "a": "Coyotes"
+    },
+    {
+     "a": "Grizzlies"
+    }
+   ]
+  },
+  {
+   "id": "st-person",
+   "text": "A US state named after a person",
+   "topic": "United States",
+   "answers": [
+    {
+     "a": "Washington"
+    },
+    {
+     "a": "Virginia"
+    },
+    {
+     "a": "West Virginia"
+    },
+    {
+     "a": "Maryland"
+    },
+    {
+     "a": "Georgia"
+    },
+    {
+     "a": "North Carolina"
+    },
+    {
+     "a": "South Carolina"
+    },
+    {
+     "a": "Pennsylvania"
+    },
+    {
+     "a": "Delaware"
+    },
+    {
+     "a": "Louisiana"
+    },
+    {
+     "a": "New York"
+    }
+   ]
+  },
+  {
+   "id": "sharks",
+   "text": "A type of shark",
+   "topic": "Science & nature",
+   "answers": [
+    {
+     "a": "Great white"
+    },
+    {
+     "a": "Hammerhead"
+    },
+    {
+     "a": "Tiger shark",
+     "alt": [
+      "Tiger"
+     ]
+    },
+    {
+     "a": "Bull shark",
+     "alt": [
+      "Bull"
+     ]
+    },
+    {
+     "a": "Mako"
+    },
+    {
+     "a": "Whale shark"
+    },
+    {
+     "a": "Basking shark"
+    },
+    {
+     "a": "Nurse shark"
+    },
+    {
+     "a": "Blue shark"
+    },
+    {
+     "a": "Lemon shark"
+    },
+    {
+     "a": "Thresher"
+    },
+    {
+     "a": "Reef shark"
+    },
+    {
+     "a": "Blacktip"
+    },
+    {
+     "a": "Whitetip"
+    },
+    {
+     "a": "Oceanic whitetip"
+    },
+    {
+     "a": "Greenland shark"
+    },
+    {
+     "a": "Goblin shark"
+    },
+    {
+     "a": "Megamouth"
+    },
+    {
+     "a": "Angel shark"
+    },
+    {
+     "a": "Wobbegong"
+    },
+    {
+     "a": "Bamboo shark"
+    },
+    {
+     "a": "Horn shark"
+    },
+    {
+     "a": "Cookiecutter"
+    },
+    {
+     "a": "Frilled shark"
+    },
+    {
+     "a": "Sixgill"
+    },
+    {
+     "a": "Sevengill"
+    },
+    {
+     "a": "Porbeagle"
+    },
+    {
+     "a": "Salmon shark"
+    },
+    {
+     "a": "Sand tiger"
+    },
+    {
+     "a": "Zebra shark"
+    },
+    {
+     "a": "Leopard shark"
+    },
+    {
+     "a": "Dogfish",
+     "alt": [
+      "Spiny dogfish"
+     ]
+    },
+    {
+     "a": "Silky shark"
+    },
+    {
+     "a": "Dusky shark"
+    },
+    {
+     "a": "Sandbar shark"
+    },
+    {
+     "a": "Galapagos shark"
+    },
+    {
+     "a": "Carpet shark"
+    },
+    {
+     "a": "Swell shark"
+    },
+    {
+     "a": "Sawshark"
+    },
+    {
+     "a": "Sleeper shark"
+    },
+    {
+     "a": "Epaulette shark"
+    },
+    {
+     "a": "Bonnethead"
+    },
+    {
+     "a": "Megalodon"
+    }
+   ]
+  },
+  {
+   "id": "rappers",
+   "text": "A rapper (stage name is fine)",
+   "topic": "Music & arts",
+   "answers": [
+    {
+     "a": "Eminem",
+     "alt": [
+      "Slim Shady",
+      "Marshall Mathers"
+     ]
+    },
+    {
+     "a": "Jay-Z",
+     "alt": [
+      "Jay Z",
+      "Hov"
+     ]
+    },
+    {
+     "a": "Kanye West",
+     "alt": [
+      "Kanye",
+      "Ye"
+     ]
+    },
+    {
+     "a": "Drake",
+     "alt": [
+      "Drizzy"
+     ]
+    },
+    {
+     "a": "Kendrick Lamar",
+     "alt": [
+      "Kendrick"
+     ]
+    },
+    {
+     "a": "Tupac",
+     "alt": [
+      "2Pac",
+      "Tupac Shakur",
+      "Pac"
+     ]
+    },
+    {
+     "a": "The Notorious B.I.G.",
+     "alt": [
+      "Notorious B.I.G.",
+      "Notorious BIG",
+      "Biggie",
+      "Biggie Smalls"
+     ]
+    },
+    {
+     "a": "Nas"
+    },
+    {
+     "a": "Snoop Dogg",
+     "alt": [
+      "Snoop",
+      "Snoop Doggy Dogg"
+     ]
+    },
+    {
+     "a": "Dr. Dre",
+     "alt": [
+      "Dre",
+      "Dr Dre"
+     ]
+    },
+    {
+     "a": "Ice Cube"
+    },
+    {
+     "a": "Ice-T",
+     "alt": [
+      "Ice T"
+     ]
+    },
+    {
+     "a": "LL Cool J"
+    },
+    {
+     "a": "Lil Wayne",
+     "alt": [
+      "Weezy"
+     ]
+    },
+    {
+     "a": "Nicki Minaj",
+     "alt": [
+      "Nicki"
+     ]
+    },
+    {
+     "a": "Cardi B"
+    },
+    {
+     "a": "Missy Elliott",
+     "alt": [
+      "Missy"
+     ]
+    },
+    {
+     "a": "Lauryn Hill"
+    },
+    {
+     "a": "Queen Latifah"
+    },
+    {
+     "a": "Travis Scott"
+    },
+    {
+     "a": "J. Cole",
+     "alt": [
+      "J Cole",
+      "Cole"
+     ]
+    },
+    {
+     "a": "Future"
+    },
+    {
+     "a": "Lil Nas X"
+    },
+    {
+     "a": "Post Malone"
+    },
+    {
+     "a": "Megan Thee Stallion",
+     "alt": [
+      "Megan"
+     ]
+    },
+    {
+     "a": "Doja Cat"
+    },
+    {
+     "a": "50 Cent",
+     "alt": [
+      "Fifty Cent"
+     ]
+    },
+    {
+     "a": "Busta Rhymes"
+    },
+    {
+     "a": "Method Man"
+    },
+    {
+     "a": "Ghostface Killah",
+     "alt": [
+      "Ghostface"
+     ]
+    },
+    {
+     "a": "RZA"
+    },
+    {
+     "a": "GZA"
+    },
+    {
+     "a": "Ol' Dirty Bastard",
+     "alt": [
+      "ODB"
+     ]
+    },
+    {
+     "a": "Rakim"
+    },
+    {
+     "a": "KRS-One",
+     "alt": [
+      "KRS One"
+     ]
+    },
+    {
+     "a": "Chuck D"
+    },
+    {
+     "a": "Flavor Flav"
+    },
+    {
+     "a": "Run-DMC",
+     "alt": [
+      "Run DMC"
+     ]
+    },
+    {
+     "a": "Beastie Boys"
+    },
+    {
+     "a": "OutKast",
+     "alt": [
+      "Outkast"
+     ]
+    },
+    {
+     "a": "Andre 3000",
+     "alt": [
+      "André 3000"
+     ]
+    },
+    {
+     "a": "Big Boi"
+    },
+    {
+     "a": "Ludacris"
+    },
+    {
+     "a": "T.I.",
+     "alt": [
+      "TI"
+     ]
+    },
+    {
+     "a": "Lil Jon"
+    },
+    {
+     "a": "Pitbull"
+    },
+    {
+     "a": "Nelly"
+    },
+    {
+     "a": "Chance the Rapper",
+     "alt": [
+      "Chance"
+     ]
+    },
+    {
+     "a": "Childish Gambino",
+     "alt": [
+      "Gambino"
+     ]
+    },
+    {
+     "a": "Tyler, the Creator",
+     "alt": [
+      "Tyler the Creator"
+     ]
+    },
+    {
+     "a": "Mac Miller"
+    },
+    {
+     "a": "A$AP Rocky",
+     "alt": [
+      "ASAP Rocky"
+     ]
+    },
+    {
+     "a": "Lil Uzi Vert"
+    },
+    {
+     "a": "21 Savage",
+     "alt": [
+      "Twenty-One Savage"
+     ]
+    },
+    {
+     "a": "Young Thug"
+    },
+    {
+     "a": "Gunna"
+    },
+    {
+     "a": "Lil Baby"
+    },
+    {
+     "a": "DaBaby"
+    },
+    {
+     "a": "Juice WRLD",
+     "alt": [
+      "Juice World"
+     ]
+    },
+    {
+     "a": "XXXTentacion"
+    },
+    {
+     "a": "Logic"
+    },
+    {
+     "a": "Wiz Khalifa"
+    },
+    {
+     "a": "Common"
+    },
+    {
+     "a": "Mos Def",
+     "alt": [
+      "Yasiin Bey"
+     ]
+    },
+    {
+     "a": "Talib Kweli"
+    },
+    {
+     "a": "Q-Tip"
+    },
+    {
+     "a": "MF DOOM",
+     "alt": [
+      "MF Doom",
+      "Doom"
+     ]
+    },
+    {
+     "a": "Pusha T"
+    },
+    {
+     "a": "Rick Ross"
+    },
+    {
+     "a": "Meek Mill"
+    },
+    {
+     "a": "Gucci Mane"
+    },
+    {
+     "a": "Lil' Kim",
+     "alt": [
+      "Lil Kim"
+     ]
+    },
+    {
+     "a": "Foxy Brown"
+    },
+    {
+     "a": "Eve"
+    },
+    {
+     "a": "Salt-N-Pepa"
+    },
+    {
+     "a": "MC Hammer",
+     "alt": [
+      "Hammer"
+     ]
+    },
+    {
+     "a": "Vanilla Ice"
+    },
+    {
+     "a": "Coolio"
+    },
+    {
+     "a": "Warren G"
+    },
+    {
+     "a": "Nate Dogg"
+    },
+    {
+     "a": "Xzibit"
+    },
+    {
+     "a": "Wu-Tang Clan",
+     "alt": [
+      "Wu-Tang"
+     ]
+    },
+    {
+     "a": "N.W.A",
+     "alt": [
+      "NWA"
+     ]
+    },
+    {
+     "a": "Eazy-E",
+     "alt": [
+      "Eazy E"
+     ]
+    },
+    {
+     "a": "DMX"
+    },
+    {
+     "a": "Ja Rule"
+    },
+    {
+     "a": "Fat Joe"
+    },
+    {
+     "a": "Big Pun",
+     "alt": [
+      "Big Punisher"
+     ]
+    },
+    {
+     "a": "Mase"
+    },
+    {
+     "a": "Diddy",
+     "alt": [
+      "Puff Daddy",
+      "P. Diddy",
+      "Puffy"
+     ]
+    },
+    {
+     "a": "Bow Wow"
+    },
+    {
+     "a": "Lil Yachty"
+    },
+    {
+     "a": "Playboi Carti"
+    },
+    {
+     "a": "Ice Spice"
+    },
+    {
+     "a": "GloRilla"
+    },
+    {
+     "a": "Latto"
+    },
+    {
+     "a": "Sexyy Red"
+    },
+    {
+     "a": "Saweetie"
+    },
+    {
+     "a": "Lizzo"
+    },
+    {
+     "a": "Macklemore"
+    },
+    {
+     "a": "Iggy Azalea"
+    },
+    {
+     "a": "Stormzy"
+    },
+    {
+     "a": "Skepta"
+    },
+    {
+     "a": "Central Cee"
+    },
+    {
+     "a": "Kid Cudi"
+    },
+    {
+     "a": "Bad Bunny"
+    },
+    {
+     "a": "Tyga"
+    },
+    {
+     "a": "Big Sean"
+    },
+    {
+     "a": "2 Chainz",
+     "alt": [
+      "Two Chainz"
+     ]
+    },
+    {
+     "a": "Migos"
+    },
+    {
+     "a": "Quavo"
+    },
+    {
+     "a": "Offset"
+    },
+    {
+     "a": "Takeoff"
+    },
+    {
+     "a": "Roddy Ricch"
+    },
+    {
+     "a": "NBA YoungBoy",
+     "alt": [
+      "YoungBoy"
+     ]
+    },
+    {
+     "a": "Polo G"
+    },
+    {
+     "a": "Lil Durk"
+    },
+    {
+     "a": "Pop Smoke"
+    },
+    {
+     "a": "Wale"
+    },
+    {
+     "a": "ScHoolboy Q",
+     "alt": [
+      "Schoolboy Q"
+     ]
+    },
+    {
+     "a": "Vince Staples"
+    },
+    {
+     "a": "Denzel Curry"
+    },
+    {
+     "a": "JID",
+     "alt": [
+      "J.I.D"
+     ]
+    },
+    {
+     "a": "Joey Bada$$",
+     "alt": [
+      "Joey Badass"
+     ]
+    },
+    {
+     "a": "Danny Brown"
+    },
+    {
+     "a": "Run the Jewels"
+    },
+    {
+     "a": "Killer Mike"
+    },
+    {
+     "a": "El-P"
+    },
+    {
+     "a": "Black Thought"
+    },
+    {
+     "a": "The Roots"
+    },
+    {
+     "a": "De La Soul"
+    },
+    {
+     "a": "A Tribe Called Quest",
+     "alt": [
+      "Tribe Called Quest"
+     ]
+    },
+    {
+     "a": "Public Enemy"
+    },
+    {
+     "a": "Slick Rick"
+    },
+    {
+     "a": "Big Daddy Kane"
+    },
+    {
+     "a": "Kurtis Blow"
+    },
+    {
+     "a": "Grandmaster Flash"
+    },
+    {
+     "a": "Sugarhill Gang"
+    },
+    {
+     "a": "Afrika Bambaataa"
+    },
+    {
+     "a": "Too Short",
+     "alt": [
+      "Too $hort"
+     ]
+    },
+    {
+     "a": "E-40"
+    },
+    {
+     "a": "Bone Thugs-n-Harmony",
+     "alt": [
+      "Bone Thugs"
+     ]
+    },
+    {
+     "a": "Twista"
+    },
+    {
+     "a": "Tech N9ne"
+    },
+    {
+     "a": "Juvenile"
+    },
+    {
+     "a": "Master P"
+    },
+    {
+     "a": "Birdman"
+    },
+    {
+     "a": "Mystikal"
+    },
+    {
+     "a": "Three 6 Mafia",
+     "alt": [
+      "Three Six Mafia"
+     ]
+    },
+    {
+     "a": "Waka Flocka Flame",
+     "alt": [
+      "Waka Flocka"
+     ]
+    },
+    {
+     "a": "Chief Keef"
+    },
+    {
+     "a": "Lupe Fiasco"
+    },
+    {
+     "a": "Fetty Wap"
+    },
+    {
+     "a": "Soulja Boy"
+    },
+    {
+     "a": "Rae Sremmurd"
+    },
+    {
+     "a": "Lil Pump"
+    },
+    {
+     "a": "6ix9ine",
+     "alt": [
+      "Tekashi 6ix9ine",
+      "Tekashi"
+     ]
+    },
+    {
+     "a": "Kodak Black"
+    },
+    {
+     "a": "Rod Wave"
+    },
+    {
+     "a": "Jack Harlow"
+    },
+    {
+     "a": "Flo Rida"
+    },
+    {
+     "a": "Mac Dre"
+    },
+    {
+     "a": "Lil Tecca"
+    },
+    {
+     "a": "Cordae"
+    },
+    {
+     "a": "Doechii"
+    },
+    {
+     "a": "Tierra Whack"
+    },
+    {
+     "a": "Rapsody"
+    },
+    {
+     "a": "Little Simz"
+    },
+    {
+     "a": "Dave"
+    },
+    {
+     "a": "Shaggy"
+    },
+    {
+     "a": "Wyclef Jean",
+     "alt": [
+      "Wyclef"
+     ]
+    },
+    {
+     "a": "Fugees"
+    },
+    {
+     "a": "Rich Homie Quan"
+    },
+    {
+     "a": "Young Jeezy",
+     "alt": [
+      "Jeezy"
+     ]
+    },
+    {
+     "a": "Plies"
+    },
+    {
+     "a": "Trina"
+    },
+    {
+     "a": "Remy Ma"
+    },
+    {
+     "a": "Lil Mama"
+    },
+    {
+     "a": "Da Brat"
+    },
+    {
+     "a": "MC Lyte"
+    },
+    {
+     "a": "Queen Pen"
+    },
+    {
+     "a": "Kool Moe Dee"
+    },
+    {
+     "a": "Heavy D"
+    },
+    {
+     "a": "Naughty by Nature"
+    },
+    {
+     "a": "Arrested Development"
+    },
+    {
+     "a": "Digable Planets"
+    },
+    {
+     "a": "Pharcyde"
+    },
+    {
+     "a": "Souls of Hieroglyphics"
+    },
+    {
+     "a": "Atmosphere"
+    },
+    {
+     "a": "Aesop Rock"
+    },
+    {
+     "a": "Tyler"
+    },
+    {
+     "a": "Earl Sweatshirt"
+    },
+    {
+     "a": "Freddie Gibbs"
+    },
+    {
+     "a": "Westside Gunn"
+    },
+    {
+     "a": "Conway the Machine"
+    },
+    {
+     "a": "Benny the Butcher"
+    },
+    {
+     "a": "Baby Keem"
+    },
+    {
+     "a": "Metro Boomin"
+    },
+    {
+     "a": "Don Toliver"
+    },
+    {
+     "a": "Yeat"
+    },
+    {
+     "a": "Ken Carson"
+    },
+    {
+     "a": "Destroy Lonely"
+    }
+   ]
+  },
+  {
+   "id": "big-ten",
+   "text": "A Big Ten school (now or before)",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Illinois"
+    },
+    {
+     "a": "Indiana"
+    },
+    {
+     "a": "Iowa"
+    },
+    {
+     "a": "Maryland"
+    },
+    {
+     "a": "Michigan"
+    },
+    {
+     "a": "Michigan State"
+    },
+    {
+     "a": "Minnesota"
+    },
+    {
+     "a": "Nebraska"
+    },
+    {
+     "a": "Northwestern"
+    },
+    {
+     "a": "Ohio State"
+    },
+    {
+     "a": "Penn State"
+    },
+    {
+     "a": "Purdue"
+    },
+    {
+     "a": "Rutgers"
+    },
+    {
+     "a": "Wisconsin"
+    },
+    {
+     "a": "UCLA"
+    },
+    {
+     "a": "USC",
+     "alt": [
+      "Southern California"
+     ]
+    },
+    {
+     "a": "Oregon"
+    },
+    {
+     "a": "Washington"
+    },
+    {
+     "a": "Chicago",
+     "alt": [
+      "University of Chicago"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wall-street-firms",
+   "text": "A Wall Street bank, fund or money manager",
+   "topic": "Money",
+   "answers": [
+    {
+     "a": "Goldman Sachs",
+     "alt": [
+      "Goldman"
+     ]
+    },
+    {
+     "a": "Morgan Stanley"
+    },
+    {
+     "a": "JPMorgan",
+     "alt": [
+      "JP Morgan",
+      "J.P. Morgan",
+      "JPMorgan Chase",
+      "Chase"
+     ]
+    },
+    {
+     "a": "Bank of America",
+     "alt": [
+      "BofA"
+     ]
+    },
+    {
+     "a": "Merrill Lynch",
+     "alt": [
+      "Merrill"
+     ]
+    },
+    {
+     "a": "Citigroup",
+     "alt": [
+      "Citi",
+      "Citibank"
+     ]
+    },
+    {
+     "a": "Lehman Brothers",
+     "alt": [
+      "Lehman"
+     ]
+    },
+    {
+     "a": "Bear Stearns"
+    },
+    {
+     "a": "Barclays"
+    },
+    {
+     "a": "Deutsche Bank"
+    },
+    {
+     "a": "UBS"
+    },
+    {
+     "a": "Credit Suisse"
+    },
+    {
+     "a": "Jefferies"
+    },
+    {
+     "a": "Lazard"
+    },
+    {
+     "a": "Evercore"
+    },
+    {
+     "a": "Moelis"
+    },
+    {
+     "a": "Centerview"
+    },
+    {
+     "a": "PJT Partners",
+     "alt": [
+      "PJT"
+     ]
+    },
+    {
+     "a": "Perella Weinberg"
+    },
+    {
+     "a": "Houlihan Lokey"
+    },
+    {
+     "a": "Rothschild"
+    },
+    {
+     "a": "Nomura"
+    },
+    {
+     "a": "Mizuho"
+    },
+    {
+     "a": "HSBC"
+    },
+    {
+     "a": "BNP Paribas"
+    },
+    {
+     "a": "Societe Generale",
+     "alt": [
+      "Société Générale",
+      "SocGen"
+     ]
+    },
+    {
+     "a": "Wells Fargo"
+    },
+    {
+     "a": "RBC",
+     "alt": [
+      "Royal Bank of Canada"
+     ]
+    },
+    {
+     "a": "BlackRock"
+    },
+    {
+     "a": "Vanguard"
+    },
+    {
+     "a": "Fidelity"
+    },
+    {
+     "a": "State Street"
+    },
+    {
+     "a": "Blackstone"
+    },
+    {
+     "a": "KKR"
+    },
+    {
+     "a": "Carlyle"
+    },
+    {
+     "a": "Apollo"
+    },
+    {
+     "a": "Bridgewater"
+    },
+    {
+     "a": "Citadel"
+    },
+    {
+     "a": "Renaissance Technologies",
+     "alt": [
+      "Renaissance",
+      "RenTec"
+     ]
+    },
+    {
+     "a": "Two Sigma"
+    },
+    {
+     "a": "D.E. Shaw",
+     "alt": [
+      "DE Shaw"
+     ]
+    },
+    {
+     "a": "Millennium"
+    },
+    {
+     "a": "Point72"
+    },
+    {
+     "a": "PIMCO"
+    },
+    {
+     "a": "T. Rowe Price",
+     "alt": [
+      "T Rowe Price"
+     ]
+    },
+    {
+     "a": "Invesco"
+    },
+    {
+     "a": "Franklin Templeton"
+    },
+    {
+     "a": "Charles Schwab",
+     "alt": [
+      "Schwab"
+     ]
+    },
+    {
+     "a": "Berkshire Hathaway",
+     "alt": [
+      "Berkshire"
+     ]
+    },
+    {
+     "a": "Salomon Brothers",
+     "alt": [
+      "Salomon"
+     ]
+    },
+    {
+     "a": "Drexel Burnham Lambert",
+     "alt": [
+      "Drexel"
+     ]
+    },
+    {
+     "a": "Kidder Peabody"
+    },
+    {
+     "a": "PaineWebber",
+     "alt": [
+      "Paine Webber"
+     ]
+    },
+    {
+     "a": "Dean Witter"
+    },
+    {
+     "a": "Smith Barney"
+    },
+    {
+     "a": "Shearson"
+    },
+    {
+     "a": "E.F. Hutton",
+     "alt": [
+      "EF Hutton"
+     ]
+    },
+    {
+     "a": "Edward Jones"
+    },
+    {
+     "a": "Raymond James"
+    },
+    {
+     "a": "Northern Trust"
+    },
+    {
+     "a": "BNY Mellon",
+     "alt": [
+      "BNY",
+      "Bank of New York"
+     ]
+    },
+    {
+     "a": "Long-Term Capital Management",
+     "alt": [
+      "LTCM"
+     ]
+    },
+    {
+     "a": "Wellington"
+    },
+    {
+     "a": "Capital Group",
+     "alt": [
+      "American Funds"
+     ]
+    },
+    {
+     "a": "Elliott Management",
+     "alt": [
+      "Elliott"
+     ]
+    },
+    {
+     "a": "Pershing Square"
+    },
+    {
+     "a": "Bain Capital"
+    },
+    {
+     "a": "TPG"
+    },
+    {
+     "a": "Warburg Pincus"
+    },
+    {
+     "a": "Sequoia Capital",
+     "alt": [
+      "Sequoia"
+     ]
+    },
+    {
+     "a": "Andreessen Horowitz",
+     "alt": [
+      "a16z"
+     ]
+    },
+    {
+     "a": "Tiger Global"
+    },
+    {
+     "a": "Soros Fund Management"
+    },
+    {
+     "a": "Man Group"
+    },
+    {
+     "a": "AQR"
+    },
+    {
+     "a": "Jane Street"
+    },
+    {
+     "a": "Susquehanna",
+     "alt": [
+      "SIG"
+     ]
+    },
+    {
+     "a": "Virtu"
+    },
+    {
+     "a": "Optiver"
+    },
+    {
+     "a": "Hudson River Trading",
+     "alt": [
+      "HRT"
+     ]
+    },
+    {
+     "a": "Brookfield"
+    },
+    {
+     "a": "Ares"
+    },
+    {
+     "a": "Oaktree"
+    },
+    {
+     "a": "Baupost"
+    },
+    {
+     "a": "Third Point"
+    },
+    {
+     "a": "Appaloosa"
+    },
+    {
+     "a": "Greenlight"
+    },
+    {
+     "a": "Icahn Enterprises"
+    },
+    {
+     "a": "Kohlberg Kravis Roberts"
+    },
+    {
+     "a": "Thoma Bravo"
+    },
+    {
+     "a": "Silver Lake"
+    },
+    {
+     "a": "General Atlantic"
+    },
+    {
+     "a": "Neuberger Berman"
+    },
+    {
+     "a": "Nuveen"
+    },
+    {
+     "a": "Allianz"
+    },
+    {
+     "a": "Amundi"
+    },
+    {
+     "a": "Legal & General"
+    },
+    {
+     "a": "Schroders"
+    },
+    {
+     "a": "Macquarie"
+    },
+    {
+     "a": "ING"
+    },
+    {
+     "a": "Santander"
+    },
+    {
+     "a": "Standard Chartered"
+    },
+    {
+     "a": "Mitsubishi UFJ",
+     "alt": [
+      "MUFG"
+     ]
+    },
+    {
+     "a": "Sumitomo Mitsui",
+     "alt": [
+      "SMBC"
+     ]
+    },
+    {
+     "a": "Stifel"
+    },
+    {
+     "a": "Piper Sandler"
+    },
+    {
+     "a": "William Blair"
+    },
+    {
+     "a": "Cowen"
+    },
+    {
+     "a": "Robinhood"
+    },
+    {
+     "a": "Interactive Brokers"
+    },
+    {
+     "a": "E-Trade",
+     "alt": [
+      "E*Trade",
+      "ETrade"
+     ]
+    },
+    {
+     "a": "TD Ameritrade"
+    },
+    {
+     "a": "Ameriprise"
+    },
+    {
+     "a": "LPL Financial"
+    },
+    {
+     "a": "Wachovia"
+    },
+    {
+     "a": "Washington Mutual",
+     "alt": [
+      "WaMu"
+     ]
+    },
+    {
+     "a": "Countrywide"
+    },
+    {
+     "a": "Bankers Trust"
+    },
+    {
+     "a": "First Boston"
+    },
+    {
+     "a": "Kuhn Loeb"
+    },
+    {
+     "a": "J. & W. Seligman"
+    },
+    {
+     "a": "Brown Brothers Harriman"
+    }
+   ]
+  },
+  {
+   "id": "st-end-a",
+   "text": "A US state whose name ends in A",
+   "topic": "United States",
+   "answers": [
+    {
+     "a": "Alabama"
+    },
+    {
+     "a": "Alaska"
+    },
+    {
+     "a": "Arizona"
+    },
+    {
+     "a": "California"
+    },
+    {
+     "a": "Florida"
+    },
+    {
+     "a": "Georgia"
+    },
+    {
+     "a": "Indiana"
+    },
+    {
+     "a": "Iowa"
+    },
+    {
+     "a": "Louisiana"
+    },
+    {
+     "a": "Minnesota"
+    },
+    {
+     "a": "Montana"
+    },
+    {
+     "a": "Nebraska"
+    },
+    {
+     "a": "Nevada"
+    },
+    {
+     "a": "Oklahoma"
+    },
+    {
+     "a": "Pennsylvania"
+    },
+    {
+     "a": "Virginia"
+    },
+    {
+     "a": "West Virginia"
+    },
+    {
+     "a": "North Carolina"
+    },
+    {
+     "a": "South Carolina"
+    },
+    {
+     "a": "North Dakota"
+    },
+    {
+     "a": "South Dakota"
+    }
+   ]
+  },
+  {
+   "id": "monopoly",
+   "text": "A property on the classic Monopoly board",
+   "topic": "Games",
+   "answers": [
+    {
+     "a": "Mediterranean Avenue",
+     "alt": [
+      "Mediterranean"
+     ]
+    },
+    {
+     "a": "Baltic Avenue",
+     "alt": [
+      "Baltic"
+     ]
+    },
+    {
+     "a": "Oriental Avenue",
+     "alt": [
+      "Oriental"
+     ]
+    },
+    {
+     "a": "Vermont Avenue",
+     "alt": [
+      "Vermont"
+     ]
+    },
+    {
+     "a": "Connecticut Avenue",
+     "alt": [
+      "Connecticut"
+     ]
+    },
+    {
+     "a": "St. Charles Place",
+     "alt": [
+      "St Charles",
+      "Saint Charles"
+     ]
+    },
+    {
+     "a": "States Avenue",
+     "alt": [
+      "States"
+     ]
+    },
+    {
+     "a": "Virginia Avenue",
+     "alt": [
+      "Virginia"
+     ]
+    },
+    {
+     "a": "St. James Place",
+     "alt": [
+      "St James",
+      "Saint James"
+     ]
+    },
+    {
+     "a": "Tennessee Avenue",
+     "alt": [
+      "Tennessee"
+     ]
+    },
+    {
+     "a": "New York Avenue",
+     "alt": [
+      "New York"
+     ]
+    },
+    {
+     "a": "Kentucky Avenue",
+     "alt": [
+      "Kentucky"
+     ]
+    },
+    {
+     "a": "Indiana Avenue",
+     "alt": [
+      "Indiana"
+     ]
+    },
+    {
+     "a": "Illinois Avenue",
+     "alt": [
+      "Illinois"
+     ]
+    },
+    {
+     "a": "Atlantic Avenue",
+     "alt": [
+      "Atlantic"
+     ]
+    },
+    {
+     "a": "Ventnor Avenue",
+     "alt": [
+      "Ventnor"
+     ]
+    },
+    {
+     "a": "Marvin Gardens"
+    },
+    {
+     "a": "Pacific Avenue",
+     "alt": [
+      "Pacific"
+     ]
+    },
+    {
+     "a": "North Carolina Avenue",
+     "alt": [
+      "North Carolina"
+     ]
+    },
+    {
+     "a": "Pennsylvania Avenue",
+     "alt": [
+      "Pennsylvania"
+     ]
+    },
+    {
+     "a": "Park Place"
+    },
+    {
+     "a": "Boardwalk"
+    },
+    {
+     "a": "Reading Railroad",
+     "alt": [
+      "Reading"
+     ]
+    },
+    {
+     "a": "Pennsylvania Railroad"
+    },
+    {
+     "a": "B&O Railroad",
+     "alt": [
+      "B&O",
+      "B and O"
+     ]
+    },
+    {
+     "a": "Short Line",
+     "alt": [
+      "Short Line Railroad"
+     ]
+    },
+    {
+     "a": "Electric Company"
+    },
+    {
+     "a": "Water Works"
+    }
+   ]
+  },
+  {
+   "id": "explorers",
+   "text": "A famous explorer (last name is fine)",
+   "topic": "History & people",
+   "answers": [
+    {
+     "a": "Christopher Columbus",
+     "alt": [
+      "Columbus"
+     ]
+    },
+    {
+     "a": "Ferdinand Magellan",
+     "alt": [
+      "Magellan"
+     ]
+    },
+    {
+     "a": "Vasco da Gama",
+     "alt": [
+      "da Gama"
+     ]
+    },
+    {
+     "a": "Marco Polo",
+     "alt": [
+      "Polo"
+     ]
+    },
+    {
+     "a": "James Cook",
+     "alt": [
+      "Captain Cook",
+      "Cook"
+     ]
+    },
+    {
+     "a": "Francis Drake",
+     "alt": [
+      "Drake"
+     ]
+    },
+    {
+     "a": "Walter Raleigh",
+     "alt": [
+      "Raleigh"
+     ]
+    },
+    {
+     "a": "John Cabot",
+     "alt": [
+      "Cabot",
+      "Sebastian Cabot"
+     ]
+    },
+    {
+     "a": "Henry Hudson",
+     "alt": [
+      "Hudson"
+     ]
+    },
+    {
+     "a": "Jacques Cartier",
+     "alt": [
+      "Cartier"
+     ]
+    },
+    {
+     "a": "Samuel de Champlain",
+     "alt": [
+      "Champlain"
+     ]
+    },
+    {
+     "a": "Hernan Cortes",
+     "alt": [
+      "Cortes",
+      "Cortés"
+     ]
+    },
+    {
+     "a": "Francisco Pizarro",
+     "alt": [
+      "Pizarro"
+     ]
+    },
+    {
+     "a": "Vasco Nunez de Balboa",
+     "alt": [
+      "Balboa"
+     ]
+    },
+    {
+     "a": "Hernando de Soto",
+     "alt": [
+      "de Soto"
+     ]
+    },
+    {
+     "a": "Juan Ponce de Leon",
+     "alt": [
+      "Ponce de Leon",
+      "Ponce de León"
+     ]
+    },
+    {
+     "a": "Francisco Vazquez de Coronado",
+     "alt": [
+      "Coronado"
+     ]
+    },
+    {
+     "a": "Amerigo Vespucci",
+     "alt": [
+      "Vespucci"
+     ]
+    },
+    {
+     "a": "Bartolomeu Dias",
+     "alt": [
+      "Dias",
+      "Diaz"
+     ]
+    },
+    {
+     "a": "Leif Erikson",
+     "alt": [
+      "Leif Ericson",
+      "Leif"
+     ]
+    },
+    {
+     "a": "Erik the Red"
+    },
+    {
+     "a": "Meriwether Lewis",
+     "alt": [
+      "Lewis"
+     ]
+    },
+    {
+     "a": "William Clark",
+     "alt": [
+      "Clark"
+     ]
+    },
+    {
+     "a": "Sacagawea",
+     "alt": [
+      "Sacajawea"
+     ]
+    },
+    {
+     "a": "David Livingstone",
+     "alt": [
+      "Livingstone"
+     ]
+    },
+    {
+     "a": "Henry Morton Stanley",
+     "alt": [
+      "Stanley"
+     ]
+    },
+    {
+     "a": "Richard Burton",
+     "alt": [
+      "Burton"
+     ]
+    },
+    {
+     "a": "John Hanning Speke",
+     "alt": [
+      "Speke"
+     ]
+    },
+    {
+     "a": "Roald Amundsen",
+     "alt": [
+      "Amundsen"
+     ]
+    },
+    {
+     "a": "Robert Falcon Scott",
+     "alt": [
+      "Scott"
+     ]
+    },
+    {
+     "a": "Ernest Shackleton",
+     "alt": [
+      "Shackleton"
+     ]
+    },
+    {
+     "a": "Robert Peary",
+     "alt": [
+      "Peary"
+     ]
+    },
+    {
+     "a": "Matthew Henson",
+     "alt": [
+      "Henson"
+     ]
+    },
+    {
+     "a": "Richard Byrd",
+     "alt": [
+      "Byrd"
+     ]
+    },
+    {
+     "a": "Edmund Hillary",
+     "alt": [
+      "Hillary"
+     ]
+    },
+    {
+     "a": "Tenzing Norgay",
+     "alt": [
+      "Tenzing"
+     ]
+    },
+    {
+     "a": "Neil Armstrong",
+     "alt": [
+      "Armstrong"
+     ]
+    },
+    {
+     "a": "Yuri Gagarin",
+     "alt": [
+      "Gagarin"
+     ]
+    },
+    {
+     "a": "Zheng He"
+    },
+    {
+     "a": "Ibn Battuta"
+    },
+    {
+     "a": "Rene-Robert de La Salle",
+     "alt": [
+      "La Salle"
+     ]
+    },
+    {
+     "a": "Jacques Marquette",
+     "alt": [
+      "Marquette"
+     ]
+    },
+    {
+     "a": "Louis Jolliet",
+     "alt": [
+      "Jolliet",
+      "Joliet"
+     ]
+    },
+    {
+     "a": "John C. Fremont",
+     "alt": [
+      "Fremont",
+      "Frémont"
+     ]
+    },
+    {
+     "a": "Zebulon Pike",
+     "alt": [
+      "Pike"
+     ]
+    },
+    {
+     "a": "Daniel Boone",
+     "alt": [
+      "Boone"
+     ]
+    },
+    {
+     "a": "Abel Tasman",
+     "alt": [
+      "Tasman"
+     ]
+    },
+    {
+     "a": "Vitus Bering",
+     "alt": [
+      "Bering"
+     ]
+    },
+    {
+     "a": "John Franklin",
+     "alt": [
+      "Franklin"
+     ]
+    },
+    {
+     "a": "Fridtjof Nansen",
+     "alt": [
+      "Nansen"
+     ]
+    },
+    {
+     "a": "Thor Heyerdahl",
+     "alt": [
+      "Heyerdahl"
+     ]
+    },
+    {
+     "a": "Jacques Cousteau",
+     "alt": [
+      "Cousteau"
+     ]
+    },
+    {
+     "a": "Alexander von Humboldt",
+     "alt": [
+      "Humboldt"
+     ]
+    },
+    {
+     "a": "Charles Darwin",
+     "alt": [
+      "Darwin"
+     ]
+    },
+    {
+     "a": "Louis Antoine de Bougainville",
+     "alt": [
+      "Bougainville"
+     ]
+    },
+    {
+     "a": "La Perouse",
+     "alt": [
+      "La Pérouse"
+     ]
+    },
+    {
+     "a": "Mungo Park",
+     "alt": [
+      "Park"
+     ]
+    },
+    {
+     "a": "Pedro Alvares Cabral",
+     "alt": [
+      "Cabral"
+     ]
+    },
+    {
+     "a": "Francisco de Orellana",
+     "alt": [
+      "Orellana"
+     ]
+    },
+    {
+     "a": "George Vancouver",
+     "alt": [
+      "Vancouver"
+     ]
+    },
+    {
+     "a": "Alexander Mackenzie",
+     "alt": [
+      "Mackenzie"
+     ]
+    },
+    {
+     "a": "Simon Fraser",
+     "alt": [
+      "Fraser"
+     ]
+    },
+    {
+     "a": "David Thompson",
+     "alt": [
+      "Thompson"
+     ]
+    },
+    {
+     "a": "Matthew Flinders",
+     "alt": [
+      "Flinders"
+     ]
+    },
+    {
+     "a": "Burke and Wills",
+     "alt": [
+      "Burke",
+      "Wills"
+     ]
+    },
+    {
+     "a": "Charles Sturt",
+     "alt": [
+      "Sturt"
+     ]
+    },
+    {
+     "a": "Juan Sebastian Elcano",
+     "alt": [
+      "Elcano"
+     ]
+    },
+    {
+     "a": "Giovanni da Verrazzano",
+     "alt": [
+      "Verrazzano",
+      "Verrazano"
+     ]
+    },
+    {
+     "a": "Martin Frobisher",
+     "alt": [
+      "Frobisher"
+     ]
+    },
+    {
+     "a": "John Davis",
+     "alt": [
+      "Davis"
+     ]
+    },
+    {
+     "a": "William Baffin",
+     "alt": [
+      "Baffin"
+     ]
+    },
+    {
+     "a": "James Clark Ross",
+     "alt": [
+      "Ross"
+     ]
+    },
+    {
+     "a": "William Parry",
+     "alt": [
+      "Parry"
+     ]
+    },
+    {
+     "a": "Adolf Nordenskiold",
+     "alt": [
+      "Nordenskiold"
+     ]
+    },
+    {
+     "a": "Douglas Mawson",
+     "alt": [
+      "Mawson"
+     ]
+    },
+    {
+     "a": "Amelia Earhart",
+     "alt": [
+      "Earhart"
+     ]
+    },
+    {
+     "a": "Charles Lindbergh",
+     "alt": [
+      "Lindbergh"
+     ]
+    },
+    {
+     "a": "Robert Ballard",
+     "alt": [
+      "Ballard"
+     ]
+    },
+    {
+     "a": "Auguste Piccard",
+     "alt": [
+      "Jacques Piccard",
+      "Piccard"
+     ]
+    },
+    {
+     "a": "James Cameron",
+     "alt": [
+      "Cameron"
+     ]
+    },
+    {
+     "a": "Ranulph Fiennes",
+     "alt": [
+      "Fiennes"
+     ]
+    },
+    {
+     "a": "Reinhold Messner",
+     "alt": [
+      "Messner"
+     ]
+    },
+    {
+     "a": "George Mallory",
+     "alt": [
+      "Mallory"
+     ]
+    },
+    {
+     "a": "Xuanzang"
+    },
+    {
+     "a": "Hanno",
+     "alt": [
+      "Hanno the Navigator"
+     ]
+    },
+    {
+     "a": "Pytheas"
+    },
+    {
+     "a": "Saint Brendan",
+     "alt": [
+      "Brendan"
+     ]
+    },
+    {
+     "a": "Prince Henry the Navigator",
+     "alt": [
+      "Henry the Navigator"
+     ]
+    },
+    {
+     "a": "Abel Janszoon Tasman"
+    },
+    {
+     "a": "Gertrude Bell",
+     "alt": [
+      "Bell"
+     ]
+    },
+    {
+     "a": "Isabella Bird",
+     "alt": [
+      "Bird"
+     ]
+    },
+    {
+     "a": "Freya Stark",
+     "alt": [
+      "Stark"
+     ]
+    },
+    {
+     "a": "Nellie Bly",
+     "alt": [
+      "Bly"
+     ]
+    },
+    {
+     "a": "Ida Pfeiffer",
+     "alt": [
+      "Pfeiffer"
+     ]
+    },
+    {
+     "a": "Mary Kingsley",
+     "alt": [
+      "Kingsley"
+     ]
+    },
+    {
+     "a": "Jedediah Smith",
+     "alt": [
+      "Smith"
+     ]
+    },
+    {
+     "a": "Kit Carson",
+     "alt": [
+      "Carson"
+     ]
+    },
+    {
+     "a": "John Wesley Powell",
+     "alt": [
+      "Powell"
+     ]
+    },
+    {
+     "a": "John Muir",
+     "alt": [
+      "Muir"
+     ]
+    },
+    {
+     "a": "Lewis and Clark"
+    },
+    {
+     "a": "Valentina Tereshkova",
+     "alt": [
+      "Tereshkova"
+     ]
+    },
+    {
+     "a": "Sally Ride",
+     "alt": [
+      "Ride"
+     ]
+    },
+    {
+     "a": "John Glenn",
+     "alt": [
+      "Glenn"
+     ]
+    },
+    {
+     "a": "Buzz Aldrin",
+     "alt": [
+      "Aldrin"
+     ]
+    },
+    {
+     "a": "Ponce"
+    }
+   ]
+  },
+  {
+   "id": "swift",
+   "text": "A Taylor Swift studio album",
+   "topic": "Music & arts",
+   "answers": [
+    {
+     "a": "Taylor Swift"
+    },
+    {
+     "a": "Fearless"
+    },
+    {
+     "a": "Speak Now"
+    },
+    {
+     "a": "Red"
+    },
+    {
+     "a": "1989",
+     "alt": [
+      "Nineteen Eighty-Nine"
+     ]
+    },
+    {
+     "a": "Reputation"
+    },
+    {
+     "a": "Lover"
+    },
+    {
+     "a": "Folklore"
+    },
+    {
+     "a": "Evermore"
+    },
+    {
+     "a": "Midnights"
+    },
+    {
+     "a": "The Tortured Poets Department",
+     "alt": [
+      "Tortured Poets Department",
+      "TTPD"
+     ]
+    },
+    {
+     "a": "The Life of a Showgirl",
+     "alt": [
+      "Life of a Showgirl"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "europe",
+   "text": "A country in Europe",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Albania"
+    },
+    {
+     "a": "Andorra"
+    },
+    {
+     "a": "Austria"
+    },
+    {
+     "a": "Belarus"
+    },
+    {
+     "a": "Belgium"
+    },
+    {
+     "a": "Bosnia and Herzegovina",
+     "alt": [
+      "Bosnia"
+     ]
+    },
+    {
+     "a": "Bulgaria"
+    },
+    {
+     "a": "Croatia"
+    },
+    {
+     "a": "Cyprus"
+    },
+    {
+     "a": "Czechia",
+     "alt": [
+      "Czech Republic"
+     ]
+    },
+    {
+     "a": "Denmark"
+    },
+    {
+     "a": "Estonia"
+    },
+    {
+     "a": "Finland"
+    },
+    {
+     "a": "France"
+    },
+    {
+     "a": "Germany"
+    },
+    {
+     "a": "Greece"
+    },
+    {
+     "a": "Hungary"
+    },
+    {
+     "a": "Iceland"
+    },
+    {
+     "a": "Ireland"
+    },
+    {
+     "a": "Italy"
+    },
+    {
+     "a": "Kosovo"
+    },
+    {
+     "a": "Latvia"
+    },
+    {
+     "a": "Liechtenstein"
+    },
+    {
+     "a": "Lithuania"
+    },
+    {
+     "a": "Luxembourg"
+    },
+    {
+     "a": "Malta"
+    },
+    {
+     "a": "Moldova"
+    },
+    {
+     "a": "Monaco"
+    },
+    {
+     "a": "Montenegro"
+    },
+    {
+     "a": "Netherlands",
+     "alt": [
+      "Holland"
+     ]
+    },
+    {
+     "a": "North Macedonia",
+     "alt": [
+      "Macedonia"
+     ]
+    },
+    {
+     "a": "Norway"
+    },
+    {
+     "a": "Poland"
+    },
+    {
+     "a": "Portugal"
+    },
+    {
+     "a": "Romania"
+    },
+    {
+     "a": "Russia"
+    },
+    {
+     "a": "San Marino"
+    },
+    {
+     "a": "Serbia"
+    },
+    {
+     "a": "Slovakia"
+    },
+    {
+     "a": "Slovenia"
+    },
+    {
+     "a": "Spain"
+    },
+    {
+     "a": "Sweden"
+    },
+    {
+     "a": "Switzerland"
+    },
+    {
+     "a": "Ukraine"
+    },
+    {
+     "a": "United Kingdom",
+     "alt": [
+      "UK",
+      "Britain",
+      "Great Britain",
+      "England",
+      "Scotland",
+      "Wales"
+     ]
+    },
+    {
+     "a": "Vatican City",
+     "alt": [
+      "Vatican",
+      "Holy See"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "musicals",
+   "text": "A Broadway musical",
+   "topic": "Music & arts",
+   "answers": [
+    {
+     "a": "Hamilton"
+    },
+    {
+     "a": "Wicked"
+    },
+    {
+     "a": "The Lion King",
+     "alt": [
+      "Lion King"
+     ]
+    },
+    {
+     "a": "Les Miserables",
+     "alt": [
+      "Les Misérables",
+      "Les Mis"
+     ]
+    },
+    {
+     "a": "The Phantom of the Opera",
+     "alt": [
+      "Phantom of the Opera",
+      "Phantom"
+     ]
+    },
+    {
+     "a": "Cats"
+    },
+    {
+     "a": "Chicago"
+    },
+    {
+     "a": "Rent"
+    },
+    {
+     "a": "Cabaret"
+    },
+    {
+     "a": "Hairspray"
+    },
+    {
+     "a": "Grease"
+    },
+    {
+     "a": "Annie"
+    },
+    {
+     "a": "Oklahoma!",
+     "alt": [
+      "Oklahoma"
+     ]
+    },
+    {
+     "a": "Carousel"
+    },
+    {
+     "a": "South Pacific"
+    },
+    {
+     "a": "The King and I",
+     "alt": [
+      "King and I"
+     ]
+    },
+    {
+     "a": "The Sound of Music",
+     "alt": [
+      "Sound of Music"
+     ]
+    },
+    {
+     "a": "West Side Story"
+    },
+    {
+     "a": "My Fair Lady"
+    },
+    {
+     "a": "Fiddler on the Roof"
+    },
+    {
+     "a": "Hello, Dolly!",
+     "alt": [
+      "Hello Dolly"
+     ]
+    },
+    {
+     "a": "Guys and Dolls"
+    },
+    {
+     "a": "Gypsy"
+    },
+    {
+     "a": "Sweeney Todd"
+    },
+    {
+     "a": "Into the Woods"
+    },
+    {
+     "a": "Company"
+    },
+    {
+     "a": "Follies"
+    },
+    {
+     "a": "A Chorus Line",
+     "alt": [
+      "Chorus Line"
+     ]
+    },
+    {
+     "a": "Evita"
+    },
+    {
+     "a": "Jesus Christ Superstar"
+    },
+    {
+     "a": "Joseph and the Amazing Technicolor Dreamcoat",
+     "alt": [
+      "Joseph"
+     ]
+    },
+    {
+     "a": "Mamma Mia!",
+     "alt": [
+      "Mamma Mia"
+     ]
+    },
+    {
+     "a": "Jersey Boys"
+    },
+    {
+     "a": "The Book of Mormon",
+     "alt": [
+      "Book of Mormon"
+     ]
+    },
+    {
+     "a": "Dear Evan Hansen"
+    },
+    {
+     "a": "Hadestown"
+    },
+    {
+     "a": "Six"
+    },
+    {
+     "a": "Come From Away"
+    },
+    {
+     "a": "Kinky Boots"
+    },
+    {
+     "a": "Matilda"
+    },
+    {
+     "a": "Aladdin"
+    },
+    {
+     "a": "Frozen"
+    },
+    {
+     "a": "Beauty and the Beast"
+    },
+    {
+     "a": "Mary Poppins"
+    },
+    {
+     "a": "Newsies"
+    },
+    {
+     "a": "The Producers",
+     "alt": [
+      "Producers"
+     ]
+    },
+    {
+     "a": "Spamalot"
+    },
+    {
+     "a": "Avenue Q"
+    },
+    {
+     "a": "Urinetown"
+    },
+    {
+     "a": "Waitress"
+    },
+    {
+     "a": "Moulin Rouge!",
+     "alt": [
+      "Moulin Rouge"
+     ]
+    },
+    {
+     "a": "Beetlejuice"
+    },
+    {
+     "a": "Mean Girls"
+    },
+    {
+     "a": "Legally Blonde"
+    },
+    {
+     "a": "The Music Man",
+     "alt": [
+      "Music Man"
+     ]
+    },
+    {
+     "a": "Funny Girl"
+    },
+    {
+     "a": "Pippin"
+    },
+    {
+     "a": "Godspell"
+    },
+    {
+     "a": "Hair"
+    },
+    {
+     "a": "Miss Saigon"
+    },
+    {
+     "a": "Spring Awakening"
+    },
+    {
+     "a": "In the Heights"
+    },
+    {
+     "a": "Next to Normal"
+    },
+    {
+     "a": "Fun Home"
+    },
+    {
+     "a": "Once"
+    },
+    {
+     "a": "Anything Goes"
+    },
+    {
+     "a": "Kiss Me, Kate",
+     "alt": [
+      "Kiss Me Kate"
+     ]
+    },
+    {
+     "a": "Show Boat"
+    },
+    {
+     "a": "Porgy and Bess"
+    },
+    {
+     "a": "Little Shop of Horrors"
+    },
+    {
+     "a": "The Rocky Horror Show",
+     "alt": [
+      "Rocky Horror"
+     ]
+    },
+    {
+     "a": "Dreamgirls"
+    },
+    {
+     "a": "The Wiz",
+     "alt": [
+      "Wiz"
+     ]
+    },
+    {
+     "a": "The Color Purple",
+     "alt": [
+      "Color Purple"
+     ]
+    },
+    {
+     "a": "Memphis"
+    },
+    {
+     "a": "Billy Elliot"
+    },
+    {
+     "a": "Shrek"
+    },
+    {
+     "a": "School of Rock"
+    },
+    {
+     "a": "Tootsie"
+    },
+    {
+     "a": "The Band's Visit"
+    },
+    {
+     "a": "& Juliet",
+     "alt": [
+      "And Juliet"
+     ]
+    },
+    {
+     "a": "MJ",
+     "alt": [
+      "MJ the Musical"
+     ]
+    },
+    {
+     "a": "Merrily We Roll Along"
+    },
+    {
+     "a": "Sunday in the Park with George"
+    },
+    {
+     "a": "Assassins"
+    },
+    {
+     "a": "A Little Night Music"
+    },
+    {
+     "a": "Bye Bye Birdie"
+    },
+    {
+     "a": "Damn Yankees"
+    },
+    {
+     "a": "Man of La Mancha"
+    },
+    {
+     "a": "Camelot"
+    },
+    {
+     "a": "Brigadoon"
+    },
+    {
+     "a": "Annie Get Your Gun"
+    },
+    {
+     "a": "42nd Street",
+     "alt": [
+      "Forty-Second Street"
+     ]
+    },
+    {
+     "a": "9 to 5",
+     "alt": [
+      "Nine to Five"
+     ]
+    },
+    {
+     "a": "Starlight Express"
+    },
+    {
+     "a": "Sunset Boulevard"
+    },
+    {
+     "a": "Aida"
+    },
+    {
+     "a": "Tarzan"
+    },
+    {
+     "a": "The Outsiders"
+    },
+    {
+     "a": "Hell's Kitchen"
+    },
+    {
+     "a": "Maybe Happy Ending"
+    },
+    {
+     "a": "Death Becomes Her"
+    },
+    {
+     "a": "Kimberly Akimbo"
+    },
+    {
+     "a": "Some Like It Hot"
+    },
+    {
+     "a": "Shucked"
+    },
+    {
+     "a": "Parade"
+    },
+    {
+     "a": "Ragtime"
+    },
+    {
+     "a": "Titanic"
+    },
+    {
+     "a": "Jagged Little Pill"
+    },
+    {
+     "a": "Ain't Too Proud"
+    },
+    {
+     "a": "Rock of Ages"
+    },
+    {
+     "a": "American Idiot"
+    },
+    {
+     "a": "Suffs"
+    },
+    {
+     "a": "The Great Gatsby"
+    },
+    {
+     "a": "Back to the Future"
+    },
+    {
+     "a": "Water for Elephants"
+    },
+    {
+     "a": "The Notebook"
+    },
+    {
+     "a": "Kiss of the Spider Woman"
+    },
+    {
+     "a": "Mack and Mabel"
+    },
+    {
+     "a": "Pacific Overtures"
+    },
+    {
+     "a": "Passion"
+    },
+    {
+     "a": "A Funny Thing Happened on the Way to the Forum",
+     "alt": [
+      "Funny Thing Happened on the Way to the Forum"
+     ]
+    },
+    {
+     "a": "How to Succeed in Business Without Really Trying"
+    },
+    {
+     "a": "The Pajama Game"
+    },
+    {
+     "a": "Sweet Charity"
+    },
+    {
+     "a": "Mame"
+    },
+    {
+     "a": "Applause"
+    },
+    {
+     "a": "La Cage aux Folles"
+    },
+    {
+     "a": "Big River"
+    },
+    {
+     "a": "Thoroughly Modern Millie"
+    },
+    {
+     "a": "The Full Monty"
+    },
+    {
+     "a": "Something Rotten!",
+     "alt": [
+      "Something Rotten"
+     ]
+    },
+    {
+     "a": "Bring It On"
+    },
+    {
+     "a": "Heathers"
+    },
+    {
+     "a": "Be More Chill"
+    },
+    {
+     "a": "Natasha, Pierre & The Great Comet of 1812",
+     "alt": [
+      "The Great Comet"
+     ]
+    },
+    {
+     "a": "Bat Out of Hell"
+    },
+    {
+     "a": "Dirty Dancing"
+    },
+    {
+     "a": "Footloose"
+    },
+    {
+     "a": "Mamma"
+    },
+    {
+     "a": "Zorba"
+    },
+    {
+     "a": "Grand Hotel"
+    },
+    {
+     "a": "The Secret Garden"
+    },
+    {
+     "a": "Into the Light"
+    },
+    {
+     "a": "Jekyll & Hyde",
+     "alt": [
+      "Jekyll and Hyde"
+     ]
+    },
+    {
+     "a": "The Scarlet Pimpernel"
+    }
+   ]
+  },
+  {
+   "id": "poker-terms",
+   "text": "A poker term",
+   "topic": "Games",
+   "answers": [
+    {
+     "a": "Flop"
+    },
+    {
+     "a": "Turn"
+    },
+    {
+     "a": "River"
+    },
+    {
+     "a": "Blind",
+     "alt": [
+      "Big blind",
+      "Small blind"
+     ]
+    },
+    {
+     "a": "Ante"
+    },
+    {
+     "a": "Raise"
+    },
+    {
+     "a": "Call"
+    },
+    {
+     "a": "Fold"
+    },
+    {
+     "a": "Check"
+    },
+    {
+     "a": "Bluff"
+    },
+    {
+     "a": "All in",
+     "alt": [
+      "All-in"
+     ]
+    },
+    {
+     "a": "Pot"
+    },
+    {
+     "a": "Kicker"
+    },
+    {
+     "a": "Nuts",
+     "alt": [
+      "The nuts"
+     ]
+    },
+    {
+     "a": "Tell"
+    },
+    {
+     "a": "Button",
+     "alt": [
+      "Dealer button"
+     ]
+    },
+    {
+     "a": "Muck"
+    },
+    {
+     "a": "Rake"
+    },
+    {
+     "a": "Rebuy"
+    },
+    {
+     "a": "Showdown"
+    },
+    {
+     "a": "Hole cards"
+    },
+    {
+     "a": "Pocket pair"
+    },
+    {
+     "a": "Pocket aces",
+     "alt": [
+      "Pocket rockets",
+      "Bullets"
+     ]
+    },
+    {
+     "a": "Flush"
+    },
+    {
+     "a": "Straight"
+    },
+    {
+     "a": "Full house",
+     "alt": [
+      "Boat"
+     ]
+    },
+    {
+     "a": "Royal flush"
+    },
+    {
+     "a": "Straight flush"
+    },
+    {
+     "a": "Four of a kind",
+     "alt": [
+      "Quads"
+     ]
+    },
+    {
+     "a": "Three of a kind",
+     "alt": [
+      "Trips",
+      "Set"
+     ]
+    },
+    {
+     "a": "Two pair"
+    },
+    {
+     "a": "Pair"
+    },
+    {
+     "a": "High card"
+    },
+    {
+     "a": "Gutshot"
+    },
+    {
+     "a": "Open-ended"
+    },
+    {
+     "a": "Draw",
+     "alt": [
+      "Flush draw",
+      "Straight draw"
+     ]
+    },
+    {
+     "a": "Fish"
+    },
+    {
+     "a": "Shark"
+    },
+    {
+     "a": "Whale"
+    },
+    {
+     "a": "Donk",
+     "alt": [
+      "Donkey"
+     ]
+    },
+    {
+     "a": "Tilt",
+     "alt": [
+      "On tilt"
+     ]
+    },
+    {
+     "a": "Bad beat"
+    },
+    {
+     "a": "Slow play",
+     "alt": [
+      "Slowplay"
+     ]
+    },
+    {
+     "a": "Check-raise"
+    },
+    {
+     "a": "Squeeze"
+    },
+    {
+     "a": "Limp"
+    },
+    {
+     "a": "Cooler"
+    },
+    {
+     "a": "Straddle"
+    },
+    {
+     "a": "Under the gun",
+     "alt": [
+      "UTG"
+     ]
+    },
+    {
+     "a": "Cutoff"
+    },
+    {
+     "a": "Hijack"
+    },
+    {
+     "a": "Chip leader"
+    },
+    {
+     "a": "Short stack"
+    },
+    {
+     "a": "Bankroll"
+    },
+    {
+     "a": "Bubble"
+    },
+    {
+     "a": "Freeroll"
+    },
+    {
+     "a": "Satellite"
+    },
+    {
+     "a": "Heads-up",
+     "alt": [
+      "Heads up"
+     ]
+    },
+    {
+     "a": "Texas Hold'em",
+     "alt": [
+      "Hold'em"
+     ]
+    },
+    {
+     "a": "Omaha"
+    },
+    {
+     "a": "Stud"
+    },
+    {
+     "a": "Big slick"
+    },
+    {
+     "a": "Dead man's hand"
+    },
+    {
+     "a": "Ace"
+    },
+    {
+     "a": "King"
+    },
+    {
+     "a": "Queen"
+    },
+    {
+     "a": "Jack"
+    },
+    {
+     "a": "Deuce"
+    },
+    {
+     "a": "Suited"
+    },
+    {
+     "a": "Offsuit"
+    },
+    {
+     "a": "Burn card",
+     "alt": [
+      "Burn"
+     ]
+    },
+    {
+     "a": "Community cards",
+     "alt": [
+      "Board"
+     ]
+    },
+    {
+     "a": "Pot odds"
+    },
+    {
+     "a": "Implied odds"
+    },
+    {
+     "a": "Equity"
+    },
+    {
+     "a": "Outs"
+    },
+    {
+     "a": "Position"
+    },
+    {
+     "a": "Overbet"
+    },
+    {
+     "a": "Value bet"
+    },
+    {
+     "a": "Continuation bet",
+     "alt": [
+      "C-bet"
+     ]
+    },
+    {
+     "a": "Donk bet"
+    },
+    {
+     "a": "Three-bet",
+     "alt": [
+      "3-bet",
+      "Re-raise"
+     ]
+    },
+    {
+     "a": "Four-bet"
+    },
+    {
+     "a": "Shove",
+     "alt": [
+      "Jam",
+      "Push"
+     ]
+    },
+    {
+     "a": "Min-raise"
+    },
+    {
+     "a": "Chop"
+    },
+    {
+     "a": "Split pot"
+    },
+    {
+     "a": "Side pot"
+    },
+    {
+     "a": "Main pot"
+    },
+    {
+     "a": "Rabbit hunt"
+    },
+    {
+     "a": "Run it twice"
+    },
+    {
+     "a": "Nit"
+    },
+    {
+     "a": "Rock"
+    },
+    {
+     "a": "Calling station"
+    },
+    {
+     "a": "Maniac"
+    },
+    {
+     "a": "LAG"
+    },
+    {
+     "a": "TAG"
+    },
+    {
+     "a": "GTO"
+    },
+    {
+     "a": "Range"
+    },
+    {
+     "a": "Hand"
+    },
+    {
+     "a": "Wheel"
+    },
+    {
+     "a": "Broadway"
+    },
+    {
+     "a": "Backdoor"
+    },
+    {
+     "a": "Runner-runner"
+    },
+    {
+     "a": "Cowboys"
+    },
+    {
+     "a": "Ladies"
+    },
+    {
+     "a": "Hooks"
+    },
+    {
+     "a": "Ducks"
+    },
+    {
+     "a": "Snowmen"
+    },
+    {
+     "a": "Dead money"
+    },
+    {
+     "a": "Stack"
+    },
+    {
+     "a": "Chips"
+    },
+    {
+     "a": "Felt"
+    },
+    {
+     "a": "Grinder"
+    },
+    {
+     "a": "Final table"
+    },
+    {
+     "a": "WSOP",
+     "alt": [
+      "World Series of Poker"
+     ]
+    },
+    {
+     "a": "Bracelet"
+    },
+    {
+     "a": "Sit and go",
+     "alt": [
+      "Sit-n-go"
+     ]
+    },
+    {
+     "a": "Cash game"
+    },
+    {
+     "a": "Tournament"
+    },
+    {
+     "a": "Buy-in"
+    },
+    {
+     "a": "Pot-limit"
+    },
+    {
+     "a": "No-limit"
+    },
+    {
+     "a": "Limit"
+    },
+    {
+     "a": "Sandbagging"
+    },
+    {
+     "a": "Angle shoot"
+    },
+    {
+     "a": "String bet"
+    },
+    {
+     "a": "Splash pot"
+    },
+    {
+     "a": "Dealer"
+    },
+    {
+     "a": "Floor"
+    }
+   ]
+  }
+ ],
+ "bonusWord": "doorbell"
+}

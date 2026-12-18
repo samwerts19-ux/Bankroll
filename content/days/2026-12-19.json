@@ -1,0 +1,7327 @@
+{
+ "prompts": [
+  {
+   "id": "national-parks",
+   "text": "A US national park",
+   "topic": "United States",
+   "answers": [
+    {
+     "a": "Acadia"
+    },
+    {
+     "a": "American Samoa"
+    },
+    {
+     "a": "Arches"
+    },
+    {
+     "a": "Badlands"
+    },
+    {
+     "a": "Big Bend"
+    },
+    {
+     "a": "Biscayne"
+    },
+    {
+     "a": "Black Canyon of the Gunnison",
+     "alt": [
+      "Black Canyon"
+     ]
+    },
+    {
+     "a": "Bryce Canyon",
+     "alt": [
+      "Bryce"
+     ]
+    },
+    {
+     "a": "Canyonlands"
+    },
+    {
+     "a": "Capitol Reef"
+    },
+    {
+     "a": "Carlsbad Caverns",
+     "alt": [
+      "Carlsbad"
+     ]
+    },
+    {
+     "a": "Channel Islands"
+    },
+    {
+     "a": "Congaree"
+    },
+    {
+     "a": "Crater Lake"
+    },
+    {
+     "a": "Cuyahoga Valley",
+     "alt": [
+      "Cuyahoga"
+     ]
+    },
+    {
+     "a": "Death Valley"
+    },
+    {
+     "a": "Denali"
+    },
+    {
+     "a": "Dry Tortugas"
+    },
+    {
+     "a": "Everglades"
+    },
+    {
+     "a": "Gates of the Arctic"
+    },
+    {
+     "a": "Gateway Arch"
+    },
+    {
+     "a": "Glacier"
+    },
+    {
+     "a": "Glacier Bay"
+    },
+    {
+     "a": "Grand Canyon"
+    },
+    {
+     "a": "Grand Teton",
+     "alt": [
+      "Tetons"
+     ]
+    },
+    {
+     "a": "Great Basin"
+    },
+    {
+     "a": "Great Sand Dunes"
+    },
+    {
+     "a": "Great Smoky Mountains",
+     "alt": [
+      "Smoky Mountains",
+      "Smokies"
+     ]
+    },
+    {
+     "a": "Guadalupe Mountains"
+    },
+    {
+     "a": "Haleakalā",
+     "alt": [
+      "Haleakala"
+     ]
+    },
+    {
+     "a": "Hawaiʻi Volcanoes",
+     "alt": [
+      "Hawaii Volcanoes"
+     ]
+    },
+    {
+     "a": "Hot Springs"
+    },
+    {
+     "a": "Indiana Dunes"
+    },
+    {
+     "a": "Isle Royale"
+    },
+    {
+     "a": "Joshua Tree"
+    },
+    {
+     "a": "Katmai"
+    },
+    {
+     "a": "Kenai Fjords"
+    },
+    {
+     "a": "Kings Canyon"
+    },
+    {
+     "a": "Kobuk Valley"
+    },
+    {
+     "a": "Lake Clark"
+    },
+    {
+     "a": "Lassen Volcanic",
+     "alt": [
+      "Lassen"
+     ]
+    },
+    {
+     "a": "Mammoth Cave"
+    },
+    {
+     "a": "Mesa Verde"
+    },
+    {
+     "a": "Mount Rainier",
+     "alt": [
+      "Rainier"
+     ]
+    },
+    {
+     "a": "New River Gorge"
+    },
+    {
+     "a": "North Cascades"
+    },
+    {
+     "a": "Olympic"
+    },
+    {
+     "a": "Petrified Forest"
+    },
+    {
+     "a": "Pinnacles"
+    },
+    {
+     "a": "Redwood",
+     "alt": [
+      "Redwoods"
+     ]
+    },
+    {
+     "a": "Rocky Mountain",
+     "alt": [
+      "Rocky Mountains"
+     ]
+    },
+    {
+     "a": "Saguaro"
+    },
+    {
+     "a": "Sequoia"
+    },
+    {
+     "a": "Shenandoah"
+    },
+    {
+     "a": "Theodore Roosevelt"
+    },
+    {
+     "a": "Virgin Islands"
+    },
+    {
+     "a": "Voyageurs"
+    },
+    {
+     "a": "White Sands"
+    },
+    {
+     "a": "Wind Cave"
+    },
+    {
+     "a": "Wrangell–St. Elias",
+     "alt": [
+      "Wrangell-St Elias",
+      "Wrangell"
+     ]
+    },
+    {
+     "a": "Yellowstone"
+    },
+    {
+     "a": "Yosemite"
+    },
+    {
+     "a": "Zion"
+    }
+   ]
+  },
+  {
+   "id": "high-peaks",
+   "text": "A Seven Summit or 8,000-meter peak",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Everest",
+     "alt": [
+      "Mount Everest",
+      "Sagarmatha",
+      "Chomolungma"
+     ]
+    },
+    {
+     "a": "K2"
+    },
+    {
+     "a": "Kangchenjunga",
+     "alt": [
+      "Kanchenjunga"
+     ]
+    },
+    {
+     "a": "Lhotse"
+    },
+    {
+     "a": "Makalu"
+    },
+    {
+     "a": "Cho Oyu"
+    },
+    {
+     "a": "Dhaulagiri"
+    },
+    {
+     "a": "Manaslu"
+    },
+    {
+     "a": "Nanga Parbat"
+    },
+    {
+     "a": "Annapurna"
+    },
+    {
+     "a": "Gasherbrum",
+     "alt": [
+      "Gasherbrum I",
+      "Gasherbrum II",
+      "Hidden Peak"
+     ]
+    },
+    {
+     "a": "Broad Peak"
+    },
+    {
+     "a": "Shishapangma",
+     "alt": [
+      "Xixabangma"
+     ]
+    },
+    {
+     "a": "Aconcagua"
+    },
+    {
+     "a": "Denali",
+     "alt": [
+      "Mount McKinley",
+      "McKinley"
+     ]
+    },
+    {
+     "a": "Kilimanjaro",
+     "alt": [
+      "Mount Kilimanjaro"
+     ]
+    },
+    {
+     "a": "Elbrus",
+     "alt": [
+      "Mount Elbrus"
+     ]
+    },
+    {
+     "a": "Vinson",
+     "alt": [
+      "Vinson Massif",
+      "Mount Vinson"
+     ]
+    },
+    {
+     "a": "Mont Blanc"
+    },
+    {
+     "a": "Kosciuszko",
+     "alt": [
+      "Mount Kosciuszko",
+      "Kosciusko"
+     ]
+    },
+    {
+     "a": "Puncak Jaya",
+     "alt": [
+      "Carstensz Pyramid",
+      "Carstensz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ine-on-elements",
+   "text": "An element whose name ends in -ine or -on",
+   "topic": "Science & nature",
+   "answers": [
+    {
+     "a": "Fluorine"
+    },
+    {
+     "a": "Chlorine"
+    },
+    {
+     "a": "Bromine"
+    },
+    {
+     "a": "Iodine"
+    },
+    {
+     "a": "Astatine"
+    },
+    {
+     "a": "Tennessine"
+    },
+    {
+     "a": "Boron"
+    },
+    {
+     "a": "Carbon"
+    },
+    {
+     "a": "Neon"
+    },
+    {
+     "a": "Argon"
+    },
+    {
+     "a": "Krypton"
+    },
+    {
+     "a": "Xenon"
+    },
+    {
+     "a": "Radon"
+    },
+    {
+     "a": "Silicon"
+    },
+    {
+     "a": "Oganesson"
+    }
+   ]
+  },
+  {
+   "id": "g7",
+   "text": "A G7 country or its capital",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Canada"
+    },
+    {
+     "a": "France"
+    },
+    {
+     "a": "Germany"
+    },
+    {
+     "a": "Italy"
+    },
+    {
+     "a": "Japan"
+    },
+    {
+     "a": "United Kingdom",
+     "alt": [
+      "UK",
+      "Britain",
+      "Great Britain",
+      "England"
+     ]
+    },
+    {
+     "a": "United States",
+     "alt": [
+      "USA",
+      "US",
+      "America",
+      "United States of America"
+     ]
+    },
+    {
+     "a": "Ottawa"
+    },
+    {
+     "a": "Paris"
+    },
+    {
+     "a": "Berlin"
+    },
+    {
+     "a": "Rome"
+    },
+    {
+     "a": "Tokyo"
+    },
+    {
+     "a": "London"
+    },
+    {
+     "a": "Washington",
+     "alt": [
+      "Washington DC",
+      "DC"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nhl",
+   "text": "An NHL team nickname",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Ducks"
+    },
+    {
+     "a": "Bruins"
+    },
+    {
+     "a": "Sabres"
+    },
+    {
+     "a": "Flames"
+    },
+    {
+     "a": "Hurricanes",
+     "alt": [
+      "Canes"
+     ]
+    },
+    {
+     "a": "Blackhawks"
+    },
+    {
+     "a": "Avalanche",
+     "alt": [
+      "Avs"
+     ]
+    },
+    {
+     "a": "Blue Jackets"
+    },
+    {
+     "a": "Stars"
+    },
+    {
+     "a": "Red Wings"
+    },
+    {
+     "a": "Oilers"
+    },
+    {
+     "a": "Panthers"
+    },
+    {
+     "a": "Kings"
+    },
+    {
+     "a": "Wild"
+    },
+    {
+     "a": "Canadiens",
+     "alt": [
+      "Habs"
+     ]
+    },
+    {
+     "a": "Predators",
+     "alt": [
+      "Preds"
+     ]
+    },
+    {
+     "a": "Devils"
+    },
+    {
+     "a": "Islanders"
+    },
+    {
+     "a": "Rangers"
+    },
+    {
+     "a": "Senators",
+     "alt": [
+      "Sens"
+     ]
+    },
+    {
+     "a": "Flyers"
+    },
+    {
+     "a": "Penguins",
+     "alt": [
+      "Pens"
+     ]
+    },
+    {
+     "a": "Sharks"
+    },
+    {
+     "a": "Kraken"
+    },
+    {
+     "a": "Blues"
+    },
+    {
+     "a": "Lightning"
+    },
+    {
+     "a": "Maple Leafs",
+     "alt": [
+      "Leafs"
+     ]
+    },
+    {
+     "a": "Canucks"
+    },
+    {
+     "a": "Golden Knights"
+    },
+    {
+     "a": "Capitals",
+     "alt": [
+      "Caps"
+     ]
+    },
+    {
+     "a": "Jets"
+    },
+    {
+     "a": "Mammoth",
+     "alt": [
+      "Utah Hockey Club"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reindeer",
+   "text": "One of Santa's reindeer",
+   "topic": "Books, film & TV",
+   "answers": [
+    {
+     "a": "Dasher"
+    },
+    {
+     "a": "Dancer"
+    },
+    {
+     "a": "Prancer"
+    },
+    {
+     "a": "Vixen"
+    },
+    {
+     "a": "Comet"
+    },
+    {
+     "a": "Cupid"
+    },
+    {
+     "a": "Donner",
+     "alt": [
+      "Donder"
+     ]
+    },
+    {
+     "a": "Blitzen"
+    },
+    {
+     "a": "Rudolph"
+    }
+   ]
+  },
+  {
+   "id": "st-notax",
+   "text": "A US state with no tax on wages",
+   "topic": "United States",
+   "answers": [
+    {
+     "a": "Alaska"
+    },
+    {
+     "a": "Florida"
+    },
+    {
+     "a": "Nevada"
+    },
+    {
+     "a": "New Hampshire"
+    },
+    {
+     "a": "South Dakota"
+    },
+    {
+     "a": "Tennessee"
+    },
+    {
+     "a": "Texas"
+    },
+    {
+     "a": "Washington"
+    },
+    {
+     "a": "Wyoming"
+    }
+   ]
+  },
+  {
+   "id": "paris",
+   "text": "A Paris landmark or neighborhood",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Eiffel Tower",
+     "alt": [
+      "Tour Eiffel"
+     ]
+    },
+    {
+     "a": "Louvre",
+     "alt": [
+      "Musée du Louvre",
+      "Musee du Louvre"
+     ]
+    },
+    {
+     "a": "Notre-Dame",
+     "alt": [
+      "Notre Dame",
+      "Notre-Dame de Paris"
+     ]
+    },
+    {
+     "a": "Arc de Triomphe"
+    },
+    {
+     "a": "Champs-Elysees",
+     "alt": [
+      "Champs-Élysées"
+     ]
+    },
+    {
+     "a": "Sacre-Coeur",
+     "alt": [
+      "Sacré-Cœur",
+      "Sacre Coeur"
+     ]
+    },
+    {
+     "a": "Montmartre"
+    },
+    {
+     "a": "Musee d'Orsay",
+     "alt": [
+      "Musée d'Orsay",
+      "Orsay"
+     ]
+    },
+    {
+     "a": "Centre Pompidou",
+     "alt": [
+      "Pompidou Centre",
+      "Pompidou",
+      "Beaubourg"
+     ]
+    },
+    {
+     "a": "Pantheon",
+     "alt": [
+      "Panthéon"
+     ]
+    },
+    {
+     "a": "Les Invalides",
+     "alt": [
+      "Invalides",
+      "Hotel des Invalides"
+     ]
+    },
+    {
+     "a": "Place de la Concorde",
+     "alt": [
+      "Concorde"
+     ]
+    },
+    {
+     "a": "Seine",
+     "alt": [
+      "River Seine"
+     ]
+    },
+    {
+     "a": "Luxembourg Gardens",
+     "alt": [
+      "Jardin du Luxembourg"
+     ]
+    },
+    {
+     "a": "Tuileries",
+     "alt": [
+      "Tuileries Garden",
+      "Jardin des Tuileries"
+     ]
+    },
+    {
+     "a": "Moulin Rouge"
+    },
+    {
+     "a": "Palais Garnier",
+     "alt": [
+      "Opera Garnier",
+      "Opéra Garnier",
+      "Paris Opera"
+     ]
+    },
+    {
+     "a": "Sainte-Chapelle",
+     "alt": [
+      "Sainte Chapelle"
+     ]
+    },
+    {
+     "a": "Pere Lachaise",
+     "alt": [
+      "Père Lachaise"
+     ]
+    },
+    {
+     "a": "Catacombs",
+     "alt": [
+      "Catacombs of Paris"
+     ]
+    },
+    {
+     "a": "Latin Quarter",
+     "alt": [
+      "Quartier Latin"
+     ]
+    },
+    {
+     "a": "Le Marais",
+     "alt": [
+      "Marais"
+     ]
+    },
+    {
+     "a": "Pont Neuf"
+    },
+    {
+     "a": "Pont Alexandre III"
+    },
+    {
+     "a": "Ile de la Cite",
+     "alt": [
+      "Île de la Cité"
+     ]
+    },
+    {
+     "a": "Ile Saint-Louis",
+     "alt": [
+      "Île Saint-Louis"
+     ]
+    },
+    {
+     "a": "Place Vendome",
+     "alt": [
+      "Place Vendôme"
+     ]
+    },
+    {
+     "a": "Bastille",
+     "alt": [
+      "Place de la Bastille"
+     ]
+    },
+    {
+     "a": "Grand Palais"
+    },
+    {
+     "a": "Petit Palais"
+    },
+    {
+     "a": "La Defense",
+     "alt": [
+      "La Défense"
+     ]
+    },
+    {
+     "a": "Trocadero",
+     "alt": [
+      "Trocadéro"
+     ]
+    },
+    {
+     "a": "Champ de Mars"
+    },
+    {
+     "a": "Rodin Museum",
+     "alt": [
+      "Musée Rodin"
+     ]
+    },
+    {
+     "a": "Orangerie",
+     "alt": [
+      "Musée de l'Orangerie"
+     ]
+    },
+    {
+     "a": "Tour Montparnasse",
+     "alt": [
+      "Montparnasse Tower",
+      "Montparnasse"
+     ]
+    },
+    {
+     "a": "Conciergerie"
+    },
+    {
+     "a": "Saint-Germain-des-Pres",
+     "alt": [
+      "Saint-Germain-des-Prés",
+      "Saint-Germain"
+     ]
+    },
+    {
+     "a": "Shakespeare and Company"
+    },
+    {
+     "a": "Galeries Lafayette"
+    },
+    {
+     "a": "Versailles"
+    },
+    {
+     "a": "Disneyland Paris"
+    },
+    {
+     "a": "Stade de France"
+    },
+    {
+     "a": "Parc des Princes"
+    },
+    {
+     "a": "Bois de Boulogne"
+    },
+    {
+     "a": "Bois de Vincennes"
+    },
+    {
+     "a": "Canal Saint-Martin"
+    },
+    {
+     "a": "La Villette",
+     "alt": [
+      "Parc de la Villette"
+     ]
+    },
+    {
+     "a": "Palais-Royal",
+     "alt": [
+      "Palais Royal"
+     ]
+    },
+    {
+     "a": "Hotel de Ville",
+     "alt": [
+      "Hôtel de Ville"
+     ]
+    },
+    {
+     "a": "La Madeleine",
+     "alt": [
+      "Madeleine"
+     ]
+    },
+    {
+     "a": "Saint-Sulpice"
+    },
+    {
+     "a": "Pigalle"
+    },
+    {
+     "a": "Les Halles"
+    },
+    {
+     "a": "Place des Vosges"
+    },
+    {
+     "a": "Musee Picasso",
+     "alt": [
+      "Picasso Museum"
+     ]
+    },
+    {
+     "a": "Pont des Arts"
+    },
+    {
+     "a": "Bercy"
+    },
+    {
+     "a": "Belleville"
+    },
+    {
+     "a": "Fondation Louis Vuitton"
+    },
+    {
+     "a": "Jardin des Plantes"
+    },
+    {
+     "a": "Pont de l'Alma"
+    },
+    {
+     "a": "Place de la Republique",
+     "alt": [
+      "Place de la République"
+     ]
+    },
+    {
+     "a": "Place du Tertre"
+    },
+    {
+     "a": "Rue de Rivoli"
+    },
+    {
+     "a": "Avenue Montaigne"
+    },
+    {
+     "a": "Boulevard Saint-Germain"
+    },
+    {
+     "a": "Le Bon Marche",
+     "alt": [
+      "Le Bon Marché"
+     ]
+    },
+    {
+     "a": "Printemps"
+    },
+    {
+     "a": "Sorbonne"
+    },
+    {
+     "a": "Les Deux Magots"
+    },
+    {
+     "a": "Cafe de Flore",
+     "alt": [
+      "Café de Flore"
+     ]
+    },
+    {
+     "a": "Moulin de la Galette"
+    },
+    {
+     "a": "Lapin Agile"
+    },
+    {
+     "a": "Parc Monceau"
+    },
+    {
+     "a": "Buttes-Chaumont",
+     "alt": [
+      "Parc des Buttes-Chaumont"
+     ]
+    },
+    {
+     "a": "Saint-Denis"
+    },
+    {
+     "a": "Pont Mirabeau"
+    },
+    {
+     "a": "Île aux Cygnes"
+    },
+    {
+     "a": "Statue of Liberty replica"
+    },
+    {
+     "a": "Musée Carnavalet"
+    },
+    {
+     "a": "Musée Grévin"
+    },
+    {
+     "a": "Cluny Museum",
+     "alt": [
+      "Musée de Cluny"
+     ]
+    },
+    {
+     "a": "Place de l'Étoile",
+     "alt": [
+      "Etoile"
+     ]
+    },
+    {
+     "a": "Gare du Nord"
+    },
+    {
+     "a": "Gare de Lyon"
+    },
+    {
+     "a": "Gare Saint-Lazare"
+    },
+    {
+     "a": "Gare Montparnasse"
+    },
+    {
+     "a": "Gare de l'Est"
+    },
+    {
+     "a": "Orly"
+    },
+    {
+     "a": "Charles de Gaulle Airport",
+     "alt": [
+      "CDG"
+     ]
+    },
+    {
+     "a": "Opera Bastille"
+    },
+    {
+     "a": "Philharmonie"
+    },
+    {
+     "a": "Arc de Triomphe du Carrousel"
+    },
+    {
+     "a": "Pyramide du Louvre",
+     "alt": [
+      "Louvre Pyramid"
+     ]
+    },
+    {
+     "a": "Saint-Eustache"
+    },
+    {
+     "a": "Saint-Étienne-du-Mont"
+    },
+    {
+     "a": "Val-de-Grâce"
+    },
+    {
+     "a": "Église de la Madeleine"
+    }
+   ]
+  },
+  {
+   "id": "real-estate-terms",
+   "text": "A real estate or mortgage term",
+   "topic": "Money",
+   "answers": [
+    {
+     "a": "Down payment"
+    },
+    {
+     "a": "Principal"
+    },
+    {
+     "a": "Interest",
+     "alt": [
+      "Interest rate"
+     ]
+    },
+    {
+     "a": "Escrow"
+    },
+    {
+     "a": "Closing",
+     "alt": [
+      "Closing costs"
+     ]
+    },
+    {
+     "a": "Appraisal"
+    },
+    {
+     "a": "Equity",
+     "alt": [
+      "Home equity"
+     ]
+    },
+    {
+     "a": "Refinance",
+     "alt": [
+      "Refi"
+     ]
+    },
+    {
+     "a": "Amortization"
+    },
+    {
+     "a": "APR"
+    },
+    {
+     "a": "Fixed-rate mortgage",
+     "alt": [
+      "Fixed-rate",
+      "Fixed rate"
+     ]
+    },
+    {
+     "a": "Adjustable-rate mortgage",
+     "alt": [
+      "ARM",
+      "Adjustable-rate"
+     ]
+    },
+    {
+     "a": "Lien"
+    },
+    {
+     "a": "Deed"
+    },
+    {
+     "a": "Title"
+    },
+    {
+     "a": "Foreclosure"
+    },
+    {
+     "a": "Points",
+     "alt": [
+      "Discount points"
+     ]
+    },
+    {
+     "a": "PMI",
+     "alt": [
+      "Private mortgage insurance"
+     ]
+    },
+    {
+     "a": "Balloon payment",
+     "alt": [
+      "Balloon"
+     ]
+    },
+    {
+     "a": "HELOC",
+     "alt": [
+      "Home equity line of credit"
+     ]
+    },
+    {
+     "a": "Pre-approval",
+     "alt": [
+      "Preapproval"
+     ]
+    },
+    {
+     "a": "Prequalification"
+    },
+    {
+     "a": "Underwriting"
+    },
+    {
+     "a": "Realtor",
+     "alt": [
+      "Real estate agent",
+      "Agent"
+     ]
+    },
+    {
+     "a": "Broker"
+    },
+    {
+     "a": "Listing"
+    },
+    {
+     "a": "Offer"
+    },
+    {
+     "a": "Contingency"
+    },
+    {
+     "a": "Inspection",
+     "alt": [
+      "Home inspection"
+     ]
+    },
+    {
+     "a": "Earnest money"
+    },
+    {
+     "a": "Mortgage"
+    },
+    {
+     "a": "Lender"
+    },
+    {
+     "a": "Borrower"
+    },
+    {
+     "a": "Loan-to-value",
+     "alt": [
+      "LTV"
+     ]
+    },
+    {
+     "a": "Jumbo loan",
+     "alt": [
+      "Jumbo"
+     ]
+    },
+    {
+     "a": "FHA loan",
+     "alt": [
+      "FHA"
+     ]
+    },
+    {
+     "a": "VA loan",
+     "alt": [
+      "VA"
+     ]
+    },
+    {
+     "a": "Conventional loan"
+    },
+    {
+     "a": "Rent"
+    },
+    {
+     "a": "Landlord"
+    },
+    {
+     "a": "Tenant"
+    },
+    {
+     "a": "Lease"
+    },
+    {
+     "a": "Condo",
+     "alt": [
+      "Condominium"
+     ]
+    },
+    {
+     "a": "Co-op",
+     "alt": [
+      "Cooperative"
+     ]
+    },
+    {
+     "a": "HOA",
+     "alt": [
+      "Homeowners association"
+     ]
+    },
+    {
+     "a": "Property tax"
+    },
+    {
+     "a": "Homeowners insurance"
+    },
+    {
+     "a": "Easement"
+    },
+    {
+     "a": "Zoning"
+    },
+    {
+     "a": "Comps",
+     "alt": [
+      "Comparables"
+     ]
+    },
+    {
+     "a": "Short sale"
+    },
+    {
+     "a": "Flip",
+     "alt": [
+      "House flipping"
+     ]
+    },
+    {
+     "a": "Fixer-upper"
+    },
+    {
+     "a": "Open house"
+    },
+    {
+     "a": "Curb appeal"
+    },
+    {
+     "a": "Square footage"
+    },
+    {
+     "a": "Cap rate"
+    },
+    {
+     "a": "Rental yield"
+    },
+    {
+     "a": "Security deposit",
+     "alt": [
+      "Deposit"
+     ]
+    },
+    {
+     "a": "Collateral"
+    },
+    {
+     "a": "Default"
+    },
+    {
+     "a": "Underwater",
+     "alt": [
+      "Upside down"
+     ]
+    },
+    {
+     "a": "Assessment"
+    },
+    {
+     "a": "Survey"
+    },
+    {
+     "a": "Title insurance"
+    },
+    {
+     "a": "Closing disclosure"
+    },
+    {
+     "a": "Settlement"
+    },
+    {
+     "a": "Origination fee"
+    },
+    {
+     "a": "Rate lock"
+    },
+    {
+     "a": "Buyer's agent"
+    },
+    {
+     "a": "Seller's agent",
+     "alt": [
+      "Listing agent"
+     ]
+    },
+    {
+     "a": "Commission"
+    },
+    {
+     "a": "MLS",
+     "alt": [
+      "Multiple listing service"
+     ]
+    },
+    {
+     "a": "Bidding war"
+    },
+    {
+     "a": "Counteroffer"
+    },
+    {
+     "a": "Pending"
+    },
+    {
+     "a": "Under contract"
+    },
+    {
+     "a": "Contingent"
+    },
+    {
+     "a": "Walkthrough",
+     "alt": [
+      "Final walkthrough"
+     ]
+    },
+    {
+     "a": "Encumbrance"
+    },
+    {
+     "a": "Covenant"
+    },
+    {
+     "a": "Deed of trust"
+    },
+    {
+     "a": "Promissory note"
+    },
+    {
+     "a": "Quitclaim deed",
+     "alt": [
+      "Quitclaim"
+     ]
+    },
+    {
+     "a": "Warranty deed"
+    },
+    {
+     "a": "Eminent domain"
+    },
+    {
+     "a": "Adverse possession"
+    },
+    {
+     "a": "Freehold"
+    },
+    {
+     "a": "Leasehold"
+    },
+    {
+     "a": "Fee simple"
+    },
+    {
+     "a": "Tenancy"
+    },
+    {
+     "a": "Sublet",
+     "alt": [
+      "Sublease"
+     ]
+    },
+    {
+     "a": "Eviction"
+    },
+    {
+     "a": "Rent control"
+    },
+    {
+     "a": "Rent stabilization"
+    },
+    {
+     "a": "Duplex"
+    },
+    {
+     "a": "Townhouse",
+     "alt": [
+      "Townhome"
+     ]
+    },
+    {
+     "a": "Single-family home"
+    },
+    {
+     "a": "Multifamily"
+    },
+    {
+     "a": "Mixed-use"
+    },
+    {
+     "a": "Starter home"
+    },
+    {
+     "a": "McMansion"
+    },
+    {
+     "a": "Bungalow"
+    },
+    {
+     "a": "Ranch"
+    },
+    {
+     "a": "Split-level"
+    },
+    {
+     "a": "Studio"
+    },
+    {
+     "a": "Penthouse"
+    },
+    {
+     "a": "Loft"
+    },
+    {
+     "a": "REIT"
+    },
+    {
+     "a": "1031 exchange"
+    },
+    {
+     "a": "Depreciation"
+    },
+    {
+     "a": "Carrying costs"
+    },
+    {
+     "a": "Closing date"
+    },
+    {
+     "a": "Possession"
+    },
+    {
+     "a": "Mortgage broker"
+    },
+    {
+     "a": "Loan officer"
+    },
+    {
+     "a": "Appraiser"
+    },
+    {
+     "a": "Home warranty"
+    },
+    {
+     "a": "Housing market"
+    },
+    {
+     "a": "Buyer's market"
+    },
+    {
+     "a": "Seller's market"
+    },
+    {
+     "a": "Interest-only loan"
+    },
+    {
+     "a": "Reverse mortgage"
+    },
+    {
+     "a": "Second mortgage"
+    },
+    {
+     "a": "Cash-out refinance"
+    },
+    {
+     "a": "Bridge loan"
+    },
+    {
+     "a": "Hard money loan"
+    },
+    {
+     "a": "Construction loan"
+    },
+    {
+     "a": "Gentrification"
+    },
+    {
+     "a": "Redlining"
+    },
+    {
+     "a": "Flood zone"
+    },
+    {
+     "a": "Setback"
+    },
+    {
+     "a": "Variance"
+    },
+    {
+     "a": "Lot"
+    },
+    {
+     "a": "Acre"
+    },
+    {
+     "a": "Parcel"
+    },
+    {
+     "a": "Plot"
+    }
+   ]
+  },
+  {
+   "id": "golfers",
+   "text": "A famous golfer (last name is fine)",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Tiger Woods",
+     "alt": [
+      "Woods",
+      "Tiger"
+     ]
+    },
+    {
+     "a": "Jack Nicklaus",
+     "alt": [
+      "Nicklaus"
+     ]
+    },
+    {
+     "a": "Arnold Palmer",
+     "alt": [
+      "Palmer"
+     ]
+    },
+    {
+     "a": "Gary Player",
+     "alt": [
+      "Player"
+     ]
+    },
+    {
+     "a": "Ben Hogan",
+     "alt": [
+      "Hogan"
+     ]
+    },
+    {
+     "a": "Sam Snead",
+     "alt": [
+      "Snead"
+     ]
+    },
+    {
+     "a": "Bobby Jones",
+     "alt": [
+      "Jones"
+     ]
+    },
+    {
+     "a": "Tom Watson",
+     "alt": [
+      "Watson"
+     ]
+    },
+    {
+     "a": "Lee Trevino",
+     "alt": [
+      "Trevino"
+     ]
+    },
+    {
+     "a": "Seve Ballesteros",
+     "alt": [
+      "Ballesteros",
+      "Seve"
+     ]
+    },
+    {
+     "a": "Nick Faldo",
+     "alt": [
+      "Faldo"
+     ]
+    },
+    {
+     "a": "Phil Mickelson",
+     "alt": [
+      "Mickelson",
+      "Lefty"
+     ]
+    },
+    {
+     "a": "Ernie Els",
+     "alt": [
+      "Els"
+     ]
+    },
+    {
+     "a": "Vijay Singh",
+     "alt": [
+      "Singh"
+     ]
+    },
+    {
+     "a": "Rory McIlroy",
+     "alt": [
+      "McIlroy",
+      "Rory"
+     ]
+    },
+    {
+     "a": "Jordan Spieth",
+     "alt": [
+      "Spieth"
+     ]
+    },
+    {
+     "a": "Scottie Scheffler",
+     "alt": [
+      "Scheffler"
+     ]
+    },
+    {
+     "a": "Brooks Koepka",
+     "alt": [
+      "Koepka"
+     ]
+    },
+    {
+     "a": "Bryson DeChambeau",
+     "alt": [
+      "DeChambeau",
+      "Bryson"
+     ]
+    },
+    {
+     "a": "Jon Rahm",
+     "alt": [
+      "Rahm"
+     ]
+    },
+    {
+     "a": "Dustin Johnson",
+     "alt": [
+      "Johnson"
+     ]
+    },
+    {
+     "a": "Justin Thomas",
+     "alt": [
+      "Thomas"
+     ]
+    },
+    {
+     "a": "Collin Morikawa",
+     "alt": [
+      "Morikawa"
+     ]
+    },
+    {
+     "a": "Xander Schauffele",
+     "alt": [
+      "Schauffele"
+     ]
+    },
+    {
+     "a": "Sergio Garcia",
+     "alt": [
+      "Garcia"
+     ]
+    },
+    {
+     "a": "Greg Norman",
+     "alt": [
+      "Norman"
+     ]
+    },
+    {
+     "a": "Fred Couples",
+     "alt": [
+      "Couples"
+     ]
+    },
+    {
+     "a": "Payne Stewart",
+     "alt": [
+      "Stewart"
+     ]
+    },
+    {
+     "a": "Davis Love III",
+     "alt": [
+      "Davis Love",
+      "Love"
+     ]
+    },
+    {
+     "a": "Jim Furyk",
+     "alt": [
+      "Furyk"
+     ]
+    },
+    {
+     "a": "Fuzzy Zoeller",
+     "alt": [
+      "Zoeller"
+     ]
+    },
+    {
+     "a": "Gene Sarazen",
+     "alt": [
+      "Sarazen"
+     ]
+    },
+    {
+     "a": "Walter Hagen",
+     "alt": [
+      "Hagen"
+     ]
+    },
+    {
+     "a": "Byron Nelson",
+     "alt": [
+      "Nelson"
+     ]
+    },
+    {
+     "a": "Billy Casper",
+     "alt": [
+      "Casper"
+     ]
+    },
+    {
+     "a": "Johnny Miller",
+     "alt": [
+      "Miller"
+     ]
+    },
+    {
+     "a": "Raymond Floyd",
+     "alt": [
+      "Floyd"
+     ]
+    },
+    {
+     "a": "Bernhard Langer",
+     "alt": [
+      "Langer"
+     ]
+    },
+    {
+     "a": "Ian Woosnam",
+     "alt": [
+      "Woosnam"
+     ]
+    },
+    {
+     "a": "Sandy Lyle",
+     "alt": [
+      "Lyle"
+     ]
+    },
+    {
+     "a": "Jose Maria Olazabal",
+     "alt": [
+      "Olazabal",
+      "Olazábal"
+     ]
+    },
+    {
+     "a": "Colin Montgomerie",
+     "alt": [
+      "Montgomerie",
+      "Monty"
+     ]
+    },
+    {
+     "a": "Lee Westwood",
+     "alt": [
+      "Westwood"
+     ]
+    },
+    {
+     "a": "Luke Donald",
+     "alt": [
+      "Donald"
+     ]
+    },
+    {
+     "a": "Justin Rose",
+     "alt": [
+      "Rose"
+     ]
+    },
+    {
+     "a": "Rickie Fowler",
+     "alt": [
+      "Fowler"
+     ]
+    },
+    {
+     "a": "Jason Day",
+     "alt": [
+      "Day"
+     ]
+    },
+    {
+     "a": "Adam Scott",
+     "alt": [
+      "Scott"
+     ]
+    },
+    {
+     "a": "Hideki Matsuyama",
+     "alt": [
+      "Matsuyama"
+     ]
+    },
+    {
+     "a": "Shane Lowry",
+     "alt": [
+      "Lowry"
+     ]
+    },
+    {
+     "a": "Matt Fitzpatrick",
+     "alt": [
+      "Fitzpatrick"
+     ]
+    },
+    {
+     "a": "Padraig Harrington",
+     "alt": [
+      "Harrington"
+     ]
+    },
+    {
+     "a": "Louis Oosthuizen",
+     "alt": [
+      "Oosthuizen"
+     ]
+    },
+    {
+     "a": "Annika Sorenstam",
+     "alt": [
+      "Sorenstam",
+      "Annika"
+     ]
+    },
+    {
+     "a": "Michelle Wie",
+     "alt": [
+      "Wie"
+     ]
+    },
+    {
+     "a": "Lydia Ko",
+     "alt": [
+      "Ko"
+     ]
+    },
+    {
+     "a": "Nelly Korda",
+     "alt": [
+      "Korda"
+     ]
+    },
+    {
+     "a": "Babe Didrikson Zaharias",
+     "alt": [
+      "Babe Zaharias",
+      "Zaharias",
+      "Didrikson"
+     ]
+    },
+    {
+     "a": "Nancy Lopez",
+     "alt": [
+      "Lopez"
+     ]
+    },
+    {
+     "a": "Karrie Webb",
+     "alt": [
+      "Webb"
+     ]
+    },
+    {
+     "a": "Lorena Ochoa",
+     "alt": [
+      "Ochoa"
+     ]
+    },
+    {
+     "a": "Se Ri Pak",
+     "alt": [
+      "Pak"
+     ]
+    },
+    {
+     "a": "Matt Kuchar",
+     "alt": [
+      "Kuchar"
+     ]
+    },
+    {
+     "a": "Bubba Watson",
+     "alt": [
+      "Bubba"
+     ]
+    },
+    {
+     "a": "Webb Simpson",
+     "alt": [
+      "Simpson"
+     ]
+    },
+    {
+     "a": "Zach Johnson"
+    },
+    {
+     "a": "Angel Cabrera",
+     "alt": [
+      "Cabrera"
+     ]
+    },
+    {
+     "a": "Trevor Immelman",
+     "alt": [
+      "Immelman"
+     ]
+    },
+    {
+     "a": "Martin Kaymer",
+     "alt": [
+      "Kaymer"
+     ]
+    },
+    {
+     "a": "Darren Clarke",
+     "alt": [
+      "Clarke"
+     ]
+    },
+    {
+     "a": "Charl Schwartzel",
+     "alt": [
+      "Schwartzel"
+     ]
+    },
+    {
+     "a": "Retief Goosen",
+     "alt": [
+      "Goosen"
+     ]
+    },
+    {
+     "a": "David Duval",
+     "alt": [
+      "Duval"
+     ]
+    },
+    {
+     "a": "Mike Weir",
+     "alt": [
+      "Weir"
+     ]
+    },
+    {
+     "a": "Henrik Stenson",
+     "alt": [
+      "Stenson"
+     ]
+    },
+    {
+     "a": "Francesco Molinari",
+     "alt": [
+      "Molinari"
+     ]
+    },
+    {
+     "a": "Viktor Hovland",
+     "alt": [
+      "Hovland"
+     ]
+    },
+    {
+     "a": "Ludvig Aberg",
+     "alt": [
+      "Aberg",
+      "Åberg"
+     ]
+    },
+    {
+     "a": "Patrick Cantlay",
+     "alt": [
+      "Cantlay"
+     ]
+    },
+    {
+     "a": "Tony Finau",
+     "alt": [
+      "Finau"
+     ]
+    },
+    {
+     "a": "Wyndham Clark"
+    },
+    {
+     "a": "Keegan Bradley",
+     "alt": [
+      "Bradley"
+     ]
+    },
+    {
+     "a": "Ian Poulter",
+     "alt": [
+      "Poulter"
+     ]
+    },
+    {
+     "a": "Tom Kite",
+     "alt": [
+      "Kite"
+     ]
+    },
+    {
+     "a": "Ben Crenshaw",
+     "alt": [
+      "Crenshaw"
+     ]
+    },
+    {
+     "a": "Curtis Strange",
+     "alt": [
+      "Strange"
+     ]
+    },
+    {
+     "a": "Hale Irwin",
+     "alt": [
+      "Irwin"
+     ]
+    },
+    {
+     "a": "Tom Weiskopf",
+     "alt": [
+      "Weiskopf"
+     ]
+    },
+    {
+     "a": "Harry Vardon",
+     "alt": [
+      "Vardon"
+     ]
+    },
+    {
+     "a": "Old Tom Morris",
+     "alt": [
+      "Tom Morris",
+      "Morris"
+     ]
+    },
+    {
+     "a": "Francis Ouimet",
+     "alt": [
+      "Ouimet"
+     ]
+    },
+    {
+     "a": "Chi Chi Rodriguez",
+     "alt": [
+      "Rodriguez"
+     ]
+    },
+    {
+     "a": "Mark O'Meara",
+     "alt": [
+      "O'Meara"
+     ]
+    },
+    {
+     "a": "John Daly",
+     "alt": [
+      "Daly"
+     ]
+    },
+    {
+     "a": "Tommy Fleetwood",
+     "alt": [
+      "Fleetwood"
+     ]
+    },
+    {
+     "a": "Cameron Smith",
+     "alt": [
+      "Smith"
+     ]
+    },
+    {
+     "a": "Patrick Reed",
+     "alt": [
+      "Reed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balkans",
+   "text": "A country in the Balkans",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Albania"
+    },
+    {
+     "a": "Bosnia and Herzegovina",
+     "alt": [
+      "Bosnia"
+     ]
+    },
+    {
+     "a": "Bulgaria"
+    },
+    {
+     "a": "Croatia"
+    },
+    {
+     "a": "Greece"
+    },
+    {
+     "a": "Kosovo"
+    },
+    {
+     "a": "Montenegro"
+    },
+    {
+     "a": "North Macedonia",
+     "alt": [
+      "Macedonia"
+     ]
+    },
+    {
+     "a": "Romania"
+    },
+    {
+     "a": "Serbia"
+    },
+    {
+     "a": "Slovenia"
+    },
+    {
+     "a": "Turkey",
+     "alt": [
+      "Turkiye"
+     ]
+    },
+    {
+     "a": "Moldova"
+    }
+   ]
+  },
+  {
+   "id": "pokemon151",
+   "text": "One of the original 151 Pokemon",
+   "topic": "Games",
+   "answers": [
+    {
+     "a": "Bulbasaur"
+    },
+    {
+     "a": "Ivysaur"
+    },
+    {
+     "a": "Venusaur"
+    },
+    {
+     "a": "Charmander"
+    },
+    {
+     "a": "Charmeleon"
+    },
+    {
+     "a": "Charizard"
+    },
+    {
+     "a": "Squirtle"
+    },
+    {
+     "a": "Wartortle"
+    },
+    {
+     "a": "Blastoise"
+    },
+    {
+     "a": "Caterpie"
+    },
+    {
+     "a": "Metapod"
+    },
+    {
+     "a": "Butterfree"
+    },
+    {
+     "a": "Weedle"
+    },
+    {
+     "a": "Kakuna"
+    },
+    {
+     "a": "Beedrill"
+    },
+    {
+     "a": "Pidgey"
+    },
+    {
+     "a": "Pidgeotto"
+    },
+    {
+     "a": "Pidgeot"
+    },
+    {
+     "a": "Rattata"
+    },
+    {
+     "a": "Raticate"
+    },
+    {
+     "a": "Spearow"
+    },
+    {
+     "a": "Fearow"
+    },
+    {
+     "a": "Ekans"
+    },
+    {
+     "a": "Arbok"
+    },
+    {
+     "a": "Pikachu"
+    },
+    {
+     "a": "Raichu"
+    },
+    {
+     "a": "Sandshrew"
+    },
+    {
+     "a": "Sandslash"
+    },
+    {
+     "a": "Nidoran"
+    },
+    {
+     "a": "Nidorina"
+    },
+    {
+     "a": "Nidoqueen"
+    },
+    {
+     "a": "Nidorino"
+    },
+    {
+     "a": "Nidoking"
+    },
+    {
+     "a": "Clefairy"
+    },
+    {
+     "a": "Clefable"
+    },
+    {
+     "a": "Vulpix"
+    },
+    {
+     "a": "Ninetales"
+    },
+    {
+     "a": "Jigglypuff"
+    },
+    {
+     "a": "Wigglytuff"
+    },
+    {
+     "a": "Zubat"
+    },
+    {
+     "a": "Golbat"
+    },
+    {
+     "a": "Oddish"
+    },
+    {
+     "a": "Gloom"
+    },
+    {
+     "a": "Vileplume"
+    },
+    {
+     "a": "Paras"
+    },
+    {
+     "a": "Parasect"
+    },
+    {
+     "a": "Venonat"
+    },
+    {
+     "a": "Venomoth"
+    },
+    {
+     "a": "Diglett"
+    },
+    {
+     "a": "Dugtrio"
+    },
+    {
+     "a": "Meowth"
+    },
+    {
+     "a": "Persian"
+    },
+    {
+     "a": "Psyduck"
+    },
+    {
+     "a": "Golduck"
+    },
+    {
+     "a": "Mankey"
+    },
+    {
+     "a": "Primeape"
+    },
+    {
+     "a": "Growlithe"
+    },
+    {
+     "a": "Arcanine"
+    },
+    {
+     "a": "Poliwag"
+    },
+    {
+     "a": "Poliwhirl"
+    },
+    {
+     "a": "Poliwrath"
+    },
+    {
+     "a": "Abra"
+    },
+    {
+     "a": "Kadabra"
+    },
+    {
+     "a": "Alakazam"
+    },
+    {
+     "a": "Machop"
+    },
+    {
+     "a": "Machoke"
+    },
+    {
+     "a": "Machamp"
+    },
+    {
+     "a": "Bellsprout"
+    },
+    {
+     "a": "Weepinbell"
+    },
+    {
+     "a": "Victreebel"
+    },
+    {
+     "a": "Tentacool"
+    },
+    {
+     "a": "Tentacruel"
+    },
+    {
+     "a": "Geodude"
+    },
+    {
+     "a": "Graveler"
+    },
+    {
+     "a": "Golem"
+    },
+    {
+     "a": "Ponyta"
+    },
+    {
+     "a": "Rapidash"
+    },
+    {
+     "a": "Slowpoke"
+    },
+    {
+     "a": "Slowbro"
+    },
+    {
+     "a": "Magnemite"
+    },
+    {
+     "a": "Magneton"
+    },
+    {
+     "a": "Farfetch'd",
+     "alt": [
+      "Farfetchd"
+     ]
+    },
+    {
+     "a": "Doduo"
+    },
+    {
+     "a": "Dodrio"
+    },
+    {
+     "a": "Seel"
+    },
+    {
+     "a": "Dewgong"
+    },
+    {
+     "a": "Grimer"
+    },
+    {
+     "a": "Muk"
+    },
+    {
+     "a": "Shellder"
+    },
+    {
+     "a": "Cloyster"
+    },
+    {
+     "a": "Gastly"
+    },
+    {
+     "a": "Haunter"
+    },
+    {
+     "a": "Gengar"
+    },
+    {
+     "a": "Onix"
+    },
+    {
+     "a": "Drowzee"
+    },
+    {
+     "a": "Hypno"
+    },
+    {
+     "a": "Krabby"
+    },
+    {
+     "a": "Kingler"
+    },
+    {
+     "a": "Voltorb"
+    },
+    {
+     "a": "Electrode"
+    },
+    {
+     "a": "Exeggcute"
+    },
+    {
+     "a": "Exeggutor"
+    },
+    {
+     "a": "Cubone"
+    },
+    {
+     "a": "Marowak"
+    },
+    {
+     "a": "Hitmonlee"
+    },
+    {
+     "a": "Hitmonchan"
+    },
+    {
+     "a": "Lickitung"
+    },
+    {
+     "a": "Koffing"
+    },
+    {
+     "a": "Weezing"
+    },
+    {
+     "a": "Rhyhorn"
+    },
+    {
+     "a": "Rhydon"
+    },
+    {
+     "a": "Chansey"
+    },
+    {
+     "a": "Tangela"
+    },
+    {
+     "a": "Kangaskhan"
+    },
+    {
+     "a": "Horsea"
+    },
+    {
+     "a": "Seadra"
+    },
+    {
+     "a": "Goldeen"
+    },
+    {
+     "a": "Seaking"
+    },
+    {
+     "a": "Staryu"
+    },
+    {
+     "a": "Starmie"
+    },
+    {
+     "a": "Mr. Mime",
+     "alt": [
+      "Mr Mime"
+     ]
+    },
+    {
+     "a": "Scyther"
+    },
+    {
+     "a": "Jynx"
+    },
+    {
+     "a": "Electabuzz"
+    },
+    {
+     "a": "Magmar"
+    },
+    {
+     "a": "Pinsir"
+    },
+    {
+     "a": "Tauros"
+    },
+    {
+     "a": "Magikarp"
+    },
+    {
+     "a": "Gyarados"
+    },
+    {
+     "a": "Lapras"
+    },
+    {
+     "a": "Ditto"
+    },
+    {
+     "a": "Eevee"
+    },
+    {
+     "a": "Vaporeon"
+    },
+    {
+     "a": "Jolteon"
+    },
+    {
+     "a": "Flareon"
+    },
+    {
+     "a": "Porygon"
+    },
+    {
+     "a": "Omanyte"
+    },
+    {
+     "a": "Omastar"
+    },
+    {
+     "a": "Kabuto"
+    },
+    {
+     "a": "Kabutops"
+    },
+    {
+     "a": "Aerodactyl"
+    },
+    {
+     "a": "Snorlax"
+    },
+    {
+     "a": "Articuno"
+    },
+    {
+     "a": "Zapdos"
+    },
+    {
+     "a": "Moltres"
+    },
+    {
+     "a": "Dratini"
+    },
+    {
+     "a": "Dragonair"
+    },
+    {
+     "a": "Dragonite"
+    },
+    {
+     "a": "Mewtwo"
+    },
+    {
+     "a": "Mew"
+    }
+   ]
+  },
+  {
+   "id": "nolan-tarantino",
+   "text": "A film by Christopher Nolan or Quentin Tarantino",
+   "topic": "Books, film & TV",
+   "answers": [
+    {
+     "a": "Following"
+    },
+    {
+     "a": "Memento"
+    },
+    {
+     "a": "Insomnia"
+    },
+    {
+     "a": "Batman Begins"
+    },
+    {
+     "a": "The Prestige",
+     "alt": [
+      "Prestige"
+     ]
+    },
+    {
+     "a": "The Dark Knight",
+     "alt": [
+      "Dark Knight"
+     ]
+    },
+    {
+     "a": "Inception"
+    },
+    {
+     "a": "The Dark Knight Rises",
+     "alt": [
+      "Dark Knight Rises"
+     ]
+    },
+    {
+     "a": "Interstellar"
+    },
+    {
+     "a": "Dunkirk"
+    },
+    {
+     "a": "Tenet"
+    },
+    {
+     "a": "Oppenheimer"
+    },
+    {
+     "a": "The Odyssey",
+     "alt": [
+      "Odyssey"
+     ]
+    },
+    {
+     "a": "Reservoir Dogs"
+    },
+    {
+     "a": "Pulp Fiction"
+    },
+    {
+     "a": "Jackie Brown"
+    },
+    {
+     "a": "Kill Bill",
+     "alt": [
+      "Kill Bill Vol. 1",
+      "Kill Bill Volume 1"
+     ]
+    },
+    {
+     "a": "Kill Bill Vol. 2",
+     "alt": [
+      "Kill Bill Volume 2",
+      "Kill Bill 2"
+     ]
+    },
+    {
+     "a": "Death Proof"
+    },
+    {
+     "a": "Inglourious Basterds",
+     "alt": [
+      "Inglorious Basterds",
+      "Inglorious Bastards"
+     ]
+    },
+    {
+     "a": "Django Unchained",
+     "alt": [
+      "Django"
+     ]
+    },
+    {
+     "a": "The Hateful Eight",
+     "alt": [
+      "Hateful Eight",
+      "The Hateful 8"
+     ]
+    },
+    {
+     "a": "Once Upon a Time in Hollywood",
+     "alt": [
+      "Once Upon a Time... in Hollywood"
+     ]
+    },
+    {
+     "a": "Grindhouse"
+    },
+    {
+     "a": "Four Rooms"
+    },
+    {
+     "a": "Doodlebug"
+    }
+   ]
+  },
+  {
+   "id": "hormones",
+   "text": "A hormone, or a gland that makes one",
+   "topic": "Science & nature",
+   "answers": [
+    {
+     "a": "Insulin"
+    },
+    {
+     "a": "Adrenaline",
+     "alt": [
+      "Epinephrine"
+     ]
+    },
+    {
+     "a": "Cortisol"
+    },
+    {
+     "a": "Estrogen",
+     "alt": [
+      "Oestrogen"
+     ]
+    },
+    {
+     "a": "Testosterone"
+    },
+    {
+     "a": "Progesterone"
+    },
+    {
+     "a": "Thyroxine",
+     "alt": [
+      "T4"
+     ]
+    },
+    {
+     "a": "Triiodothyronine",
+     "alt": [
+      "T3"
+     ]
+    },
+    {
+     "a": "Melatonin"
+    },
+    {
+     "a": "Serotonin"
+    },
+    {
+     "a": "Dopamine"
+    },
+    {
+     "a": "Oxytocin"
+    },
+    {
+     "a": "Growth hormone",
+     "alt": [
+      "HGH",
+      "Human growth hormone",
+      "Somatotropin"
+     ]
+    },
+    {
+     "a": "Glucagon"
+    },
+    {
+     "a": "Leptin"
+    },
+    {
+     "a": "Ghrelin"
+    },
+    {
+     "a": "Prolactin"
+    },
+    {
+     "a": "Vasopressin",
+     "alt": [
+      "ADH",
+      "Antidiuretic hormone"
+     ]
+    },
+    {
+     "a": "Aldosterone"
+    },
+    {
+     "a": "Calcitonin"
+    },
+    {
+     "a": "Parathyroid hormone",
+     "alt": [
+      "PTH"
+     ]
+    },
+    {
+     "a": "Erythropoietin",
+     "alt": [
+      "EPO"
+     ]
+    },
+    {
+     "a": "Noradrenaline",
+     "alt": [
+      "Norepinephrine"
+     ]
+    },
+    {
+     "a": "Endorphin",
+     "alt": [
+      "Endorphins"
+     ]
+    },
+    {
+     "a": "Gastrin"
+    },
+    {
+     "a": "Secretin"
+    },
+    {
+     "a": "Cholecystokinin",
+     "alt": [
+      "CCK"
+     ]
+    },
+    {
+     "a": "Somatostatin"
+    },
+    {
+     "a": "FSH",
+     "alt": [
+      "Follicle-stimulating hormone"
+     ]
+    },
+    {
+     "a": "LH",
+     "alt": [
+      "Luteinizing hormone"
+     ]
+    },
+    {
+     "a": "TSH",
+     "alt": [
+      "Thyroid-stimulating hormone"
+     ]
+    },
+    {
+     "a": "ACTH"
+    },
+    {
+     "a": "hCG"
+    },
+    {
+     "a": "Relaxin"
+    },
+    {
+     "a": "Inhibin"
+    },
+    {
+     "a": "Renin"
+    },
+    {
+     "a": "Calcitriol"
+    },
+    {
+     "a": "DHEA"
+    },
+    {
+     "a": "Androgen",
+     "alt": [
+      "Androgens"
+     ]
+    },
+    {
+     "a": "Cortisone"
+    },
+    {
+     "a": "Corticosterone"
+    },
+    {
+     "a": "Thymosin"
+    },
+    {
+     "a": "Amylin"
+    },
+    {
+     "a": "Adiponectin"
+    },
+    {
+     "a": "Incretin",
+     "alt": [
+      "GLP-1"
+     ]
+    },
+    {
+     "a": "GnRH"
+    },
+    {
+     "a": "CRH"
+    },
+    {
+     "a": "TRH"
+    },
+    {
+     "a": "Orexin"
+    },
+    {
+     "a": "Histamine"
+    },
+    {
+     "a": "Prostaglandins",
+     "alt": [
+      "Prostaglandin"
+     ]
+    },
+    {
+     "a": "Thyroid",
+     "alt": [
+      "Thyroid gland"
+     ]
+    },
+    {
+     "a": "Pituitary",
+     "alt": [
+      "Pituitary gland"
+     ]
+    },
+    {
+     "a": "Pineal",
+     "alt": [
+      "Pineal gland"
+     ]
+    },
+    {
+     "a": "Adrenal",
+     "alt": [
+      "Adrenal glands",
+      "Adrenal gland"
+     ]
+    },
+    {
+     "a": "Pancreas"
+    },
+    {
+     "a": "Hypothalamus"
+    },
+    {
+     "a": "Thymus"
+    },
+    {
+     "a": "Ovaries",
+     "alt": [
+      "Ovary"
+     ]
+    },
+    {
+     "a": "Testes",
+     "alt": [
+      "Testicles"
+     ]
+    },
+    {
+     "a": "Parathyroid",
+     "alt": [
+      "Parathyroid glands"
+     ]
+    },
+    {
+     "a": "Placenta"
+    },
+    {
+     "a": "Kidneys",
+     "alt": [
+      "Kidney"
+     ]
+    },
+    {
+     "a": "Stomach"
+    },
+    {
+     "a": "Liver"
+    },
+    {
+     "a": "Heart"
+    },
+    {
+     "a": "Adipose tissue",
+     "alt": [
+      "Fat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fighters",
+   "text": "A famous boxer or UFC fighter",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Muhammad Ali",
+     "alt": [
+      "Ali",
+      "Cassius Clay"
+     ]
+    },
+    {
+     "a": "Mike Tyson",
+     "alt": [
+      "Tyson"
+     ]
+    },
+    {
+     "a": "Joe Frazier",
+     "alt": [
+      "Frazier"
+     ]
+    },
+    {
+     "a": "George Foreman",
+     "alt": [
+      "Foreman"
+     ]
+    },
+    {
+     "a": "Joe Louis",
+     "alt": [
+      "Louis"
+     ]
+    },
+    {
+     "a": "Rocky Marciano",
+     "alt": [
+      "Marciano"
+     ]
+    },
+    {
+     "a": "Jack Dempsey",
+     "alt": [
+      "Dempsey"
+     ]
+    },
+    {
+     "a": "Sugar Ray Leonard",
+     "alt": [
+      "Leonard"
+     ]
+    },
+    {
+     "a": "Marvin Hagler",
+     "alt": [
+      "Hagler"
+     ]
+    },
+    {
+     "a": "Thomas Hearns",
+     "alt": [
+      "Hearns"
+     ]
+    },
+    {
+     "a": "Roberto Duran",
+     "alt": [
+      "Duran"
+     ]
+    },
+    {
+     "a": "Floyd Mayweather",
+     "alt": [
+      "Mayweather"
+     ]
+    },
+    {
+     "a": "Manny Pacquiao",
+     "alt": [
+      "Pacquiao"
+     ]
+    },
+    {
+     "a": "Oscar De La Hoya",
+     "alt": [
+      "De La Hoya"
+     ]
+    },
+    {
+     "a": "Evander Holyfield",
+     "alt": [
+      "Holyfield"
+     ]
+    },
+    {
+     "a": "Lennox Lewis",
+     "alt": [
+      "Lewis"
+     ]
+    },
+    {
+     "a": "Wladimir Klitschko",
+     "alt": [
+      "Vitali Klitschko",
+      "Klitschko"
+     ]
+    },
+    {
+     "a": "Tyson Fury",
+     "alt": [
+      "Fury"
+     ]
+    },
+    {
+     "a": "Anthony Joshua",
+     "alt": [
+      "Joshua"
+     ]
+    },
+    {
+     "a": "Oleksandr Usyk",
+     "alt": [
+      "Usyk"
+     ]
+    },
+    {
+     "a": "Deontay Wilder",
+     "alt": [
+      "Wilder"
+     ]
+    },
+    {
+     "a": "Canelo Alvarez",
+     "alt": [
+      "Canelo",
+      "Alvarez",
+      "Álvarez"
+     ]
+    },
+    {
+     "a": "Terence Crawford",
+     "alt": [
+      "Crawford"
+     ]
+    },
+    {
+     "a": "Naoya Inoue",
+     "alt": [
+      "Inoue"
+     ]
+    },
+    {
+     "a": "Sugar Ray Robinson",
+     "alt": [
+      "Robinson"
+     ]
+    },
+    {
+     "a": "Jack Johnson",
+     "alt": [
+      "Johnson"
+     ]
+    },
+    {
+     "a": "Sonny Liston",
+     "alt": [
+      "Liston"
+     ]
+    },
+    {
+     "a": "Floyd Patterson",
+     "alt": [
+      "Patterson"
+     ]
+    },
+    {
+     "a": "Leon Spinks",
+     "alt": [
+      "Michael Spinks",
+      "Spinks"
+     ]
+    },
+    {
+     "a": "Larry Holmes",
+     "alt": [
+      "Holmes"
+     ]
+    },
+    {
+     "a": "Ken Norton",
+     "alt": [
+      "Norton"
+     ]
+    },
+    {
+     "a": "Julio Cesar Chavez",
+     "alt": [
+      "Chavez"
+     ]
+    },
+    {
+     "a": "Felix Trinidad",
+     "alt": [
+      "Trinidad"
+     ]
+    },
+    {
+     "a": "Roy Jones Jr.",
+     "alt": [
+      "Roy Jones"
+     ]
+    },
+    {
+     "a": "Bernard Hopkins",
+     "alt": [
+      "Hopkins"
+     ]
+    },
+    {
+     "a": "Gennady Golovkin",
+     "alt": [
+      "Golovkin",
+      "GGG"
+     ]
+    },
+    {
+     "a": "Vasyl Lomachenko",
+     "alt": [
+      "Lomachenko"
+     ]
+    },
+    {
+     "a": "Jake Paul",
+     "alt": [
+      "Paul"
+     ]
+    },
+    {
+     "a": "Gervonta Davis",
+     "alt": [
+      "Davis",
+      "Tank Davis"
+     ]
+    },
+    {
+     "a": "Ryan Garcia",
+     "alt": [
+      "Garcia"
+     ]
+    },
+    {
+     "a": "Devin Haney",
+     "alt": [
+      "Haney"
+     ]
+    },
+    {
+     "a": "Katie Taylor",
+     "alt": [
+      "Taylor"
+     ]
+    },
+    {
+     "a": "Amanda Serrano",
+     "alt": [
+      "Serrano"
+     ]
+    },
+    {
+     "a": "Claressa Shields",
+     "alt": [
+      "Shields"
+     ]
+    },
+    {
+     "a": "Ronda Rousey",
+     "alt": [
+      "Rousey"
+     ]
+    },
+    {
+     "a": "Conor McGregor",
+     "alt": [
+      "McGregor",
+      "Conor"
+     ]
+    },
+    {
+     "a": "Jon Jones",
+     "alt": [
+      "Jones",
+      "Bones Jones"
+     ]
+    },
+    {
+     "a": "Anderson Silva",
+     "alt": [
+      "Silva"
+     ]
+    },
+    {
+     "a": "Georges St-Pierre",
+     "alt": [
+      "St-Pierre",
+      "St Pierre",
+      "GSP"
+     ]
+    },
+    {
+     "a": "Khabib Nurmagomedov",
+     "alt": [
+      "Khabib",
+      "Nurmagomedov"
+     ]
+    },
+    {
+     "a": "Israel Adesanya",
+     "alt": [
+      "Adesanya"
+     ]
+    },
+    {
+     "a": "Francis Ngannou",
+     "alt": [
+      "Ngannou"
+     ]
+    },
+    {
+     "a": "Daniel Cormier",
+     "alt": [
+      "Cormier"
+     ]
+    },
+    {
+     "a": "Brock Lesnar",
+     "alt": [
+      "Lesnar"
+     ]
+    },
+    {
+     "a": "Nate Diaz",
+     "alt": [
+      "Nick Diaz",
+      "Diaz"
+     ]
+    },
+    {
+     "a": "Dustin Poirier",
+     "alt": [
+      "Poirier"
+     ]
+    },
+    {
+     "a": "Alexander Volkanovski",
+     "alt": [
+      "Volkanovski"
+     ]
+    },
+    {
+     "a": "Islam Makhachev",
+     "alt": [
+      "Makhachev"
+     ]
+    },
+    {
+     "a": "Alex Pereira",
+     "alt": [
+      "Pereira"
+     ]
+    },
+    {
+     "a": "Kamaru Usman",
+     "alt": [
+      "Usman"
+     ]
+    },
+    {
+     "a": "Colby Covington",
+     "alt": [
+      "Covington"
+     ]
+    },
+    {
+     "a": "Leon Edwards",
+     "alt": [
+      "Edwards"
+     ]
+    },
+    {
+     "a": "Khamzat Chimaev",
+     "alt": [
+      "Chimaev"
+     ]
+    },
+    {
+     "a": "Max Holloway",
+     "alt": [
+      "Holloway"
+     ]
+    },
+    {
+     "a": "Chuck Liddell",
+     "alt": [
+      "Liddell"
+     ]
+    },
+    {
+     "a": "Tito Ortiz",
+     "alt": [
+      "Ortiz"
+     ]
+    },
+    {
+     "a": "Randy Couture",
+     "alt": [
+      "Couture"
+     ]
+    },
+    {
+     "a": "Matt Hughes",
+     "alt": [
+      "Hughes"
+     ]
+    },
+    {
+     "a": "BJ Penn",
+     "alt": [
+      "Penn"
+     ]
+    },
+    {
+     "a": "Royce Gracie",
+     "alt": [
+      "Gracie"
+     ]
+    },
+    {
+     "a": "Fedor Emelianenko",
+     "alt": [
+      "Fedor",
+      "Emelianenko"
+     ]
+    },
+    {
+     "a": "Cris Cyborg",
+     "alt": [
+      "Cyborg"
+     ]
+    },
+    {
+     "a": "Amanda Nunes",
+     "alt": [
+      "Nunes"
+     ]
+    },
+    {
+     "a": "Valentina Shevchenko",
+     "alt": [
+      "Shevchenko"
+     ]
+    },
+    {
+     "a": "Holly Holm",
+     "alt": [
+      "Holm"
+     ]
+    },
+    {
+     "a": "Miesha Tate",
+     "alt": [
+      "Tate"
+     ]
+    },
+    {
+     "a": "Zhang Weili",
+     "alt": [
+      "Weili"
+     ]
+    },
+    {
+     "a": "Sean O'Malley",
+     "alt": [
+      "O'Malley"
+     ]
+    },
+    {
+     "a": "Ilia Topuria",
+     "alt": [
+      "Topuria"
+     ]
+    },
+    {
+     "a": "Tom Aspinall",
+     "alt": [
+      "Aspinall"
+     ]
+    },
+    {
+     "a": "Stipe Miocic",
+     "alt": [
+      "Miocic"
+     ]
+    },
+    {
+     "a": "Henry Cejudo",
+     "alt": [
+      "Cejudo"
+     ]
+    },
+    {
+     "a": "Demetrious Johnson",
+     "alt": [
+      "Mighty Mouse"
+     ]
+    },
+    {
+     "a": "Rose Namajunas",
+     "alt": [
+      "Namajunas"
+     ]
+    },
+    {
+     "a": "Merab Dvalishvili",
+     "alt": [
+      "Merab"
+     ]
+    },
+    {
+     "a": "Dricus du Plessis",
+     "alt": [
+      "du Plessis"
+     ]
+    },
+    {
+     "a": "Sean Strickland",
+     "alt": [
+      "Strickland"
+     ]
+    },
+    {
+     "a": "Jose Aldo",
+     "alt": [
+      "Aldo"
+     ]
+    },
+    {
+     "a": "Justin Gaethje",
+     "alt": [
+      "Gaethje"
+     ]
+    },
+    {
+     "a": "Charles Oliveira",
+     "alt": [
+      "Oliveira"
+     ]
+    },
+    {
+     "a": "Tony Ferguson",
+     "alt": [
+      "Ferguson"
+     ]
+    },
+    {
+     "a": "Paddy Pimblett",
+     "alt": [
+      "Pimblett"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "world-cup-hosts",
+   "text": "A country that has hosted or will host the World Cup",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Uruguay"
+    },
+    {
+     "a": "Italy"
+    },
+    {
+     "a": "France"
+    },
+    {
+     "a": "Brazil"
+    },
+    {
+     "a": "Switzerland"
+    },
+    {
+     "a": "Sweden"
+    },
+    {
+     "a": "Chile"
+    },
+    {
+     "a": "England",
+     "alt": [
+      "United Kingdom",
+      "UK",
+      "Britain"
+     ]
+    },
+    {
+     "a": "Mexico"
+    },
+    {
+     "a": "Germany",
+     "alt": [
+      "West Germany"
+     ]
+    },
+    {
+     "a": "Argentina"
+    },
+    {
+     "a": "Spain"
+    },
+    {
+     "a": "United States",
+     "alt": [
+      "USA",
+      "US",
+      "America",
+      "United States of America"
+     ]
+    },
+    {
+     "a": "Japan"
+    },
+    {
+     "a": "South Korea",
+     "alt": [
+      "Korea"
+     ]
+    },
+    {
+     "a": "South Africa"
+    },
+    {
+     "a": "Russia"
+    },
+    {
+     "a": "Qatar"
+    },
+    {
+     "a": "Canada"
+    },
+    {
+     "a": "Morocco"
+    },
+    {
+     "a": "Portugal"
+    },
+    {
+     "a": "Saudi Arabia"
+    }
+   ]
+  },
+  {
+   "id": "rivers-europe",
+   "text": "A major river in Europe",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Volga"
+    },
+    {
+     "a": "Danube"
+    },
+    {
+     "a": "Ural"
+    },
+    {
+     "a": "Dnieper",
+     "alt": [
+      "Dnipro"
+     ]
+    },
+    {
+     "a": "Don"
+    },
+    {
+     "a": "Rhine"
+    },
+    {
+     "a": "Elbe"
+    },
+    {
+     "a": "Vistula"
+    },
+    {
+     "a": "Loire"
+    },
+    {
+     "a": "Rhone",
+     "alt": [
+      "Rhône"
+     ]
+    },
+    {
+     "a": "Seine"
+    },
+    {
+     "a": "Thames"
+    },
+    {
+     "a": "Po"
+    },
+    {
+     "a": "Tagus",
+     "alt": [
+      "Tajo",
+      "Tejo"
+     ]
+    },
+    {
+     "a": "Ebro"
+    },
+    {
+     "a": "Douro",
+     "alt": [
+      "Duero"
+     ]
+    },
+    {
+     "a": "Oder"
+    },
+    {
+     "a": "Meuse",
+     "alt": [
+      "Maas"
+     ]
+    },
+    {
+     "a": "Garonne"
+    },
+    {
+     "a": "Tiber"
+    },
+    {
+     "a": "Shannon"
+    },
+    {
+     "a": "Severn"
+    },
+    {
+     "a": "Dniester"
+    },
+    {
+     "a": "Neva"
+    },
+    {
+     "a": "Pechora"
+    },
+    {
+     "a": "Kama"
+    },
+    {
+     "a": "Northern Dvina",
+     "alt": [
+      "Dvina"
+     ]
+    },
+    {
+     "a": "Daugava",
+     "alt": [
+      "Western Dvina"
+     ]
+    },
+    {
+     "a": "Neman",
+     "alt": [
+      "Nemunas"
+     ]
+    },
+    {
+     "a": "Moselle",
+     "alt": [
+      "Mosel"
+     ]
+    },
+    {
+     "a": "Main"
+    },
+    {
+     "a": "Inn"
+    },
+    {
+     "a": "Arno"
+    },
+    {
+     "a": "Guadalquivir"
+    },
+    {
+     "a": "Guadiana"
+    },
+    {
+     "a": "Sava"
+    },
+    {
+     "a": "Drava"
+    },
+    {
+     "a": "Tisza"
+    },
+    {
+     "a": "Prut"
+    },
+    {
+     "a": "Weser"
+    },
+    {
+     "a": "Scheldt"
+    },
+    {
+     "a": "Morava"
+    },
+    {
+     "a": "Glomma"
+    },
+    {
+     "a": "Mersey"
+    },
+    {
+     "a": "Tyne"
+    },
+    {
+     "a": "Trent"
+    },
+    {
+     "a": "Clyde"
+    },
+    {
+     "a": "Tay"
+    },
+    {
+     "a": "Liffey"
+    },
+    {
+     "a": "Spree"
+    },
+    {
+     "a": "Havel"
+    },
+    {
+     "a": "Ems"
+    },
+    {
+     "a": "Neckar"
+    },
+    {
+     "a": "Saone",
+     "alt": [
+      "Saône"
+     ]
+    },
+    {
+     "a": "Dordogne"
+    },
+    {
+     "a": "Marne"
+    },
+    {
+     "a": "Somme"
+    },
+    {
+     "a": "Vltava",
+     "alt": [
+      "Moldau"
+     ]
+    },
+    {
+     "a": "Adige"
+    },
+    {
+     "a": "Maritsa",
+     "alt": [
+      "Evros"
+     ]
+    },
+    {
+     "a": "Struma"
+    },
+    {
+     "a": "Vardar"
+    },
+    {
+     "a": "Mures"
+    },
+    {
+     "a": "Olt"
+    },
+    {
+     "a": "Siret"
+    },
+    {
+     "a": "Bug"
+    },
+    {
+     "a": "Desna"
+    },
+    {
+     "a": "Oka"
+    },
+    {
+     "a": "Dee"
+    },
+    {
+     "a": "Avon"
+    },
+    {
+     "a": "Humber"
+    },
+    {
+     "a": "Wye"
+    },
+    {
+     "a": "Isar"
+    },
+    {
+     "a": "Lech"
+    },
+    {
+     "a": "Ruhr"
+    },
+    {
+     "a": "Aare"
+    },
+    {
+     "a": "Ticino"
+    },
+    {
+     "a": "Piave"
+    },
+    {
+     "a": "Jucar"
+    },
+    {
+     "a": "Segura"
+    },
+    {
+     "a": "Minho",
+     "alt": [
+      "Miño"
+     ]
+    },
+    {
+     "a": "Kemijoki"
+    },
+    {
+     "a": "Torne"
+    },
+    {
+     "a": "Dal"
+    },
+    {
+     "a": "Narva"
+    },
+    {
+     "a": "Pripyat"
+    }
+   ]
+  },
+  {
+   "id": "nintendo",
+   "text": "A Nintendo franchise or character",
+   "topic": "Games",
+   "answers": [
+    {
+     "a": "Mario",
+     "alt": [
+      "Super Mario"
+     ]
+    },
+    {
+     "a": "Luigi"
+    },
+    {
+     "a": "Princess Peach",
+     "alt": [
+      "Peach"
+     ]
+    },
+    {
+     "a": "Bowser"
+    },
+    {
+     "a": "Yoshi"
+    },
+    {
+     "a": "Toad"
+    },
+    {
+     "a": "Wario"
+    },
+    {
+     "a": "Waluigi"
+    },
+    {
+     "a": "Donkey Kong",
+     "alt": [
+      "DK"
+     ]
+    },
+    {
+     "a": "Diddy Kong",
+     "alt": [
+      "Diddy"
+     ]
+    },
+    {
+     "a": "Link"
+    },
+    {
+     "a": "Zelda",
+     "alt": [
+      "The Legend of Zelda",
+      "Legend of Zelda",
+      "Princess Zelda"
+     ]
+    },
+    {
+     "a": "Ganon",
+     "alt": [
+      "Ganondorf"
+     ]
+    },
+    {
+     "a": "Samus",
+     "alt": [
+      "Samus Aran"
+     ]
+    },
+    {
+     "a": "Metroid"
+    },
+    {
+     "a": "Kirby"
+    },
+    {
+     "a": "King Dedede",
+     "alt": [
+      "Dedede"
+     ]
+    },
+    {
+     "a": "Meta Knight"
+    },
+    {
+     "a": "Pikachu"
+    },
+    {
+     "a": "Pokemon",
+     "alt": [
+      "Pokémon"
+     ]
+    },
+    {
+     "a": "Star Fox",
+     "alt": [
+      "Fox McCloud",
+      "Fox"
+     ]
+    },
+    {
+     "a": "Falco"
+    },
+    {
+     "a": "Captain Falcon"
+    },
+    {
+     "a": "F-Zero"
+    },
+    {
+     "a": "Ness"
+    },
+    {
+     "a": "EarthBound",
+     "alt": [
+      "Earthbound",
+      "Mother"
+     ]
+    },
+    {
+     "a": "Animal Crossing"
+    },
+    {
+     "a": "Tom Nook",
+     "alt": [
+      "Nook"
+     ]
+    },
+    {
+     "a": "Isabelle"
+    },
+    {
+     "a": "Splatoon"
+    },
+    {
+     "a": "Inkling"
+    },
+    {
+     "a": "Fire Emblem"
+    },
+    {
+     "a": "Marth"
+    },
+    {
+     "a": "Pikmin"
+    },
+    {
+     "a": "Olimar",
+     "alt": [
+      "Captain Olimar"
+     ]
+    },
+    {
+     "a": "Xenoblade"
+    },
+    {
+     "a": "Wii Sports"
+    },
+    {
+     "a": "Mii"
+    },
+    {
+     "a": "Punch-Out!!",
+     "alt": [
+      "Punch-Out",
+      "Little Mac"
+     ]
+    },
+    {
+     "a": "Kid Icarus",
+     "alt": [
+      "Pit"
+     ]
+    },
+    {
+     "a": "Ice Climbers"
+    },
+    {
+     "a": "Rosalina"
+    },
+    {
+     "a": "Daisy",
+     "alt": [
+      "Princess Daisy"
+     ]
+    },
+    {
+     "a": "Mario Kart"
+    },
+    {
+     "a": "Super Smash Bros.",
+     "alt": [
+      "Smash Bros",
+      "Smash"
+     ]
+    },
+    {
+     "a": "Excitebike"
+    },
+    {
+     "a": "Duck Hunt"
+    },
+    {
+     "a": "Wave Race"
+    },
+    {
+     "a": "Rhythm Heaven"
+    },
+    {
+     "a": "Brain Age"
+    },
+    {
+     "a": "Nintendogs"
+    },
+    {
+     "a": "Tingle"
+    },
+    {
+     "a": "Epona"
+    },
+    {
+     "a": "Navi"
+    },
+    {
+     "a": "Midna"
+    },
+    {
+     "a": "Sheik"
+    },
+    {
+     "a": "Impa"
+    },
+    {
+     "a": "Shy Guy"
+    },
+    {
+     "a": "Koopa Troopa",
+     "alt": [
+      "Koopa"
+     ]
+    },
+    {
+     "a": "Goomba"
+    },
+    {
+     "a": "Boo"
+    },
+    {
+     "a": "Lakitu"
+    },
+    {
+     "a": "Birdo"
+    },
+    {
+     "a": "Kamek"
+    },
+    {
+     "a": "Bowser Jr.",
+     "alt": [
+      "Bowser Jr"
+     ]
+    },
+    {
+     "a": "Cappy"
+    },
+    {
+     "a": "Paper Mario"
+    },
+    {
+     "a": "Jigglypuff"
+    },
+    {
+     "a": "Lucario"
+    },
+    {
+     "a": "Mewtwo"
+    },
+    {
+     "a": "Charizard"
+    },
+    {
+     "a": "Greninja"
+    },
+    {
+     "a": "Ridley"
+    },
+    {
+     "a": "Kraid"
+    },
+    {
+     "a": "Mother Brain"
+    },
+    {
+     "a": "Chibi-Robo"
+    },
+    {
+     "a": "Captain Toad"
+    },
+    {
+     "a": "Ring Fit Adventure",
+     "alt": [
+      "Ring Fit"
+     ]
+    },
+    {
+     "a": "Arms"
+    },
+    {
+     "a": "Mario Party"
+    },
+    {
+     "a": "Wario Ware",
+     "alt": [
+      "WarioWare"
+     ]
+    },
+    {
+     "a": "Dr. Mario"
+    },
+    {
+     "a": "Golden Sun"
+    },
+    {
+     "a": "Advance Wars"
+    },
+    {
+     "a": "Mach Rider"
+    },
+    {
+     "a": "Balloon Fight"
+    },
+    {
+     "a": "Clu Clu Land"
+    },
+    {
+     "a": "Ice Climber"
+    },
+    {
+     "a": "Pokémon Trainer"
+    },
+    {
+     "a": "Red"
+    },
+    {
+     "a": "Ash Ketchum",
+     "alt": [
+      "Ash"
+     ]
+    },
+    {
+     "a": "Professor Oak",
+     "alt": [
+      "Oak"
+     ]
+    },
+    {
+     "a": "Toadette"
+    },
+    {
+     "a": "Toadsworth"
+    },
+    {
+     "a": "Pauline"
+    },
+    {
+     "a": "Cranky Kong"
+    },
+    {
+     "a": "Dixie Kong"
+    },
+    {
+     "a": "Funky Kong"
+    },
+    {
+     "a": "King K. Rool",
+     "alt": [
+      "K. Rool"
+     ]
+    },
+    {
+     "a": "Chain Chomp"
+    },
+    {
+     "a": "Piranha Plant"
+    },
+    {
+     "a": "Bob-omb"
+    },
+    {
+     "a": "Thwomp"
+    },
+    {
+     "a": "Blooper"
+    },
+    {
+     "a": "Magikoopa"
+    },
+    {
+     "a": "Hammer Bro"
+    },
+    {
+     "a": "Wiggler"
+    },
+    {
+     "a": "Dry Bones"
+    },
+    {
+     "a": "Kammy Koopa"
+    },
+    {
+     "a": "Koopalings"
+    },
+    {
+     "a": "Ludwig"
+    },
+    {
+     "a": "Lemmy"
+    },
+    {
+     "a": "Roy"
+    },
+    {
+     "a": "Iggy"
+    },
+    {
+     "a": "Wendy"
+    },
+    {
+     "a": "Larry"
+    },
+    {
+     "a": "Morton"
+    },
+    {
+     "a": "Fawful"
+    },
+    {
+     "a": "Starlow"
+    },
+    {
+     "a": "Geno"
+    },
+    {
+     "a": "Mallow"
+    },
+    {
+     "a": "Cackletta"
+    },
+    {
+     "a": "Dark Samus"
+    },
+    {
+     "a": "Sylux"
+    },
+    {
+     "a": "Zero Suit Samus"
+    },
+    {
+     "a": "Zant"
+    },
+    {
+     "a": "Ghirahim"
+    },
+    {
+     "a": "Fi"
+    },
+    {
+     "a": "Groose"
+    },
+    {
+     "a": "Tetra"
+    },
+    {
+     "a": "Sidon"
+    },
+    {
+     "a": "Mipha"
+    },
+    {
+     "a": "Urbosa"
+    },
+    {
+     "a": "Revali"
+    },
+    {
+     "a": "Daruk"
+    },
+    {
+     "a": "Riju"
+    },
+    {
+     "a": "Yunobo"
+    },
+    {
+     "a": "Purah"
+    },
+    {
+     "a": "Robbie"
+    },
+    {
+     "a": "Hestu"
+    },
+    {
+     "a": "Korok",
+     "alt": [
+      "Koroks"
+     ]
+    },
+    {
+     "a": "Majora"
+    },
+    {
+     "a": "Skull Kid"
+    },
+    {
+     "a": "Tatl"
+    },
+    {
+     "a": "Deku"
+    },
+    {
+     "a": "Goron"
+    },
+    {
+     "a": "Zora"
+    },
+    {
+     "a": "Rito"
+    },
+    {
+     "a": "Gerudo"
+    },
+    {
+     "a": "Sheikah"
+    },
+    {
+     "a": "Lucas"
+    },
+    {
+     "a": "Ninten"
+    },
+    {
+     "a": "Porky"
+    },
+    {
+     "a": "Shulk"
+    },
+    {
+     "a": "Ike"
+    },
+    {
+     "a": "Lucina"
+    },
+    {
+     "a": "Robin"
+    },
+    {
+     "a": "Corrin"
+    },
+    {
+     "a": "Byleth"
+    },
+    {
+     "a": "Chrom"
+    },
+    {
+     "a": "Villager"
+    },
+    {
+     "a": "K.K. Slider"
+    },
+    {
+     "a": "Blathers"
+    },
+    {
+     "a": "Celeste"
+    },
+    {
+     "a": "Resetti"
+    },
+    {
+     "a": "Mr. Resetti"
+    },
+    {
+     "a": "Timmy"
+    },
+    {
+     "a": "Tommy"
+    },
+    {
+     "a": "Kapp'n"
+    },
+    {
+     "a": "Inklings"
+    },
+    {
+     "a": "Octolings"
+    },
+    {
+     "a": "Callie"
+    },
+    {
+     "a": "Marie"
+    },
+    {
+     "a": "Pearl"
+    },
+    {
+     "a": "Marina"
+    },
+    {
+     "a": "Judd"
+    },
+    {
+     "a": "Waddle Dee"
+    },
+    {
+     "a": "Bandana Dee"
+    },
+    {
+     "a": "Magolor"
+    },
+    {
+     "a": "Marx"
+    },
+    {
+     "a": "Gooey"
+    },
+    {
+     "a": "Elline"
+    },
+    {
+     "a": "Rick"
+    },
+    {
+     "a": "Kine"
+    },
+    {
+     "a": "Coo"
+    },
+    {
+     "a": "Adeleine"
+    },
+    {
+     "a": "Ribbon"
+    },
+    {
+     "a": "Nightmare"
+    },
+    {
+     "a": "Zero"
+    },
+    {
+     "a": "Dark Matter"
+    },
+    {
+     "a": "Captain Syrup"
+    },
+    {
+     "a": "Mona"
+    },
+    {
+     "a": "Jimmy T."
+    },
+    {
+     "a": "Ashley"
+    },
+    {
+     "a": "9-Volt"
+    },
+    {
+     "a": "18-Volt"
+    },
+    {
+     "a": "Kat"
+    },
+    {
+     "a": "Ana"
+    },
+    {
+     "a": "Orbulon"
+    },
+    {
+     "a": "Dr. Crygor"
+    },
+    {
+     "a": "Penny"
+    },
+    {
+     "a": "Young Cricket"
+    },
+    {
+     "a": "Master Mantis"
+    },
+    {
+     "a": "Jimmy"
+    }
+   ]
+  },
+  {
+   "id": "sitcom-friends-seinfeld",
+   "text": "A main character on Friends or Seinfeld",
+   "topic": "Books, film & TV",
+   "answers": [
+    {
+     "a": "Rachel",
+     "alt": [
+      "Rachel Green"
+     ]
+    },
+    {
+     "a": "Monica",
+     "alt": [
+      "Monica Geller"
+     ]
+    },
+    {
+     "a": "Phoebe",
+     "alt": [
+      "Phoebe Buffay"
+     ]
+    },
+    {
+     "a": "Joey",
+     "alt": [
+      "Joey Tribbiani"
+     ]
+    },
+    {
+     "a": "Chandler",
+     "alt": [
+      "Chandler Bing"
+     ]
+    },
+    {
+     "a": "Ross",
+     "alt": [
+      "Ross Geller"
+     ]
+    },
+    {
+     "a": "Jerry",
+     "alt": [
+      "Jerry Seinfeld"
+     ]
+    },
+    {
+     "a": "George",
+     "alt": [
+      "George Costanza",
+      "Costanza"
+     ]
+    },
+    {
+     "a": "Elaine",
+     "alt": [
+      "Elaine Benes"
+     ]
+    },
+    {
+     "a": "Kramer",
+     "alt": [
+      "Cosmo Kramer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "austen-bronte",
+   "text": "A character from Jane Austen or the Brontes",
+   "topic": "Books, film & TV",
+   "answers": [
+    {
+     "a": "Elizabeth Bennet",
+     "alt": [
+      "Lizzy Bennet",
+      "Elizabeth",
+      "Lizzy"
+     ]
+    },
+    {
+     "a": "Mr. Darcy",
+     "alt": [
+      "Darcy",
+      "Fitzwilliam Darcy"
+     ]
+    },
+    {
+     "a": "Jane Bennet",
+     "alt": [
+      "Jane"
+     ]
+    },
+    {
+     "a": "Mr. Bingley",
+     "alt": [
+      "Bingley",
+      "Charles Bingley"
+     ]
+    },
+    {
+     "a": "Lydia Bennet",
+     "alt": [
+      "Lydia"
+     ]
+    },
+    {
+     "a": "George Wickham",
+     "alt": [
+      "Wickham"
+     ]
+    },
+    {
+     "a": "Mr. Collins",
+     "alt": [
+      "Collins"
+     ]
+    },
+    {
+     "a": "Lady Catherine de Bourgh",
+     "alt": [
+      "Lady Catherine"
+     ]
+    },
+    {
+     "a": "Charlotte Lucas",
+     "alt": [
+      "Charlotte"
+     ]
+    },
+    {
+     "a": "Mrs. Bennet"
+    },
+    {
+     "a": "Mr. Bennet"
+    },
+    {
+     "a": "Mary Bennet",
+     "alt": [
+      "Mary"
+     ]
+    },
+    {
+     "a": "Kitty Bennet",
+     "alt": [
+      "Kitty"
+     ]
+    },
+    {
+     "a": "Georgiana Darcy",
+     "alt": [
+      "Georgiana"
+     ]
+    },
+    {
+     "a": "Caroline Bingley",
+     "alt": [
+      "Caroline"
+     ]
+    },
+    {
+     "a": "Emma Woodhouse",
+     "alt": [
+      "Emma"
+     ]
+    },
+    {
+     "a": "Mr. Knightley",
+     "alt": [
+      "Knightley"
+     ]
+    },
+    {
+     "a": "Harriet Smith",
+     "alt": [
+      "Harriet"
+     ]
+    },
+    {
+     "a": "Frank Churchill"
+    },
+    {
+     "a": "Jane Fairfax"
+    },
+    {
+     "a": "Miss Bates"
+    },
+    {
+     "a": "Mr. Elton",
+     "alt": [
+      "Elton"
+     ]
+    },
+    {
+     "a": "Mr. Woodhouse"
+    },
+    {
+     "a": "Elinor Dashwood",
+     "alt": [
+      "Elinor"
+     ]
+    },
+    {
+     "a": "Marianne Dashwood",
+     "alt": [
+      "Marianne"
+     ]
+    },
+    {
+     "a": "Colonel Brandon",
+     "alt": [
+      "Brandon"
+     ]
+    },
+    {
+     "a": "John Willoughby",
+     "alt": [
+      "Willoughby"
+     ]
+    },
+    {
+     "a": "Edward Ferrars",
+     "alt": [
+      "Edward"
+     ]
+    },
+    {
+     "a": "Lucy Steele"
+    },
+    {
+     "a": "Anne Elliot",
+     "alt": [
+      "Anne"
+     ]
+    },
+    {
+     "a": "Captain Wentworth",
+     "alt": [
+      "Wentworth",
+      "Frederick Wentworth"
+     ]
+    },
+    {
+     "a": "Sir Walter Elliot"
+    },
+    {
+     "a": "Fanny Price",
+     "alt": [
+      "Fanny"
+     ]
+    },
+    {
+     "a": "Edmund Bertram",
+     "alt": [
+      "Edmund"
+     ]
+    },
+    {
+     "a": "Mary Crawford"
+    },
+    {
+     "a": "Henry Crawford"
+    },
+    {
+     "a": "Mrs. Norris"
+    },
+    {
+     "a": "Catherine Morland",
+     "alt": [
+      "Catherine"
+     ]
+    },
+    {
+     "a": "Henry Tilney",
+     "alt": [
+      "Tilney"
+     ]
+    },
+    {
+     "a": "Isabella Thorpe"
+    },
+    {
+     "a": "John Thorpe"
+    },
+    {
+     "a": "Lady Susan"
+    },
+    {
+     "a": "Jane Eyre"
+    },
+    {
+     "a": "Mr. Rochester",
+     "alt": [
+      "Rochester",
+      "Edward Rochester"
+     ]
+    },
+    {
+     "a": "Bertha Mason",
+     "alt": [
+      "Bertha"
+     ]
+    },
+    {
+     "a": "St. John Rivers"
+    },
+    {
+     "a": "Helen Burns"
+    },
+    {
+     "a": "Adele",
+     "alt": [
+      "Adèle"
+     ]
+    },
+    {
+     "a": "Mrs. Fairfax"
+    },
+    {
+     "a": "Grace Poole"
+    },
+    {
+     "a": "Mrs. Reed"
+    },
+    {
+     "a": "Heathcliff"
+    },
+    {
+     "a": "Catherine Earnshaw",
+     "alt": [
+      "Cathy"
+     ]
+    },
+    {
+     "a": "Edgar Linton"
+    },
+    {
+     "a": "Isabella Linton"
+    },
+    {
+     "a": "Hindley Earnshaw",
+     "alt": [
+      "Hindley"
+     ]
+    },
+    {
+     "a": "Hareton Earnshaw",
+     "alt": [
+      "Hareton"
+     ]
+    },
+    {
+     "a": "Nelly Dean",
+     "alt": [
+      "Ellen Dean"
+     ]
+    },
+    {
+     "a": "Mr. Lockwood",
+     "alt": [
+      "Lockwood"
+     ]
+    },
+    {
+     "a": "Linton Heathcliff"
+    },
+    {
+     "a": "Joseph"
+    },
+    {
+     "a": "Agnes Grey"
+    },
+    {
+     "a": "Helen Graham",
+     "alt": [
+      "Helen Huntingdon"
+     ]
+    },
+    {
+     "a": "Gilbert Markham"
+    },
+    {
+     "a": "Arthur Huntingdon"
+    },
+    {
+     "a": "Lucy Snowe"
+    },
+    {
+     "a": "Paul Emanuel"
+    },
+    {
+     "a": "Shirley Keeldar"
+    },
+    {
+     "a": "Robert Moore"
+    },
+    {
+     "a": "William Crimsworth"
+    }
+   ]
+  },
+  {
+   "id": "operas",
+   "text": "A famous opera",
+   "topic": "Music & arts",
+   "answers": [
+    {
+     "a": "Carmen"
+    },
+    {
+     "a": "La Traviata",
+     "alt": [
+      "Traviata"
+     ]
+    },
+    {
+     "a": "Aida"
+    },
+    {
+     "a": "Rigoletto"
+    },
+    {
+     "a": "Otello"
+    },
+    {
+     "a": "Nabucco"
+    },
+    {
+     "a": "Il Trovatore",
+     "alt": [
+      "Trovatore"
+     ]
+    },
+    {
+     "a": "Falstaff"
+    },
+    {
+     "a": "La Boheme",
+     "alt": [
+      "La Bohème",
+      "Boheme"
+     ]
+    },
+    {
+     "a": "Tosca"
+    },
+    {
+     "a": "Madama Butterfly",
+     "alt": [
+      "Madame Butterfly"
+     ]
+    },
+    {
+     "a": "Turandot"
+    },
+    {
+     "a": "The Magic Flute",
+     "alt": [
+      "Magic Flute",
+      "Die Zauberflöte",
+      "Die Zauberflote"
+     ]
+    },
+    {
+     "a": "The Marriage of Figaro",
+     "alt": [
+      "Marriage of Figaro",
+      "Le nozze di Figaro",
+      "Figaro"
+     ]
+    },
+    {
+     "a": "Don Giovanni"
+    },
+    {
+     "a": "Cosi fan tutte",
+     "alt": [
+      "Così fan tutte"
+     ]
+    },
+    {
+     "a": "The Barber of Seville",
+     "alt": [
+      "Barber of Seville",
+      "Il barbiere di Siviglia"
+     ]
+    },
+    {
+     "a": "Fidelio"
+    },
+    {
+     "a": "The Ring",
+     "alt": [
+      "Ring Cycle",
+      "Der Ring des Nibelungen",
+      "Ring of the Nibelung"
+     ]
+    },
+    {
+     "a": "Tristan und Isolde",
+     "alt": [
+      "Tristan and Isolde"
+     ]
+    },
+    {
+     "a": "Lohengrin"
+    },
+    {
+     "a": "Tannhauser",
+     "alt": [
+      "Tannhäuser"
+     ]
+    },
+    {
+     "a": "Parsifal"
+    },
+    {
+     "a": "The Flying Dutchman",
+     "alt": [
+      "Flying Dutchman"
+     ]
+    },
+    {
+     "a": "Die Walkure",
+     "alt": [
+      "Die Walküre",
+      "The Valkyrie",
+      "Valkyrie"
+     ]
+    },
+    {
+     "a": "Siegfried"
+    },
+    {
+     "a": "Gotterdammerung",
+     "alt": [
+      "Götterdämmerung"
+     ]
+    },
+    {
+     "a": "Das Rheingold",
+     "alt": [
+      "Rheingold"
+     ]
+    },
+    {
+     "a": "Die Meistersinger",
+     "alt": [
+      "Meistersinger"
+     ]
+    },
+    {
+     "a": "Salome"
+    },
+    {
+     "a": "Elektra"
+    },
+    {
+     "a": "Der Rosenkavalier",
+     "alt": [
+      "Rosenkavalier"
+     ]
+    },
+    {
+     "a": "Eugene Onegin"
+    },
+    {
+     "a": "The Queen of Spades",
+     "alt": [
+      "Queen of Spades"
+     ]
+    },
+    {
+     "a": "Boris Godunov"
+    },
+    {
+     "a": "Porgy and Bess"
+    },
+    {
+     "a": "Pagliacci"
+    },
+    {
+     "a": "Cavalleria Rusticana"
+    },
+    {
+     "a": "Lucia di Lammermoor",
+     "alt": [
+      "Lucia"
+     ]
+    },
+    {
+     "a": "L'elisir d'amore",
+     "alt": [
+      "The Elixir of Love",
+      "Elixir of Love"
+     ]
+    },
+    {
+     "a": "Norma"
+    },
+    {
+     "a": "Dido and Aeneas"
+    },
+    {
+     "a": "Peter Grimes"
+    },
+    {
+     "a": "L'Orfeo",
+     "alt": [
+      "Orfeo"
+     ]
+    },
+    {
+     "a": "Orpheus and Eurydice",
+     "alt": [
+      "Orfeo ed Euridice"
+     ]
+    },
+    {
+     "a": "Samson and Delilah"
+    },
+    {
+     "a": "Faust"
+    },
+    {
+     "a": "Lakme",
+     "alt": [
+      "Lakmé"
+     ]
+    },
+    {
+     "a": "The Pearl Fishers",
+     "alt": [
+      "Pearl Fishers"
+     ]
+    },
+    {
+     "a": "The Tales of Hoffmann",
+     "alt": [
+      "Tales of Hoffmann"
+     ]
+    },
+    {
+     "a": "Manon"
+    },
+    {
+     "a": "Werther"
+    },
+    {
+     "a": "Wozzeck"
+    },
+    {
+     "a": "Einstein on the Beach"
+    },
+    {
+     "a": "Nixon in China"
+    },
+    {
+     "a": "Hansel and Gretel"
+    },
+    {
+     "a": "Die Fledermaus",
+     "alt": [
+      "Fledermaus"
+     ]
+    },
+    {
+     "a": "The Merry Widow",
+     "alt": [
+      "Merry Widow"
+     ]
+    },
+    {
+     "a": "La Cenerentola",
+     "alt": [
+      "Cenerentola"
+     ]
+    },
+    {
+     "a": "William Tell",
+     "alt": [
+      "Guillaume Tell"
+     ]
+    },
+    {
+     "a": "Don Carlo",
+     "alt": [
+      "Don Carlos"
+     ]
+    },
+    {
+     "a": "A Masked Ball",
+     "alt": [
+      "Un ballo in maschera"
+     ]
+    },
+    {
+     "a": "La forza del destino",
+     "alt": [
+      "The Force of Destiny"
+     ]
+    },
+    {
+     "a": "Simon Boccanegra"
+    },
+    {
+     "a": "Macbeth"
+    },
+    {
+     "a": "Gianni Schicchi"
+    },
+    {
+     "a": "Manon Lescaut"
+    },
+    {
+     "a": "La fanciulla del West",
+     "alt": [
+      "The Girl of the Golden West"
+     ]
+    },
+    {
+     "a": "Rusalka"
+    },
+    {
+     "a": "The Bartered Bride",
+     "alt": [
+      "Bartered Bride"
+     ]
+    },
+    {
+     "a": "Prince Igor"
+    },
+    {
+     "a": "Akhnaten"
+    },
+    {
+     "a": "Billy Budd"
+    },
+    {
+     "a": "The Turn of the Screw"
+    },
+    {
+     "a": "Candide"
+    },
+    {
+     "a": "Ernani"
+    },
+    {
+     "a": "Luisa Miller"
+    },
+    {
+     "a": "Don Pasquale"
+    },
+    {
+     "a": "Idomeneo"
+    },
+    {
+     "a": "The Abduction from the Seraglio",
+     "alt": [
+      "Abduction from the Seraglio"
+     ]
+    },
+    {
+     "a": "La clemenza di Tito"
+    },
+    {
+     "a": "Dialogues of the Carmelites"
+    },
+    {
+     "a": "Pelleas et Melisande",
+     "alt": [
+      "Pelléas et Mélisande"
+     ]
+    },
+    {
+     "a": "Les Troyens",
+     "alt": [
+      "The Trojans"
+     ]
+    },
+    {
+     "a": "Jenufa",
+     "alt": [
+      "Jenůfa"
+     ]
+    },
+    {
+     "a": "Katya Kabanova"
+    },
+    {
+     "a": "The Cunning Little Vixen"
+    },
+    {
+     "a": "Lady Macbeth of Mtsensk"
+    },
+    {
+     "a": "The Rake's Progress"
+    },
+    {
+     "a": "Duke Bluebeard's Castle",
+     "alt": [
+      "Bluebeard's Castle"
+     ]
+    },
+    {
+     "a": "Ariadne auf Naxos"
+    },
+    {
+     "a": "Die Frau ohne Schatten"
+    },
+    {
+     "a": "Andrea Chénier",
+     "alt": [
+      "Andrea Chenier"
+     ]
+    },
+    {
+     "a": "Adriana Lecouvreur"
+    },
+    {
+     "a": "La Gioconda"
+    },
+    {
+     "a": "Mefistofele"
+    },
+    {
+     "a": "Les Huguenots"
+    },
+    {
+     "a": "La Juive"
+    },
+    {
+     "a": "Thaïs",
+     "alt": [
+      "Thais"
+     ]
+    },
+    {
+     "a": "Mignon"
+    },
+    {
+     "a": "Roméo et Juliette",
+     "alt": [
+      "Romeo et Juliette"
+     ]
+    },
+    {
+     "a": "Sweeney Todd"
+    },
+    {
+     "a": "The Mikado",
+     "alt": [
+      "Mikado"
+     ]
+    },
+    {
+     "a": "H.M.S. Pinafore",
+     "alt": [
+      "HMS Pinafore"
+     ]
+    },
+    {
+     "a": "The Pirates of Penzance",
+     "alt": [
+      "Pirates of Penzance"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terriers-hounds",
+   "text": "A breed of terrier or hound",
+   "topic": "Science & nature",
+   "answers": [
+    {
+     "a": "Airedale",
+     "alt": [
+      "Airedale Terrier"
+     ]
+    },
+    {
+     "a": "American Staffordshire Terrier",
+     "alt": [
+      "AmStaff"
+     ]
+    },
+    {
+     "a": "Australian Terrier"
+    },
+    {
+     "a": "Bedlington Terrier",
+     "alt": [
+      "Bedlington"
+     ]
+    },
+    {
+     "a": "Border Terrier",
+     "alt": [
+      "Border"
+     ]
+    },
+    {
+     "a": "Bull Terrier"
+    },
+    {
+     "a": "Cairn Terrier",
+     "alt": [
+      "Cairn"
+     ]
+    },
+    {
+     "a": "Dandie Dinmont",
+     "alt": [
+      "Dandie Dinmont Terrier"
+     ]
+    },
+    {
+     "a": "Fox Terrier",
+     "alt": [
+      "Wire Fox Terrier",
+      "Smooth Fox Terrier"
+     ]
+    },
+    {
+     "a": "Irish Terrier"
+    },
+    {
+     "a": "Jack Russell",
+     "alt": [
+      "Jack Russell Terrier"
+     ]
+    },
+    {
+     "a": "Parson Russell Terrier",
+     "alt": [
+      "Parson Russell"
+     ]
+    },
+    {
+     "a": "Russell Terrier"
+    },
+    {
+     "a": "Kerry Blue Terrier",
+     "alt": [
+      "Kerry Blue"
+     ]
+    },
+    {
+     "a": "Lakeland Terrier",
+     "alt": [
+      "Lakeland"
+     ]
+    },
+    {
+     "a": "Manchester Terrier"
+    },
+    {
+     "a": "Miniature Schnauzer",
+     "alt": [
+      "Schnauzer"
+     ]
+    },
+    {
+     "a": "Norfolk Terrier",
+     "alt": [
+      "Norfolk"
+     ]
+    },
+    {
+     "a": "Norwich Terrier",
+     "alt": [
+      "Norwich"
+     ]
+    },
+    {
+     "a": "Rat Terrier",
+     "alt": [
+      "Rat terrier"
+     ]
+    },
+    {
+     "a": "Scottish Terrier",
+     "alt": [
+      "Scottie",
+      "Scotty"
+     ]
+    },
+    {
+     "a": "Sealyham Terrier",
+     "alt": [
+      "Sealyham"
+     ]
+    },
+    {
+     "a": "Skye Terrier",
+     "alt": [
+      "Skye"
+     ]
+    },
+    {
+     "a": "Soft-Coated Wheaten Terrier",
+     "alt": [
+      "Wheaten Terrier",
+      "Wheaten"
+     ]
+    },
+    {
+     "a": "Staffordshire Bull Terrier",
+     "alt": [
+      "Staffy",
+      "Staffie",
+      "Staffordshire"
+     ]
+    },
+    {
+     "a": "Welsh Terrier"
+    },
+    {
+     "a": "West Highland White Terrier",
+     "alt": [
+      "Westie",
+      "West Highland"
+     ]
+    },
+    {
+     "a": "Yorkshire Terrier",
+     "alt": [
+      "Yorkie"
+     ]
+    },
+    {
+     "a": "Boston Terrier"
+    },
+    {
+     "a": "American Pit Bull Terrier",
+     "alt": [
+      "Pit Bull",
+      "Pitbull"
+     ]
+    },
+    {
+     "a": "Silky Terrier",
+     "alt": [
+      "Australian Silky Terrier"
+     ]
+    },
+    {
+     "a": "Tibetan Terrier"
+    },
+    {
+     "a": "Patterdale Terrier",
+     "alt": [
+      "Patterdale"
+     ]
+    },
+    {
+     "a": "Cesky Terrier"
+    },
+    {
+     "a": "Glen of Imaal Terrier"
+    },
+    {
+     "a": "Toy Fox Terrier"
+    },
+    {
+     "a": "Black Russian Terrier"
+    },
+    {
+     "a": "Bull Terrier Miniature",
+     "alt": [
+      "Miniature Bull Terrier"
+     ]
+    },
+    {
+     "a": "Afghan Hound",
+     "alt": [
+      "Afghan"
+     ]
+    },
+    {
+     "a": "Basenji"
+    },
+    {
+     "a": "Basset Hound",
+     "alt": [
+      "Basset"
+     ]
+    },
+    {
+     "a": "Beagle"
+    },
+    {
+     "a": "Bloodhound"
+    },
+    {
+     "a": "Borzoi",
+     "alt": [
+      "Russian Wolfhound"
+     ]
+    },
+    {
+     "a": "Dachshund",
+     "alt": [
+      "Wiener dog",
+      "Sausage dog",
+      "Doxie"
+     ]
+    },
+    {
+     "a": "Foxhound",
+     "alt": [
+      "American Foxhound",
+      "English Foxhound"
+     ]
+    },
+    {
+     "a": "Greyhound"
+    },
+    {
+     "a": "Ibizan Hound"
+    },
+    {
+     "a": "Irish Wolfhound",
+     "alt": [
+      "Wolfhound"
+     ]
+    },
+    {
+     "a": "Norwegian Elkhound",
+     "alt": [
+      "Elkhound"
+     ]
+    },
+    {
+     "a": "Otterhound"
+    },
+    {
+     "a": "Pharaoh Hound"
+    },
+    {
+     "a": "Rhodesian Ridgeback",
+     "alt": [
+      "Ridgeback"
+     ]
+    },
+    {
+     "a": "Saluki"
+    },
+    {
+     "a": "Scottish Deerhound",
+     "alt": [
+      "Deerhound"
+     ]
+    },
+    {
+     "a": "Whippet"
+    },
+    {
+     "a": "Coonhound",
+     "alt": [
+      "Black and Tan Coonhound",
+      "Bluetick Coonhound",
+      "Bluetick",
+      "Redbone Coonhound",
+      "Redbone",
+      "Treeing Walker Coonhound",
+      "English Coonhound"
+     ]
+    },
+    {
+     "a": "Harrier"
+    },
+    {
+     "a": "Plott",
+     "alt": [
+      "Plott Hound"
+     ]
+    },
+    {
+     "a": "Petit Basset Griffon Vendeen",
+     "alt": [
+      "PBGV"
+     ]
+    },
+    {
+     "a": "Grand Basset Griffon Vendeen"
+    },
+    {
+     "a": "Azawakh"
+    },
+    {
+     "a": "Sloughi"
+    },
+    {
+     "a": "Italian Greyhound"
+    },
+    {
+     "a": "Cirneco dell'Etna"
+    },
+    {
+     "a": "Portuguese Podengo"
+    },
+    {
+     "a": "Norwegian Lundehund"
+    },
+    {
+     "a": "Thai Ridgeback"
+    },
+    {
+     "a": "Bavarian Mountain Hound"
+    },
+    {
+     "a": "Hanoverian Scenthound"
+    },
+    {
+     "a": "Lurcher"
+    },
+    {
+     "a": "Longdog"
+    },
+    {
+     "a": "Galgo",
+     "alt": [
+      "Spanish Greyhound"
+     ]
+    },
+    {
+     "a": "Chart Polski"
+    },
+    {
+     "a": "Kerry Beagle"
+    },
+    {
+     "a": "Harrier hound"
+    },
+    {
+     "a": "Basset Fauve de Bretagne"
+    },
+    {
+     "a": "Grand Bleu de Gascogne"
+    },
+    {
+     "a": "Catahoula",
+     "alt": [
+      "Catahoula Leopard Dog"
+     ]
+    },
+    {
+     "a": "Mountain Cur"
+    },
+    {
+     "a": "Black Mouth Cur"
+    },
+    {
+     "a": "Leopard Cur"
+    },
+    {
+     "a": "Treeing Tennessee Brindle"
+    },
+    {
+     "a": "American Leopard Hound"
+    },
+    {
+     "a": "Jagdterrier",
+     "alt": [
+      "German Hunting Terrier"
+     ]
+    },
+    {
+     "a": "Japanese Terrier"
+    },
+    {
+     "a": "Brazilian Terrier"
+    },
+    {
+     "a": "Kromfohrlander"
+    },
+    {
+     "a": "Affenpinscher"
+    },
+    {
+     "a": "Feist"
+    },
+    {
+     "a": "Teddy Roosevelt Terrier"
+    }
+   ]
+  },
+  {
+   "id": "romance",
+   "text": "A Romance language",
+   "topic": "Words & language",
+   "answers": [
+    {
+     "a": "Spanish",
+     "alt": [
+      "Castilian"
+     ]
+    },
+    {
+     "a": "Portuguese"
+    },
+    {
+     "a": "French"
+    },
+    {
+     "a": "Italian"
+    },
+    {
+     "a": "Romanian"
+    },
+    {
+     "a": "Catalan"
+    },
+    {
+     "a": "Galician"
+    },
+    {
+     "a": "Occitan",
+     "alt": [
+      "Provençal",
+      "Provencal"
+     ]
+    },
+    {
+     "a": "Sardinian"
+    },
+    {
+     "a": "Romansh"
+    },
+    {
+     "a": "Corsican"
+    },
+    {
+     "a": "Aromanian"
+    },
+    {
+     "a": "Ladino"
+    },
+    {
+     "a": "Friulian"
+    },
+    {
+     "a": "Walloon"
+    },
+    {
+     "a": "Latin"
+    },
+    {
+     "a": "Moldovan"
+    },
+    {
+     "a": "Asturian"
+    },
+    {
+     "a": "Aragonese"
+    },
+    {
+     "a": "Neapolitan"
+    },
+    {
+     "a": "Sicilian"
+    },
+    {
+     "a": "Venetian"
+    },
+    {
+     "a": "Haitian Creole"
+    }
+   ]
+  },
+  {
+   "id": "breads",
+   "text": "A type of bread",
+   "topic": "Food & drink",
+   "answers": [
+    {
+     "a": "Baguette"
+    },
+    {
+     "a": "Ciabatta"
+    },
+    {
+     "a": "Focaccia"
+    },
+    {
+     "a": "Sourdough"
+    },
+    {
+     "a": "Rye"
+    },
+    {
+     "a": "Pumpernickel"
+    },
+    {
+     "a": "Brioche"
+    },
+    {
+     "a": "Challah"
+    },
+    {
+     "a": "Naan"
+    },
+    {
+     "a": "Pita",
+     "alt": [
+      "Pitta"
+     ]
+    },
+    {
+     "a": "Tortilla"
+    },
+    {
+     "a": "Bagel"
+    },
+    {
+     "a": "Croissant"
+    },
+    {
+     "a": "Pretzel"
+    },
+    {
+     "a": "Cornbread"
+    },
+    {
+     "a": "Soda bread"
+    },
+    {
+     "a": "Multigrain"
+    },
+    {
+     "a": "Whole wheat",
+     "alt": [
+      "Wholemeal",
+      "Whole grain"
+     ]
+    },
+    {
+     "a": "White bread"
+    },
+    {
+     "a": "Matzo",
+     "alt": [
+      "Matzah",
+      "Matzoh"
+     ]
+    },
+    {
+     "a": "Lavash"
+    },
+    {
+     "a": "Injera"
+    },
+    {
+     "a": "Chapati",
+     "alt": [
+      "Roti"
+     ]
+    },
+    {
+     "a": "Paratha"
+    },
+    {
+     "a": "Puri"
+    },
+    {
+     "a": "Arepa"
+    },
+    {
+     "a": "Bao"
+    },
+    {
+     "a": "Mantou"
+    },
+    {
+     "a": "Flatbread"
+    },
+    {
+     "a": "Banana bread"
+    },
+    {
+     "a": "Zucchini bread"
+    },
+    {
+     "a": "Monkey bread"
+    },
+    {
+     "a": "Pandesal",
+     "alt": [
+      "Pan de sal"
+     ]
+    },
+    {
+     "a": "Concha",
+     "alt": [
+      "Pan dulce"
+     ]
+    },
+    {
+     "a": "Stollen"
+    },
+    {
+     "a": "Panettone"
+    },
+    {
+     "a": "Pandoro"
+    },
+    {
+     "a": "Babka"
+    },
+    {
+     "a": "Bialy"
+    },
+    {
+     "a": "English muffin"
+    },
+    {
+     "a": "Crumpet"
+    },
+    {
+     "a": "Scone"
+    },
+    {
+     "a": "Biscuit"
+    },
+    {
+     "a": "Damper"
+    },
+    {
+     "a": "Fougasse"
+    },
+    {
+     "a": "Pain de mie"
+    },
+    {
+     "a": "Kaiser roll"
+    },
+    {
+     "a": "Hoagie roll",
+     "alt": [
+      "Hoagie"
+     ]
+    },
+    {
+     "a": "Brown bread"
+    },
+    {
+     "a": "Ezekiel bread"
+    },
+    {
+     "a": "Potato bread"
+    },
+    {
+     "a": "Milk bread",
+     "alt": [
+      "Shokupan",
+      "Hokkaido milk bread"
+     ]
+    },
+    {
+     "a": "Pain au chocolat"
+    },
+    {
+     "a": "Bannock"
+    },
+    {
+     "a": "Johnnycake"
+    },
+    {
+     "a": "Hushpuppy",
+     "alt": [
+      "Hush puppies"
+     ]
+    },
+    {
+     "a": "Fry bread"
+    },
+    {
+     "a": "Simit"
+    },
+    {
+     "a": "Khachapuri"
+    },
+    {
+     "a": "Kulcha"
+    },
+    {
+     "a": "Bhatura"
+    },
+    {
+     "a": "Crispbread",
+     "alt": [
+      "Knäckebröd",
+      "Knackebrod"
+     ]
+    },
+    {
+     "a": "Rugbrød",
+     "alt": [
+      "Rugbrod"
+     ]
+    },
+    {
+     "a": "Grissini",
+     "alt": [
+      "Breadsticks"
+     ]
+    },
+    {
+     "a": "Hot cross bun"
+    },
+    {
+     "a": "Pan de muerto"
+    },
+    {
+     "a": "Garlic bread"
+    },
+    {
+     "a": "Toast"
+    },
+    {
+     "a": "Sandwich bread"
+    },
+    {
+     "a": "Dinner roll",
+     "alt": [
+      "Roll"
+     ]
+    },
+    {
+     "a": "Hamburger bun",
+     "alt": [
+      "Bun"
+     ]
+    },
+    {
+     "a": "Hot dog bun"
+    },
+    {
+     "a": "Sesame bread"
+    },
+    {
+     "a": "Kalach"
+    },
+    {
+     "a": "Borodinsky"
+    },
+    {
+     "a": "Pullman loaf"
+    },
+    {
+     "a": "Cinnamon raisin bread",
+     "alt": [
+      "Raisin bread"
+     ]
+    },
+    {
+     "a": "Fruit bread"
+    },
+    {
+     "a": "Pain d'épices"
+    },
+    {
+     "a": "Gingerbread"
+    },
+    {
+     "a": "Spelt bread"
+    },
+    {
+     "a": "Gluten-free bread"
+    },
+    {
+     "a": "Sprouted bread"
+    },
+    {
+     "a": "Pane carasau"
+    },
+    {
+     "a": "Piadina"
+    },
+    {
+     "a": "Pane di Altamura"
+    },
+    {
+     "a": "Cornish split"
+    },
+    {
+     "a": "Bara brith"
+    },
+    {
+     "a": "Barmbrack"
+    },
+    {
+     "a": "Farl"
+    },
+    {
+     "a": "Stottie cake"
+    },
+    {
+     "a": "Teacake"
+    },
+    {
+     "a": "Lardy cake"
+    },
+    {
+     "a": "Chelsea bun"
+    },
+    {
+     "a": "Sally Lunn"
+    },
+    {
+     "a": "Puff puff"
+    },
+    {
+     "a": "Mandazi"
+    },
+    {
+     "a": "Ciabattina"
+    },
+    {
+     "a": "Pita pocket"
+    },
+    {
+     "a": "Pide"
+    },
+    {
+     "a": "Barbari"
+    },
+    {
+     "a": "Sangak"
+    },
+    {
+     "a": "Taftoon"
+    },
+    {
+     "a": "Tandoori roti"
+    },
+    {
+     "a": "Malawach"
+    },
+    {
+     "a": "Jachnun"
+    },
+    {
+     "a": "Kubaneh"
+    },
+    {
+     "a": "Laffa"
+    },
+    {
+     "a": "Sopaipilla"
+    },
+    {
+     "a": "Bolillo"
+    },
+    {
+     "a": "Telera"
+    },
+    {
+     "a": "Pan de coco"
+    },
+    {
+     "a": "Pão de queijo",
+     "alt": [
+      "Pao de queijo",
+      "Cheese bread"
+     ]
+    },
+    {
+     "a": "Chipa"
+    },
+    {
+     "a": "Cuban bread"
+    },
+    {
+     "a": "Anadama"
+    },
+    {
+     "a": "Sally Lunn bun"
+    },
+    {
+     "a": "Philly soft pretzel"
+    },
+    {
+     "a": "Beer bread"
+    },
+    {
+     "a": "Irish soda bread"
+    },
+    {
+     "a": "Wonder bread"
+    }
+   ]
+  },
+  {
+   "id": "japanese-food",
+   "text": "A Japanese dish or food",
+   "topic": "Food & drink",
+   "answers": [
+    {
+     "a": "Sushi"
+    },
+    {
+     "a": "Sashimi"
+    },
+    {
+     "a": "Ramen"
+    },
+    {
+     "a": "Udon"
+    },
+    {
+     "a": "Soba"
+    },
+    {
+     "a": "Tempura"
+    },
+    {
+     "a": "Teriyaki"
+    },
+    {
+     "a": "Tonkatsu"
+    },
+    {
+     "a": "Katsu"
+    },
+    {
+     "a": "Yakitori"
+    },
+    {
+     "a": "Miso soup",
+     "alt": [
+      "Miso"
+     ]
+    },
+    {
+     "a": "Edamame"
+    },
+    {
+     "a": "Gyoza"
+    },
+    {
+     "a": "Onigiri",
+     "alt": [
+      "Rice ball"
+     ]
+    },
+    {
+     "a": "Okonomiyaki"
+    },
+    {
+     "a": "Takoyaki"
+    },
+    {
+     "a": "Sukiyaki"
+    },
+    {
+     "a": "Shabu-shabu",
+     "alt": [
+      "Shabu shabu"
+     ]
+    },
+    {
+     "a": "Donburi"
+    },
+    {
+     "a": "Katsudon"
+    },
+    {
+     "a": "Oyakodon"
+    },
+    {
+     "a": "Gyudon"
+    },
+    {
+     "a": "Mochi"
+    },
+    {
+     "a": "Dorayaki"
+    },
+    {
+     "a": "Taiyaki"
+    },
+    {
+     "a": "Wagashi"
+    },
+    {
+     "a": "Natto"
+    },
+    {
+     "a": "Tofu"
+    },
+    {
+     "a": "Wasabi"
+    },
+    {
+     "a": "Nori"
+    },
+    {
+     "a": "Unagi"
+    },
+    {
+     "a": "Bento"
+    },
+    {
+     "a": "Yakisoba"
+    },
+    {
+     "a": "Karaage"
+    },
+    {
+     "a": "Japanese curry",
+     "alt": [
+      "Curry rice",
+      "Kare raisu"
+     ]
+    },
+    {
+     "a": "Omurice"
+    },
+    {
+     "a": "Matcha"
+    },
+    {
+     "a": "Sake"
+    },
+    {
+     "a": "Tamagoyaki",
+     "alt": [
+      "Tamago"
+     ]
+    },
+    {
+     "a": "Chawanmushi"
+    },
+    {
+     "a": "Oden"
+    },
+    {
+     "a": "Nikujaga"
+    },
+    {
+     "a": "Kaiseki"
+    },
+    {
+     "a": "Tsukemen"
+    },
+    {
+     "a": "Temaki",
+     "alt": [
+      "Hand roll"
+     ]
+    },
+    {
+     "a": "Maki",
+     "alt": [
+      "Makizushi"
+     ]
+    },
+    {
+     "a": "Nigiri"
+    },
+    {
+     "a": "Chirashi"
+    },
+    {
+     "a": "Furikake"
+    },
+    {
+     "a": "Ponzu"
+    },
+    {
+     "a": "Dashi"
+    },
+    {
+     "a": "Panko"
+    },
+    {
+     "a": "Wagyu",
+     "alt": [
+      "Kobe beef"
+     ]
+    },
+    {
+     "a": "Mentaiko"
+    },
+    {
+     "a": "Ikura"
+    },
+    {
+     "a": "Uni"
+    },
+    {
+     "a": "Hiyashi chuka"
+    },
+    {
+     "a": "Somen"
+    },
+    {
+     "a": "Zaru soba"
+    },
+    {
+     "a": "Yakiniku"
+    },
+    {
+     "a": "Monjayaki"
+    },
+    {
+     "a": "Kushikatsu"
+    },
+    {
+     "a": "Gyukatsu"
+    },
+    {
+     "a": "Dango"
+    },
+    {
+     "a": "Anpan"
+    },
+    {
+     "a": "Melonpan",
+     "alt": [
+      "Melon pan"
+     ]
+    },
+    {
+     "a": "Castella"
+    },
+    {
+     "a": "Senbei"
+    },
+    {
+     "a": "Katsu curry"
+    },
+    {
+     "a": "Ochazuke"
+    },
+    {
+     "a": "Umeboshi"
+    },
+    {
+     "a": "Tsukemono"
+    },
+    {
+     "a": "Takuan"
+    },
+    {
+     "a": "Kombu"
+    },
+    {
+     "a": "Wakame"
+    },
+    {
+     "a": "Hijiki"
+    },
+    {
+     "a": "Ebi fry"
+    },
+    {
+     "a": "Tonjiru"
+    },
+    {
+     "a": "Sanma"
+    },
+    {
+     "a": "Saba"
+    },
+    {
+     "a": "Hamachi"
+    },
+    {
+     "a": "Toro"
+    },
+    {
+     "a": "Inari",
+     "alt": [
+      "Inarizushi"
+     ]
+    },
+    {
+     "a": "Futomaki"
+    },
+    {
+     "a": "Kappa maki"
+    },
+    {
+     "a": "Tekka maki"
+    },
+    {
+     "a": "California roll"
+    },
+    {
+     "a": "Shoyu",
+     "alt": [
+      "Soy sauce"
+     ]
+    },
+    {
+     "a": "Mirin"
+    },
+    {
+     "a": "Ramune"
+    },
+    {
+     "a": "Kakigori"
+    },
+    {
+     "a": "Anmitsu"
+    },
+    {
+     "a": "Warabimochi"
+    },
+    {
+     "a": "Daifuku"
+    },
+    {
+     "a": "Yokan"
+    },
+    {
+     "a": "Manju"
+    },
+    {
+     "a": "Imagawayaki"
+    },
+    {
+     "a": "Karinto"
+    },
+    {
+     "a": "Shiokara"
+    },
+    {
+     "a": "Agedashi tofu"
+    },
+    {
+     "a": "Hiyayakko"
+    },
+    {
+     "a": "Kitsune udon"
+    },
+    {
+     "a": "Tanuki soba"
+    },
+    {
+     "a": "Nabe"
+    },
+    {
+     "a": "Chanko nabe"
+    },
+    {
+     "a": "Yudofu"
+    },
+    {
+     "a": "Motsunabe"
+    },
+    {
+     "a": "Karē"
+    },
+    {
+     "a": "Hayashi rice"
+    },
+    {
+     "a": "Korokke"
+    },
+    {
+     "a": "Menchi katsu"
+    },
+    {
+     "a": "Hambagu",
+     "alt": [
+      "Hamburg steak"
+     ]
+    },
+    {
+     "a": "Napolitan"
+    },
+    {
+     "a": "Mabo dofu"
+    },
+    {
+     "a": "Champon"
+    },
+    {
+     "a": "Sara udon"
+    },
+    {
+     "a": "Hoto"
+    },
+    {
+     "a": "Kiritanpo"
+    },
+    {
+     "a": "Basashi"
+    },
+    {
+     "a": "Fugu"
+    },
+    {
+     "a": "Ika"
+    },
+    {
+     "a": "Tako"
+    },
+    {
+     "a": "Kani"
+    },
+    {
+     "a": "Ebi"
+    },
+    {
+     "a": "Sake kasu"
+    },
+    {
+     "a": "Amazake"
+    },
+    {
+     "a": "Shochu"
+    },
+    {
+     "a": "Umeshu"
+    },
+    {
+     "a": "Hojicha"
+    },
+    {
+     "a": "Genmaicha"
+    },
+    {
+     "a": "Sencha"
+    },
+    {
+     "a": "Gyokuro"
+    },
+    {
+     "a": "Yuzu"
+    },
+    {
+     "a": "Shiso"
+    },
+    {
+     "a": "Sansho"
+    },
+    {
+     "a": "Shichimi"
+    },
+    {
+     "a": "Kewpie",
+     "alt": [
+      "Japanese mayo"
+     ]
+    },
+    {
+     "a": "Tonkatsu sauce"
+    },
+    {
+     "a": "Okonomi sauce"
+    },
+    {
+     "a": "Kare pan"
+    }
+   ]
+  },
+  {
+   "id": "ivy",
+   "text": "An Ivy League school",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Brown"
+    },
+    {
+     "a": "Columbia"
+    },
+    {
+     "a": "Cornell"
+    },
+    {
+     "a": "Dartmouth"
+    },
+    {
+     "a": "Harvard"
+    },
+    {
+     "a": "University of Pennsylvania",
+     "alt": [
+      "Penn",
+      "UPenn"
+     ]
+    },
+    {
+     "a": "Princeton"
+    },
+    {
+     "a": "Yale"
+    }
+   ]
+  },
+  {
+   "id": "borders-germany",
+   "text": "A country that borders Germany",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Austria"
+    },
+    {
+     "a": "Belgium"
+    },
+    {
+     "a": "Czechia",
+     "alt": [
+      "Czech Republic"
+     ]
+    },
+    {
+     "a": "Denmark"
+    },
+    {
+     "a": "France"
+    },
+    {
+     "a": "Luxembourg"
+    },
+    {
+     "a": "Netherlands",
+     "alt": [
+      "Holland"
+     ]
+    },
+    {
+     "a": "Poland"
+    },
+    {
+     "a": "Switzerland"
+    }
+   ]
+  },
+  {
+   "id": "st-atlantic",
+   "text": "A US state on the Atlantic coast",
+   "topic": "United States",
+   "answers": [
+    {
+     "a": "Maine"
+    },
+    {
+     "a": "New Hampshire"
+    },
+    {
+     "a": "Massachusetts"
+    },
+    {
+     "a": "Rhode Island"
+    },
+    {
+     "a": "Connecticut"
+    },
+    {
+     "a": "New York"
+    },
+    {
+     "a": "New Jersey"
+    },
+    {
+     "a": "Delaware"
+    },
+    {
+     "a": "Maryland"
+    },
+    {
+     "a": "Virginia"
+    },
+    {
+     "a": "North Carolina"
+    },
+    {
+     "a": "South Carolina"
+    },
+    {
+     "a": "Georgia"
+    },
+    {
+     "a": "Florida"
+    }
+   ]
+  },
+  {
+   "id": "realms",
+   "text": "A country with King Charles III as head of state",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "United Kingdom",
+     "alt": [
+      "UK",
+      "Britain",
+      "Great Britain",
+      "England"
+     ]
+    },
+    {
+     "a": "Canada"
+    },
+    {
+     "a": "Australia"
+    },
+    {
+     "a": "New Zealand"
+    },
+    {
+     "a": "Jamaica"
+    },
+    {
+     "a": "Antigua and Barbuda",
+     "alt": [
+      "Antigua"
+     ]
+    },
+    {
+     "a": "The Bahamas",
+     "alt": [
+      "Bahamas"
+     ]
+    },
+    {
+     "a": "Belize"
+    },
+    {
+     "a": "Grenada"
+    },
+    {
+     "a": "Papua New Guinea",
+     "alt": [
+      "PNG"
+     ]
+    },
+    {
+     "a": "Saint Kitts and Nevis",
+     "alt": [
+      "St Kitts and Nevis",
+      "St Kitts"
+     ]
+    },
+    {
+     "a": "Saint Lucia",
+     "alt": [
+      "St Lucia"
+     ]
+    },
+    {
+     "a": "Saint Vincent and the Grenadines",
+     "alt": [
+      "St Vincent"
+     ]
+    },
+    {
+     "a": "Solomon Islands"
+    },
+    {
+     "a": "Tuvalu"
+    }
+   ]
+  },
+  {
+   "id": "oceania",
+   "text": "A country in Oceania",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Australia"
+    },
+    {
+     "a": "Fiji"
+    },
+    {
+     "a": "Kiribati"
+    },
+    {
+     "a": "Marshall Islands"
+    },
+    {
+     "a": "Micronesia"
+    },
+    {
+     "a": "Nauru"
+    },
+    {
+     "a": "New Zealand"
+    },
+    {
+     "a": "Palau"
+    },
+    {
+     "a": "Papua New Guinea",
+     "alt": [
+      "PNG"
+     ]
+    },
+    {
+     "a": "Samoa"
+    },
+    {
+     "a": "Solomon Islands"
+    },
+    {
+     "a": "Tonga"
+    },
+    {
+     "a": "Tuvalu"
+    },
+    {
+     "a": "Vanuatu"
+    }
+   ]
+  }
+ ],
+ "bonusWord": "brochure"
+}
