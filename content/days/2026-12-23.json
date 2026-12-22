@@ -1,0 +1,9798 @@
+{
+ "prompts": [
+  {
+   "id": "inventors",
+   "text": "A famous inventor (last name is fine)",
+   "topic": "Science & nature",
+   "answers": [
+    {
+     "a": "Thomas Edison",
+     "alt": [
+      "Edison"
+     ]
+    },
+    {
+     "a": "Alexander Graham Bell",
+     "alt": [
+      "Bell"
+     ]
+    },
+    {
+     "a": "Nikola Tesla",
+     "alt": [
+      "Tesla"
+     ]
+    },
+    {
+     "a": "Wright brothers",
+     "alt": [
+      "Wright",
+      "Orville Wright",
+      "Wilbur Wright"
+     ]
+    },
+    {
+     "a": "Henry Ford",
+     "alt": [
+      "Ford"
+     ]
+    },
+    {
+     "a": "Benjamin Franklin",
+     "alt": [
+      "Franklin"
+     ]
+    },
+    {
+     "a": "Samuel Morse",
+     "alt": [
+      "Morse"
+     ]
+    },
+    {
+     "a": "James Watt",
+     "alt": [
+      "Watt"
+     ]
+    },
+    {
+     "a": "Johannes Gutenberg",
+     "alt": [
+      "Gutenberg"
+     ]
+    },
+    {
+     "a": "Eli Whitney",
+     "alt": [
+      "Whitney"
+     ]
+    },
+    {
+     "a": "Guglielmo Marconi",
+     "alt": [
+      "Marconi"
+     ]
+    },
+    {
+     "a": "Robert Fulton",
+     "alt": [
+      "Fulton"
+     ]
+    },
+    {
+     "a": "Cyrus McCormick",
+     "alt": [
+      "McCormick"
+     ]
+    },
+    {
+     "a": "Charles Goodyear",
+     "alt": [
+      "Goodyear"
+     ]
+    },
+    {
+     "a": "Samuel Colt",
+     "alt": [
+      "Colt"
+     ]
+    },
+    {
+     "a": "Isaac Singer",
+     "alt": [
+      "Singer"
+     ]
+    },
+    {
+     "a": "Elisha Otis",
+     "alt": [
+      "Otis"
+     ]
+    },
+    {
+     "a": "George Westinghouse",
+     "alt": [
+      "Westinghouse"
+     ]
+    },
+    {
+     "a": "George Eastman",
+     "alt": [
+      "Eastman"
+     ]
+    },
+    {
+     "a": "Rudolf Diesel",
+     "alt": [
+      "Diesel"
+     ]
+    },
+    {
+     "a": "Gottlieb Daimler",
+     "alt": [
+      "Daimler"
+     ]
+    },
+    {
+     "a": "Karl Benz",
+     "alt": [
+      "Benz"
+     ]
+    },
+    {
+     "a": "Alfred Nobel",
+     "alt": [
+      "Nobel"
+     ]
+    },
+    {
+     "a": "Galileo"
+    },
+    {
+     "a": "Leonardo da Vinci",
+     "alt": [
+      "Leonardo",
+      "da Vinci"
+     ]
+    },
+    {
+     "a": "Archimedes"
+    },
+    {
+     "a": "Charles Babbage",
+     "alt": [
+      "Babbage"
+     ]
+    },
+    {
+     "a": "Ada Lovelace",
+     "alt": [
+      "Lovelace"
+     ]
+    },
+    {
+     "a": "Alan Turing",
+     "alt": [
+      "Turing"
+     ]
+    },
+    {
+     "a": "Tim Berners-Lee",
+     "alt": [
+      "Berners-Lee"
+     ]
+    },
+    {
+     "a": "Steve Jobs",
+     "alt": [
+      "Jobs"
+     ]
+    },
+    {
+     "a": "Steve Wozniak",
+     "alt": [
+      "Wozniak",
+      "Woz"
+     ]
+    },
+    {
+     "a": "Bill Gates",
+     "alt": [
+      "Gates"
+     ]
+    },
+    {
+     "a": "Elon Musk",
+     "alt": [
+      "Musk"
+     ]
+    },
+    {
+     "a": "James Dyson",
+     "alt": [
+      "Dyson"
+     ]
+    },
+    {
+     "a": "Dean Kamen",
+     "alt": [
+      "Kamen"
+     ]
+    },
+    {
+     "a": "John Logie Baird",
+     "alt": [
+      "Baird"
+     ]
+    },
+    {
+     "a": "Henry Bessemer",
+     "alt": [
+      "Bessemer"
+     ]
+    },
+    {
+     "a": "Richard Arkwright",
+     "alt": [
+      "Arkwright"
+     ]
+    },
+    {
+     "a": "James Hargreaves",
+     "alt": [
+      "Hargreaves"
+     ]
+    },
+    {
+     "a": "Edmund Cartwright",
+     "alt": [
+      "Cartwright"
+     ]
+    },
+    {
+     "a": "George Stephenson",
+     "alt": [
+      "Stephenson"
+     ]
+    },
+    {
+     "a": "Richard Trevithick",
+     "alt": [
+      "Trevithick"
+     ]
+    },
+    {
+     "a": "Michael Faraday",
+     "alt": [
+      "Faraday"
+     ]
+    },
+    {
+     "a": "Alessandro Volta",
+     "alt": [
+      "Volta"
+     ]
+    },
+    {
+     "a": "Luigi Galvani",
+     "alt": [
+      "Galvani"
+     ]
+    },
+    {
+     "a": "Lumiere brothers",
+     "alt": [
+      "Lumiere",
+      "Lumière"
+     ]
+    },
+    {
+     "a": "Louis Daguerre",
+     "alt": [
+      "Daguerre"
+     ]
+    },
+    {
+     "a": "Nicephore Niepce",
+     "alt": [
+      "Niepce",
+      "Niépce"
+     ]
+    },
+    {
+     "a": "Henry Fox Talbot",
+     "alt": [
+      "Fox Talbot",
+      "Talbot"
+     ]
+    },
+    {
+     "a": "Willis Carrier",
+     "alt": [
+      "Carrier"
+     ]
+    },
+    {
+     "a": "Clarence Birdseye",
+     "alt": [
+      "Birdseye"
+     ]
+    },
+    {
+     "a": "Hedy Lamarr",
+     "alt": [
+      "Lamarr"
+     ]
+    },
+    {
+     "a": "Stephanie Kwolek",
+     "alt": [
+      "Kwolek"
+     ]
+    },
+    {
+     "a": "Grace Hopper",
+     "alt": [
+      "Hopper"
+     ]
+    },
+    {
+     "a": "George Washington Carver",
+     "alt": [
+      "Carver"
+     ]
+    },
+    {
+     "a": "Lewis Latimer",
+     "alt": [
+      "Latimer"
+     ]
+    },
+    {
+     "a": "Garrett Morgan",
+     "alt": [
+      "Morgan"
+     ]
+    },
+    {
+     "a": "Madam C.J. Walker",
+     "alt": [
+      "Madam CJ Walker",
+      "Walker"
+     ]
+    },
+    {
+     "a": "Elijah McCoy",
+     "alt": [
+      "McCoy"
+     ]
+    },
+    {
+     "a": "Granville Woods",
+     "alt": [
+      "Woods"
+     ]
+    },
+    {
+     "a": "Charles Drew",
+     "alt": [
+      "Drew"
+     ]
+    },
+    {
+     "a": "Edwin Land",
+     "alt": [
+      "Land"
+     ]
+    },
+    {
+     "a": "Earl Tupper",
+     "alt": [
+      "Tupper"
+     ]
+    },
+    {
+     "a": "Frank Zamboni",
+     "alt": [
+      "Zamboni"
+     ]
+    },
+    {
+     "a": "Thomas Crapper",
+     "alt": [
+      "Crapper"
+     ]
+    },
+    {
+     "a": "King Gillette",
+     "alt": [
+      "Gillette"
+     ]
+    },
+    {
+     "a": "John Harvey Kellogg",
+     "alt": [
+      "Kellogg"
+     ]
+    },
+    {
+     "a": "John Pemberton",
+     "alt": [
+      "Pemberton"
+     ]
+    },
+    {
+     "a": "Levi Strauss",
+     "alt": [
+      "Strauss"
+     ]
+    },
+    {
+     "a": "Candido Jacuzzi",
+     "alt": [
+      "Jacuzzi"
+     ]
+    },
+    {
+     "a": "George Ferris",
+     "alt": [
+      "Ferris"
+     ]
+    },
+    {
+     "a": "Igor Sikorsky",
+     "alt": [
+      "Sikorsky"
+     ]
+    },
+    {
+     "a": "Robert Goddard",
+     "alt": [
+      "Goddard"
+     ]
+    },
+    {
+     "a": "Wernher von Braun",
+     "alt": [
+      "von Braun"
+     ]
+    },
+    {
+     "a": "Jacques Cousteau",
+     "alt": [
+      "Cousteau"
+     ]
+    },
+    {
+     "a": "Blaise Pascal",
+     "alt": [
+      "Pascal"
+     ]
+    },
+    {
+     "a": "Christiaan Huygens",
+     "alt": [
+      "Huygens"
+     ]
+    },
+    {
+     "a": "Robert Hooke",
+     "alt": [
+      "Hooke"
+     ]
+    },
+    {
+     "a": "Evangelista Torricelli",
+     "alt": [
+      "Torricelli"
+     ]
+    },
+    {
+     "a": "Daniel Fahrenheit",
+     "alt": [
+      "Fahrenheit"
+     ]
+    },
+    {
+     "a": "Bartolomeo Cristofori",
+     "alt": [
+      "Cristofori"
+     ]
+    },
+    {
+     "a": "Adolphe Sax",
+     "alt": [
+      "Sax"
+     ]
+    },
+    {
+     "a": "Robert Moog",
+     "alt": [
+      "Moog"
+     ]
+    },
+    {
+     "a": "Leo Fender",
+     "alt": [
+      "Fender"
+     ]
+    },
+    {
+     "a": "Les Paul"
+    },
+    {
+     "a": "Herman Hollerith",
+     "alt": [
+      "Hollerith"
+     ]
+    },
+    {
+     "a": "William Shockley",
+     "alt": [
+      "Shockley"
+     ]
+    },
+    {
+     "a": "Jack Kilby",
+     "alt": [
+      "Kilby"
+     ]
+    },
+    {
+     "a": "Robert Noyce",
+     "alt": [
+      "Noyce"
+     ]
+    },
+    {
+     "a": "Douglas Engelbart",
+     "alt": [
+      "Engelbart"
+     ]
+    },
+    {
+     "a": "Martin Cooper",
+     "alt": [
+      "Cooper"
+     ]
+    },
+    {
+     "a": "Christopher Sholes",
+     "alt": [
+      "Sholes"
+     ]
+    },
+    {
+     "a": "William Burroughs",
+     "alt": [
+      "Burroughs"
+     ]
+    },
+    {
+     "a": "James Ritty",
+     "alt": [
+      "Ritty"
+     ]
+    },
+    {
+     "a": "George Pullman",
+     "alt": [
+      "Pullman"
+     ]
+    },
+    {
+     "a": "John Deere",
+     "alt": [
+      "Deere"
+     ]
+    },
+    {
+     "a": "Hiram Maxim",
+     "alt": [
+      "Maxim"
+     ]
+    },
+    {
+     "a": "Richard Gatling",
+     "alt": [
+      "Gatling"
+     ]
+    },
+    {
+     "a": "Mikhail Kalashnikov",
+     "alt": [
+      "Kalashnikov"
+     ]
+    },
+    {
+     "a": "John Browning",
+     "alt": [
+      "Browning"
+     ]
+    },
+    {
+     "a": "Eliphalet Remington",
+     "alt": [
+      "Remington"
+     ]
+    },
+    {
+     "a": "Oliver Winchester",
+     "alt": [
+      "Winchester"
+     ]
+    },
+    {
+     "a": "Montgolfier brothers",
+     "alt": [
+      "Montgolfier"
+     ]
+    },
+    {
+     "a": "Louis Bleriot",
+     "alt": [
+      "Bleriot",
+      "Blériot"
+     ]
+    },
+    {
+     "a": "Otto Lilienthal",
+     "alt": [
+      "Lilienthal"
+     ]
+    },
+    {
+     "a": "Ferdinand von Zeppelin",
+     "alt": [
+      "Zeppelin"
+     ]
+    },
+    {
+     "a": "Frank Whittle",
+     "alt": [
+      "Whittle"
+     ]
+    },
+    {
+     "a": "John Harrison",
+     "alt": [
+      "Harrison"
+     ]
+    },
+    {
+     "a": "Joseph Swan",
+     "alt": [
+      "Swan"
+     ]
+    },
+    {
+     "a": "Philo Farnsworth",
+     "alt": [
+      "Farnsworth"
+     ]
+    },
+    {
+     "a": "Vladimir Zworykin",
+     "alt": [
+      "Zworykin"
+     ]
+    },
+    {
+     "a": "Lee de Forest",
+     "alt": [
+      "de Forest",
+      "DeForest"
+     ]
+    },
+    {
+     "a": "Edwin Armstrong",
+     "alt": [
+      "Armstrong"
+     ]
+    },
+    {
+     "a": "Reginald Fessenden",
+     "alt": [
+      "Fessenden"
+     ]
+    },
+    {
+     "a": "Elisha Gray",
+     "alt": [
+      "Gray"
+     ]
+    },
+    {
+     "a": "Joseph-Marie Jacquard",
+     "alt": [
+      "Jacquard"
+     ]
+    },
+    {
+     "a": "Louis Braille",
+     "alt": [
+      "Braille"
+     ]
+    },
+    {
+     "a": "Rene Laennec",
+     "alt": [
+      "Laennec"
+     ]
+    },
+    {
+     "a": "Willem Einthoven",
+     "alt": [
+      "Einthoven"
+     ]
+    },
+    {
+     "a": "Wilson Greatbatch",
+     "alt": [
+      "Greatbatch"
+     ]
+    },
+    {
+     "a": "Percy Spencer",
+     "alt": [
+      "Spencer"
+     ]
+    },
+    {
+     "a": "Art Fry",
+     "alt": [
+      "Fry"
+     ]
+    },
+    {
+     "a": "Spencer Silver",
+     "alt": [
+      "Silver"
+     ]
+    },
+    {
+     "a": "Ruth Wakefield",
+     "alt": [
+      "Wakefield"
+     ]
+    },
+    {
+     "a": "Josephine Cochrane",
+     "alt": [
+      "Cochrane"
+     ]
+    },
+    {
+     "a": "Mary Anderson",
+     "alt": [
+      "Anderson"
+     ]
+    },
+    {
+     "a": "Margaret Knight",
+     "alt": [
+      "Knight"
+     ]
+    },
+    {
+     "a": "Ole Kirk Christiansen",
+     "alt": [
+      "Christiansen"
+     ]
+    },
+    {
+     "a": "Ralph Baer",
+     "alt": [
+      "Baer"
+     ]
+    },
+    {
+     "a": "Nolan Bushnell",
+     "alt": [
+      "Bushnell"
+     ]
+    },
+    {
+     "a": "Shigeru Miyamoto",
+     "alt": [
+      "Miyamoto"
+     ]
+    },
+    {
+     "a": "Satoshi Nakamoto",
+     "alt": [
+      "Nakamoto"
+     ]
+    },
+    {
+     "a": "Vint Cerf",
+     "alt": [
+      "Cerf"
+     ]
+    },
+    {
+     "a": "Bob Kahn",
+     "alt": [
+      "Kahn"
+     ]
+    },
+    {
+     "a": "Ray Tomlinson",
+     "alt": [
+      "Tomlinson"
+     ]
+    },
+    {
+     "a": "Linus Torvalds",
+     "alt": [
+      "Torvalds"
+     ]
+    },
+    {
+     "a": "Dennis Ritchie",
+     "alt": [
+      "Ritchie"
+     ]
+    },
+    {
+     "a": "Ken Thompson",
+     "alt": [
+      "Thompson"
+     ]
+    },
+    {
+     "a": "Charles Kettering",
+     "alt": [
+      "Kettering"
+     ]
+    },
+    {
+     "a": "Thomas Midgley",
+     "alt": [
+      "Midgley"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spices",
+   "text": "A spice or dried herb",
+   "topic": "Food & drink",
+   "answers": [
+    {
+     "a": "Cinnamon"
+    },
+    {
+     "a": "Nutmeg"
+    },
+    {
+     "a": "Cloves",
+     "alt": [
+      "Clove"
+     ]
+    },
+    {
+     "a": "Ginger"
+    },
+    {
+     "a": "Turmeric"
+    },
+    {
+     "a": "Cumin"
+    },
+    {
+     "a": "Coriander"
+    },
+    {
+     "a": "Cardamom"
+    },
+    {
+     "a": "Paprika"
+    },
+    {
+     "a": "Cayenne"
+    },
+    {
+     "a": "Chili powder",
+     "alt": [
+      "Chilli powder",
+      "Chili flakes",
+      "Red pepper flakes",
+      "Chili"
+     ]
+    },
+    {
+     "a": "Black pepper",
+     "alt": [
+      "Pepper",
+      "Peppercorn",
+      "Peppercorns"
+     ]
+    },
+    {
+     "a": "White pepper"
+    },
+    {
+     "a": "Allspice"
+    },
+    {
+     "a": "Anise",
+     "alt": [
+      "Aniseed"
+     ]
+    },
+    {
+     "a": "Star anise"
+    },
+    {
+     "a": "Fennel",
+     "alt": [
+      "Fennel seed"
+     ]
+    },
+    {
+     "a": "Saffron"
+    },
+    {
+     "a": "Mace"
+    },
+    {
+     "a": "Mustard seed",
+     "alt": [
+      "Mustard"
+     ]
+    },
+    {
+     "a": "Fenugreek"
+    },
+    {
+     "a": "Sumac"
+    },
+    {
+     "a": "Caraway"
+    },
+    {
+     "a": "Celery seed",
+     "alt": [
+      "Celery salt"
+     ]
+    },
+    {
+     "a": "Dill"
+    },
+    {
+     "a": "Oregano"
+    },
+    {
+     "a": "Basil"
+    },
+    {
+     "a": "Thyme"
+    },
+    {
+     "a": "Rosemary"
+    },
+    {
+     "a": "Sage"
+    },
+    {
+     "a": "Bay leaf",
+     "alt": [
+      "Bay leaves",
+      "Bay"
+     ]
+    },
+    {
+     "a": "Parsley"
+    },
+    {
+     "a": "Marjoram"
+    },
+    {
+     "a": "Tarragon"
+    },
+    {
+     "a": "Mint"
+    },
+    {
+     "a": "Chives"
+    },
+    {
+     "a": "Garlic powder",
+     "alt": [
+      "Garlic"
+     ]
+    },
+    {
+     "a": "Onion powder"
+    },
+    {
+     "a": "Vanilla"
+    },
+    {
+     "a": "Juniper",
+     "alt": [
+      "Juniper berries"
+     ]
+    },
+    {
+     "a": "Za'atar",
+     "alt": [
+      "Zaatar"
+     ]
+    },
+    {
+     "a": "Garam masala"
+    },
+    {
+     "a": "Curry powder"
+    },
+    {
+     "a": "Five-spice",
+     "alt": [
+      "Chinese five spice",
+      "Five spice"
+     ]
+    },
+    {
+     "a": "Ras el hanout"
+    },
+    {
+     "a": "Herbes de Provence"
+    },
+    {
+     "a": "Old Bay"
+    },
+    {
+     "a": "Sesame",
+     "alt": [
+      "Sesame seeds"
+     ]
+    },
+    {
+     "a": "Poppy seed",
+     "alt": [
+      "Poppy seeds"
+     ]
+    },
+    {
+     "a": "Nigella",
+     "alt": [
+      "Black seed",
+      "Kalonji"
+     ]
+    },
+    {
+     "a": "Asafoetida",
+     "alt": [
+      "Hing"
+     ]
+    },
+    {
+     "a": "Ajwain",
+     "alt": [
+      "Carom"
+     ]
+    },
+    {
+     "a": "Galangal"
+    },
+    {
+     "a": "Lemongrass"
+    },
+    {
+     "a": "Kaffir lime leaves",
+     "alt": [
+      "Makrut lime leaves",
+      "Lime leaves"
+     ]
+    },
+    {
+     "a": "Annatto",
+     "alt": [
+      "Achiote"
+     ]
+    },
+    {
+     "a": "Sichuan pepper",
+     "alt": [
+      "Szechuan pepper"
+     ]
+    },
+    {
+     "a": "Grains of paradise"
+    },
+    {
+     "a": "Mahlab"
+    },
+    {
+     "a": "Long pepper"
+    },
+    {
+     "a": "Pink peppercorn",
+     "alt": [
+      "Pink pepper"
+     ]
+    },
+    {
+     "a": "Smoked paprika"
+    },
+    {
+     "a": "Chipotle"
+    },
+    {
+     "a": "Ancho"
+    },
+    {
+     "a": "Cilantro"
+    },
+    {
+     "a": "Lavender"
+    },
+    {
+     "a": "Savory"
+    },
+    {
+     "a": "Chervil"
+    },
+    {
+     "a": "Lovage"
+    },
+    {
+     "a": "Licorice",
+     "alt": [
+      "Liquorice"
+     ]
+    },
+    {
+     "a": "Tamarind"
+    },
+    {
+     "a": "Amchur",
+     "alt": [
+      "Amchoor"
+     ]
+    },
+    {
+     "a": "Berbere"
+    },
+    {
+     "a": "Harissa"
+    },
+    {
+     "a": "Jerk seasoning",
+     "alt": [
+      "Jerk"
+     ]
+    },
+    {
+     "a": "Italian seasoning"
+    },
+    {
+     "a": "Cajun seasoning",
+     "alt": [
+      "Cajun"
+     ]
+    },
+    {
+     "a": "Chili lime"
+    },
+    {
+     "a": "Taco seasoning"
+    },
+    {
+     "a": "Pumpkin pie spice",
+     "alt": [
+      "Pumpkin spice"
+     ]
+    },
+    {
+     "a": "Apple pie spice"
+    },
+    {
+     "a": "Poultry seasoning"
+    },
+    {
+     "a": "Lemon pepper"
+    },
+    {
+     "a": "Seasoned salt",
+     "alt": [
+      "Lawry's"
+     ]
+    },
+    {
+     "a": "Everything bagel seasoning"
+    },
+    {
+     "a": "Togarashi",
+     "alt": [
+      "Shichimi togarashi"
+     ]
+    },
+    {
+     "a": "Gochugaru"
+    },
+    {
+     "a": "Aleppo pepper"
+    },
+    {
+     "a": "Urfa biber"
+    },
+    {
+     "a": "Espelette",
+     "alt": [
+      "Piment d'Espelette"
+     ]
+    },
+    {
+     "a": "Saffron threads"
+    },
+    {
+     "a": "Dukkah"
+    },
+    {
+     "a": "Baharat"
+    },
+    {
+     "a": "Advieh"
+    },
+    {
+     "a": "Panch phoron"
+    },
+    {
+     "a": "Chaat masala"
+    },
+    {
+     "a": "Tandoori masala"
+    },
+    {
+     "a": "Mixed spice"
+    },
+    {
+     "a": "Quatre epices",
+     "alt": [
+      "Quatre épices"
+     ]
+    },
+    {
+     "a": "Epazote"
+    },
+    {
+     "a": "Culantro"
+    },
+    {
+     "a": "Shiso",
+     "alt": [
+      "Perilla"
+     ]
+    },
+    {
+     "a": "Curry leaves"
+    },
+    {
+     "a": "Pandan"
+    },
+    {
+     "a": "Wattleseed"
+    },
+    {
+     "a": "Anise myrtle"
+    },
+    {
+     "a": "Lemon myrtle"
+    },
+    {
+     "a": "Pepperleaf"
+    },
+    {
+     "a": "Kokum"
+    },
+    {
+     "a": "Black cardamom"
+    },
+    {
+     "a": "Cassia"
+    },
+    {
+     "a": "Ceylon cinnamon"
+    },
+    {
+     "a": "Szechuan"
+    },
+    {
+     "a": "Cubeb"
+    },
+    {
+     "a": "Grains of selim"
+    },
+    {
+     "a": "Sassafras",
+     "alt": [
+      "File",
+      "Filé"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ballets",
+   "text": "A famous ballet",
+   "topic": "Music & arts",
+   "answers": [
+    {
+     "a": "Swan Lake"
+    },
+    {
+     "a": "The Nutcracker",
+     "alt": [
+      "Nutcracker"
+     ]
+    },
+    {
+     "a": "The Sleeping Beauty",
+     "alt": [
+      "Sleeping Beauty"
+     ]
+    },
+    {
+     "a": "Giselle"
+    },
+    {
+     "a": "Coppelia",
+     "alt": [
+      "Coppélia"
+     ]
+    },
+    {
+     "a": "Romeo and Juliet"
+    },
+    {
+     "a": "Don Quixote"
+    },
+    {
+     "a": "La Bayadere",
+     "alt": [
+      "La Bayadère",
+      "Bayadere"
+     ]
+    },
+    {
+     "a": "The Firebird",
+     "alt": [
+      "Firebird"
+     ]
+    },
+    {
+     "a": "The Rite of Spring",
+     "alt": [
+      "Rite of Spring"
+     ]
+    },
+    {
+     "a": "Petrushka",
+     "alt": [
+      "Petrouchka"
+     ]
+    },
+    {
+     "a": "Les Sylphides"
+    },
+    {
+     "a": "La Sylphide"
+    },
+    {
+     "a": "Cinderella"
+    },
+    {
+     "a": "Spartacus"
+    },
+    {
+     "a": "Le Corsaire",
+     "alt": [
+      "Corsaire"
+     ]
+    },
+    {
+     "a": "Raymonda"
+    },
+    {
+     "a": "Paquita"
+    },
+    {
+     "a": "Apollo",
+     "alt": [
+      "Apollon musagète"
+     ]
+    },
+    {
+     "a": "Jewels"
+    },
+    {
+     "a": "Agon"
+    },
+    {
+     "a": "Serenade"
+    },
+    {
+     "a": "Carmen"
+    },
+    {
+     "a": "Manon"
+    },
+    {
+     "a": "Onegin"
+    },
+    {
+     "a": "Mayerling"
+    },
+    {
+     "a": "Bolero",
+     "alt": [
+      "Boléro"
+     ]
+    },
+    {
+     "a": "Appalachian Spring"
+    },
+    {
+     "a": "Rodeo"
+    },
+    {
+     "a": "Billy the Kid"
+    },
+    {
+     "a": "Fancy Free"
+    },
+    {
+     "a": "Daphnis and Chloe",
+     "alt": [
+      "Daphnis et Chloé"
+     ]
+    },
+    {
+     "a": "Afternoon of a Faun",
+     "alt": [
+      "L'Apres-midi d'un faune",
+      "Prelude to the Afternoon of a Faun"
+     ]
+    },
+    {
+     "a": "The Red Shoes",
+     "alt": [
+      "Red Shoes"
+     ]
+    },
+    {
+     "a": "Anastasia"
+    },
+    {
+     "a": "Alice's Adventures in Wonderland"
+    },
+    {
+     "a": "Peter and the Wolf"
+    },
+    {
+     "a": "Sylvia"
+    },
+    {
+     "a": "Pulcinella"
+    },
+    {
+     "a": "Les Noces"
+    },
+    {
+     "a": "The Dying Swan",
+     "alt": [
+      "Dying Swan"
+     ]
+    },
+    {
+     "a": "Scheherazade"
+    },
+    {
+     "a": "Le Spectre de la Rose",
+     "alt": [
+      "Spectre de la Rose"
+     ]
+    },
+    {
+     "a": "Marguerite and Armand"
+    },
+    {
+     "a": "The Lady of the Camellias"
+    },
+    {
+     "a": "La Fille Mal Gardee",
+     "alt": [
+      "La Fille mal gardée"
+     ]
+    },
+    {
+     "a": "The Prodigal Son",
+     "alt": [
+      "Prodigal Son"
+     ]
+    },
+    {
+     "a": "A Midsummer Night's Dream"
+    },
+    {
+     "a": "The Dream"
+    },
+    {
+     "a": "Symphony in C"
+    },
+    {
+     "a": "Concerto Barocco"
+    },
+    {
+     "a": "The Four Temperaments"
+    },
+    {
+     "a": "Theme and Variations"
+    },
+    {
+     "a": "Western Symphony"
+    },
+    {
+     "a": "Stars and Stripes"
+    },
+    {
+     "a": "Who Cares?"
+    },
+    {
+     "a": "In the Upper Room"
+    },
+    {
+     "a": "Push Comes to Shove"
+    },
+    {
+     "a": "Revelations"
+    },
+    {
+     "a": "Pillar of Fire"
+    },
+    {
+     "a": "Rubies"
+    },
+    {
+     "a": "Emeralds"
+    },
+    {
+     "a": "Diamonds"
+    },
+    {
+     "a": "The Taming of the Shrew"
+    },
+    {
+     "a": "The Winter's Tale"
+    },
+    {
+     "a": "Frankenstein"
+    },
+    {
+     "a": "Woolf Works"
+    },
+    {
+     "a": "Chroma"
+    },
+    {
+     "a": "Le Jeune Homme et la Mort"
+    },
+    {
+     "a": "Esmeralda"
+    },
+    {
+     "a": "La Esmeralda"
+    },
+    {
+     "a": "Le Train Bleu"
+    },
+    {
+     "a": "Parade"
+    },
+    {
+     "a": "The Green Table"
+    },
+    {
+     "a": "Dances at a Gathering"
+    },
+    {
+     "a": "The Cage"
+    },
+    {
+     "a": "Les Biches"
+    },
+    {
+     "a": "Song of the Earth"
+    },
+    {
+     "a": "The Merry Widow"
+    },
+    {
+     "a": "Nutcracker Suite"
+    },
+    {
+     "a": "Jeux"
+    },
+    {
+     "a": "L'Oiseau de feu"
+    },
+    {
+     "a": "The Rite"
+    },
+    {
+     "a": "Le Sacre du printemps",
+     "alt": [
+      "Sacre du printemps"
+     ]
+    },
+    {
+     "a": "The Steadfast Tin Soldier"
+    },
+    {
+     "a": "The Little Humpbacked Horse"
+    },
+    {
+     "a": "Laurencia"
+    },
+    {
+     "a": "The Flames of Paris"
+    },
+    {
+     "a": "The Fountain of Bakhchisarai"
+    },
+    {
+     "a": "The Stone Flower"
+    },
+    {
+     "a": "The Golden Age"
+    },
+    {
+     "a": "The Bright Stream"
+    },
+    {
+     "a": "Gayane"
+    }
+   ]
+  },
+  {
+   "id": "st-birds",
+   "text": "A US state bird",
+   "topic": "United States",
+   "answers": [
+    {
+     "a": "Northern Cardinal",
+     "alt": [
+      "Cardinal"
+     ]
+    },
+    {
+     "a": "Northern Mockingbird",
+     "alt": [
+      "Mockingbird"
+     ]
+    },
+    {
+     "a": "Western Meadowlark",
+     "alt": [
+      "Meadowlark"
+     ]
+    },
+    {
+     "a": "American Robin",
+     "alt": [
+      "Robin"
+     ]
+    },
+    {
+     "a": "American Goldfinch",
+     "alt": [
+      "Goldfinch",
+      "Eastern Goldfinch",
+      "Willow Goldfinch"
+     ]
+    },
+    {
+     "a": "Eastern Bluebird",
+     "alt": [
+      "Bluebird",
+      "Mountain Bluebird",
+      "Western Bluebird"
+     ]
+    },
+    {
+     "a": "Brown Thrasher",
+     "alt": [
+      "Thrasher"
+     ]
+    },
+    {
+     "a": "Yellowhammer",
+     "alt": [
+      "Northern Flicker"
+     ]
+    },
+    {
+     "a": "Willow Ptarmigan",
+     "alt": [
+      "Ptarmigan"
+     ]
+    },
+    {
+     "a": "Cactus Wren",
+     "alt": [
+      "Wren",
+      "Carolina Wren"
+     ]
+    },
+    {
+     "a": "California Quail",
+     "alt": [
+      "Quail"
+     ]
+    },
+    {
+     "a": "Lark Bunting"
+    },
+    {
+     "a": "Blue Hen",
+     "alt": [
+      "Blue Hen Chicken"
+     ]
+    },
+    {
+     "a": "Nene",
+     "alt": [
+      "Hawaiian Goose",
+      "Nēnē"
+     ]
+    },
+    {
+     "a": "Brown Pelican",
+     "alt": [
+      "Pelican"
+     ]
+    },
+    {
+     "a": "Black-capped Chickadee",
+     "alt": [
+      "Chickadee"
+     ]
+    },
+    {
+     "a": "Baltimore Oriole",
+     "alt": [
+      "Oriole"
+     ]
+    },
+    {
+     "a": "Wild Turkey",
+     "alt": [
+      "Turkey"
+     ]
+    },
+    {
+     "a": "Common Loon",
+     "alt": [
+      "Loon"
+     ]
+    },
+    {
+     "a": "Ring-necked Pheasant",
+     "alt": [
+      "Pheasant"
+     ]
+    },
+    {
+     "a": "Hermit Thrush"
+    },
+    {
+     "a": "Purple Finch",
+     "alt": [
+      "Finch"
+     ]
+    },
+    {
+     "a": "Roadrunner",
+     "alt": [
+      "Greater Roadrunner"
+     ]
+    },
+    {
+     "a": "Scissor-tailed Flycatcher",
+     "alt": [
+      "Flycatcher"
+     ]
+    },
+    {
+     "a": "Rhode Island Red"
+    },
+    {
+     "a": "Wood Thrush"
+    },
+    {
+     "a": "California Gull",
+     "alt": [
+      "Gull",
+      "Seagull"
+     ]
+    },
+    {
+     "a": "Ruffed Grouse",
+     "alt": [
+      "Grouse"
+     ]
+    },
+    {
+     "a": "American Woodcock"
+    },
+    {
+     "a": "Rose Hen"
+    },
+    {
+     "a": "Mallard"
+    }
+   ]
+  },
+  {
+   "id": "princesses",
+   "text": "A Disney princess",
+   "topic": "Books, film & TV",
+   "answers": [
+    {
+     "a": "Snow White"
+    },
+    {
+     "a": "Cinderella"
+    },
+    {
+     "a": "Aurora",
+     "alt": [
+      "Sleeping Beauty"
+     ]
+    },
+    {
+     "a": "Ariel"
+    },
+    {
+     "a": "Belle"
+    },
+    {
+     "a": "Jasmine"
+    },
+    {
+     "a": "Pocahontas"
+    },
+    {
+     "a": "Mulan"
+    },
+    {
+     "a": "Tiana"
+    },
+    {
+     "a": "Rapunzel"
+    },
+    {
+     "a": "Merida"
+    },
+    {
+     "a": "Moana"
+    },
+    {
+     "a": "Raya"
+    },
+    {
+     "a": "Elsa"
+    },
+    {
+     "a": "Anna"
+    }
+   ]
+  },
+  {
+   "id": "cap-asia",
+   "text": "A capital city in Asia",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Abu Dhabi"
+    },
+    {
+     "a": "Amman"
+    },
+    {
+     "a": "Ankara"
+    },
+    {
+     "a": "Astana",
+     "alt": [
+      "Nur-Sultan"
+     ]
+    },
+    {
+     "a": "Ashgabat"
+    },
+    {
+     "a": "Baghdad"
+    },
+    {
+     "a": "Baku"
+    },
+    {
+     "a": "Bangkok"
+    },
+    {
+     "a": "Beijing",
+     "alt": [
+      "Peking"
+     ]
+    },
+    {
+     "a": "Beirut"
+    },
+    {
+     "a": "Bishkek"
+    },
+    {
+     "a": "Colombo",
+     "alt": [
+      "Sri Jayawardenepura Kotte"
+     ]
+    },
+    {
+     "a": "Damascus"
+    },
+    {
+     "a": "Dhaka"
+    },
+    {
+     "a": "Dili"
+    },
+    {
+     "a": "Doha"
+    },
+    {
+     "a": "Dushanbe"
+    },
+    {
+     "a": "Hanoi"
+    },
+    {
+     "a": "Islamabad"
+    },
+    {
+     "a": "Jakarta"
+    },
+    {
+     "a": "Jerusalem"
+    },
+    {
+     "a": "Kabul"
+    },
+    {
+     "a": "Kathmandu"
+    },
+    {
+     "a": "Kuala Lumpur"
+    },
+    {
+     "a": "Kuwait City"
+    },
+    {
+     "a": "Malé",
+     "alt": [
+      "Male"
+     ]
+    },
+    {
+     "a": "Manama"
+    },
+    {
+     "a": "Manila"
+    },
+    {
+     "a": "Muscat"
+    },
+    {
+     "a": "Naypyidaw"
+    },
+    {
+     "a": "New Delhi",
+     "alt": [
+      "Delhi"
+     ]
+    },
+    {
+     "a": "Phnom Penh"
+    },
+    {
+     "a": "Pyongyang"
+    },
+    {
+     "a": "Riyadh"
+    },
+    {
+     "a": "Sanaa"
+    },
+    {
+     "a": "Seoul"
+    },
+    {
+     "a": "Singapore"
+    },
+    {
+     "a": "Taipei"
+    },
+    {
+     "a": "Tashkent"
+    },
+    {
+     "a": "Tbilisi"
+    },
+    {
+     "a": "Tehran"
+    },
+    {
+     "a": "Thimphu"
+    },
+    {
+     "a": "Tokyo"
+    },
+    {
+     "a": "Ulaanbaatar",
+     "alt": [
+      "Ulan Bator"
+     ]
+    },
+    {
+     "a": "Vientiane"
+    },
+    {
+     "a": "Yerevan"
+    },
+    {
+     "a": "Bandar Seri Begawan"
+    }
+   ]
+  },
+  {
+   "id": "yoga-poses",
+   "text": "A yoga pose (English name is fine)",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Downward Dog",
+     "alt": [
+      "Downward-Facing Dog",
+      "Down Dog",
+      "Adho Mukha Svanasana"
+     ]
+    },
+    {
+     "a": "Upward Dog",
+     "alt": [
+      "Upward-Facing Dog",
+      "Up Dog",
+      "Urdhva Mukha Svanasana"
+     ]
+    },
+    {
+     "a": "Child's Pose",
+     "alt": [
+      "Childs Pose",
+      "Balasana"
+     ]
+    },
+    {
+     "a": "Mountain",
+     "alt": [
+      "Mountain Pose",
+      "Tadasana"
+     ]
+    },
+    {
+     "a": "Tree",
+     "alt": [
+      "Tree Pose",
+      "Vrksasana"
+     ]
+    },
+    {
+     "a": "Warrior",
+     "alt": [
+      "Warrior One",
+      "Warrior Two",
+      "Warrior Three",
+      "Virabhadrasana"
+     ]
+    },
+    {
+     "a": "Triangle",
+     "alt": [
+      "Trikonasana"
+     ]
+    },
+    {
+     "a": "Cobra",
+     "alt": [
+      "Bhujangasana"
+     ]
+    },
+    {
+     "a": "Cat",
+     "alt": [
+      "Cat Pose",
+      "Marjaryasana"
+     ]
+    },
+    {
+     "a": "Cow",
+     "alt": [
+      "Cow Pose",
+      "Bitilasana"
+     ]
+    },
+    {
+     "a": "Cat-Cow"
+    },
+    {
+     "a": "Corpse",
+     "alt": [
+      "Corpse Pose",
+      "Savasana",
+      "Shavasana"
+     ]
+    },
+    {
+     "a": "Lotus",
+     "alt": [
+      "Lotus Pose",
+      "Padmasana"
+     ]
+    },
+    {
+     "a": "Half Lotus"
+    },
+    {
+     "a": "Plank",
+     "alt": [
+      "Plank Pose"
+     ]
+    },
+    {
+     "a": "Side Plank",
+     "alt": [
+      "Vasisthasana"
+     ]
+    },
+    {
+     "a": "Chaturanga",
+     "alt": [
+      "Four-Limbed Staff"
+     ]
+    },
+    {
+     "a": "Bridge",
+     "alt": [
+      "Bridge Pose",
+      "Setu Bandhasana"
+     ]
+    },
+    {
+     "a": "Wheel",
+     "alt": [
+      "Wheel Pose",
+      "Urdhva Dhanurasana"
+     ]
+    },
+    {
+     "a": "Camel",
+     "alt": [
+      "Ustrasana"
+     ]
+    },
+    {
+     "a": "Pigeon",
+     "alt": [
+      "Pigeon Pose",
+      "Kapotasana"
+     ]
+    },
+    {
+     "a": "Boat",
+     "alt": [
+      "Boat Pose",
+      "Navasana"
+     ]
+    },
+    {
+     "a": "Bow",
+     "alt": [
+      "Bow Pose",
+      "Dhanurasana"
+     ]
+    },
+    {
+     "a": "Chair",
+     "alt": [
+      "Chair Pose",
+      "Utkatasana"
+     ]
+    },
+    {
+     "a": "Crow",
+     "alt": [
+      "Crow Pose",
+      "Bakasana",
+      "Crane"
+     ]
+    },
+    {
+     "a": "Eagle",
+     "alt": [
+      "Garudasana"
+     ]
+    },
+    {
+     "a": "Fish",
+     "alt": [
+      "Matsyasana"
+     ]
+    },
+    {
+     "a": "Locust",
+     "alt": [
+      "Salabhasana"
+     ]
+    },
+    {
+     "a": "Plow",
+     "alt": [
+      "Plough",
+      "Halasana"
+     ]
+    },
+    {
+     "a": "Shoulder Stand",
+     "alt": [
+      "Shoulderstand",
+      "Sarvangasana"
+     ]
+    },
+    {
+     "a": "Headstand",
+     "alt": [
+      "Sirsasana"
+     ]
+    },
+    {
+     "a": "Handstand",
+     "alt": [
+      "Adho Mukha Vrksasana"
+     ]
+    },
+    {
+     "a": "Forearm Stand",
+     "alt": [
+      "Pincha Mayurasana"
+     ]
+    },
+    {
+     "a": "Happy Baby",
+     "alt": [
+      "Ananda Balasana"
+     ]
+    },
+    {
+     "a": "Half Moon",
+     "alt": [
+      "Ardha Chandrasana"
+     ]
+    },
+    {
+     "a": "Dancer",
+     "alt": [
+      "Natarajasana",
+      "Lord of the Dance"
+     ]
+    },
+    {
+     "a": "Easy Pose",
+     "alt": [
+      "Sukhasana"
+     ]
+    },
+    {
+     "a": "Staff",
+     "alt": [
+      "Dandasana"
+     ]
+    },
+    {
+     "a": "Seated Forward Bend",
+     "alt": [
+      "Forward Fold",
+      "Forward Bend",
+      "Paschimottanasana",
+      "Uttanasana"
+     ]
+    },
+    {
+     "a": "Garland",
+     "alt": [
+      "Malasana",
+      "Squat"
+     ]
+    },
+    {
+     "a": "Frog",
+     "alt": [
+      "Mandukasana"
+     ]
+    },
+    {
+     "a": "Butterfly",
+     "alt": [
+      "Bound Angle",
+      "Baddha Konasana"
+     ]
+    },
+    {
+     "a": "Cobbler",
+     "alt": [
+      "Cobbler's Pose"
+     ]
+    },
+    {
+     "a": "Hero",
+     "alt": [
+      "Virasana"
+     ]
+    },
+    {
+     "a": "Reclining Hero"
+    },
+    {
+     "a": "Gate",
+     "alt": [
+      "Parighasana"
+     ]
+    },
+    {
+     "a": "Lizard",
+     "alt": [
+      "Utthan Pristhasana"
+     ]
+    },
+    {
+     "a": "Low Lunge",
+     "alt": [
+      "Anjaneyasana",
+      "Crescent Lunge",
+      "Crescent",
+      "High Lunge"
+     ]
+    },
+    {
+     "a": "Pyramid",
+     "alt": [
+      "Parsvottanasana"
+     ]
+    },
+    {
+     "a": "Extended Side Angle",
+     "alt": [
+      "Side Angle",
+      "Utthita Parsvakonasana"
+     ]
+    },
+    {
+     "a": "Revolved Triangle",
+     "alt": [
+      "Parivrtta Trikonasana"
+     ]
+    },
+    {
+     "a": "Twist",
+     "alt": [
+      "Seated Twist",
+      "Half Lord of the Fishes",
+      "Ardha Matsyendrasana"
+     ]
+    },
+    {
+     "a": "Firefly",
+     "alt": [
+      "Tittibhasana"
+     ]
+    },
+    {
+     "a": "Peacock",
+     "alt": [
+      "Mayurasana"
+     ]
+    },
+    {
+     "a": "Scorpion",
+     "alt": [
+      "Vrschikasana"
+     ]
+    },
+    {
+     "a": "King Pigeon"
+    },
+    {
+     "a": "Compass"
+    },
+    {
+     "a": "Bird of Paradise"
+    },
+    {
+     "a": "Flying Pigeon"
+    },
+    {
+     "a": "Side Crow"
+    },
+    {
+     "a": "Eight-Angle"
+    },
+    {
+     "a": "Sphinx",
+     "alt": [
+      "Salamba Bhujangasana"
+     ]
+    },
+    {
+     "a": "Puppy",
+     "alt": [
+      "Puppy Pose",
+      "Extended Puppy"
+     ]
+    },
+    {
+     "a": "Thread the Needle"
+    },
+    {
+     "a": "Legs Up the Wall",
+     "alt": [
+      "Viparita Karani"
+     ]
+    },
+    {
+     "a": "Wind-Relieving",
+     "alt": [
+      "Pavanamuktasana"
+     ]
+    },
+    {
+     "a": "Reclining Twist",
+     "alt": [
+      "Supine Twist"
+     ]
+    },
+    {
+     "a": "Wide-Legged Forward Bend",
+     "alt": [
+      "Prasarita Padottanasana"
+     ]
+    },
+    {
+     "a": "Goddess",
+     "alt": [
+      "Utkata Konasana"
+     ]
+    },
+    {
+     "a": "Horse"
+    },
+    {
+     "a": "Reverse Warrior",
+     "alt": [
+      "Viparita Virabhadrasana"
+     ]
+    },
+    {
+     "a": "Humble Warrior"
+    },
+    {
+     "a": "Star"
+    },
+    {
+     "a": "Toe Stand"
+    },
+    {
+     "a": "Monkey",
+     "alt": [
+      "Splits",
+      "Hanumanasana"
+     ]
+    },
+    {
+     "a": "Embryo"
+    },
+    {
+     "a": "Sage",
+     "alt": [
+      "Marichyasana"
+     ]
+    },
+    {
+     "a": "Heron"
+    },
+    {
+     "a": "Cow Face",
+     "alt": [
+      "Gomukhasana"
+     ]
+    },
+    {
+     "a": "Tabletop",
+     "alt": [
+      "Table"
+     ]
+    },
+    {
+     "a": "Rabbit",
+     "alt": [
+      "Sasangasana"
+     ]
+    },
+    {
+     "a": "Fire Log",
+     "alt": [
+      "Double Pigeon"
+     ]
+    },
+    {
+     "a": "Turtle",
+     "alt": [
+      "Kurmasana"
+     ]
+    },
+    {
+     "a": "Tortoise"
+    },
+    {
+     "a": "Lion",
+     "alt": [
+      "Simhasana"
+     ]
+    },
+    {
+     "a": "Wild Thing",
+     "alt": [
+      "Camatkarasana"
+     ]
+    },
+    {
+     "a": "Supported Headstand"
+    },
+    {
+     "a": "Mermaid"
+    },
+    {
+     "a": "Sun Salutation",
+     "alt": [
+      "Surya Namaskar"
+     ]
+    },
+    {
+     "a": "Moon Salutation"
+    }
+   ]
+  },
+  {
+   "id": "crypto",
+   "text": "A cryptocurrency or token",
+   "topic": "Money",
+   "answers": [
+    {
+     "a": "Bitcoin",
+     "alt": [
+      "BTC"
+     ]
+    },
+    {
+     "a": "Ethereum",
+     "alt": [
+      "Ether",
+      "ETH"
+     ]
+    },
+    {
+     "a": "Tether",
+     "alt": [
+      "USDT"
+     ]
+    },
+    {
+     "a": "Solana",
+     "alt": [
+      "SOL"
+     ]
+    },
+    {
+     "a": "XRP",
+     "alt": [
+      "Ripple"
+     ]
+    },
+    {
+     "a": "Dogecoin",
+     "alt": [
+      "Doge"
+     ]
+    },
+    {
+     "a": "Cardano",
+     "alt": [
+      "ADA"
+     ]
+    },
+    {
+     "a": "BNB",
+     "alt": [
+      "Binance Coin"
+     ]
+    },
+    {
+     "a": "USD Coin",
+     "alt": [
+      "USDC"
+     ]
+    },
+    {
+     "a": "Litecoin",
+     "alt": [
+      "LTC"
+     ]
+    },
+    {
+     "a": "Polkadot",
+     "alt": [
+      "DOT"
+     ]
+    },
+    {
+     "a": "Shiba Inu",
+     "alt": [
+      "SHIB"
+     ]
+    },
+    {
+     "a": "Avalanche",
+     "alt": [
+      "AVAX"
+     ]
+    },
+    {
+     "a": "Chainlink",
+     "alt": [
+      "LINK"
+     ]
+    },
+    {
+     "a": "Polygon",
+     "alt": [
+      "MATIC",
+      "POL"
+     ]
+    },
+    {
+     "a": "Tron",
+     "alt": [
+      "TRX"
+     ]
+    },
+    {
+     "a": "Monero",
+     "alt": [
+      "XMR"
+     ]
+    },
+    {
+     "a": "Stellar",
+     "alt": [
+      "XLM",
+      "Lumens"
+     ]
+    },
+    {
+     "a": "Bitcoin Cash",
+     "alt": [
+      "BCH"
+     ]
+    },
+    {
+     "a": "Cosmos",
+     "alt": [
+      "ATOM"
+     ]
+    },
+    {
+     "a": "Toncoin",
+     "alt": [
+      "TON"
+     ]
+    },
+    {
+     "a": "Uniswap",
+     "alt": [
+      "UNI"
+     ]
+    },
+    {
+     "a": "Dai"
+    },
+    {
+     "a": "Ethereum Classic",
+     "alt": [
+      "ETC"
+     ]
+    },
+    {
+     "a": "Filecoin",
+     "alt": [
+      "FIL"
+     ]
+    },
+    {
+     "a": "Algorand",
+     "alt": [
+      "ALGO"
+     ]
+    },
+    {
+     "a": "Tezos",
+     "alt": [
+      "XTZ"
+     ]
+    },
+    {
+     "a": "EOS"
+    },
+    {
+     "a": "Zcash",
+     "alt": [
+      "ZEC"
+     ]
+    },
+    {
+     "a": "Dash"
+    },
+    {
+     "a": "NEO"
+    },
+    {
+     "a": "IOTA"
+    },
+    {
+     "a": "Aave"
+    },
+    {
+     "a": "Maker",
+     "alt": [
+      "MKR"
+     ]
+    },
+    {
+     "a": "Pepe"
+    },
+    {
+     "a": "Sui"
+    },
+    {
+     "a": "Aptos",
+     "alt": [
+      "APT"
+     ]
+    },
+    {
+     "a": "Arbitrum",
+     "alt": [
+      "ARB"
+     ]
+    },
+    {
+     "a": "Optimism",
+     "alt": [
+      "OP"
+     ]
+    },
+    {
+     "a": "Near",
+     "alt": [
+      "NEAR Protocol"
+     ]
+    },
+    {
+     "a": "Hedera",
+     "alt": [
+      "HBAR"
+     ]
+    },
+    {
+     "a": "Internet Computer",
+     "alt": [
+      "ICP"
+     ]
+    },
+    {
+     "a": "Cronos",
+     "alt": [
+      "CRO"
+     ]
+    },
+    {
+     "a": "VeChain",
+     "alt": [
+      "VET"
+     ]
+    },
+    {
+     "a": "Theta"
+    },
+    {
+     "a": "Decentraland",
+     "alt": [
+      "MANA"
+     ]
+    },
+    {
+     "a": "The Sandbox",
+     "alt": [
+      "Sandbox",
+      "SAND"
+     ]
+    },
+    {
+     "a": "Axie Infinity",
+     "alt": [
+      "AXS"
+     ]
+    },
+    {
+     "a": "ApeCoin",
+     "alt": [
+      "APE"
+     ]
+    },
+    {
+     "a": "Terra",
+     "alt": [
+      "Luna",
+      "TerraUSD",
+      "UST"
+     ]
+    },
+    {
+     "a": "FTX Token",
+     "alt": [
+      "FTT"
+     ]
+    },
+    {
+     "a": "Kaspa",
+     "alt": [
+      "KAS"
+     ]
+    },
+    {
+     "a": "Render",
+     "alt": [
+      "RNDR"
+     ]
+    },
+    {
+     "a": "Bonk"
+    },
+    {
+     "a": "Hyperliquid",
+     "alt": [
+      "HYPE"
+     ]
+    },
+    {
+     "a": "Ondo"
+    },
+    {
+     "a": "Stacks",
+     "alt": [
+      "STX"
+     ]
+    },
+    {
+     "a": "Injective",
+     "alt": [
+      "INJ"
+     ]
+    },
+    {
+     "a": "Celestia",
+     "alt": [
+      "TIA"
+     ]
+    },
+    {
+     "a": "Bittensor",
+     "alt": [
+      "TAO"
+     ]
+    },
+    {
+     "a": "Worldcoin",
+     "alt": [
+      "WLD"
+     ]
+    },
+    {
+     "a": "Fantom",
+     "alt": [
+      "FTM"
+     ]
+    },
+    {
+     "a": "Sonic"
+    },
+    {
+     "a": "Ethena",
+     "alt": [
+      "USDe"
+     ]
+    },
+    {
+     "a": "PayPal USD",
+     "alt": [
+      "PYUSD"
+     ]
+    },
+    {
+     "a": "First Digital USD",
+     "alt": [
+      "FDUSD"
+     ]
+    },
+    {
+     "a": "Mantle",
+     "alt": [
+      "MNT"
+     ]
+    },
+    {
+     "a": "Jupiter",
+     "alt": [
+      "JUP"
+     ]
+    },
+    {
+     "a": "Dogwifhat",
+     "alt": [
+      "WIF"
+     ]
+    },
+    {
+     "a": "Floki"
+    },
+    {
+     "a": "Bitcoin SV",
+     "alt": [
+      "BSV"
+     ]
+    },
+    {
+     "a": "Basic Attention Token",
+     "alt": [
+      "BAT"
+     ]
+    },
+    {
+     "a": "Curve",
+     "alt": [
+      "CRV"
+     ]
+    },
+    {
+     "a": "Compound",
+     "alt": [
+      "COMP"
+     ]
+    },
+    {
+     "a": "SushiSwap",
+     "alt": [
+      "SUSHI"
+     ]
+    },
+    {
+     "a": "PancakeSwap",
+     "alt": [
+      "CAKE"
+     ]
+    },
+    {
+     "a": "Lido",
+     "alt": [
+      "LDO"
+     ]
+    },
+    {
+     "a": "Quant",
+     "alt": [
+      "QNT"
+     ]
+    },
+    {
+     "a": "The Graph",
+     "alt": [
+      "GRT"
+     ]
+    },
+    {
+     "a": "Flow"
+    },
+    {
+     "a": "Chiliz",
+     "alt": [
+      "CHZ"
+     ]
+    },
+    {
+     "a": "Gala"
+    },
+    {
+     "a": "Enjin",
+     "alt": [
+      "ENJ"
+     ]
+    },
+    {
+     "a": "Immutable",
+     "alt": [
+      "IMX"
+     ]
+    },
+    {
+     "a": "Ravencoin",
+     "alt": [
+      "RVN"
+     ]
+    },
+    {
+     "a": "Siacoin"
+    },
+    {
+     "a": "Nano"
+    },
+    {
+     "a": "Dogelon"
+    },
+    {
+     "a": "Safemoon"
+    },
+    {
+     "a": "Libra",
+     "alt": [
+      "Diem"
+     ]
+    },
+    {
+     "a": "Namecoin"
+    },
+    {
+     "a": "Peercoin"
+    },
+    {
+     "a": "Ripple Labs"
+    },
+    {
+     "a": "World Liberty Financial",
+     "alt": [
+      "WLFI"
+     ]
+    },
+    {
+     "a": "Official Trump",
+     "alt": [
+      "TRUMP",
+      "$TRUMP"
+     ]
+    },
+    {
+     "a": "Melania",
+     "alt": [
+      "MELANIA"
+     ]
+    },
+    {
+     "a": "Fartcoin"
+    },
+    {
+     "a": "Pi Network",
+     "alt": [
+      "Pi"
+     ]
+    },
+    {
+     "a": "Kava"
+    },
+    {
+     "a": "Zilliqa",
+     "alt": [
+      "ZIL"
+     ]
+    },
+    {
+     "a": "Waves"
+    },
+    {
+     "a": "Qtum"
+    },
+    {
+     "a": "Ontology",
+     "alt": [
+      "ONT"
+     ]
+    },
+    {
+     "a": "Decred",
+     "alt": [
+      "DCR"
+     ]
+    },
+    {
+     "a": "Horizen"
+    },
+    {
+     "a": "Helium",
+     "alt": [
+      "HNT"
+     ]
+    },
+    {
+     "a": "Arweave",
+     "alt": [
+      "AR"
+     ]
+    },
+    {
+     "a": "Akash",
+     "alt": [
+      "AKT"
+     ]
+    },
+    {
+     "a": "Starknet",
+     "alt": [
+      "STRK"
+     ]
+    },
+    {
+     "a": "zkSync",
+     "alt": [
+      "ZK"
+     ]
+    },
+    {
+     "a": "Blast"
+    },
+    {
+     "a": "Base"
+    },
+    {
+     "a": "Berachain",
+     "alt": [
+      "BERA"
+     ]
+    },
+    {
+     "a": "Movement",
+     "alt": [
+      "MOVE"
+     ]
+    },
+    {
+     "a": "Virtuals"
+    },
+    {
+     "a": "ai16z"
+    },
+    {
+     "a": "Ronin",
+     "alt": [
+      "RON"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peter-pan-narnia",
+   "text": "A character from Peter Pan or Narnia",
+   "topic": "Books, film & TV",
+   "answers": [
+    {
+     "a": "Peter Pan",
+     "alt": [
+      "Peter"
+     ]
+    },
+    {
+     "a": "Wendy",
+     "alt": [
+      "Wendy Darling"
+     ]
+    },
+    {
+     "a": "John Darling",
+     "alt": [
+      "John"
+     ]
+    },
+    {
+     "a": "Michael Darling",
+     "alt": [
+      "Michael"
+     ]
+    },
+    {
+     "a": "Tinker Bell",
+     "alt": [
+      "Tinkerbell",
+      "Tink"
+     ]
+    },
+    {
+     "a": "Captain Hook",
+     "alt": [
+      "Hook",
+      "James Hook"
+     ]
+    },
+    {
+     "a": "Mr. Smee",
+     "alt": [
+      "Smee"
+     ]
+    },
+    {
+     "a": "Tiger Lily"
+    },
+    {
+     "a": "Nana"
+    },
+    {
+     "a": "Lost Boys"
+    },
+    {
+     "a": "Crocodile",
+     "alt": [
+      "Tick-Tock",
+      "Tick Tock"
+     ]
+    },
+    {
+     "a": "Mr. Darling",
+     "alt": [
+      "George Darling"
+     ]
+    },
+    {
+     "a": "Mrs. Darling",
+     "alt": [
+      "Mary Darling"
+     ]
+    },
+    {
+     "a": "Slightly"
+    },
+    {
+     "a": "Tootles"
+    },
+    {
+     "a": "Nibs"
+    },
+    {
+     "a": "Curly"
+    },
+    {
+     "a": "Twins"
+    },
+    {
+     "a": "Starkey"
+    },
+    {
+     "a": "Cecco"
+    },
+    {
+     "a": "Bill Jukes"
+    },
+    {
+     "a": "Noodler"
+    },
+    {
+     "a": "Aslan"
+    },
+    {
+     "a": "Lucy Pevensie",
+     "alt": [
+      "Lucy"
+     ]
+    },
+    {
+     "a": "Edmund Pevensie",
+     "alt": [
+      "Edmund"
+     ]
+    },
+    {
+     "a": "Susan Pevensie",
+     "alt": [
+      "Susan"
+     ]
+    },
+    {
+     "a": "Peter Pevensie"
+    },
+    {
+     "a": "White Witch",
+     "alt": [
+      "Jadis"
+     ]
+    },
+    {
+     "a": "Mr. Tumnus",
+     "alt": [
+      "Tumnus"
+     ]
+    },
+    {
+     "a": "Mr. Beaver"
+    },
+    {
+     "a": "Mrs. Beaver"
+    },
+    {
+     "a": "Caspian",
+     "alt": [
+      "Prince Caspian"
+     ]
+    },
+    {
+     "a": "Reepicheep"
+    },
+    {
+     "a": "Eustace Scrubb",
+     "alt": [
+      "Eustace"
+     ]
+    },
+    {
+     "a": "Jill Pole"
+    },
+    {
+     "a": "Puddleglum"
+    },
+    {
+     "a": "Trumpkin"
+    },
+    {
+     "a": "Trufflehunter"
+    },
+    {
+     "a": "Nikabrik"
+    },
+    {
+     "a": "Miraz"
+    },
+    {
+     "a": "Shasta",
+     "alt": [
+      "Cor"
+     ]
+    },
+    {
+     "a": "Aravis"
+    },
+    {
+     "a": "Bree"
+    },
+    {
+     "a": "Hwin"
+    },
+    {
+     "a": "Rabadash"
+    },
+    {
+     "a": "Digory Kirke",
+     "alt": [
+      "Digory",
+      "Professor Kirke"
+     ]
+    },
+    {
+     "a": "Polly Plummer",
+     "alt": [
+      "Polly"
+     ]
+    },
+    {
+     "a": "Uncle Andrew"
+    },
+    {
+     "a": "Fledge",
+     "alt": [
+      "Strawberry"
+     ]
+    },
+    {
+     "a": "Tirian"
+    },
+    {
+     "a": "Jewel"
+    },
+    {
+     "a": "Shift"
+    },
+    {
+     "a": "Puzzle"
+    },
+    {
+     "a": "Rilian"
+    },
+    {
+     "a": "Lady of the Green Kirtle"
+    },
+    {
+     "a": "Ramandu"
+    },
+    {
+     "a": "Coriakin"
+    },
+    {
+     "a": "Drinian"
+    },
+    {
+     "a": "Father Christmas"
+    },
+    {
+     "a": "Maugrim",
+     "alt": [
+      "Fenris Ulf"
+     ]
+    },
+    {
+     "a": "Ginarrbrik"
+    },
+    {
+     "a": "Glenstorm"
+    },
+    {
+     "a": "Tash"
+    },
+    {
+     "a": "Emeth"
+    },
+    {
+     "a": "Doctor Cornelius"
+    },
+    {
+     "a": "Marsh-wiggle"
+    },
+    {
+     "a": "Lasaraleen"
+    },
+    {
+     "a": "Corin"
+    },
+    {
+     "a": "Lune"
+    }
+   ]
+  },
+  {
+   "id": "music-terms",
+   "text": "A music term (e.g. crescendo)",
+   "topic": "Music & arts",
+   "answers": [
+    {
+     "a": "Crescendo"
+    },
+    {
+     "a": "Decrescendo",
+     "alt": [
+      "Diminuendo"
+     ]
+    },
+    {
+     "a": "Forte"
+    },
+    {
+     "a": "Fortissimo"
+    },
+    {
+     "a": "Piano"
+    },
+    {
+     "a": "Pianissimo"
+    },
+    {
+     "a": "Mezzo-forte",
+     "alt": [
+      "Mezzo Forte"
+     ]
+    },
+    {
+     "a": "Mezzo-piano"
+    },
+    {
+     "a": "Sforzando"
+    },
+    {
+     "a": "Allegro"
+    },
+    {
+     "a": "Andante"
+    },
+    {
+     "a": "Adagio"
+    },
+    {
+     "a": "Largo"
+    },
+    {
+     "a": "Lento"
+    },
+    {
+     "a": "Presto"
+    },
+    {
+     "a": "Vivace"
+    },
+    {
+     "a": "Moderato"
+    },
+    {
+     "a": "Allegretto"
+    },
+    {
+     "a": "Prestissimo"
+    },
+    {
+     "a": "Grave"
+    },
+    {
+     "a": "Accelerando"
+    },
+    {
+     "a": "Ritardando",
+     "alt": [
+      "Ritard",
+      "Rit"
+     ]
+    },
+    {
+     "a": "Rallentando"
+    },
+    {
+     "a": "Rubato"
+    },
+    {
+     "a": "Fermata"
+    },
+    {
+     "a": "Staccato"
+    },
+    {
+     "a": "Legato"
+    },
+    {
+     "a": "Tenuto"
+    },
+    {
+     "a": "Accent"
+    },
+    {
+     "a": "Marcato"
+    },
+    {
+     "a": "Pizzicato"
+    },
+    {
+     "a": "Arco"
+    },
+    {
+     "a": "Vibrato"
+    },
+    {
+     "a": "Tremolo"
+    },
+    {
+     "a": "Glissando",
+     "alt": [
+      "Gliss"
+     ]
+    },
+    {
+     "a": "Trill"
+    },
+    {
+     "a": "Mordent"
+    },
+    {
+     "a": "Turn"
+    },
+    {
+     "a": "Grace Note",
+     "alt": [
+      "Appoggiatura",
+      "Acciaccatura"
+     ]
+    },
+    {
+     "a": "Arpeggio"
+    },
+    {
+     "a": "Chord"
+    },
+    {
+     "a": "Scale"
+    },
+    {
+     "a": "Octave"
+    },
+    {
+     "a": "Interval"
+    },
+    {
+     "a": "Harmony"
+    },
+    {
+     "a": "Melody"
+    },
+    {
+     "a": "Rhythm"
+    },
+    {
+     "a": "Tempo"
+    },
+    {
+     "a": "Beat"
+    },
+    {
+     "a": "Measure",
+     "alt": [
+      "Bar"
+     ]
+    },
+    {
+     "a": "Time Signature"
+    },
+    {
+     "a": "Key Signature"
+    },
+    {
+     "a": "Key"
+    },
+    {
+     "a": "Major"
+    },
+    {
+     "a": "Minor"
+    },
+    {
+     "a": "Sharp"
+    },
+    {
+     "a": "Flat"
+    },
+    {
+     "a": "Natural"
+    },
+    {
+     "a": "Clef",
+     "alt": [
+      "Treble Clef",
+      "Bass Clef",
+      "Alto Clef"
+     ]
+    },
+    {
+     "a": "Staff",
+     "alt": [
+      "Stave"
+     ]
+    },
+    {
+     "a": "Ledger Line"
+    },
+    {
+     "a": "Note"
+    },
+    {
+     "a": "Rest"
+    },
+    {
+     "a": "Whole Note",
+     "alt": [
+      "Semibreve"
+     ]
+    },
+    {
+     "a": "Half Note",
+     "alt": [
+      "Minim"
+     ]
+    },
+    {
+     "a": "Quarter Note",
+     "alt": [
+      "Crotchet"
+     ]
+    },
+    {
+     "a": "Eighth Note",
+     "alt": [
+      "Quaver"
+     ]
+    },
+    {
+     "a": "Sixteenth Note",
+     "alt": [
+      "Semiquaver"
+     ]
+    },
+    {
+     "a": "Dotted Note"
+    },
+    {
+     "a": "Triplet"
+    },
+    {
+     "a": "Tie"
+    },
+    {
+     "a": "Slur"
+    },
+    {
+     "a": "Coda"
+    },
+    {
+     "a": "Da Capo",
+     "alt": [
+      "DC"
+     ]
+    },
+    {
+     "a": "Dal Segno",
+     "alt": [
+      "DS"
+     ]
+    },
+    {
+     "a": "Fine"
+    },
+    {
+     "a": "Segno"
+    },
+    {
+     "a": "Repeat"
+    },
+    {
+     "a": "Refrain"
+    },
+    {
+     "a": "Chorus"
+    },
+    {
+     "a": "Verse"
+    },
+    {
+     "a": "Bridge"
+    },
+    {
+     "a": "Hook"
+    },
+    {
+     "a": "Riff"
+    },
+    {
+     "a": "Lick"
+    },
+    {
+     "a": "Solo"
+    },
+    {
+     "a": "Duet"
+    },
+    {
+     "a": "Trio"
+    },
+    {
+     "a": "Quartet"
+    },
+    {
+     "a": "Quintet"
+    },
+    {
+     "a": "Ensemble"
+    },
+    {
+     "a": "A Cappella"
+    },
+    {
+     "a": "Unison"
+    },
+    {
+     "a": "Counterpoint"
+    },
+    {
+     "a": "Fugue"
+    },
+    {
+     "a": "Canon",
+     "alt": [
+      "Round"
+     ]
+    },
+    {
+     "a": "Cadence"
+    },
+    {
+     "a": "Dissonance"
+    },
+    {
+     "a": "Consonance"
+    },
+    {
+     "a": "Resolution"
+    },
+    {
+     "a": "Modulation"
+    },
+    {
+     "a": "Transpose"
+    },
+    {
+     "a": "Tonic"
+    },
+    {
+     "a": "Dominant"
+    },
+    {
+     "a": "Subdominant"
+    },
+    {
+     "a": "Mediant"
+    },
+    {
+     "a": "Leading Tone"
+    },
+    {
+     "a": "Chromatic"
+    },
+    {
+     "a": "Diatonic"
+    },
+    {
+     "a": "Pentatonic"
+    },
+    {
+     "a": "Blues Scale"
+    },
+    {
+     "a": "Mode",
+     "alt": [
+      "Dorian",
+      "Mixolydian",
+      "Lydian",
+      "Phrygian",
+      "Aeolian",
+      "Ionian",
+      "Locrian"
+     ]
+    },
+    {
+     "a": "Syncopation"
+    },
+    {
+     "a": "Ostinato"
+    },
+    {
+     "a": "Dynamics"
+    },
+    {
+     "a": "Timbre"
+    },
+    {
+     "a": "Pitch"
+    },
+    {
+     "a": "Tone"
+    },
+    {
+     "a": "Semitone",
+     "alt": [
+      "Half Step"
+     ]
+    },
+    {
+     "a": "Whole Tone",
+     "alt": [
+      "Whole Step"
+     ]
+    },
+    {
+     "a": "Tuning"
+    },
+    {
+     "a": "Concert Pitch"
+    },
+    {
+     "a": "A440"
+    },
+    {
+     "a": "Overture"
+    },
+    {
+     "a": "Prelude"
+    },
+    {
+     "a": "Interlude"
+    },
+    {
+     "a": "Finale"
+    },
+    {
+     "a": "Movement"
+    },
+    {
+     "a": "Symphony"
+    },
+    {
+     "a": "Sonata"
+    },
+    {
+     "a": "Concerto"
+    },
+    {
+     "a": "Cantata"
+    },
+    {
+     "a": "Oratorio"
+    },
+    {
+     "a": "Requiem"
+    },
+    {
+     "a": "Etude"
+    },
+    {
+     "a": "Nocturne"
+    },
+    {
+     "a": "Scherzo"
+    },
+    {
+     "a": "Rondo"
+    },
+    {
+     "a": "Minuet"
+    },
+    {
+     "a": "Waltz"
+    },
+    {
+     "a": "March"
+    },
+    {
+     "a": "Aria"
+    },
+    {
+     "a": "Recitative"
+    },
+    {
+     "a": "Libretto"
+    },
+    {
+     "a": "Score"
+    },
+    {
+     "a": "Opus",
+     "alt": [
+      "Op"
+     ]
+    },
+    {
+     "a": "Encore"
+    },
+    {
+     "a": "Virtuoso"
+    },
+    {
+     "a": "Maestro"
+    },
+    {
+     "a": "Conductor"
+    },
+    {
+     "a": "Baton"
+    },
+    {
+     "a": "Tutti"
+    },
+    {
+     "a": "Soli"
+    },
+    {
+     "a": "Cadenza"
+    },
+    {
+     "a": "Obbligato"
+    },
+    {
+     "a": "Ad Libitum",
+     "alt": [
+      "Ad Lib"
+     ]
+    },
+    {
+     "a": "Improvisation",
+     "alt": [
+      "Improv"
+     ]
+    },
+    {
+     "a": "Vamp"
+    },
+    {
+     "a": "Groove"
+    },
+    {
+     "a": "Downbeat"
+    },
+    {
+     "a": "Upbeat"
+    },
+    {
+     "a": "Backbeat"
+    },
+    {
+     "a": "Metronome"
+    },
+    {
+     "a": "BPM"
+    },
+    {
+     "a": "Polyrhythm"
+    },
+    {
+     "a": "Polyphony"
+    },
+    {
+     "a": "Homophony"
+    },
+    {
+     "a": "Monophony"
+    },
+    {
+     "a": "Drone"
+    },
+    {
+     "a": "Pedal Point"
+    },
+    {
+     "a": "Suspension"
+    },
+    {
+     "a": "Seventh Chord",
+     "alt": [
+      "Seventh"
+     ]
+    },
+    {
+     "a": "Triad"
+    },
+    {
+     "a": "Inversion"
+    },
+    {
+     "a": "Power Chord"
+    },
+    {
+     "a": "Barre Chord"
+    },
+    {
+     "a": "Capo"
+    },
+    {
+     "a": "Fret"
+    },
+    {
+     "a": "Pick"
+    },
+    {
+     "a": "Strum"
+    },
+    {
+     "a": "Fingerpicking"
+    },
+    {
+     "a": "Tablature",
+     "alt": [
+      "Tab"
+     ]
+    },
+    {
+     "a": "Feedback"
+    },
+    {
+     "a": "Distortion"
+    },
+    {
+     "a": "Reverb"
+    },
+    {
+     "a": "Echo",
+     "alt": [
+      "Delay"
+     ]
+    },
+    {
+     "a": "Chorus Effect"
+    },
+    {
+     "a": "Fade"
+    },
+    {
+     "a": "Mixing"
+    },
+    {
+     "a": "Mastering"
+    },
+    {
+     "a": "Sample"
+    },
+    {
+     "a": "Loop"
+    },
+    {
+     "a": "Remix"
+    },
+    {
+     "a": "Mashup"
+    }
+   ]
+  },
+  {
+   "id": "roman-gods",
+   "text": "A Roman god or goddess",
+   "topic": "Myth & faith",
+   "answers": [
+    {
+     "a": "Jupiter",
+     "alt": [
+      "Jove"
+     ]
+    },
+    {
+     "a": "Juno"
+    },
+    {
+     "a": "Neptune"
+    },
+    {
+     "a": "Ceres"
+    },
+    {
+     "a": "Minerva"
+    },
+    {
+     "a": "Apollo"
+    },
+    {
+     "a": "Diana"
+    },
+    {
+     "a": "Mars"
+    },
+    {
+     "a": "Venus"
+    },
+    {
+     "a": "Vulcan"
+    },
+    {
+     "a": "Mercury"
+    },
+    {
+     "a": "Bacchus",
+     "alt": [
+      "Liber"
+     ]
+    },
+    {
+     "a": "Vesta"
+    },
+    {
+     "a": "Pluto",
+     "alt": [
+      "Dis"
+     ]
+    },
+    {
+     "a": "Janus"
+    },
+    {
+     "a": "Saturn"
+    },
+    {
+     "a": "Cupid",
+     "alt": [
+      "Amor"
+     ]
+    },
+    {
+     "a": "Faunus"
+    },
+    {
+     "a": "Aurora"
+    },
+    {
+     "a": "Sol"
+    },
+    {
+     "a": "Luna"
+    },
+    {
+     "a": "Fortuna"
+    },
+    {
+     "a": "Proserpina"
+    },
+    {
+     "a": "Bellona"
+    },
+    {
+     "a": "Victoria"
+    },
+    {
+     "a": "Flora"
+    },
+    {
+     "a": "Pomona"
+    },
+    {
+     "a": "Terminus"
+    },
+    {
+     "a": "Quirinus"
+    },
+    {
+     "a": "Somnus"
+    },
+    {
+     "a": "Nox"
+    },
+    {
+     "a": "Terra",
+     "alt": [
+      "Tellus"
+     ]
+    },
+    {
+     "a": "Libitina"
+    },
+    {
+     "a": "Orcus"
+    },
+    {
+     "a": "Concordia"
+    },
+    {
+     "a": "Pax"
+    },
+    {
+     "a": "Spes"
+    },
+    {
+     "a": "Fides"
+    },
+    {
+     "a": "Salus"
+    },
+    {
+     "a": "Lares"
+    },
+    {
+     "a": "Penates"
+    }
+   ]
+  },
+  {
+   "id": "w-fly",
+   "text": "A word that can come before 'fly' (e.g. dragon)",
+   "topic": "Words & language",
+   "answers": [
+    {
+     "a": "butter"
+    },
+    {
+     "a": "dragon"
+    },
+    {
+     "a": "fire"
+    },
+    {
+     "a": "horse"
+    },
+    {
+     "a": "house"
+    },
+    {
+     "a": "may"
+    },
+    {
+     "a": "sand"
+    },
+    {
+     "a": "saw"
+    },
+    {
+     "a": "stone"
+    },
+    {
+     "a": "gad"
+    },
+    {
+     "a": "fruit"
+    },
+    {
+     "a": "crane"
+    },
+    {
+     "a": "black"
+    },
+    {
+     "a": "green"
+    },
+    {
+     "a": "white"
+    },
+    {
+     "a": "damsel"
+    },
+    {
+     "a": "deer"
+    },
+    {
+     "a": "bot"
+    },
+    {
+     "a": "shoo"
+    },
+    {
+     "a": "dry"
+    },
+    {
+     "a": "caddis"
+    }
+   ]
+  },
+  {
+   "id": "springsteen-prince",
+   "text": "A Bruce Springsteen or Prince song",
+   "topic": "Music & arts",
+   "answers": [
+    {
+     "a": "Born in the U.S.A.",
+     "alt": [
+      "Born in the USA"
+     ]
+    },
+    {
+     "a": "Born to Run"
+    },
+    {
+     "a": "Dancing in the Dark"
+    },
+    {
+     "a": "Thunder Road"
+    },
+    {
+     "a": "Glory Days"
+    },
+    {
+     "a": "I'm on Fire"
+    },
+    {
+     "a": "Hungry Heart"
+    },
+    {
+     "a": "The River",
+     "alt": [
+      "River"
+     ]
+    },
+    {
+     "a": "Streets of Philadelphia"
+    },
+    {
+     "a": "Atlantic City"
+    },
+    {
+     "a": "Badlands"
+    },
+    {
+     "a": "Jungleland"
+    },
+    {
+     "a": "Rosalita"
+    },
+    {
+     "a": "Secret Garden"
+    },
+    {
+     "a": "Brilliant Disguise"
+    },
+    {
+     "a": "Tougher Than the Rest"
+    },
+    {
+     "a": "Cover Me"
+    },
+    {
+     "a": "My Hometown"
+    },
+    {
+     "a": "Tenth Avenue Freeze-Out"
+    },
+    {
+     "a": "Blinded by the Light"
+    },
+    {
+     "a": "Spirit in the Night"
+    },
+    {
+     "a": "The Rising",
+     "alt": [
+      "Rising"
+     ]
+    },
+    {
+     "a": "Radio Nowhere"
+    },
+    {
+     "a": "Wrecking Ball"
+    },
+    {
+     "a": "Racing in the Street"
+    },
+    {
+     "a": "Darkness on the Edge of Town"
+    },
+    {
+     "a": "Prove It All Night"
+    },
+    {
+     "a": "Promised Land"
+    },
+    {
+     "a": "Candy's Room"
+    },
+    {
+     "a": "Fire"
+    },
+    {
+     "a": "Because the Night"
+    },
+    {
+     "a": "Human Touch"
+    },
+    {
+     "a": "Better Days"
+    },
+    {
+     "a": "Murder Incorporated"
+    },
+    {
+     "a": "Nebraska"
+    },
+    {
+     "a": "Highway Patrolman"
+    },
+    {
+     "a": "State Trooper"
+    },
+    {
+     "a": "Johnny 99"
+    },
+    {
+     "a": "Mansion on the Hill"
+    },
+    {
+     "a": "Girls in Their Summer Clothes"
+    },
+    {
+     "a": "Waitin' on a Sunny Day"
+    },
+    {
+     "a": "Purple Rain"
+    },
+    {
+     "a": "When Doves Cry"
+    },
+    {
+     "a": "Little Red Corvette"
+    },
+    {
+     "a": "1999",
+     "alt": [
+      "Nineteen Ninety-Nine"
+     ]
+    },
+    {
+     "a": "Let's Go Crazy"
+    },
+    {
+     "a": "Kiss"
+    },
+    {
+     "a": "Raspberry Beret"
+    },
+    {
+     "a": "Sign o' the Times",
+     "alt": [
+      "Sign of the Times"
+     ]
+    },
+    {
+     "a": "Cream"
+    },
+    {
+     "a": "Diamonds and Pearls"
+    },
+    {
+     "a": "I Would Die 4 U"
+    },
+    {
+     "a": "Delirious"
+    },
+    {
+     "a": "Controversy"
+    },
+    {
+     "a": "I Wanna Be Your Lover"
+    },
+    {
+     "a": "Nothing Compares 2 U"
+    },
+    {
+     "a": "Manic Monday"
+    },
+    {
+     "a": "U Got the Look"
+    },
+    {
+     "a": "Alphabet St.",
+     "alt": [
+      "Alphabet Street"
+     ]
+    },
+    {
+     "a": "Batdance"
+    },
+    {
+     "a": "Gett Off",
+     "alt": [
+      "Get Off"
+     ]
+    },
+    {
+     "a": "Pop Life"
+    },
+    {
+     "a": "Mountains"
+    },
+    {
+     "a": "Sometimes It Snows in April"
+    },
+    {
+     "a": "The Most Beautiful Girl in the World",
+     "alt": [
+      "Most Beautiful Girl in the World"
+     ]
+    },
+    {
+     "a": "Adore"
+    },
+    {
+     "a": "If I Was Your Girlfriend"
+    },
+    {
+     "a": "Housequake"
+    },
+    {
+     "a": "Erotic City"
+    },
+    {
+     "a": "Darling Nikki"
+    },
+    {
+     "a": "Take Me with U"
+    },
+    {
+     "a": "Computer Blue"
+    },
+    {
+     "a": "The Beautiful Ones",
+     "alt": [
+      "Beautiful Ones"
+     ]
+    },
+    {
+     "a": "Baby I'm a Star"
+    },
+    {
+     "a": "I Feel for You"
+    },
+    {
+     "a": "Thieves in the Temple"
+    },
+    {
+     "a": "7",
+     "alt": [
+      "Seven"
+     ]
+    },
+    {
+     "a": "Partyman"
+    },
+    {
+     "a": "Starfish and Coffee"
+    },
+    {
+     "a": "Paisley Park"
+    },
+    {
+     "a": "Uptown"
+    },
+    {
+     "a": "Dirty Mind"
+    },
+    {
+     "a": "Head"
+    },
+    {
+     "a": "Sexy MF"
+    },
+    {
+     "a": "My Name Is Prince"
+    },
+    {
+     "a": "Black Sweat"
+    },
+    {
+     "a": "Musicology"
+    },
+    {
+     "a": "Cinnamon Girl"
+    },
+    {
+     "a": "Purple Music"
+    }
+   ]
+  },
+  {
+   "id": "dicaprio",
+   "text": "A Leonardo DiCaprio movie",
+   "topic": "Books, film & TV",
+   "answers": [
+    {
+     "a": "Titanic"
+    },
+    {
+     "a": "Inception"
+    },
+    {
+     "a": "The Revenant",
+     "alt": [
+      "Revenant"
+     ]
+    },
+    {
+     "a": "The Wolf of Wall Street",
+     "alt": [
+      "Wolf of Wall Street"
+     ]
+    },
+    {
+     "a": "The Departed",
+     "alt": [
+      "Departed"
+     ]
+    },
+    {
+     "a": "Catch Me If You Can"
+    },
+    {
+     "a": "Shutter Island"
+    },
+    {
+     "a": "The Great Gatsby",
+     "alt": [
+      "Great Gatsby",
+      "Gatsby"
+     ]
+    },
+    {
+     "a": "Django Unchained",
+     "alt": [
+      "Django"
+     ]
+    },
+    {
+     "a": "Once Upon a Time in Hollywood"
+    },
+    {
+     "a": "Killers of the Flower Moon"
+    },
+    {
+     "a": "Blood Diamond"
+    },
+    {
+     "a": "The Aviator",
+     "alt": [
+      "Aviator"
+     ]
+    },
+    {
+     "a": "Gangs of New York"
+    },
+    {
+     "a": "Romeo + Juliet",
+     "alt": [
+      "Romeo and Juliet",
+      "Romeo+Juliet"
+     ]
+    },
+    {
+     "a": "What's Eating Gilbert Grape",
+     "alt": [
+      "Gilbert Grape"
+     ]
+    },
+    {
+     "a": "The Basketball Diaries",
+     "alt": [
+      "Basketball Diaries"
+     ]
+    },
+    {
+     "a": "This Boy's Life"
+    },
+    {
+     "a": "The Beach",
+     "alt": [
+      "Beach"
+     ]
+    },
+    {
+     "a": "The Man in the Iron Mask",
+     "alt": [
+      "Man in the Iron Mask"
+     ]
+    },
+    {
+     "a": "Revolutionary Road"
+    },
+    {
+     "a": "Body of Lies"
+    },
+    {
+     "a": "J. Edgar",
+     "alt": [
+      "J Edgar"
+     ]
+    },
+    {
+     "a": "Don't Look Up"
+    },
+    {
+     "a": "One Battle After Another"
+    },
+    {
+     "a": "Marvin's Room"
+    },
+    {
+     "a": "The Quick and the Dead",
+     "alt": [
+      "Quick and the Dead"
+     ]
+    },
+    {
+     "a": "Total Eclipse"
+    },
+    {
+     "a": "Critters 3"
+    },
+    {
+     "a": "Celebrity"
+    },
+    {
+     "a": "Poison Ivy"
+    }
+   ]
+  },
+  {
+   "id": "caribbean",
+   "text": "An island country in the Caribbean",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Antigua and Barbuda",
+     "alt": [
+      "Antigua"
+     ]
+    },
+    {
+     "a": "The Bahamas",
+     "alt": [
+      "Bahamas"
+     ]
+    },
+    {
+     "a": "Barbados"
+    },
+    {
+     "a": "Cuba"
+    },
+    {
+     "a": "Dominica"
+    },
+    {
+     "a": "Dominican Republic"
+    },
+    {
+     "a": "Grenada"
+    },
+    {
+     "a": "Haiti"
+    },
+    {
+     "a": "Jamaica"
+    },
+    {
+     "a": "Saint Kitts and Nevis",
+     "alt": [
+      "St Kitts and Nevis",
+      "St Kitts"
+     ]
+    },
+    {
+     "a": "Saint Lucia",
+     "alt": [
+      "St Lucia"
+     ]
+    },
+    {
+     "a": "Saint Vincent and the Grenadines",
+     "alt": [
+      "St Vincent"
+     ]
+    },
+    {
+     "a": "Trinidad and Tobago",
+     "alt": [
+      "Trinidad"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wimbledon",
+   "text": "A Wimbledon singles champion since 1990 (last name)",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Stefan Edberg",
+     "alt": [
+      "Edberg"
+     ]
+    },
+    {
+     "a": "Michael Stich",
+     "alt": [
+      "Stich"
+     ]
+    },
+    {
+     "a": "Andre Agassi",
+     "alt": [
+      "Agassi"
+     ]
+    },
+    {
+     "a": "Pete Sampras",
+     "alt": [
+      "Sampras"
+     ]
+    },
+    {
+     "a": "Richard Krajicek",
+     "alt": [
+      "Krajicek"
+     ]
+    },
+    {
+     "a": "Goran Ivanisevic",
+     "alt": [
+      "Ivanisevic"
+     ]
+    },
+    {
+     "a": "Lleyton Hewitt",
+     "alt": [
+      "Hewitt"
+     ]
+    },
+    {
+     "a": "Roger Federer",
+     "alt": [
+      "Federer"
+     ]
+    },
+    {
+     "a": "Rafael Nadal",
+     "alt": [
+      "Nadal",
+      "Rafa"
+     ]
+    },
+    {
+     "a": "Novak Djokovic",
+     "alt": [
+      "Djokovic",
+      "Novak"
+     ]
+    },
+    {
+     "a": "Andy Murray",
+     "alt": [
+      "Murray"
+     ]
+    },
+    {
+     "a": "Carlos Alcaraz",
+     "alt": [
+      "Alcaraz"
+     ]
+    },
+    {
+     "a": "Jannik Sinner",
+     "alt": [
+      "Sinner"
+     ]
+    },
+    {
+     "a": "Martina Navratilova",
+     "alt": [
+      "Navratilova"
+     ]
+    },
+    {
+     "a": "Steffi Graf",
+     "alt": [
+      "Graf"
+     ]
+    },
+    {
+     "a": "Conchita Martinez",
+     "alt": [
+      "Martinez"
+     ]
+    },
+    {
+     "a": "Martina Hingis",
+     "alt": [
+      "Hingis"
+     ]
+    },
+    {
+     "a": "Jana Novotna",
+     "alt": [
+      "Novotna"
+     ]
+    },
+    {
+     "a": "Lindsay Davenport",
+     "alt": [
+      "Davenport"
+     ]
+    },
+    {
+     "a": "Venus Williams",
+     "alt": [
+      "Venus",
+      "Williams",
+      "Serena Williams",
+      "Serena"
+     ]
+    },
+    {
+     "a": "Amelie Mauresmo",
+     "alt": [
+      "Mauresmo"
+     ]
+    },
+    {
+     "a": "Maria Sharapova",
+     "alt": [
+      "Sharapova"
+     ]
+    },
+    {
+     "a": "Petra Kvitova",
+     "alt": [
+      "Kvitova"
+     ]
+    },
+    {
+     "a": "Marion Bartoli",
+     "alt": [
+      "Bartoli"
+     ]
+    },
+    {
+     "a": "Garbiñe Muguruza",
+     "alt": [
+      "Muguruza",
+      "Garbine Muguruza"
+     ]
+    },
+    {
+     "a": "Angelique Kerber",
+     "alt": [
+      "Kerber"
+     ]
+    },
+    {
+     "a": "Simona Halep",
+     "alt": [
+      "Halep"
+     ]
+    },
+    {
+     "a": "Ashleigh Barty",
+     "alt": [
+      "Barty",
+      "Ash Barty"
+     ]
+    },
+    {
+     "a": "Elena Rybakina",
+     "alt": [
+      "Rybakina"
+     ]
+    },
+    {
+     "a": "Marketa Vondrousova",
+     "alt": [
+      "Vondrousova"
+     ]
+    },
+    {
+     "a": "Barbora Krejcikova",
+     "alt": [
+      "Krejcikova"
+     ]
+    },
+    {
+     "a": "Iga Swiatek",
+     "alt": [
+      "Swiatek",
+      "Iga"
+     ]
+    },
+    {
+     "a": "Linda Noskova",
+     "alt": [
+      "Noskova"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "money-faces",
+   "text": "A person pictured on US paper money or coins",
+   "topic": "Money",
+   "answers": [
+    {
+     "a": "George Washington",
+     "alt": [
+      "Washington"
+     ]
+    },
+    {
+     "a": "Thomas Jefferson",
+     "alt": [
+      "Jefferson"
+     ]
+    },
+    {
+     "a": "Abraham Lincoln",
+     "alt": [
+      "Lincoln"
+     ]
+    },
+    {
+     "a": "Alexander Hamilton",
+     "alt": [
+      "Hamilton"
+     ]
+    },
+    {
+     "a": "Andrew Jackson",
+     "alt": [
+      "Jackson"
+     ]
+    },
+    {
+     "a": "Ulysses S. Grant",
+     "alt": [
+      "Ulysses Grant",
+      "Grant"
+     ]
+    },
+    {
+     "a": "Benjamin Franklin",
+     "alt": [
+      "Ben Franklin",
+      "Franklin"
+     ]
+    },
+    {
+     "a": "Franklin D. Roosevelt",
+     "alt": [
+      "Franklin Roosevelt",
+      "Roosevelt",
+      "FDR"
+     ]
+    },
+    {
+     "a": "John F. Kennedy",
+     "alt": [
+      "John Kennedy",
+      "Kennedy",
+      "JFK"
+     ]
+    },
+    {
+     "a": "Dwight D. Eisenhower",
+     "alt": [
+      "Dwight Eisenhower",
+      "Eisenhower"
+     ]
+    },
+    {
+     "a": "Sacagawea"
+    },
+    {
+     "a": "Susan B. Anthony",
+     "alt": [
+      "Susan Anthony",
+      "Anthony"
+     ]
+    },
+    {
+     "a": "William McKinley",
+     "alt": [
+      "McKinley"
+     ]
+    },
+    {
+     "a": "Grover Cleveland",
+     "alt": [
+      "Cleveland"
+     ]
+    },
+    {
+     "a": "James Madison",
+     "alt": [
+      "Madison"
+     ]
+    },
+    {
+     "a": "Salmon P. Chase",
+     "alt": [
+      "Salmon Chase",
+      "Chase"
+     ]
+    },
+    {
+     "a": "Woodrow Wilson",
+     "alt": [
+      "Wilson"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nba-mvps",
+   "text": "An NBA MVP (last name is fine)",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Bob Pettit",
+     "alt": [
+      "Pettit"
+     ]
+    },
+    {
+     "a": "Bob Cousy",
+     "alt": [
+      "Cousy"
+     ]
+    },
+    {
+     "a": "Bill Russell",
+     "alt": [
+      "Russell"
+     ]
+    },
+    {
+     "a": "Wilt Chamberlain",
+     "alt": [
+      "Chamberlain",
+      "Wilt"
+     ]
+    },
+    {
+     "a": "Oscar Robertson",
+     "alt": [
+      "Robertson"
+     ]
+    },
+    {
+     "a": "Wes Unseld",
+     "alt": [
+      "Unseld"
+     ]
+    },
+    {
+     "a": "Kareem Abdul-Jabbar",
+     "alt": [
+      "Abdul-Jabbar",
+      "Kareem",
+      "Jabbar",
+      "Lew Alcindor",
+      "Alcindor"
+     ]
+    },
+    {
+     "a": "Willis Reed",
+     "alt": [
+      "Reed"
+     ]
+    },
+    {
+     "a": "Dave Cowens",
+     "alt": [
+      "Cowens"
+     ]
+    },
+    {
+     "a": "Bob McAdoo",
+     "alt": [
+      "McAdoo"
+     ]
+    },
+    {
+     "a": "Bill Walton",
+     "alt": [
+      "Walton"
+     ]
+    },
+    {
+     "a": "Moses Malone",
+     "alt": [
+      "Moses"
+     ]
+    },
+    {
+     "a": "Julius Erving",
+     "alt": [
+      "Erving",
+      "Dr. J",
+      "Doctor J"
+     ]
+    },
+    {
+     "a": "Larry Bird",
+     "alt": [
+      "Bird"
+     ]
+    },
+    {
+     "a": "Magic Johnson",
+     "alt": [
+      "Magic",
+      "Johnson"
+     ]
+    },
+    {
+     "a": "Michael Jordan",
+     "alt": [
+      "Jordan"
+     ]
+    },
+    {
+     "a": "Charles Barkley",
+     "alt": [
+      "Barkley"
+     ]
+    },
+    {
+     "a": "Hakeem Olajuwon",
+     "alt": [
+      "Olajuwon",
+      "Hakeem"
+     ]
+    },
+    {
+     "a": "David Robinson",
+     "alt": [
+      "Robinson"
+     ]
+    },
+    {
+     "a": "Karl Malone",
+     "alt": [
+      "Malone"
+     ]
+    },
+    {
+     "a": "Shaquille O'Neal",
+     "alt": [
+      "O'Neal",
+      "Shaq"
+     ]
+    },
+    {
+     "a": "Allen Iverson",
+     "alt": [
+      "Iverson"
+     ]
+    },
+    {
+     "a": "Tim Duncan",
+     "alt": [
+      "Duncan"
+     ]
+    },
+    {
+     "a": "Steve Nash",
+     "alt": [
+      "Nash"
+     ]
+    },
+    {
+     "a": "Kevin Garnett",
+     "alt": [
+      "Garnett"
+     ]
+    },
+    {
+     "a": "Dirk Nowitzki",
+     "alt": [
+      "Nowitzki",
+      "Dirk"
+     ]
+    },
+    {
+     "a": "Kobe Bryant",
+     "alt": [
+      "Bryant",
+      "Kobe"
+     ]
+    },
+    {
+     "a": "LeBron James",
+     "alt": [
+      "LeBron",
+      "James"
+     ]
+    },
+    {
+     "a": "Derrick Rose",
+     "alt": [
+      "Rose"
+     ]
+    },
+    {
+     "a": "Kevin Durant",
+     "alt": [
+      "Durant"
+     ]
+    },
+    {
+     "a": "Stephen Curry",
+     "alt": [
+      "Steph Curry",
+      "Curry",
+      "Steph"
+     ]
+    },
+    {
+     "a": "Russell Westbrook",
+     "alt": [
+      "Westbrook"
+     ]
+    },
+    {
+     "a": "James Harden",
+     "alt": [
+      "Harden"
+     ]
+    },
+    {
+     "a": "Giannis Antetokounmpo",
+     "alt": [
+      "Antetokounmpo",
+      "Giannis"
+     ]
+    },
+    {
+     "a": "Nikola Jokic",
+     "alt": [
+      "Jokic",
+      "Jokić"
+     ]
+    },
+    {
+     "a": "Joel Embiid",
+     "alt": [
+      "Embiid"
+     ]
+    },
+    {
+     "a": "Shai Gilgeous-Alexander",
+     "alt": [
+      "Gilgeous-Alexander",
+      "SGA",
+      "Shai"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "egyptian-gods",
+   "text": "An ancient Egyptian god or goddess",
+   "topic": "Myth & faith",
+   "answers": [
+    {
+     "a": "Ra",
+     "alt": [
+      "Re",
+      "Amun-Ra"
+     ]
+    },
+    {
+     "a": "Osiris"
+    },
+    {
+     "a": "Isis"
+    },
+    {
+     "a": "Horus"
+    },
+    {
+     "a": "Set",
+     "alt": [
+      "Seth"
+     ]
+    },
+    {
+     "a": "Anubis"
+    },
+    {
+     "a": "Thoth"
+    },
+    {
+     "a": "Ptah"
+    },
+    {
+     "a": "Amun",
+     "alt": [
+      "Amon",
+      "Amen"
+     ]
+    },
+    {
+     "a": "Bastet",
+     "alt": [
+      "Bast"
+     ]
+    },
+    {
+     "a": "Sekhmet"
+    },
+    {
+     "a": "Hathor"
+    },
+    {
+     "a": "Nephthys"
+    },
+    {
+     "a": "Sobek"
+    },
+    {
+     "a": "Khnum"
+    },
+    {
+     "a": "Maat",
+     "alt": [
+      "Ma'at"
+     ]
+    },
+    {
+     "a": "Nut"
+    },
+    {
+     "a": "Geb"
+    },
+    {
+     "a": "Shu"
+    },
+    {
+     "a": "Tefnut"
+    },
+    {
+     "a": "Atum"
+    },
+    {
+     "a": "Aten"
+    },
+    {
+     "a": "Bes"
+    },
+    {
+     "a": "Taweret"
+    },
+    {
+     "a": "Khonsu"
+    },
+    {
+     "a": "Mut"
+    },
+    {
+     "a": "Neith"
+    },
+    {
+     "a": "Serqet",
+     "alt": [
+      "Selket",
+      "Serket"
+     ]
+    },
+    {
+     "a": "Apophis",
+     "alt": [
+      "Apep"
+     ]
+    },
+    {
+     "a": "Hapi"
+    },
+    {
+     "a": "Khepri"
+    },
+    {
+     "a": "Montu"
+    },
+    {
+     "a": "Wadjet"
+    },
+    {
+     "a": "Nekhbet"
+    },
+    {
+     "a": "Min"
+    },
+    {
+     "a": "Heka"
+    },
+    {
+     "a": "Imhotep"
+    },
+    {
+     "a": "Seshat"
+    },
+    {
+     "a": "Anuket"
+    },
+    {
+     "a": "Satis",
+     "alt": [
+      "Satet"
+     ]
+    },
+    {
+     "a": "Wepwawet"
+    },
+    {
+     "a": "Meretseger"
+    },
+    {
+     "a": "Ammit"
+    },
+    {
+     "a": "Sopdet"
+    },
+    {
+     "a": "Renenutet"
+    },
+    {
+     "a": "Aker"
+    },
+    {
+     "a": "Nefertum"
+    },
+    {
+     "a": "Menhit"
+    },
+    {
+     "a": "Tatenen"
+    },
+    {
+     "a": "Werethekau"
+    },
+    {
+     "a": "Banebdjedet"
+    },
+    {
+     "a": "Mafdet"
+    },
+    {
+     "a": "Qetesh"
+    },
+    {
+     "a": "Reshep"
+    },
+    {
+     "a": "Astarte"
+    },
+    {
+     "a": "Babi"
+    }
+   ]
+  },
+  {
+   "id": "investors",
+   "text": "A famous investor or financier (last name)",
+   "topic": "Money",
+   "answers": [
+    {
+     "a": "Warren Buffett",
+     "alt": [
+      "Buffett"
+     ]
+    },
+    {
+     "a": "Charlie Munger",
+     "alt": [
+      "Munger"
+     ]
+    },
+    {
+     "a": "Benjamin Graham",
+     "alt": [
+      "Graham"
+     ]
+    },
+    {
+     "a": "Peter Lynch",
+     "alt": [
+      "Lynch"
+     ]
+    },
+    {
+     "a": "George Soros",
+     "alt": [
+      "Soros"
+     ]
+    },
+    {
+     "a": "Carl Icahn",
+     "alt": [
+      "Icahn"
+     ]
+    },
+    {
+     "a": "Ray Dalio",
+     "alt": [
+      "Dalio"
+     ]
+    },
+    {
+     "a": "John Bogle",
+     "alt": [
+      "Jack Bogle",
+      "Bogle"
+     ]
+    },
+    {
+     "a": "Jim Simons",
+     "alt": [
+      "Simons"
+     ]
+    },
+    {
+     "a": "Bill Ackman",
+     "alt": [
+      "Ackman"
+     ]
+    },
+    {
+     "a": "Cathie Wood",
+     "alt": [
+      "Wood"
+     ]
+    },
+    {
+     "a": "Michael Burry",
+     "alt": [
+      "Burry"
+     ]
+    },
+    {
+     "a": "John Paulson",
+     "alt": [
+      "Paulson"
+     ]
+    },
+    {
+     "a": "David Tepper",
+     "alt": [
+      "Tepper"
+     ]
+    },
+    {
+     "a": "Stanley Druckenmiller",
+     "alt": [
+      "Druckenmiller"
+     ]
+    },
+    {
+     "a": "Ken Griffin",
+     "alt": [
+      "Griffin"
+     ]
+    },
+    {
+     "a": "Steve Cohen",
+     "alt": [
+      "Cohen"
+     ]
+    },
+    {
+     "a": "Paul Tudor Jones",
+     "alt": [
+      "Tudor Jones",
+      "Jones"
+     ]
+    },
+    {
+     "a": "Julian Robertson",
+     "alt": [
+      "Robertson"
+     ]
+    },
+    {
+     "a": "Seth Klarman",
+     "alt": [
+      "Klarman"
+     ]
+    },
+    {
+     "a": "Howard Marks",
+     "alt": [
+      "Marks"
+     ]
+    },
+    {
+     "a": "John Templeton",
+     "alt": [
+      "Templeton"
+     ]
+    },
+    {
+     "a": "Philip Fisher",
+     "alt": [
+      "Fisher"
+     ]
+    },
+    {
+     "a": "J.P. Morgan",
+     "alt": [
+      "JP Morgan",
+      "John Pierpont Morgan",
+      "Morgan"
+     ]
+    },
+    {
+     "a": "John D. Rockefeller",
+     "alt": [
+      "Rockefeller"
+     ]
+    },
+    {
+     "a": "Cornelius Vanderbilt",
+     "alt": [
+      "Vanderbilt"
+     ]
+    },
+    {
+     "a": "Andrew Carnegie",
+     "alt": [
+      "Carnegie"
+     ]
+    },
+    {
+     "a": "Jesse Livermore",
+     "alt": [
+      "Livermore"
+     ]
+    },
+    {
+     "a": "Bernard Baruch",
+     "alt": [
+      "Baruch"
+     ]
+    },
+    {
+     "a": "Jay Gould",
+     "alt": [
+      "Gould"
+     ]
+    },
+    {
+     "a": "Hetty Green",
+     "alt": [
+      "Green"
+     ]
+    },
+    {
+     "a": "Michael Milken",
+     "alt": [
+      "Milken"
+     ]
+    },
+    {
+     "a": "Ivan Boesky",
+     "alt": [
+      "Boesky"
+     ]
+    },
+    {
+     "a": "Bernie Madoff",
+     "alt": [
+      "Madoff"
+     ]
+    },
+    {
+     "a": "Jordan Belfort",
+     "alt": [
+      "Belfort"
+     ]
+    },
+    {
+     "a": "Gordon Gekko",
+     "alt": [
+      "Gekko"
+     ]
+    },
+    {
+     "a": "Mark Cuban",
+     "alt": [
+      "Cuban"
+     ]
+    },
+    {
+     "a": "Kevin O'Leary",
+     "alt": [
+      "O'Leary",
+      "Mr. Wonderful"
+     ]
+    },
+    {
+     "a": "Peter Thiel",
+     "alt": [
+      "Thiel"
+     ]
+    },
+    {
+     "a": "Marc Andreessen",
+     "alt": [
+      "Andreessen"
+     ]
+    },
+    {
+     "a": "Masayoshi Son",
+     "alt": [
+      "Son"
+     ]
+    },
+    {
+     "a": "Stephen Schwarzman",
+     "alt": [
+      "Schwarzman"
+     ]
+    },
+    {
+     "a": "Henry Kravis",
+     "alt": [
+      "Kravis"
+     ]
+    },
+    {
+     "a": "Mitt Romney",
+     "alt": [
+      "Romney"
+     ]
+    },
+    {
+     "a": "Chamath Palihapitiya",
+     "alt": [
+      "Chamath",
+      "Palihapitiya"
+     ]
+    },
+    {
+     "a": "Bill Gross",
+     "alt": [
+      "Gross"
+     ]
+    },
+    {
+     "a": "Mohamed El-Erian",
+     "alt": [
+      "El-Erian"
+     ]
+    },
+    {
+     "a": "Jamie Dimon",
+     "alt": [
+      "Dimon"
+     ]
+    },
+    {
+     "a": "Lloyd Blankfein",
+     "alt": [
+      "Blankfein"
+     ]
+    },
+    {
+     "a": "Sam Bankman-Fried",
+     "alt": [
+      "Bankman-Fried",
+      "SBF"
+     ]
+    },
+    {
+     "a": "Rothschild",
+     "alt": [
+      "Mayer Amschel Rothschild",
+      "Nathan Rothschild"
+     ]
+    },
+    {
+     "a": "Medici",
+     "alt": [
+      "Cosimo de' Medici",
+      "Lorenzo de' Medici"
+     ]
+    },
+    {
+     "a": "Jakob Fugger",
+     "alt": [
+      "Fugger"
+     ]
+    },
+    {
+     "a": "John Maynard Keynes",
+     "alt": [
+      "Keynes"
+     ]
+    },
+    {
+     "a": "Thomas Rowe Price",
+     "alt": [
+      "T. Rowe Price",
+      "Price"
+     ]
+    },
+    {
+     "a": "Larry Fink",
+     "alt": [
+      "Fink"
+     ]
+    },
+    {
+     "a": "Abigail Johnson",
+     "alt": [
+      "Ned Johnson",
+      "Johnson"
+     ]
+    },
+    {
+     "a": "Dan Loeb",
+     "alt": [
+      "Loeb"
+     ]
+    },
+    {
+     "a": "Paul Singer",
+     "alt": [
+      "Singer"
+     ]
+    },
+    {
+     "a": "Nelson Peltz",
+     "alt": [
+      "Peltz"
+     ]
+    },
+    {
+     "a": "Kirk Kerkorian",
+     "alt": [
+      "Kerkorian"
+     ]
+    },
+    {
+     "a": "Sam Zell",
+     "alt": [
+      "Zell"
+     ]
+    },
+    {
+     "a": "Joel Greenblatt",
+     "alt": [
+      "Greenblatt"
+     ]
+    },
+    {
+     "a": "Bill Miller",
+     "alt": [
+      "Miller"
+     ]
+    },
+    {
+     "a": "Mario Gabelli",
+     "alt": [
+      "Gabelli"
+     ]
+    },
+    {
+     "a": "Mohnish Pabrai",
+     "alt": [
+      "Pabrai"
+     ]
+    },
+    {
+     "a": "Li Lu"
+    },
+    {
+     "a": "Terry Smith",
+     "alt": [
+      "Smith"
+     ]
+    },
+    {
+     "a": "Nick Train",
+     "alt": [
+      "Train"
+     ]
+    },
+    {
+     "a": "Anthony Bolton",
+     "alt": [
+      "Bolton"
+     ]
+    },
+    {
+     "a": "Jim Rogers",
+     "alt": [
+      "Rogers"
+     ]
+    },
+    {
+     "a": "Marc Faber",
+     "alt": [
+      "Faber"
+     ]
+    },
+    {
+     "a": "Jeremy Grantham",
+     "alt": [
+      "Grantham"
+     ]
+    },
+    {
+     "a": "Ed Thorp",
+     "alt": [
+      "Thorp"
+     ]
+    },
+    {
+     "a": "John Henry",
+     "alt": [
+      "Henry"
+     ]
+    },
+    {
+     "a": "David Einhorn",
+     "alt": [
+      "Einhorn"
+     ]
+    },
+    {
+     "a": "Bill Hwang",
+     "alt": [
+      "Hwang"
+     ]
+    },
+    {
+     "a": "Keith Gill",
+     "alt": [
+      "Roaring Kitty"
+     ]
+    },
+    {
+     "a": "Michael Saylor",
+     "alt": [
+      "Saylor"
+     ]
+    },
+    {
+     "a": "Chris Hohn",
+     "alt": [
+      "Hohn"
+     ]
+    },
+    {
+     "a": "Israel Englander",
+     "alt": [
+      "Englander"
+     ]
+    },
+    {
+     "a": "Bruce Kovner",
+     "alt": [
+      "Kovner"
+     ]
+    },
+    {
+     "a": "Louis Bacon",
+     "alt": [
+      "Bacon"
+     ]
+    },
+    {
+     "a": "John Arnold",
+     "alt": [
+      "Arnold"
+     ]
+    },
+    {
+     "a": "Leon Black",
+     "alt": [
+      "Black"
+     ]
+    },
+    {
+     "a": "Marc Rowan",
+     "alt": [
+      "Rowan"
+     ]
+    },
+    {
+     "a": "David Rubenstein",
+     "alt": [
+      "Rubenstein"
+     ]
+    },
+    {
+     "a": "Robert Smith"
+    },
+    {
+     "a": "Reid Hoffman",
+     "alt": [
+      "Hoffman"
+     ]
+    },
+    {
+     "a": "Vinod Khosla",
+     "alt": [
+      "Khosla"
+     ]
+    },
+    {
+     "a": "John Doerr",
+     "alt": [
+      "Doerr"
+     ]
+    },
+    {
+     "a": "Michael Moritz",
+     "alt": [
+      "Moritz"
+     ]
+    },
+    {
+     "a": "Arthur Rock",
+     "alt": [
+      "Rock"
+     ]
+    },
+    {
+     "a": "Ron Conway",
+     "alt": [
+      "Conway"
+     ]
+    },
+    {
+     "a": "Naval Ravikant",
+     "alt": [
+      "Naval"
+     ]
+    },
+    {
+     "a": "Tim Draper",
+     "alt": [
+      "Draper"
+     ]
+    },
+    {
+     "a": "Paul Graham"
+    }
+   ]
+  },
+  {
+   "id": "syn-big",
+   "text": "A synonym for 'big'",
+   "topic": "Words & language",
+   "answers": [
+    {
+     "a": "large"
+    },
+    {
+     "a": "huge"
+    },
+    {
+     "a": "giant"
+    },
+    {
+     "a": "enormous"
+    },
+    {
+     "a": "massive"
+    },
+    {
+     "a": "vast"
+    },
+    {
+     "a": "immense"
+    },
+    {
+     "a": "colossal"
+    },
+    {
+     "a": "gigantic"
+    },
+    {
+     "a": "mammoth"
+    },
+    {
+     "a": "jumbo"
+    },
+    {
+     "a": "hefty"
+    },
+    {
+     "a": "bulky"
+    },
+    {
+     "a": "sizable",
+     "alt": [
+      "sizeable"
+     ]
+    },
+    {
+     "a": "great"
+    },
+    {
+     "a": "tremendous"
+    },
+    {
+     "a": "titanic"
+    },
+    {
+     "a": "monumental"
+    },
+    {
+     "a": "hulking"
+    },
+    {
+     "a": "whopping"
+    },
+    {
+     "a": "ample"
+    },
+    {
+     "a": "grand"
+    },
+    {
+     "a": "mighty"
+    },
+    {
+     "a": "towering"
+    },
+    {
+     "a": "gargantuan"
+    },
+    {
+     "a": "humongous",
+     "alt": [
+      "humungous"
+     ]
+    },
+    {
+     "a": "monstrous"
+    },
+    {
+     "a": "substantial"
+    },
+    {
+     "a": "considerable"
+    },
+    {
+     "a": "extensive"
+    },
+    {
+     "a": "voluminous"
+    },
+    {
+     "a": "oversized"
+    },
+    {
+     "a": "king-size",
+     "alt": [
+      "king-sized",
+      "kingsize"
+     ]
+    },
+    {
+     "a": "mega"
+    },
+    {
+     "a": "epic"
+    },
+    {
+     "a": "astronomical"
+    },
+    {
+     "a": "behemoth"
+    },
+    {
+     "a": "brobdingnagian"
+    },
+    {
+     "a": "cosmic"
+    },
+    {
+     "a": "elephantine"
+    },
+    {
+     "a": "giganormous"
+    },
+    {
+     "a": "herculean"
+    },
+    {
+     "a": "heavy"
+    },
+    {
+     "a": "jumbo-size"
+    },
+    {
+     "a": "mountainous"
+    },
+    {
+     "a": "prodigious"
+    },
+    {
+     "a": "stupendous"
+    },
+    {
+     "a": "tall"
+    },
+    {
+     "a": "thick"
+    },
+    {
+     "a": "wide"
+    },
+    {
+     "a": "broad"
+    },
+    {
+     "a": "burly"
+    },
+    {
+     "a": "strapping"
+    },
+    {
+     "a": "hearty"
+    },
+    {
+     "a": "fat"
+    },
+    {
+     "a": "plus-size"
+    },
+    {
+     "a": "spacious"
+    },
+    {
+     "a": "roomy"
+    },
+    {
+     "a": "capacious"
+    },
+    {
+     "a": "generous"
+    },
+    {
+     "a": "bumper"
+    },
+    {
+     "a": "weighty"
+    }
+   ]
+  },
+  {
+   "id": "star-wars",
+   "text": "A Star Wars character",
+   "topic": "Books, film & TV",
+   "answers": [
+    {
+     "a": "Luke Skywalker",
+     "alt": [
+      "Luke",
+      "Skywalker"
+     ]
+    },
+    {
+     "a": "Leia",
+     "alt": [
+      "Princess Leia",
+      "Leia Organa"
+     ]
+    },
+    {
+     "a": "Han Solo",
+     "alt": [
+      "Han",
+      "Solo"
+     ]
+    },
+    {
+     "a": "Chewbacca",
+     "alt": [
+      "Chewie"
+     ]
+    },
+    {
+     "a": "Darth Vader",
+     "alt": [
+      "Vader",
+      "Anakin",
+      "Anakin Skywalker"
+     ]
+    },
+    {
+     "a": "Obi-Wan Kenobi",
+     "alt": [
+      "Obi-Wan",
+      "Obi Wan",
+      "Kenobi",
+      "Ben Kenobi"
+     ]
+    },
+    {
+     "a": "Yoda"
+    },
+    {
+     "a": "R2-D2",
+     "alt": [
+      "R2",
+      "Artoo",
+      "R2D2"
+     ]
+    },
+    {
+     "a": "C-3PO",
+     "alt": [
+      "C3PO",
+      "Threepio"
+     ]
+    },
+    {
+     "a": "Lando",
+     "alt": [
+      "Lando Calrissian"
+     ]
+    },
+    {
+     "a": "Palpatine",
+     "alt": [
+      "Emperor Palpatine",
+      "Darth Sidious",
+      "Sidious",
+      "The Emperor"
+     ]
+    },
+    {
+     "a": "Boba Fett",
+     "alt": [
+      "Boba"
+     ]
+    },
+    {
+     "a": "Jabba",
+     "alt": [
+      "Jabba the Hutt"
+     ]
+    },
+    {
+     "a": "Padme",
+     "alt": [
+      "Padmé",
+      "Amidala",
+      "Padme Amidala"
+     ]
+    },
+    {
+     "a": "Qui-Gon Jinn",
+     "alt": [
+      "Qui-Gon",
+      "Qui Gon"
+     ]
+    },
+    {
+     "a": "Mace Windu",
+     "alt": [
+      "Windu"
+     ]
+    },
+    {
+     "a": "Darth Maul",
+     "alt": [
+      "Maul"
+     ]
+    },
+    {
+     "a": "Count Dooku",
+     "alt": [
+      "Dooku"
+     ]
+    },
+    {
+     "a": "General Grievous",
+     "alt": [
+      "Grievous"
+     ]
+    },
+    {
+     "a": "Jar Jar Binks",
+     "alt": [
+      "Jar Jar"
+     ]
+    },
+    {
+     "a": "Rey"
+    },
+    {
+     "a": "Finn"
+    },
+    {
+     "a": "Poe Dameron",
+     "alt": [
+      "Poe"
+     ]
+    },
+    {
+     "a": "Kylo Ren",
+     "alt": [
+      "Ben Solo",
+      "Kylo"
+     ]
+    },
+    {
+     "a": "BB-8",
+     "alt": [
+      "BB8"
+     ]
+    },
+    {
+     "a": "Snoke"
+    },
+    {
+     "a": "Rose Tico",
+     "alt": [
+      "Rose"
+     ]
+    },
+    {
+     "a": "Grogu",
+     "alt": [
+      "Baby Yoda"
+     ]
+    },
+    {
+     "a": "The Mandalorian",
+     "alt": [
+      "Mandalorian",
+      "Din Djarin",
+      "Mando"
+     ]
+    },
+    {
+     "a": "Ahsoka",
+     "alt": [
+      "Ahsoka Tano"
+     ]
+    },
+    {
+     "a": "Cassian Andor",
+     "alt": [
+      "Andor",
+      "Cassian"
+     ]
+    },
+    {
+     "a": "Jyn Erso",
+     "alt": [
+      "Jyn"
+     ]
+    },
+    {
+     "a": "K-2SO",
+     "alt": [
+      "K2SO"
+     ]
+    },
+    {
+     "a": "Saw Gerrera"
+    },
+    {
+     "a": "Grand Moff Tarkin",
+     "alt": [
+      "Tarkin"
+     ]
+    },
+    {
+     "a": "Wedge Antilles",
+     "alt": [
+      "Wedge"
+     ]
+    },
+    {
+     "a": "Admiral Ackbar",
+     "alt": [
+      "Ackbar"
+     ]
+    },
+    {
+     "a": "Wicket"
+    },
+    {
+     "a": "Greedo"
+    },
+    {
+     "a": "Jango Fett",
+     "alt": [
+      "Jango"
+     ]
+    },
+    {
+     "a": "Bossk"
+    },
+    {
+     "a": "IG-88"
+    },
+    {
+     "a": "Captain Phasma",
+     "alt": [
+      "Phasma"
+     ]
+    },
+    {
+     "a": "General Hux",
+     "alt": [
+      "Hux"
+     ]
+    },
+    {
+     "a": "Maz Kanata",
+     "alt": [
+      "Maz"
+     ]
+    },
+    {
+     "a": "Thrawn",
+     "alt": [
+      "Grand Admiral Thrawn"
+     ]
+    },
+    {
+     "a": "Ezra Bridger",
+     "alt": [
+      "Ezra"
+     ]
+    },
+    {
+     "a": "Hera Syndulla",
+     "alt": [
+      "Hera"
+     ]
+    },
+    {
+     "a": "Kanan Jarrus",
+     "alt": [
+      "Kanan"
+     ]
+    },
+    {
+     "a": "Sabine Wren",
+     "alt": [
+      "Sabine"
+     ]
+    },
+    {
+     "a": "Bo-Katan"
+    },
+    {
+     "a": "Cad Bane"
+    },
+    {
+     "a": "Fennec Shand",
+     "alt": [
+      "Fennec"
+     ]
+    },
+    {
+     "a": "Moff Gideon"
+    },
+    {
+     "a": "Watto"
+    },
+    {
+     "a": "Shmi Skywalker",
+     "alt": [
+      "Shmi"
+     ]
+    },
+    {
+     "a": "Owen Lars",
+     "alt": [
+      "Uncle Owen"
+     ]
+    },
+    {
+     "a": "Beru"
+    },
+    {
+     "a": "Bail Organa"
+    },
+    {
+     "a": "Mon Mothma"
+    },
+    {
+     "a": "Nien Nunb"
+    },
+    {
+     "a": "Bib Fortuna"
+    },
+    {
+     "a": "Max Rebo"
+    },
+    {
+     "a": "Salacious Crumb"
+    },
+    {
+     "a": "Porkins"
+    },
+    {
+     "a": "Biggs"
+    },
+    {
+     "a": "Plo Koon"
+    },
+    {
+     "a": "Kit Fisto"
+    },
+    {
+     "a": "Ki-Adi-Mundi"
+    },
+    {
+     "a": "Asajj Ventress",
+     "alt": [
+      "Ventress"
+     ]
+    },
+    {
+     "a": "Savage Opress"
+    },
+    {
+     "a": "Captain Rex",
+     "alt": [
+      "Rex"
+     ]
+    },
+    {
+     "a": "Commander Cody",
+     "alt": [
+      "Cody"
+     ]
+    },
+    {
+     "a": "Zam Wesell"
+    },
+    {
+     "a": "Sebulba"
+    },
+    {
+     "a": "Nute Gunray"
+    },
+    {
+     "a": "Krennic",
+     "alt": [
+      "Orson Krennic"
+     ]
+    },
+    {
+     "a": "Bodhi Rook"
+    },
+    {
+     "a": "Chirrut Imwe",
+     "alt": [
+      "Chirrut"
+     ]
+    },
+    {
+     "a": "Baze Malbus"
+    },
+    {
+     "a": "Qi'ra"
+    },
+    {
+     "a": "Tobias Beckett",
+     "alt": [
+      "Beckett"
+     ]
+    },
+    {
+     "a": "L3-37"
+    },
+    {
+     "a": "Enfys Nest"
+    },
+    {
+     "a": "Luthen Rael",
+     "alt": [
+      "Luthen"
+     ]
+    },
+    {
+     "a": "Cara Dune"
+    },
+    {
+     "a": "Greef Karga"
+    },
+    {
+     "a": "Kuiil"
+    },
+    {
+     "a": "IG-11"
+    },
+    {
+     "a": "Ewok",
+     "alt": [
+      "Ewoks"
+     ]
+    },
+    {
+     "a": "Jawa",
+     "alt": [
+      "Jawas"
+     ]
+    },
+    {
+     "a": "Tusken Raiders",
+     "alt": [
+      "Sand People"
+     ]
+    },
+    {
+     "a": "Darth Plagueis",
+     "alt": [
+      "Plagueis"
+     ]
+    },
+    {
+     "a": "Dexter Jettster"
+    },
+    {
+     "a": "Lor San Tekka"
+    },
+    {
+     "a": "Ochi"
+    },
+    {
+     "a": "Zorii Bliss"
+    },
+    {
+     "a": "Jannah"
+    },
+    {
+     "a": "Babu Frik"
+    },
+    {
+     "a": "Kazuda"
+    },
+    {
+     "a": "Omega"
+    },
+    {
+     "a": "Hunter"
+    },
+    {
+     "a": "Crosshair"
+    },
+    {
+     "a": "Echo"
+    },
+    {
+     "a": "Wrecker"
+    },
+    {
+     "a": "Tech"
+    },
+    {
+     "a": "Grand Inquisitor"
+    },
+    {
+     "a": "Reva"
+    },
+    {
+     "a": "Fifth Brother"
+    },
+    {
+     "a": "Baylan Skoll"
+    },
+    {
+     "a": "Shin Hati"
+    },
+    {
+     "a": "Morgan Elsbeth"
+    },
+    {
+     "a": "Chopper"
+    },
+    {
+     "a": "Zeb"
+    },
+    {
+     "a": "Dedra Meero"
+    },
+    {
+     "a": "Syril Karn"
+    },
+    {
+     "a": "Vel Sartha"
+    },
+    {
+     "a": "Kino Loy"
+    },
+    {
+     "a": "Maarva"
+    },
+    {
+     "a": "Bix Caleen"
+    },
+    {
+     "a": "Tala"
+    },
+    {
+     "a": "Haja"
+    },
+    {
+     "a": "Osha"
+    },
+    {
+     "a": "Mae"
+    },
+    {
+     "a": "Sol"
+    },
+    {
+     "a": "Qimir"
+    },
+    {
+     "a": "Jod Na Nawood"
+    },
+    {
+     "a": "Wim"
+    },
+    {
+     "a": "Fern"
+    },
+    {
+     "a": "KB"
+    },
+    {
+     "a": "Neel"
+    },
+    {
+     "a": "SM-33"
+    }
+   ]
+  },
+  {
+   "id": "olympians-us",
+   "text": "A famous US Olympian (last name is fine)",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Michael Phelps",
+     "alt": [
+      "Phelps"
+     ]
+    },
+    {
+     "a": "Simone Biles",
+     "alt": [
+      "Biles"
+     ]
+    },
+    {
+     "a": "Carl Lewis",
+     "alt": [
+      "Lewis"
+     ]
+    },
+    {
+     "a": "Jesse Owens",
+     "alt": [
+      "Owens"
+     ]
+    },
+    {
+     "a": "Katie Ledecky",
+     "alt": [
+      "Ledecky"
+     ]
+    },
+    {
+     "a": "Mark Spitz",
+     "alt": [
+      "Spitz"
+     ]
+    },
+    {
+     "a": "Mary Lou Retton",
+     "alt": [
+      "Retton"
+     ]
+    },
+    {
+     "a": "Florence Griffith Joyner",
+     "alt": [
+      "Flo-Jo",
+      "FloJo",
+      "Griffith Joyner"
+     ]
+    },
+    {
+     "a": "Jackie Joyner-Kersee",
+     "alt": [
+      "Joyner-Kersee"
+     ]
+    },
+    {
+     "a": "Bruce Jenner",
+     "alt": [
+      "Caitlyn Jenner",
+      "Jenner"
+     ]
+    },
+    {
+     "a": "Shaun White",
+     "alt": [
+      "White"
+     ]
+    },
+    {
+     "a": "Apolo Ohno",
+     "alt": [
+      "Ohno",
+      "Apolo Anton Ohno"
+     ]
+    },
+    {
+     "a": "Bonnie Blair",
+     "alt": [
+      "Blair"
+     ]
+    },
+    {
+     "a": "Eric Heiden",
+     "alt": [
+      "Heiden"
+     ]
+    },
+    {
+     "a": "Dan Jansen",
+     "alt": [
+      "Jansen"
+     ]
+    },
+    {
+     "a": "Peggy Fleming",
+     "alt": [
+      "Fleming"
+     ]
+    },
+    {
+     "a": "Dorothy Hamill",
+     "alt": [
+      "Hamill"
+     ]
+    },
+    {
+     "a": "Kristi Yamaguchi",
+     "alt": [
+      "Yamaguchi"
+     ]
+    },
+    {
+     "a": "Tara Lipinski",
+     "alt": [
+      "Lipinski"
+     ]
+    },
+    {
+     "a": "Michelle Kwan",
+     "alt": [
+      "Kwan"
+     ]
+    },
+    {
+     "a": "Scott Hamilton",
+     "alt": [
+      "Hamilton"
+     ]
+    },
+    {
+     "a": "Brian Boitano",
+     "alt": [
+      "Boitano"
+     ]
+    },
+    {
+     "a": "Nathan Chen",
+     "alt": [
+      "Chen"
+     ]
+    },
+    {
+     "a": "Ilia Malinin",
+     "alt": [
+      "Malinin"
+     ]
+    },
+    {
+     "a": "Lindsey Vonn",
+     "alt": [
+      "Vonn"
+     ]
+    },
+    {
+     "a": "Mikaela Shiffrin",
+     "alt": [
+      "Shiffrin"
+     ]
+    },
+    {
+     "a": "Bode Miller",
+     "alt": [
+      "Miller",
+      "Shannon Miller"
+     ]
+    },
+    {
+     "a": "Picabo Street",
+     "alt": [
+      "Street"
+     ]
+    },
+    {
+     "a": "Chloe Kim",
+     "alt": [
+      "Kim"
+     ]
+    },
+    {
+     "a": "Ryan Lochte",
+     "alt": [
+      "Lochte"
+     ]
+    },
+    {
+     "a": "Missy Franklin",
+     "alt": [
+      "Franklin"
+     ]
+    },
+    {
+     "a": "Natalie Coughlin",
+     "alt": [
+      "Coughlin"
+     ]
+    },
+    {
+     "a": "Dara Torres",
+     "alt": [
+      "Torres"
+     ]
+    },
+    {
+     "a": "Janet Evans",
+     "alt": [
+      "Evans"
+     ]
+    },
+    {
+     "a": "Matt Biondi",
+     "alt": [
+      "Biondi"
+     ]
+    },
+    {
+     "a": "Greg Louganis",
+     "alt": [
+      "Louganis"
+     ]
+    },
+    {
+     "a": "Gabby Douglas",
+     "alt": [
+      "Douglas"
+     ]
+    },
+    {
+     "a": "Aly Raisman",
+     "alt": [
+      "Raisman"
+     ]
+    },
+    {
+     "a": "Shawn Johnson",
+     "alt": [
+      "Johnson",
+      "Michael Johnson",
+      "Rafer Johnson"
+     ]
+    },
+    {
+     "a": "Nastia Liukin",
+     "alt": [
+      "Liukin"
+     ]
+    },
+    {
+     "a": "Kerri Strug",
+     "alt": [
+      "Strug"
+     ]
+    },
+    {
+     "a": "Suni Lee",
+     "alt": [
+      "Sunisa Lee",
+      "Lee"
+     ]
+    },
+    {
+     "a": "Jordan Chiles",
+     "alt": [
+      "Chiles"
+     ]
+    },
+    {
+     "a": "Allyson Felix",
+     "alt": [
+      "Felix"
+     ]
+    },
+    {
+     "a": "Sydney McLaughlin",
+     "alt": [
+      "McLaughlin",
+      "McLaughlin-Levrone"
+     ]
+    },
+    {
+     "a": "Noah Lyles",
+     "alt": [
+      "Lyles"
+     ]
+    },
+    {
+     "a": "Sha'Carri Richardson",
+     "alt": [
+      "Richardson"
+     ]
+    },
+    {
+     "a": "Gail Devers",
+     "alt": [
+      "Devers"
+     ]
+    },
+    {
+     "a": "Edwin Moses",
+     "alt": [
+      "Moses"
+     ]
+    },
+    {
+     "a": "Bob Beamon",
+     "alt": [
+      "Beamon"
+     ]
+    },
+    {
+     "a": "Dick Fosbury",
+     "alt": [
+      "Fosbury"
+     ]
+    },
+    {
+     "a": "Al Oerter",
+     "alt": [
+      "Oerter"
+     ]
+    },
+    {
+     "a": "Jim Thorpe",
+     "alt": [
+      "Thorpe"
+     ]
+    },
+    {
+     "a": "Wilma Rudolph",
+     "alt": [
+      "Rudolph"
+     ]
+    },
+    {
+     "a": "Bob Mathias",
+     "alt": [
+      "Mathias"
+     ]
+    },
+    {
+     "a": "Dan O'Brien",
+     "alt": [
+      "O'Brien"
+     ]
+    },
+    {
+     "a": "Ashton Eaton",
+     "alt": [
+      "Eaton"
+     ]
+    },
+    {
+     "a": "Muhammad Ali",
+     "alt": [
+      "Ali",
+      "Cassius Clay"
+     ]
+    },
+    {
+     "a": "Sugar Ray Leonard",
+     "alt": [
+      "Leonard"
+     ]
+    },
+    {
+     "a": "Oscar De La Hoya",
+     "alt": [
+      "De La Hoya"
+     ]
+    },
+    {
+     "a": "Claressa Shields",
+     "alt": [
+      "Shields"
+     ]
+    },
+    {
+     "a": "Kerri Walsh Jennings",
+     "alt": [
+      "Walsh Jennings",
+      "Walsh"
+     ]
+    },
+    {
+     "a": "Misty May-Treanor",
+     "alt": [
+      "May-Treanor"
+     ]
+    },
+    {
+     "a": "Mia Hamm",
+     "alt": [
+      "Hamm"
+     ]
+    },
+    {
+     "a": "Abby Wambach",
+     "alt": [
+      "Wambach"
+     ]
+    },
+    {
+     "a": "Alex Morgan",
+     "alt": [
+      "Morgan"
+     ]
+    },
+    {
+     "a": "Megan Rapinoe",
+     "alt": [
+      "Rapinoe"
+     ]
+    },
+    {
+     "a": "Carli Lloyd",
+     "alt": [
+      "Lloyd"
+     ]
+    },
+    {
+     "a": "Hope Solo",
+     "alt": [
+      "Solo"
+     ]
+    },
+    {
+     "a": "Lisa Leslie",
+     "alt": [
+      "Leslie"
+     ]
+    },
+    {
+     "a": "Sue Bird",
+     "alt": [
+      "Bird"
+     ]
+    },
+    {
+     "a": "Diana Taurasi",
+     "alt": [
+      "Taurasi"
+     ]
+    },
+    {
+     "a": "A'ja Wilson",
+     "alt": [
+      "Wilson"
+     ]
+    },
+    {
+     "a": "Kevin Durant",
+     "alt": [
+      "Durant"
+     ]
+    },
+    {
+     "a": "LeBron James",
+     "alt": [
+      "James"
+     ]
+    },
+    {
+     "a": "Michael Jordan",
+     "alt": [
+      "Jordan"
+     ]
+    },
+    {
+     "a": "Steph Curry",
+     "alt": [
+      "Curry"
+     ]
+    },
+    {
+     "a": "Mike Eruzione",
+     "alt": [
+      "Eruzione"
+     ]
+    },
+    {
+     "a": "Jim Craig",
+     "alt": [
+      "Craig"
+     ]
+    },
+    {
+     "a": "Herb Brooks",
+     "alt": [
+      "Brooks"
+     ]
+    },
+    {
+     "a": "Jessie Diggins",
+     "alt": [
+      "Diggins"
+     ]
+    },
+    {
+     "a": "Kikkan Randall",
+     "alt": [
+      "Randall"
+     ]
+    },
+    {
+     "a": "Hilary Knight",
+     "alt": [
+      "Knight"
+     ]
+    },
+    {
+     "a": "Jamie Anderson",
+     "alt": [
+      "Anderson"
+     ]
+    },
+    {
+     "a": "Red Gerard",
+     "alt": [
+      "Gerard"
+     ]
+    },
+    {
+     "a": "Elana Meyers Taylor",
+     "alt": [
+      "Meyers Taylor"
+     ]
+    },
+    {
+     "a": "Kaillie Humphries",
+     "alt": [
+      "Humphries"
+     ]
+    },
+    {
+     "a": "Caeleb Dressel",
+     "alt": [
+      "Dressel"
+     ]
+    },
+    {
+     "a": "Lilly King",
+     "alt": [
+      "King"
+     ]
+    },
+    {
+     "a": "Regan Smith"
+    },
+    {
+     "a": "Torri Huske",
+     "alt": [
+      "Huske"
+     ]
+    },
+    {
+     "a": "Kate Douglass"
+    },
+    {
+     "a": "Gable Steveson",
+     "alt": [
+      "Steveson"
+     ]
+    },
+    {
+     "a": "Rulon Gardner",
+     "alt": [
+      "Gardner"
+     ]
+    },
+    {
+     "a": "Jordan Burroughs",
+     "alt": [
+      "Burroughs"
+     ]
+    },
+    {
+     "a": "Dan Gable",
+     "alt": [
+      "Gable"
+     ]
+    },
+    {
+     "a": "Tori Bowie",
+     "alt": [
+      "Bowie"
+     ]
+    },
+    {
+     "a": "Justin Gatlin",
+     "alt": [
+      "Gatlin"
+     ]
+    },
+    {
+     "a": "Maurice Greene",
+     "alt": [
+      "Greene"
+     ]
+    },
+    {
+     "a": "Ryan Crouser",
+     "alt": [
+      "Crouser"
+     ]
+    },
+    {
+     "a": "Athing Mu",
+     "alt": [
+      "Mu"
+     ]
+    },
+    {
+     "a": "Grant Holloway",
+     "alt": [
+      "Holloway"
+     ]
+    },
+    {
+     "a": "Gabby Thomas",
+     "alt": [
+      "Thomas"
+     ]
+    },
+    {
+     "a": "Quincy Hall",
+     "alt": [
+      "Hall"
+     ]
+    },
+    {
+     "a": "Cole Hocker",
+     "alt": [
+      "Hocker"
+     ]
+    },
+    {
+     "a": "Tamyra Mensah-Stock"
+    },
+    {
+     "a": "Sarah Hughes",
+     "alt": [
+      "Hughes"
+     ]
+    },
+    {
+     "a": "Evan Lysacek",
+     "alt": [
+      "Lysacek"
+     ]
+    },
+    {
+     "a": "Dick Button",
+     "alt": [
+      "Button"
+     ]
+    },
+    {
+     "a": "Bill Johnson"
+    },
+    {
+     "a": "Tommy Moe",
+     "alt": [
+      "Moe"
+     ]
+    },
+    {
+     "a": "Ted Ligety",
+     "alt": [
+      "Ligety"
+     ]
+    },
+    {
+     "a": "Julia Mancuso",
+     "alt": [
+      "Mancuso"
+     ]
+    },
+    {
+     "a": "Hannah Kearney",
+     "alt": [
+      "Kearney"
+     ]
+    },
+    {
+     "a": "Kelly Clark",
+     "alt": [
+      "Clark"
+     ]
+    },
+    {
+     "a": "Jonny Moseley",
+     "alt": [
+      "Moseley"
+     ]
+    },
+    {
+     "a": "Amy Van Dyken",
+     "alt": [
+      "Van Dyken"
+     ]
+    },
+    {
+     "a": "Jenny Thompson",
+     "alt": [
+      "Thompson"
+     ]
+    },
+    {
+     "a": "Tom Jager"
+    },
+    {
+     "a": "Aaron Peirsol",
+     "alt": [
+      "Peirsol"
+     ]
+    },
+    {
+     "a": "Brendan Hansen"
+    },
+    {
+     "a": "Lenny Krayzelburg"
+    },
+    {
+     "a": "Ian Crocker"
+    },
+    {
+     "a": "Gary Hall Jr."
+    },
+    {
+     "a": "Kristin Armstrong"
+    },
+    {
+     "a": "Lance Armstrong",
+     "alt": [
+      "Armstrong"
+     ]
+    },
+    {
+     "a": "Laura Wilkinson"
+    },
+    {
+     "a": "Bart Conner",
+     "alt": [
+      "Conner"
+     ]
+    },
+    {
+     "a": "Paul Hamm"
+    },
+    {
+     "a": "Morgan Hamm"
+    },
+    {
+     "a": "Kurt Thomas"
+    },
+    {
+     "a": "Mitch Gaylord"
+    },
+    {
+     "a": "Peter Vidmar",
+     "alt": [
+      "Vidmar"
+     ]
+    },
+    {
+     "a": "Dominique Dawes",
+     "alt": [
+      "Dawes"
+     ]
+    },
+    {
+     "a": "Dominique Moceanu",
+     "alt": [
+      "Moceanu"
+     ]
+    },
+    {
+     "a": "Amy Chow"
+    },
+    {
+     "a": "Jaycie Phelps"
+    },
+    {
+     "a": "McKayla Maroney",
+     "alt": [
+      "Maroney"
+     ]
+    },
+    {
+     "a": "Kyla Ross"
+    },
+    {
+     "a": "Laurie Hernandez",
+     "alt": [
+      "Hernandez"
+     ]
+    },
+    {
+     "a": "Madison Kocian"
+    },
+    {
+     "a": "Jade Carey",
+     "alt": [
+      "Carey"
+     ]
+    },
+    {
+     "a": "Hezly Rivera"
+    },
+    {
+     "a": "Frederick Richard"
+    },
+    {
+     "a": "Brody Malone"
+    }
+   ]
+  },
+  {
+   "id": "first-ladies",
+   "text": "A US First Lady (last name is fine)",
+   "topic": "History & people",
+   "answers": [
+    {
+     "a": "Martha Washington",
+     "alt": [
+      "Washington"
+     ]
+    },
+    {
+     "a": "Abigail Adams",
+     "alt": [
+      "Adams"
+     ]
+    },
+    {
+     "a": "Martha Jefferson",
+     "alt": [
+      "Jefferson"
+     ]
+    },
+    {
+     "a": "Dolley Madison",
+     "alt": [
+      "Dolly Madison",
+      "Madison"
+     ]
+    },
+    {
+     "a": "Elizabeth Monroe",
+     "alt": [
+      "Monroe"
+     ]
+    },
+    {
+     "a": "Louisa Adams",
+     "alt": [
+      "Louisa Catherine Adams"
+     ]
+    },
+    {
+     "a": "Rachel Jackson",
+     "alt": [
+      "Jackson"
+     ]
+    },
+    {
+     "a": "Hannah Van Buren",
+     "alt": [
+      "Van Buren"
+     ]
+    },
+    {
+     "a": "Anna Harrison"
+    },
+    {
+     "a": "Letitia Tyler",
+     "alt": [
+      "Tyler"
+     ]
+    },
+    {
+     "a": "Julia Tyler"
+    },
+    {
+     "a": "Sarah Polk",
+     "alt": [
+      "Polk"
+     ]
+    },
+    {
+     "a": "Margaret Taylor",
+     "alt": [
+      "Taylor"
+     ]
+    },
+    {
+     "a": "Abigail Fillmore",
+     "alt": [
+      "Fillmore"
+     ]
+    },
+    {
+     "a": "Jane Pierce",
+     "alt": [
+      "Pierce"
+     ]
+    },
+    {
+     "a": "Harriet Lane",
+     "alt": [
+      "Lane"
+     ]
+    },
+    {
+     "a": "Mary Todd Lincoln",
+     "alt": [
+      "Mary Lincoln",
+      "Lincoln"
+     ]
+    },
+    {
+     "a": "Eliza Johnson"
+    },
+    {
+     "a": "Julia Grant",
+     "alt": [
+      "Grant"
+     ]
+    },
+    {
+     "a": "Lucy Hayes",
+     "alt": [
+      "Hayes",
+      "Lemonade Lucy"
+     ]
+    },
+    {
+     "a": "Lucretia Garfield",
+     "alt": [
+      "Garfield"
+     ]
+    },
+    {
+     "a": "Ellen Arthur",
+     "alt": [
+      "Arthur"
+     ]
+    },
+    {
+     "a": "Frances Cleveland",
+     "alt": [
+      "Cleveland"
+     ]
+    },
+    {
+     "a": "Caroline Harrison",
+     "alt": [
+      "Harrison"
+     ]
+    },
+    {
+     "a": "Ida McKinley",
+     "alt": [
+      "McKinley"
+     ]
+    },
+    {
+     "a": "Edith Roosevelt"
+    },
+    {
+     "a": "Helen Taft",
+     "alt": [
+      "Taft",
+      "Nellie Taft"
+     ]
+    },
+    {
+     "a": "Ellen Wilson"
+    },
+    {
+     "a": "Edith Wilson",
+     "alt": [
+      "Wilson"
+     ]
+    },
+    {
+     "a": "Florence Harding",
+     "alt": [
+      "Harding"
+     ]
+    },
+    {
+     "a": "Grace Coolidge",
+     "alt": [
+      "Coolidge"
+     ]
+    },
+    {
+     "a": "Lou Hoover",
+     "alt": [
+      "Hoover"
+     ]
+    },
+    {
+     "a": "Eleanor Roosevelt",
+     "alt": [
+      "Roosevelt",
+      "Eleanor"
+     ]
+    },
+    {
+     "a": "Bess Truman",
+     "alt": [
+      "Truman"
+     ]
+    },
+    {
+     "a": "Mamie Eisenhower",
+     "alt": [
+      "Eisenhower",
+      "Mamie"
+     ]
+    },
+    {
+     "a": "Jacqueline Kennedy",
+     "alt": [
+      "Jackie Kennedy",
+      "Jackie O",
+      "Jacqueline Kennedy Onassis",
+      "Jackie",
+      "Kennedy",
+      "Onassis"
+     ]
+    },
+    {
+     "a": "Lady Bird Johnson",
+     "alt": [
+      "Lady Bird",
+      "Johnson"
+     ]
+    },
+    {
+     "a": "Pat Nixon",
+     "alt": [
+      "Nixon"
+     ]
+    },
+    {
+     "a": "Betty Ford",
+     "alt": [
+      "Ford"
+     ]
+    },
+    {
+     "a": "Rosalynn Carter",
+     "alt": [
+      "Carter"
+     ]
+    },
+    {
+     "a": "Nancy Reagan",
+     "alt": [
+      "Reagan"
+     ]
+    },
+    {
+     "a": "Barbara Bush",
+     "alt": [
+      "Bush"
+     ]
+    },
+    {
+     "a": "Hillary Clinton",
+     "alt": [
+      "Hillary Rodham Clinton",
+      "Clinton",
+      "Hillary"
+     ]
+    },
+    {
+     "a": "Laura Bush"
+    },
+    {
+     "a": "Michelle Obama",
+     "alt": [
+      "Obama",
+      "Michelle"
+     ]
+    },
+    {
+     "a": "Melania Trump",
+     "alt": [
+      "Trump",
+      "Melania"
+     ]
+    },
+    {
+     "a": "Jill Biden",
+     "alt": [
+      "Biden"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baltic-sea",
+   "text": "A country on the Baltic Sea",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Sweden"
+    },
+    {
+     "a": "Finland"
+    },
+    {
+     "a": "Russia"
+    },
+    {
+     "a": "Estonia"
+    },
+    {
+     "a": "Latvia"
+    },
+    {
+     "a": "Lithuania"
+    },
+    {
+     "a": "Poland"
+    },
+    {
+     "a": "Germany"
+    },
+    {
+     "a": "Denmark"
+    }
+   ]
+  },
+  {
+   "id": "queen-elvis",
+   "text": "A Queen or Elvis Presley song",
+   "topic": "Music & arts",
+   "answers": [
+    {
+     "a": "Bohemian Rhapsody"
+    },
+    {
+     "a": "We Will Rock You"
+    },
+    {
+     "a": "We Are the Champions"
+    },
+    {
+     "a": "Another One Bites the Dust"
+    },
+    {
+     "a": "Don't Stop Me Now"
+    },
+    {
+     "a": "Somebody to Love"
+    },
+    {
+     "a": "Under Pressure"
+    },
+    {
+     "a": "Killer Queen"
+    },
+    {
+     "a": "Radio Ga Ga"
+    },
+    {
+     "a": "I Want to Break Free"
+    },
+    {
+     "a": "Crazy Little Thing Called Love"
+    },
+    {
+     "a": "Fat Bottomed Girls"
+    },
+    {
+     "a": "Bicycle Race"
+    },
+    {
+     "a": "The Show Must Go On",
+     "alt": [
+      "Show Must Go On"
+     ]
+    },
+    {
+     "a": "Who Wants to Live Forever"
+    },
+    {
+     "a": "A Kind of Magic",
+     "alt": [
+      "Kind of Magic"
+     ]
+    },
+    {
+     "a": "Innuendo"
+    },
+    {
+     "a": "I Want It All"
+    },
+    {
+     "a": "Flash"
+    },
+    {
+     "a": "Love of My Life"
+    },
+    {
+     "a": "You're My Best Friend"
+    },
+    {
+     "a": "Seven Seas of Rhye"
+    },
+    {
+     "a": "Tie Your Mother Down"
+    },
+    {
+     "a": "Now I'm Here"
+    },
+    {
+     "a": "Keep Yourself Alive"
+    },
+    {
+     "a": "Hammer to Fall"
+    },
+    {
+     "a": "Princes of the Universe"
+    },
+    {
+     "a": "These Are the Days of Our Lives"
+    },
+    {
+     "a": "One Vision"
+    },
+    {
+     "a": "Friends Will Be Friends"
+    },
+    {
+     "a": "Spread Your Wings"
+    },
+    {
+     "a": "Good Old-Fashioned Lover Boy"
+    },
+    {
+     "a": "It's a Hard Life"
+    },
+    {
+     "a": "Breakthru"
+    },
+    {
+     "a": "Too Much Love Will Kill You"
+    },
+    {
+     "a": "Heaven for Everyone"
+    },
+    {
+     "a": "Made in Heaven"
+    },
+    {
+     "a": "Mustapha"
+    },
+    {
+     "a": "'39",
+     "alt": [
+      "Thirty-Nine"
+     ]
+    },
+    {
+     "a": "Brighton Rock"
+    },
+    {
+     "a": "Stone Cold Crazy"
+    },
+    {
+     "a": "Hound Dog"
+    },
+    {
+     "a": "Jailhouse Rock"
+    },
+    {
+     "a": "Heartbreak Hotel"
+    },
+    {
+     "a": "Love Me Tender"
+    },
+    {
+     "a": "Suspicious Minds"
+    },
+    {
+     "a": "Can't Help Falling in Love"
+    },
+    {
+     "a": "All Shook Up"
+    },
+    {
+     "a": "Blue Suede Shoes"
+    },
+    {
+     "a": "Don't Be Cruel"
+    },
+    {
+     "a": "Burning Love"
+    },
+    {
+     "a": "Return to Sender"
+    },
+    {
+     "a": "It's Now or Never"
+    },
+    {
+     "a": "Are You Lonesome Tonight?",
+     "alt": [
+      "Are You Lonesome Tonight"
+     ]
+    },
+    {
+     "a": "In the Ghetto"
+    },
+    {
+     "a": "Viva Las Vegas"
+    },
+    {
+     "a": "A Little Less Conversation",
+     "alt": [
+      "Little Less Conversation"
+     ]
+    },
+    {
+     "a": "That's All Right",
+     "alt": [
+      "That's All Right Mama"
+     ]
+    },
+    {
+     "a": "Teddy Bear",
+     "alt": [
+      "(Let Me Be Your) Teddy Bear"
+     ]
+    },
+    {
+     "a": "Always on My Mind"
+    },
+    {
+     "a": "Blue Hawaii"
+    },
+    {
+     "a": "Blue Christmas"
+    },
+    {
+     "a": "Love Me"
+    },
+    {
+     "a": "Too Much"
+    },
+    {
+     "a": "Wear My Ring Around Your Neck"
+    },
+    {
+     "a": "Hard Headed Woman"
+    },
+    {
+     "a": "One Night"
+    },
+    {
+     "a": "A Fool Such as I"
+    },
+    {
+     "a": "Stuck on You"
+    },
+    {
+     "a": "Good Luck Charm"
+    },
+    {
+     "a": "Surrender"
+    },
+    {
+     "a": "Devil in Disguise"
+    },
+    {
+     "a": "Crying in the Chapel"
+    },
+    {
+     "a": "Kentucky Rain"
+    },
+    {
+     "a": "The Wonder of You",
+     "alt": [
+      "Wonder of You"
+     ]
+    },
+    {
+     "a": "An American Trilogy",
+     "alt": [
+      "American Trilogy"
+     ]
+    },
+    {
+     "a": "Polk Salad Annie"
+    },
+    {
+     "a": "If I Can Dream"
+    },
+    {
+     "a": "Moody Blue"
+    },
+    {
+     "a": "Way Down"
+    },
+    {
+     "a": "My Way"
+    },
+    {
+     "a": "Trouble"
+    },
+    {
+     "a": "King Creole"
+    },
+    {
+     "a": "Little Sister"
+    },
+    {
+     "a": "His Latest Flame"
+    },
+    {
+     "a": "Rock-A-Hula Baby"
+    },
+    {
+     "a": "Bossa Nova Baby"
+    },
+    {
+     "a": "Kissin' Cousins"
+    },
+    {
+     "a": "Steamroller Blues"
+    },
+    {
+     "a": "Separate Ways"
+    },
+    {
+     "a": "Promised Land"
+    },
+    {
+     "a": "Mystery Train"
+    },
+    {
+     "a": "Baby Let's Play House"
+    },
+    {
+     "a": "Money Honey"
+    },
+    {
+     "a": "Don't"
+    },
+    {
+     "a": "I Want You, I Need You, I Love You"
+    },
+    {
+     "a": "I Got Stung"
+    },
+    {
+     "a": "Fame and Fortune"
+    },
+    {
+     "a": "Wooden Heart"
+    },
+    {
+     "a": "Puppet on a String"
+    },
+    {
+     "a": "Memories"
+    },
+    {
+     "a": "Clean Up Your Own Backyard"
+    },
+    {
+     "a": "Don't Cry Daddy"
+    },
+    {
+     "a": "You Don't Have to Say You Love Me"
+    },
+    {
+     "a": "There Goes My Everything"
+    },
+    {
+     "a": "Rags to Riches"
+    },
+    {
+     "a": "Until It's Time for You to Go"
+    },
+    {
+     "a": "Hurt"
+    },
+    {
+     "a": "Pledging My Love"
+    },
+    {
+     "a": "Unchained Melody"
+    },
+    {
+     "a": "Spinout"
+    },
+    {
+     "a": "Easy Come, Easy Go"
+    }
+   ]
+  },
+  {
+   "id": "east-africa",
+   "text": "A country in East Africa",
+   "topic": "Geography",
+   "answers": [
+    {
+     "a": "Kenya"
+    },
+    {
+     "a": "Tanzania"
+    },
+    {
+     "a": "Uganda"
+    },
+    {
+     "a": "Rwanda"
+    },
+    {
+     "a": "Burundi"
+    },
+    {
+     "a": "Ethiopia"
+    },
+    {
+     "a": "Eritrea"
+    },
+    {
+     "a": "Djibouti"
+    },
+    {
+     "a": "Somalia"
+    },
+    {
+     "a": "South Sudan"
+    },
+    {
+     "a": "Sudan"
+    },
+    {
+     "a": "Madagascar"
+    },
+    {
+     "a": "Mozambique"
+    },
+    {
+     "a": "Malawi"
+    },
+    {
+     "a": "Zambia"
+    },
+    {
+     "a": "Zimbabwe"
+    },
+    {
+     "a": "Comoros"
+    },
+    {
+     "a": "Mauritius"
+    },
+    {
+     "a": "Seychelles"
+    }
+   ]
+  },
+  {
+   "id": "compounds",
+   "text": "A chemical compound you'd know by name",
+   "topic": "Science & nature",
+   "answers": [
+    {
+     "a": "Water",
+     "alt": [
+      "H2O"
+     ]
+    },
+    {
+     "a": "Salt",
+     "alt": [
+      "Table Salt",
+      "Sodium Chloride",
+      "NaCl"
+     ]
+    },
+    {
+     "a": "Carbon Dioxide",
+     "alt": [
+      "CO2"
+     ]
+    },
+    {
+     "a": "Carbon Monoxide",
+     "alt": [
+      "CO"
+     ]
+    },
+    {
+     "a": "Ammonia"
+    },
+    {
+     "a": "Methane"
+    },
+    {
+     "a": "Ethanol",
+     "alt": [
+      "Alcohol"
+     ]
+    },
+    {
+     "a": "Methanol"
+    },
+    {
+     "a": "Glucose"
+    },
+    {
+     "a": "Sucrose",
+     "alt": [
+      "Sugar",
+      "Table Sugar"
+     ]
+    },
+    {
+     "a": "Fructose"
+    },
+    {
+     "a": "Lactose"
+    },
+    {
+     "a": "Caffeine"
+    },
+    {
+     "a": "Nicotine"
+    },
+    {
+     "a": "Aspirin",
+     "alt": [
+      "Acetylsalicylic Acid"
+     ]
+    },
+    {
+     "a": "Ibuprofen"
+    },
+    {
+     "a": "Acetaminophen",
+     "alt": [
+      "Tylenol",
+      "Paracetamol"
+     ]
+    },
+    {
+     "a": "Baking Soda",
+     "alt": [
+      "Sodium Bicarbonate"
+     ]
+    },
+    {
+     "a": "Bleach",
+     "alt": [
+      "Sodium Hypochlorite"
+     ]
+    },
+    {
+     "a": "Hydrogen Peroxide",
+     "alt": [
+      "Peroxide"
+     ]
+    },
+    {
+     "a": "Vinegar",
+     "alt": [
+      "Acetic Acid"
+     ]
+    },
+    {
+     "a": "Sulfuric Acid"
+    },
+    {
+     "a": "Hydrochloric Acid",
+     "alt": [
+      "HCl"
+     ]
+    },
+    {
+     "a": "Nitric Acid"
+    },
+    {
+     "a": "Citric Acid"
+    },
+    {
+     "a": "Lactic Acid"
+    },
+    {
+     "a": "Ozone"
+    },
+    {
+     "a": "Propane"
+    },
+    {
+     "a": "Butane"
+    },
+    {
+     "a": "Octane"
+    },
+    {
+     "a": "Benzene"
+    },
+    {
+     "a": "Acetone"
+    },
+    {
+     "a": "Formaldehyde"
+    },
+    {
+     "a": "Chloroform"
+    },
+    {
+     "a": "Ether"
+    },
+    {
+     "a": "Nitrous Oxide",
+     "alt": [
+      "Laughing Gas"
+     ]
+    },
+    {
+     "a": "Nitroglycerin"
+    },
+    {
+     "a": "TNT",
+     "alt": [
+      "Trinitrotoluene"
+     ]
+    },
+    {
+     "a": "Lye",
+     "alt": [
+      "Sodium Hydroxide"
+     ]
+    },
+    {
+     "a": "Chlorophyll"
+    },
+    {
+     "a": "Hemoglobin",
+     "alt": [
+      "Haemoglobin"
+     ]
+    },
+    {
+     "a": "Cholesterol"
+    },
+    {
+     "a": "Collagen"
+    },
+    {
+     "a": "Keratin"
+    },
+    {
+     "a": "Insulin"
+    },
+    {
+     "a": "Adrenaline",
+     "alt": [
+      "Epinephrine"
+     ]
+    },
+    {
+     "a": "Dopamine"
+    },
+    {
+     "a": "Serotonin"
+    },
+    {
+     "a": "Melatonin"
+    },
+    {
+     "a": "Cortisol"
+    },
+    {
+     "a": "Testosterone"
+    },
+    {
+     "a": "Estrogen"
+    },
+    {
+     "a": "Penicillin"
+    },
+    {
+     "a": "Morphine"
+    },
+    {
+     "a": "Cocaine"
+    },
+    {
+     "a": "Quinine"
+    },
+    {
+     "a": "Capsaicin"
+    },
+    {
+     "a": "Menthol"
+    },
+    {
+     "a": "Vanillin"
+    },
+    {
+     "a": "Saccharin"
+    },
+    {
+     "a": "Aspartame"
+    },
+    {
+     "a": "Sucralose"
+    },
+    {
+     "a": "MSG",
+     "alt": [
+      "Monosodium Glutamate"
+     ]
+    },
+    {
+     "a": "Rust",
+     "alt": [
+      "Iron Oxide"
+     ]
+    },
+    {
+     "a": "Limestone",
+     "alt": [
+      "Calcium Carbonate"
+     ]
+    },
+    {
+     "a": "Chalk"
+    },
+    {
+     "a": "Plaster",
+     "alt": [
+      "Plaster of Paris"
+     ]
+    },
+    {
+     "a": "Gypsum"
+    },
+    {
+     "a": "Silica",
+     "alt": [
+      "Silicon Dioxide"
+     ]
+    },
+    {
+     "a": "Quartz"
+    },
+    {
+     "a": "Teflon",
+     "alt": [
+      "PTFE"
+     ]
+    },
+    {
+     "a": "Nylon"
+    },
+    {
+     "a": "Polyester"
+    },
+    {
+     "a": "Polyethylene"
+    },
+    {
+     "a": "PVC",
+     "alt": [
+      "Polyvinyl Chloride"
+     ]
+    },
+    {
+     "a": "Styrofoam",
+     "alt": [
+      "Polystyrene"
+     ]
+    },
+    {
+     "a": "Kevlar"
+    },
+    {
+     "a": "Latex"
+    },
+    {
+     "a": "Rubber"
+    },
+    {
+     "a": "Cellulose"
+    },
+    {
+     "a": "Starch"
+    },
+    {
+     "a": "Glycogen"
+    },
+    {
+     "a": "Glycerol",
+     "alt": [
+      "Glycerin"
+     ]
+    },
+    {
+     "a": "Urea"
+    },
+    {
+     "a": "Uric Acid"
+    },
+    {
+     "a": "ATP"
+    },
+    {
+     "a": "DNA"
+    },
+    {
+     "a": "RNA"
+    },
+    {
+     "a": "Fluoride"
+    },
+    {
+     "a": "Chlorine"
+    },
+    {
+     "a": "Freon"
+    },
+    {
+     "a": "CFC"
+    },
+    {
+     "a": "DDT"
+    },
+    {
+     "a": "Agent Orange"
+    },
+    {
+     "a": "Sarin"
+    },
+    {
+     "a": "Mustard Gas"
+    },
+    {
+     "a": "Cyanide",
+     "alt": [
+      "Hydrogen Cyanide"
+     ]
+    },
+    {
+     "a": "Arsenic"
+    },
+    {
+     "a": "Strychnine"
+    },
+    {
+     "a": "Ricin"
+    },
+    {
+     "a": "Borax"
+    },
+    {
+     "a": "Epsom Salt",
+     "alt": [
+      "Magnesium Sulfate"
+     ]
+    },
+    {
+     "a": "Potash"
+    },
+    {
+     "a": "Saltpeter",
+     "alt": [
+      "Potassium Nitrate"
+     ]
+    },
+    {
+     "a": "Gunpowder"
+    },
+    {
+     "a": "Dry Ice"
+    },
+    {
+     "a": "Antifreeze",
+     "alt": [
+      "Ethylene Glycol"
+     ]
+    },
+    {
+     "a": "Rubbing Alcohol",
+     "alt": [
+      "Isopropyl Alcohol",
+      "Isopropanol"
+     ]
+    },
+    {
+     "a": "Mothballs",
+     "alt": [
+      "Naphthalene"
+     ]
+    },
+    {
+     "a": "Graphene"
+    },
+    {
+     "a": "Fullerene",
+     "alt": [
+      "Buckyball"
+     ]
+    },
+    {
+     "a": "Vitamin C",
+     "alt": [
+      "Ascorbic Acid"
+     ]
+    },
+    {
+     "a": "Folic Acid"
+    },
+    {
+     "a": "Omega-3"
+    },
+    {
+     "a": "Retinol"
+    },
+    {
+     "a": "Niacin"
+    },
+    {
+     "a": "Tannin"
+    },
+    {
+     "a": "Lignin"
+    },
+    {
+     "a": "Chitin"
+    },
+    {
+     "a": "Theobromine"
+    },
+    {
+     "a": "Histamine"
+    },
+    {
+     "a": "Oxytocin"
+    },
+    {
+     "a": "Endorphin"
+    },
+    {
+     "a": "Ketone"
+    },
+    {
+     "a": "Lipid"
+    },
+    {
+     "a": "Protein"
+    },
+    {
+     "a": "Enzyme"
+    }
+   ]
+  },
+  {
+   "id": "airlines",
+   "text": "A US airline, past or present",
+   "topic": "Money",
+   "answers": [
+    {
+     "a": "Delta"
+    },
+    {
+     "a": "American",
+     "alt": [
+      "American Airlines"
+     ]
+    },
+    {
+     "a": "United"
+    },
+    {
+     "a": "Southwest"
+    },
+    {
+     "a": "JetBlue"
+    },
+    {
+     "a": "Alaska",
+     "alt": [
+      "Alaska Airlines"
+     ]
+    },
+    {
+     "a": "Spirit"
+    },
+    {
+     "a": "Frontier"
+    },
+    {
+     "a": "Allegiant"
+    },
+    {
+     "a": "Hawaiian"
+    },
+    {
+     "a": "Sun Country"
+    },
+    {
+     "a": "Breeze"
+    },
+    {
+     "a": "Avelo"
+    },
+    {
+     "a": "SkyWest"
+    },
+    {
+     "a": "Republic"
+    },
+    {
+     "a": "Envoy"
+    },
+    {
+     "a": "Mesa"
+    },
+    {
+     "a": "Endeavor"
+    },
+    {
+     "a": "Piedmont"
+    },
+    {
+     "a": "PSA Airlines"
+    },
+    {
+     "a": "Horizon"
+    },
+    {
+     "a": "Pan Am",
+     "alt": [
+      "Pan American"
+     ]
+    },
+    {
+     "a": "TWA",
+     "alt": [
+      "Trans World Airlines"
+     ]
+    },
+    {
+     "a": "Eastern"
+    },
+    {
+     "a": "Braniff"
+    },
+    {
+     "a": "Continental"
+    },
+    {
+     "a": "Northwest"
+    },
+    {
+     "a": "US Airways",
+     "alt": [
+      "USAir"
+     ]
+    },
+    {
+     "a": "Western"
+    },
+    {
+     "a": "Virgin America"
+    },
+    {
+     "a": "AirTran"
+    },
+    {
+     "a": "ATA"
+    },
+    {
+     "a": "America West"
+    },
+    {
+     "a": "People Express",
+     "alt": [
+      "PEOPLExpress"
+     ]
+    },
+    {
+     "a": "Midway"
+    },
+    {
+     "a": "Pacific Southwest"
+    },
+    {
+     "a": "Ozark"
+    },
+    {
+     "a": "Air Florida"
+    },
+    {
+     "a": "Aloha"
+    },
+    {
+     "a": "Midwest",
+     "alt": [
+      "Midwest Express"
+     ]
+    },
+    {
+     "a": "ValuJet"
+    },
+    {
+     "a": "Vanguard"
+    },
+    {
+     "a": "Song"
+    },
+    {
+     "a": "Ted"
+    },
+    {
+     "a": "Hooters Air"
+    },
+    {
+     "a": "Independence Air"
+    },
+    {
+     "a": "Skybus"
+    },
+    {
+     "a": "Tower Air"
+    },
+    {
+     "a": "Kiwi"
+    },
+    {
+     "a": "National"
+    },
+    {
+     "a": "Capital"
+    },
+    {
+     "a": "North Central"
+    },
+    {
+     "a": "Southern"
+    },
+    {
+     "a": "Hughes Airwest"
+    },
+    {
+     "a": "Allegheny"
+    },
+    {
+     "a": "Mohawk"
+    },
+    {
+     "a": "Air California"
+    },
+    {
+     "a": "Muse Air"
+    },
+    {
+     "a": "Presidential"
+    },
+    {
+     "a": "Reno Air"
+    },
+    {
+     "a": "Pro Air"
+    },
+    {
+     "a": "Legend"
+    },
+    {
+     "a": "Western Pacific"
+    },
+    {
+     "a": "Eos"
+    },
+    {
+     "a": "MAXjet"
+    },
+    {
+     "a": "Silver Airways"
+    },
+    {
+     "a": "Cape Air"
+    },
+    {
+     "a": "Contour"
+    },
+    {
+     "a": "Southern Airways Express"
+    },
+    {
+     "a": "JSX"
+    },
+    {
+     "a": "Mokulele"
+    },
+    {
+     "a": "Ravn"
+    },
+    {
+     "a": "PenAir"
+    },
+    {
+     "a": "Wright"
+    },
+    {
+     "a": "Compass"
+    },
+    {
+     "a": "ExpressJet"
+    },
+    {
+     "a": "Pinnacle"
+    },
+    {
+     "a": "Colgan"
+    },
+    {
+     "a": "Comair"
+    },
+    {
+     "a": "Atlantic Southeast",
+     "alt": [
+      "ASA"
+     ]
+    },
+    {
+     "a": "Chautauqua"
+    },
+    {
+     "a": "Trans States"
+    },
+    {
+     "a": "GoJet"
+    },
+    {
+     "a": "Shuttle America"
+    },
+    {
+     "a": "Mesaba"
+    },
+    {
+     "a": "Big Sky"
+    },
+    {
+     "a": "Great Lakes"
+    },
+    {
+     "a": "Seaborne"
+    },
+    {
+     "a": "Elite"
+    },
+    {
+     "a": "Global Crossing",
+     "alt": [
+      "GlobalX"
+     ]
+    },
+    {
+     "a": "Sun Air"
+    },
+    {
+     "a": "FedEx"
+    },
+    {
+     "a": "UPS"
+    },
+    {
+     "a": "Atlas Air"
+    }
+   ]
+  },
+  {
+   "id": "racehorses",
+   "text": "A famous racehorse",
+   "topic": "Sports",
+   "answers": [
+    {
+     "a": "Secretariat"
+    },
+    {
+     "a": "Seabiscuit"
+    },
+    {
+     "a": "Man o' War",
+     "alt": [
+      "Man o War"
+     ]
+    },
+    {
+     "a": "Citation"
+    },
+    {
+     "a": "Seattle Slew"
+    },
+    {
+     "a": "Affirmed"
+    },
+    {
+     "a": "American Pharoah",
+     "alt": [
+      "American Pharaoh"
+     ]
+    },
+    {
+     "a": "Justify"
+    },
+    {
+     "a": "War Admiral"
+    },
+    {
+     "a": "Whirlaway"
+    },
+    {
+     "a": "Count Fleet"
+    },
+    {
+     "a": "Gallant Fox"
+    },
+    {
+     "a": "Omaha"
+    },
+    {
+     "a": "Sir Barton"
+    },
+    {
+     "a": "Assault"
+    },
+    {
+     "a": "Alydar"
+    },
+    {
+     "a": "Spectacular Bid"
+    },
+    {
+     "a": "Kelso"
+    },
+    {
+     "a": "Native Dancer"
+    },
+    {
+     "a": "Cigar"
+    },
+    {
+     "a": "Zenyatta"
+    },
+    {
+     "a": "Barbaro"
+    },
+    {
+     "a": "Funny Cide"
+    },
+    {
+     "a": "Smarty Jones"
+    },
+    {
+     "a": "California Chrome"
+    },
+    {
+     "a": "Big Brown"
+    },
+    {
+     "a": "Rich Strike"
+    },
+    {
+     "a": "Mage"
+    },
+    {
+     "a": "Mystik Dan"
+    },
+    {
+     "a": "Sovereignty"
+    },
+    {
+     "a": "Flightline"
+    },
+    {
+     "a": "Arrogate"
+    },
+    {
+     "a": "Rachel Alexandra"
+    },
+    {
+     "a": "Ruffian"
+    },
+    {
+     "a": "Phar Lap"
+    },
+    {
+     "a": "Black Caviar"
+    },
+    {
+     "a": "Winx"
+    },
+    {
+     "a": "Frankel"
+    },
+    {
+     "a": "Red Rum"
+    },
+    {
+     "a": "Shergar"
+    },
+    {
+     "a": "Arkle"
+    },
+    {
+     "a": "Sea the Stars"
+    },
+    {
+     "a": "Dancing Brave"
+    },
+    {
+     "a": "Nijinsky"
+    },
+    {
+     "a": "Mill Reef"
+    },
+    {
+     "a": "Northern Dancer"
+    },
+    {
+     "a": "Bold Ruler"
+    },
+    {
+     "a": "Nashua"
+    },
+    {
+     "a": "Swaps"
+    },
+    {
+     "a": "Dr. Fager",
+     "alt": [
+      "Dr Fager"
+     ]
+    },
+    {
+     "a": "Forego"
+    },
+    {
+     "a": "John Henry"
+    },
+    {
+     "a": "Sunday Silence"
+    },
+    {
+     "a": "Easy Goer"
+    },
+    {
+     "a": "Silver Charm"
+    },
+    {
+     "a": "Real Quiet"
+    },
+    {
+     "a": "War Emblem"
+    },
+    {
+     "a": "Curlin"
+    },
+    {
+     "a": "Tiznow"
+    },
+    {
+     "a": "Ghostzapper"
+    },
+    {
+     "a": "Mine That Bird"
+    },
+    {
+     "a": "Animal Kingdom"
+    },
+    {
+     "a": "I'll Have Another"
+    },
+    {
+     "a": "Orb"
+    },
+    {
+     "a": "Always Dreaming"
+    },
+    {
+     "a": "Country House"
+    },
+    {
+     "a": "Authentic"
+    },
+    {
+     "a": "Medina Spirit"
+    },
+    {
+     "a": "Mandaloun"
+    },
+    {
+     "a": "Personal Ensign"
+    },
+    {
+     "a": "Go for Wand"
+    },
+    {
+     "a": "Lady's Secret"
+    },
+    {
+     "a": "Genuine Risk"
+    },
+    {
+     "a": "Winning Colors"
+    },
+    {
+     "a": "Hindoo"
+    },
+    {
+     "a": "Regret"
+    },
+    {
+     "a": "Exterminator"
+    },
+    {
+     "a": "Stymie"
+    },
+    {
+     "a": "Tom Fool"
+    },
+    {
+     "a": "Round Table"
+    },
+    {
+     "a": "Buckpasser"
+    },
+    {
+     "a": "Damascus"
+    },
+    {
+     "a": "Riva Ridge"
+    },
+    {
+     "a": "Little Current"
+    },
+    {
+     "a": "Foolish Pleasure"
+    },
+    {
+     "a": "Bold Forbes"
+    },
+    {
+     "a": "Seattle Dancer"
+    },
+    {
+     "a": "Desert Orchid"
+    },
+    {
+     "a": "Kauto Star"
+    },
+    {
+     "a": "Tiger Roll"
+    },
+    {
+     "a": "Best Mate"
+    },
+    {
+     "a": "Galileo"
+    },
+    {
+     "a": "Sea Bird"
+    },
+    {
+     "a": "Ribot"
+    },
+    {
+     "a": "Eclipse"
+    },
+    {
+     "a": "Hyperion"
+    },
+    {
+     "a": "Brigadier Gerard"
+    },
+    {
+     "a": "Nashwan"
+    },
+    {
+     "a": "Enable"
+    },
+    {
+     "a": "Deep Impact"
+    },
+    {
+     "a": "Makybe Diva"
+    },
+    {
+     "a": "Kingston Town"
+    },
+    {
+     "a": "Sunline"
+    },
+    {
+     "a": "Hurricane Fly"
+    },
+    {
+     "a": "Golden Miller"
+    },
+    {
+     "a": "Mr. Ed",
+     "alt": [
+      "Mister Ed"
+     ]
+    },
+    {
+     "a": "Stewball"
+    },
+    {
+     "a": "Gun Runner"
+    },
+    {
+     "a": "Tapit"
+    },
+    {
+     "a": "Into Mischief"
+    },
+    {
+     "a": "Arcangelo"
+    }
+   ]
+  }
+ ],
+ "bonusWord": "optimism"
+}

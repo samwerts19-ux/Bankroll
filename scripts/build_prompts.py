@@ -10,6 +10,7 @@ import prompts_geo, prompts_us, prompts_misc, prompts_more
 from topics import TOPIC_OF
 import prompts_geo2, prompts_sports2, prompts_culture2, prompts_science2, prompts_money2, prompts_more2
 import prompts_us3, prompts_sports3, prompts_culture3, prompts_music3, prompts_food3, prompts_science3, prompts_money3, prompts_words3, prompts_life3, prompts_more3
+import prompts_geo4, prompts_culture4, prompts_more4
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'content' / 'prompts.json'
 
@@ -45,7 +46,8 @@ prompts = []
 for mod in (prompts_geo, prompts_us, prompts_misc, prompts_more,
             prompts_geo2, prompts_sports2, prompts_culture2, prompts_science2, prompts_money2, prompts_more2,
             prompts_us3, prompts_sports3, prompts_culture3, prompts_music3, prompts_food3, prompts_science3,
-            prompts_money3, prompts_words3, prompts_life3, prompts_more3):
+            prompts_money3, prompts_words3, prompts_life3, prompts_more3,
+            prompts_geo4, prompts_culture4, prompts_more4):
     for pid, text, answers in mod.PROMPTS:
         prompts.append({'id': pid, 'text': text, 'topic': TOPIC_OF.get(pid, 'Other'), 'answers': parse(answers)})
 
